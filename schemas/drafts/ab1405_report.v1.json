@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:schemas/ab1405_report.v1.json",
+  "title": "AB1405AuditBundle v1 (DRAFT, not frozen)",
+  "description": "An audit report bundle for California AB 1405 / SB 813 work, labelled by engagement mode, carrying its independence attestation, results bound to evidence digests, remediations, limitations and retention. Roadmap section 4, item 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE). Open choices A1-A8 are in schemas/drafts/README.md. This schema does not make a report compliant with any statute; whether one is, is a legal judgement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engagement_id",
+    "engagement_mode",
+    "independence_attestation",
+    "scope_and_objectives",
+    "results_and_evidence_cids",
+    "deficiency_remediations",
+    "internal_framework_comparison",
+    "explicit_limitations_and_not_established",
+    "retention_until_ts_epoch",
+    "compliance_statement_sig"
+  ],
+  "properties": {
+    "engagement_id": {
+      "description": "This engagement's identifier.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "engagement_mode": {
+      "description": "What kind of engagement this is. Only the two covered modes carry statutory independence requirements here (draft choice A1).",
+      "type": "string",
+      "enum": [
+        "INTERNAL_GOVERNANCE",
+        "THIRD_PARTY_COVERED_AUDIT",
+        "SB813_IVO_ASSESSMENT"
+      ]
+    },
+    "independence_attestation": {
+      "description": "The independence facts the report attests. For a covered mode they must read built_by_auditor false, cooling-off verified true, fee contingent false (draft choice A1).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "built_by_auditor",
+        "twelve_month_cooling_off_verified",
+        "fee_contingent_on_outcome"
+      ],
+      "properties": {
+        "built_by_auditor": {
+          "type": "boolean"
+        },
+        "twelve_month_cooling_off_verified": {
+          "type": "boolean"
+        },
+        "fee_contingent_on_outcome": {
+          "type": "boolean"
+        }
+      }
+    },
+    "scope_and_objectives": {
+      "description": "Scope and objectives, including system digests, the period assessed, the statute assessed and the engagement label. Free text in this draft (A2).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536
+    },
+    "results_and_evidence_cids": {
+      "description": "SHA-256 digests of the evidence the results rest on, lower-case hex. At least one (draft choice A3).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 4096,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+      }
+    },
+    "deficiency_remediations": {
+      "description": "One entry per deficiency. May be empty when none was found (draft choice A4).",
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "owner",
+          "action",
+          "due_ts_epoch"
+        ],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "due_ts_epoch": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "internal_framework_comparison": {
+      "description": "Comparison against the auditee's internal safety framework. Free text in this draft (A2).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536
+    },
+    "explicit_limitations_and_not_established": {
+      "description": "Audit limitations and claims not established. Must not be empty (roadmap section 4).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      }
+    },
+    "retention_until_ts_epoch": {
+      "description": "Retain until, integer Unix-epoch seconds. The roadmap defines it as issued_ts_epoch + 315576000, but lists no issued_ts_epoch field (draft choice A5).",
+      "type": "integer",
+      "minimum": 315576000
+    },
+    "compliance_statement_sig": {
+      "description": "The qualified human lead's signature over the compliance statement (Ed25519, lower-case hex); null until signed (draft choice A6).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+    }
+  },
+  "if": {
+    "required": [
+      "engagement_mode"
+    ],
+    "properties": {
+      "engagement_mode": {
+        "enum": [
+          "THIRD_PARTY_COVERED_AUDIT",
+          "SB813_IVO_ASSESSMENT"
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "independence_attestation": {
+        "properties": {
+          "built_by_auditor": {
+            "const": false
+          },
+          "twelve_month_cooling_off_verified": {
+            "const": true
+          },
+          "fee_contingent_on_outcome": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}
