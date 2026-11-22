@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seraphim:schemas/ledger_line.v1.json",
-  "title": "LedgerEvidenceLine v1 (DRAFT, not frozen)",
-  "description": "One append-only ledger line written and signed by the controller: what happened, to which tree, under which mandate and attempt, and with what claim status, chained to the line before it. Roadmap section 4, item 3; NIST agent identity tenet 10. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE). Open choices L1-L7 are in schemas/drafts/README.md. The chain, the Merkle root, the tree re-derivation and the signature are verifier checks, not schema rules.",
+  "title": "LedgerEvidenceLine v1 (DRAFT, not frozen; roadmap v1.1)",
+  "description": "One append-only ledger line written and signed by the controller: what happened, to which tree, under which mandate and attempt, by which actor on which lab and model, with what claim status, chained to the previous line (NIST tenet 10). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,6 +13,8 @@
     "mandate_id",
     "attempt_token",
     "actor_uid",
+    "provider_lab",
+    "model_id",
     "event_kind",
     "claim_status",
     "artifact_cas_digests",
@@ -21,13 +23,13 @@
   ],
   "properties": {
     "seq_no": {
-      "description": "Position in the ledger, starting at 0. Draft choice L1.",
+      "description": "Position in the ledger, from 0 (L1).",
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
     },
     "prev_line_sha256": {
-      "description": "SHA-256 of the previous line, lower-case hex; null only for line 0. Draft choice L1.",
+      "description": "SHA-256 of the previous line; null exactly on line 0 (L1).",
       "type": [
         "string",
         "null"
@@ -35,35 +37,60 @@
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "merkle_root_sha256": {
-      "description": "Merkle root over the ledger through this line, lower-case hex. Its construction is draft choice L2.",
+      "description": "Merkle root through this line (L2).",
       "type": "string",
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "git_tree_sha256": {
-      "description": "The candidate's tree hash, re-derived from disk by the controller, lower-case hex. Draft choice L3.",
+      "description": "The candidate tree hash re-derived from disk by the controller (L3).",
       "type": "string",
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "mandate_id": {
-      "description": "The mandate this event happened under (SignedMandateEnvelope.mandate_id). Draft choice L4.",
+      "description": "The mandate the event happened under (L4).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "attempt_token": {
-      "description": "The attempt this event belongs to. Draft choice L4.",
+      "description": "The attempt the event belongs to (L4).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "actor_uid": {
-      "description": "Who acted. Draft choice L5.",
+      "description": "Who acted (L5).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "provider_lab": {
+      "description": "The lab of the model involved; null for an event with no model, such as EYE_DECISION (L8).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "OPENAI",
+        "ANTHROPIC",
+        "GOOGLE",
+        "XAI",
+        "LOCAL_VPC",
+        null
+      ]
+    },
+    "model_id": {
+      "description": "The model involved; null exactly when provider_lab is null (verifier check, L8).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
     },
     "event_kind": {
       "description": "What happened.",
       "type": "string",
       "enum": [
         "LEASE_GRANTED",
+        "MODEL_DISPATCHED",
+        "PROVIDER_FAILOVER",
         "LEASE_REVOKED",
         "ACCESS_REFUSED",
         "CHECK_FAILED",
@@ -84,7 +111,7 @@
       ]
     },
     "artifact_cas_digests": {
-      "description": "SHA-256 digests of the artifacts in the content-addressed store this line refers to, lower-case hex. May be empty. Draft choice L6.",
+      "description": "SHA-256 digests in the content-addressed store; may be empty (L6).",
       "type": "array",
       "uniqueItems": true,
       "maxItems": 4096,
@@ -94,12 +121,12 @@
       }
     },
     "ts_epoch": {
-      "description": "When the controller wrote the line, integer Unix-epoch seconds (as SCH-1 D1).",
+      "description": "When the controller wrote the line, integer Unix-epoch seconds.",
       "type": "integer",
       "minimum": 0
     },
     "controller_sig_ed25519": {
-      "description": "The controller's Ed25519 signature (64 bytes), lower-case hex. What bytes it signs is draft choice L7.",
+      "description": "The controller's Ed25519 signature, lower-case hex (L7).",
       "type": "string",
       "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
     }

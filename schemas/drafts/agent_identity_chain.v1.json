@@ -1,14 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seraphim:schemas/agent_identity_chain.v1.json",
-  "title": "AgentIdentityChain v1 (DRAFT, not frozen)",
-  "description": "One link of an agent's identity chain: a persistent logical identity (agent_uid) bound to a short-lived Ed25519 runtime key and to the model, sandbox profile and key epoch it runs under. Roadmap section 4, item 1; NIST agent identity tenet 01. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE). Choices the roadmap leaves open are listed in schemas/drafts/README.md and are not settled until frozen.",
+  "title": "AgentIdentityChain v1 (DRAFT, not frozen; roadmap v1.1)",
+  "description": "One link of an agent's identity chain: a persistent logical identity bound to a short-lived Ed25519 key and to the provider lab, model, model configuration, sandbox profile and key epoch it runs under (NIST agent identity tenet 01). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "agent_uid",
     "seat_role",
-    "model_digest",
+    "provider_lab",
+    "model_id",
+    "model_config_sha256",
     "sandbox_profile_sha256",
     "ephemeral_pubkey_ed25519",
     "issued_ts_epoch",
@@ -17,43 +19,67 @@
   ],
   "properties": {
     "agent_uid": {
-      "description": "Persistent logical identity of the agent, unchanged across key rotations. A UUID in lower-case canonical form.",
+      "description": "Persistent logical identity, unchanged across key rotations; a lower-case UUID.",
       "type": "string",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
     },
     "seat_role": {
-      "description": "The seat this identity acts as.",
+      "description": "The role this identity acts in.",
       "type": "string",
-      "enum": ["CODEX", "CLAUDE", "AGY", "INSPECTOR"]
+      "enum": [
+        "BUILDER_CODE",
+        "BUILDER_POLICY",
+        "CHALLENGER",
+        "INSPECTOR"
+      ]
     },
-    "model_digest": {
-      "description": "The pinned provider/model identifier the seat runs on, as provider/model (for example anthropic/<model-id>). Draft choice D3.",
+    "provider_lab": {
+      "description": "The lab whose model this seat runs on.",
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}/[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}(?![\\s\\S])"
+      "enum": [
+        "OPENAI",
+        "ANTHROPIC",
+        "GOOGLE",
+        "XAI",
+        "LOCAL_VPC"
+      ]
+    },
+    "model_id": {
+      "description": "The provider's model identifier, as the provider names it (draft choice D3).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "model_config_sha256": {
+      "description": "SHA-256 of the approved model configuration, lower-case hex.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "sandbox_profile_sha256": {
-      "description": "SHA-256 of the bwrap sandbox policy the workload runs under, lower-case hex.",
+      "description": "SHA-256 of the bwrap sandbox policy, lower-case hex.",
       "type": "string",
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "ephemeral_pubkey_ed25519": {
-      "description": "The short-lived Ed25519 public key (32 bytes), lower-case hex. Draft choice D2.",
+      "description": "The short-lived Ed25519 public key (32 bytes), lower-case hex (draft choice D2).",
       "type": "string",
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "issued_ts_epoch": {
-      "description": "Issue time, integer Unix-epoch seconds. Draft choice D1.",
+      "description": "Issue time, integer Unix-epoch seconds (draft choice D1).",
       "type": "integer",
       "minimum": 0
     },
     "expires_ts_epoch": {
-      "description": "Expiry time, integer Unix-epoch seconds. Must be later than issued_ts_epoch; JSON Schema cannot express that, so the verifier checks it (draft choice D5).",
+      "description": "Expiry, integer Unix-epoch seconds; after issued_ts_epoch (verifier check, D5).",
       "type": "integer",
       "minimum": 1
     },
     "parent_key_epoch_id": {
-      "description": "The key epoch this link chains from; null only for an identity's first epoch. Draft choice D4.",
-      "type": ["string", "null"],
+      "description": "The key epoch this link chains from; null only for an identity's first epoch (D4).",
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     }
   }

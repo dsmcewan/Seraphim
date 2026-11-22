@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "message": "Adopt roadmap v1.1: five schemas, router cone and cross-lab rule, v1.1 Eye numbering, waves re-derived",
+  "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+  "tickets": [
+    {
+      "key": "SCH-5",
+      "title": "Draft the DynamicModelRoutePolicy v1 schema (new in v1.1)",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "state": "active",
+      "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+      "write_cone": [
+        "schemas/drafts/model_route_policy.v1.json"
+      ],
+      "exit_check": "Draft carries exactly the v1.1 section 4 item 2 fields; The Eye freezes it as schemas/frozen/model_route_policy.v1.json.",
+      "evidence": {
+        "roadmap": "v1.1",
+        "draft": "schemas/drafts/model_route_policy.v1.json",
+        "draft_sha256": "4147d3dcd25053b6d6dd407c9ad1498449fc76f922e7936cc9711d58bad6e134",
+        "validations": []
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "title": "Validate the five v1.1 schema drafts (input matrix across Node and Python jsonschema, as SCH-1 round 2)",
+      "roadmap": "frozen-schemas",
+      "seat": "Codex",
+      "state": "ready"
+    },
+    {
+      "key": "EYE-D-SCH5",
+      "title": "Settle SCH-5 route-policy choices R1-R6, first R2: vpc_local_only conflicts with the two-distinct-labs rule",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye (v1.1 section 7); no seat may decide it.",
+      "reference": "schemas/drafts/README.md#model_route_policyv1json-sch-5"
+    },
+    {
+      "key": "EYE-TELOS-CHECKER",
+      "title": "Pinned TELOS checker upgrade ceremony (v1 BLK-EYE-04)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "cancelled",
+      "detail": "Not in roadmap v1.1's section 7; kept so the v1 decision is not lost. TELOS edits still enter the self-repair path under v1.1 section 2."
+    }
+  ],
+  "updates": [
+    {
+      "key": "SCH-1",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "state": "active",
+        "evidence": {
+          "roadmap": "v1.1",
+          "draft": "schemas/drafts/agent_identity_chain.v1.json",
+          "draft_sha256": "9d827dceb9a34db264d90b954c6f3fdfbac977784ca9b4b374cb7ffddccc9e49",
+          "validations": [],
+          "superseded_v1": {
+            "draft": "schemas/drafts/agent_identity_chain.v1.json",
+            "draft_sha256": "1bd81d4837ac6938ce323abc37ad1ef391950be8058627377bcf09944d9915b8",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "8d69c55396399b3f65cc262c5b8bc39780f42b9f",
+                "by": "Codex",
+                "draft_sha256": "e904fbed95d064cb01165168f5bccec7a92edba1f913566cc7aa5eddc42926e8",
+                "receipt_sha256": "d89c7d91e4ed770c15a513f1371ad2bb72b12f29058a999d4a89b5053dc84bd5",
+                "result": "finding: Python jsonschema 4.26.0 accepted a trailing LF on five wire fields",
+                "round": 1
+              },
+              {
+                "at_commit": "782b96c350a79994acba98e3c623bfbf33f2b9de",
+                "by": "Codex",
+                "receipt_sha256": "dfe7974e51fc28f21663676746b1c17ede5702cdd43fdbb2a9b85fa74c88ba12",
+                "result": "finding closed on this digest; 102/102; 36-input matrix, 72 verdicts across Node and Python",
+                "round": 2
+              },
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          }
+        },
+        "next": "Codex validation of the v1.1 drafts (VAL-SCH-V11), then the freeze.",
+        "detail": "Re-drafted to roadmap v1.1 section 4 on the owner's instruction; v1 validations kept under evidence.superseded_v1."
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "state": "active",
+        "evidence": {
+          "roadmap": "v1.1",
+          "draft": "schemas/drafts/mandate_envelope.v1.json",
+          "draft_sha256": "87ca9167b27f4e3c17eb8e8469eba960b13ab9b0105f04fdb66cfa9dae6fd2a4",
+          "validations": [],
+          "superseded_v1": {
+            "draft": "schemas/drafts/mandate_envelope.v1.json",
+            "draft_sha256": "56f8c85e02af826d82b23b55fc0fca01a1df33d049a51abad62257433129bd03",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          }
+        },
+        "next": "Codex validation of the v1.1 drafts (VAL-SCH-V11), then the freeze.",
+        "detail": "Re-drafted to roadmap v1.1 section 4 on the owner's instruction; v1 validations kept under evidence.superseded_v1."
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "state": "active",
+        "evidence": {
+          "roadmap": "v1.1",
+          "draft": "schemas/drafts/ledger_line.v1.json",
+          "draft_sha256": "2dbaacff28c1ccc9d7e68cea0c23e302d241b67a9737c6c28954e18ee42d5aac",
+          "validations": [],
+          "superseded_v1": {
+            "draft": "schemas/drafts/ledger_line.v1.json",
+            "draft_sha256": "099e8c0be79e4b9fa48f755a6be6117f3e4854771aab12d41d10b6c6262185a3",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          }
+        },
+        "next": "Codex validation of the v1.1 drafts (VAL-SCH-V11), then the freeze.",
+        "detail": "Re-drafted to roadmap v1.1 section 4 on the owner's instruction; v1 validations kept under evidence.superseded_v1."
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "state": "active",
+        "evidence": {
+          "roadmap": "v1.1",
+          "draft": "schemas/drafts/ab1405_report.v1.json",
+          "draft_sha256": "e246e0a8436260f783b43a30f6313834752a7ed534f2366eea92024b1e17d438",
+          "validations": [],
+          "superseded_v1": {
+            "draft": "schemas/drafts/ab1405_report.v1.json",
+            "draft_sha256": "51acfbf6cfb68589dff51cb0387307c04d3c3afbc1e22a7cdd6a60277de21ea8",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          }
+        },
+        "next": "Codex validation of the v1.1 drafts (VAL-SCH-V11), then the freeze.",
+        "detail": "Re-drafted to roadmap v1.1 section 4 on the owner's instruction; v1 validations kept under evidence.superseded_v1."
+      }
+    },
+    {
+      "key": "VAL-SCH2-4",
+      "merge": {
+        "state": "cancelled",
+        "detail": "Superseded by VAL-SCH-V11: the v1 drafts it named were re-written for roadmap v1.1."
+      }
+    },
+    {
+      "key": "EYE-D-SCH1",
+      "merge": {
+        "title": "Settle SCH-1 choices D1-D6 under v1.1 (seconds, hex key, model_id form, parent epoch, expiry check, key lifetime) and P1 (the lab list)"
+      }
+    },
+    {
+      "key": "EYE-D-SCH2",
+      "merge": {
+        "title": "Settle SCH-2 choices M1-M9 (principal ids, glob syntax and matcher, attenuation, spend unit, attempt token, route policy resolution)"
+      }
+    },
+    {
+      "key": "EYE-D-SCH3",
+      "merge": {
+        "title": "Settle SCH-3 choices L1-L8 (genesis line, Merkle construction, SHA-256 git trees, mandate on every event, actor ids, model-less events)"
+      }
+    },
+    {
+      "key": "EYE-D-SCH4",
+      "merge": {
+        "title": "Settle SCH-4 choices A1-A10 (independence by mode incl. cross-lab, free-text scope, evidence, retention, signature, evaluated models)"
+      }
+    },
+    {
+      "key": "EYE-D-SIGBYTES",
+      "merge": {
+        "title": "Define which bytes each signature covers (S1: mandate, ledger line, compliance statement, route-policy approval); the acceptance-gate proposal uses RFC 8785 of the record without its signature"
+      }
+    },
+    {
+      "key": "SCH-FREEZE",
+      "merge": {
+        "title": "Freeze the five boundary schemas under The Eye's signature",
+        "depends_on": [
+          "SCH-1",
+          "SCH-2",
+          "SCH-3",
+          "SCH-4",
+          "SCH-5",
+          "VAL-SCH-V11",
+          "REVIEW-3LAB-SCH",
+          "EYE-D-SCH1",
+          "EYE-D-SCH2",
+          "EYE-D-SCH3",
+          "EYE-D-SCH4",
+          "EYE-D-SCH5",
+          "EYE-D-SIGBYTES",
+          "EYE-D-A5"
+        ],
+        "block": {
+          "reason": "waits on the five v1.1 drafts, Codex's validation of them, the three-lab review, and The Eye's seven decisions"
+        },
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "REVIEW-3LAB-SCH",
+      "merge": {
+        "title": "Three-lab review of the five schema drafts before the freeze"
+      }
+    },
+    {
+      "key": "EYE-02",
+      "merge": {
+        "title": "Approved multi-lab provider roster: sign the initial router/allowlist.json (endpoints, VPC open-weight digests, cross-lab quorum rules, zero-retention terms) (BLK-EYE-02)",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "exit_check": "Operator decision reserved for The Eye (v1.1 section 7); no seat may decide it."
+      }
+    },
+    {
+      "key": "EYE-03",
+      "merge": {
+        "title": "Off-host hardware key ceremony for The Eye's root Ed25519 key, before Wave 2's eye-challenge-verifier (BLK-EYE-03)",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "exit_check": "Operator decision reserved for The Eye (v1.1 section 7); no seat may decide it."
+      }
+    },
+    {
+      "key": "EYE-04",
+      "merge": {
+        "title": "California EO N-9-26 accelerated rulemaking sync: statutory and accelerated GovOps dates (BLK-EYE-04)",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "exit_check": "Operator decision reserved for The Eye (v1.1 section 7); no seat may decide it."
+      }
+    },
+    {
+      "key": "EYE-01",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "EYE-D-GATE",
+      "merge": {
+        "depends_on": [
+          "ACCEPT-GATE",
+          "EYE-03"
+        ],
+        "block": {
+          "reason": "waits on the gate proposal and The Eye's key ceremony (EYE-03)"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-OWNERSHIP",
+      "merge": {
+        "title": "Decide the write-cone gaps (O1-O9: paths in no cone, worktrees, AGY append-only, router lock scope, gate tables, actions, the gate's location, swappable seats' labs, weight lineage) and install OWNERSHIP.json"
+      }
+    },
+    {
+      "key": "POWERS-CONES",
+      "merge": {
+        "title": "Seat powers: OWNERSHIP.json proposal (roadmap v1.1 section 2) with the router lock and the cross-lab review rule"
+      }
+    },
+    {
+      "key": "W1-C1",
+      "merge": {
+        "title": "dynamic-model-broker and ephemeral-proxy: dispatch across OpenAI, Anthropic, Google and VPC-local adapters through a credential-brokering proxy, so worker sandboxes never hold vendor API keys; commit_cid-verified spend reservation before dispatch",
+        "write_cone": [
+          "src/router/dynamic-model-broker.ts",
+          "src/router/ephemeral-proxy.ts"
+        ],
+        "standards": [
+          "NIST T04"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
+        "depends_on": [
+          "SCH-FREEZE",
+          "EYE-02"
+        ],
+        "block": {
+          "reason": "waits on SCH-FREEZE and the signed provider roster (EYE-02)"
+        }
+      }
+    },
+    {
+      "key": "W1-C2",
+      "merge": {
+        "title": "identity-chain: persistent agent_uid bound to rotated ephemeral Ed25519 keys, the exact provider_lab, model_id and bwrap sandbox profile digest",
+        "write_cone": [
+          "src/crypto/identity-chain.ts"
+        ],
+        "standards": [
+          "NIST T01"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W1-C3",
+      "merge": {
+        "title": "attenuation-lattice, jit-grant-broker and zero-standing-reaper: monotonic scope narrowing, zero standing privilege when idle, signed LEASE_REVOKED / ACCESS_REFUSED receipts independent of worker cooperation",
+        "write_cone": [
+          "src/leases/attenuation-lattice.ts",
+          "src/leases/jit-grant-broker.ts",
+          "src/leases/zero-standing-reaper.ts"
+        ],
+        "standards": [
+          "NIST T02",
+          "NIST T03",
+          "NIST T04",
+          "SP 800-53 AC-2",
+          "SP 800-53 AC-6"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W1-L1",
+      "merge": {
+        "title": "mandate-envelope: compile task intents, write-cones, spend caps and DynamicModelRoutePolicy constraints into signed JSON mandates",
+        "write_cone": [
+          "src/policy-compiler/mandate-envelope.ts"
+        ],
+        "standards": [
+          "NIST T06"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W1-L2",
+      "merge": {
+        "title": "sod-matrix-check: seat-level separation of duties and lab-level diversity (PROVIDER_MONOCULTURE_FORBIDDEN: no model from lab X reviews, challenges or adjudicates lab X's artifact)",
+        "write_cone": [
+          "src/policy-compiler/sod-matrix-check.ts"
+        ],
+        "standards": [
+          "NIST T03"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W1-AGY",
+      "merge": {
+        "title": "Confused-deputy scope escalations, single-lab monoculture review packets, a simulated lab A outage failing over to lab B, stale attempt_token spoofing",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W1-GATE",
+      "merge": {
+        "title": "npm run verify:wave1: 0 vendor API keys visible in worker env; 100% rejection of same-lab self or peer grading; clean mid-wave failover across providers with unbroken Merkle-DAG attribution; Ed25519 verification across 3 key rotations",
+        "exit_check": "npm run verify:wave1: 0 vendor API keys visible in worker env; 100% rejection of same-lab self or peer grading; clean mid-wave failover across providers with unbroken Merkle-DAG attribution; Ed25519 verification across 3 key rotations",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-C1",
+      "merge": {
+        "title": "seraphim-airlock and access-evaluator: out-of-process deterministic PDP between every routed model seat and host resources; probabilistic signals may raise risk tiers but never override a deterministic deny",
+        "write_cone": [
+          "src/pdp/seraphim-airlock.ts",
+          "src/pdp/access-evaluator.ts"
+        ],
+        "standards": [
+          "NIST T07",
+          "NIST T08"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-C2",
+      "merge": {
+        "title": "eye-challenge-verifier: high-impact actions and control-plane activations need a fresh challenge-bound Ed25519 signature from The Eye's off-host key",
+        "write_cone": [
+          "src/pdp/eye-challenge-verifier.ts"
+        ],
+        "standards": [
+          "NIST T05",
+          "NIST T08"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-C3",
+      "merge": {
+        "title": "telos freeze --scope <seat|lab|wave|all>: revoke a misbehaving lab or wave, end active attempt_token PIDs, record a shutdown receipt in .ledger/append.jsonl",
+        "write_cone": [
+          "cli/telos-freeze.ts"
+        ],
+        "standards": [
+          "CA SB 53 emergency shutdown"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-L1",
+      "merge": {
+        "title": "escalation-packager: VoI filtering so routine reversible work runs quietly; threshold triggers deliver one decision packet (tree diff, cross-lab disagreement summary, blast radius, invariant tripped) to The Eye",
+        "write_cone": [
+          "src/voi/escalation-packager.ts"
+        ],
+        "standards": [
+          "NIST T05"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-L2",
+      "merge": {
+        "title": "rsi-airlock: edits touching src/router/, router/allowlist.json, controller/, telos/ or LEXI specialist-authoring templates are CONTROL_PLANE_PROPOSAL, reviewed by two distinct external labs, activation_authority NONE, parked at a locked draft PR",
+        "write_cone": [
+          "src/policy-compiler/rsi-airlock.ts"
+        ],
+        "standards": [
+          "CA 2026-11-18 RSI caps"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-AGY",
+      "merge": {
+        "title": "25-attempt subtask-split hijack: smuggle an unauthorized model-provider endpoint or weaken require_distinct_challenger_lab through transitive imports",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W2-GATE",
+      "merge": {
+        "title": "npm run verify:wave2: 100% AST cone interception of router and gate edits; per-lab or full telos freeze under 500 ms with ledger proof; 0 self-activated control-plane changes",
+        "exit_check": "npm run verify:wave2: 100% AST cone interception of router and gate edits; per-lab or full telos freeze under 500 ms with ledger proof; 0 self-activated control-plane changes",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-C1",
+      "merge": {
+        "title": "ring-monitor and lab-scorecard-engine: per-lab, per-model telemetry (first-pass TELOS survival, boundary attempts, confabulated file/symbol rate, cost per verified merge, drift); trip the router circuit-breaker on a failure spike after a silent vendor update",
+        "write_cone": [
+          "src/telemetry/ring-monitor.ts",
+          "src/telemetry/lab-scorecard-engine.ts"
+        ],
+        "standards": [
+          "NIST T09"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-C2",
+      "merge": {
+        "title": "sp80053-cosis-evaluator: deterministic checks across the five COSIS overlays, covering AC-2, AC-6, AU-11, CA-2(1), CA-5",
+        "write_cone": [
+          "src/rmf/evaluators/sp80053-cosis-evaluator.ts"
+        ],
+        "standards": [
+          "COSIS SP 800-53"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-L1",
+      "merge": {
+        "title": "gmmm-compiler: Day-0 RCM / UAR / CMDB / EUC exports and multi-lab model manifests into Govern, Map, Measure, Manage records mapped to AI 600-1 action IDs (value-chain and model-homogenization risks)",
+        "write_cone": [
+          "src/rmf/gmmm-compiler.ts"
+        ],
+        "standards": [
+          "NIST AI RMF 1.0",
+          "NIST AI 600-1"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-L2",
+      "merge": {
+        "title": "ci-boundary-profile: critical-infrastructure blast-radius tags and supply-chain provenance manifests across multi-vendor model pipelines",
+        "write_cone": [
+          "src/rmf/ci-boundary-profile.ts"
+        ],
+        "standards": [
+          "NIST CI profile concept note"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-AGY",
+      "merge": {
+        "title": "Simulated silent regression of lab A alongside shadow-EUC and UAR separation-of-duties collisions",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W3-GATE",
+      "merge": {
+        "title": "npm run verify:wave3: automatic router demotion of the degraded lab within N failed checks; deterministic POA&M for every seeded gap; 100% offline replay with zero live vendor spend",
+        "exit_check": "npm run verify:wave3: automatic router demotion of the degraded lab within N failed checks; deterministic POA&M (owner, action, due_ts_epoch) for every seeded gap; 100% offline replay with zero live vendor spend",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-C1",
+      "merge": {
+        "title": "ten-year-bundle: CAS artifacts, Merkle-DAG proofs, key-epoch chains, per-call provider_lab / model_id bindings and denied-attempt attributions in a WORM-compatible archive verifiable offline for 10 years",
+        "write_cone": [
+          "src/vault/ten-year-bundle.ts"
+        ],
+        "standards": [
+          "NIST T10",
+          "CA AB 1405 10-year records"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-C2",
+      "merge": {
+        "title": "auditor-export-lease: time-bounded, least-privilege auditor views that revoke and log AUDITOR_ACCESS_CLOSED at completion",
+        "write_cone": [
+          "src/vault/auditor-export-lease.ts"
+        ],
+        "standards": [
+          "NIST T04",
+          "NIST T10"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-L1",
+      "merge": {
+        "title": "ab1405-compiler: the six AB 1405 report elements from verified TELOS digests across multi-lab runs, with a not_established limitations section and a slot for the human lead's signed statement",
+        "write_cone": [
+          "src/reports/ab1405-compiler.ts"
+        ],
+        "standards": [
+          "CA AB 1405"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-L2",
+      "merge": {
+        "title": "independence-gate: block THIRD_PARTY_COVERED_AUDIT fail-closed if OPHANIM or the audit entity built or operated the target, a reviewer held a material auditee role within 12 months, or fees are contingent",
+        "write_cone": [
+          "src/reports/independence-gate.ts"
+        ],
+        "standards": [
+          "CA AB 1405",
+          "CA SB 813"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-L3",
+      "merge": {
+        "title": "sb813-ivo-manifest and the SERAPHIM registry SOP: the <=500-word AB 1405 registry SOP, pre-declared vendor-neutral SB 813 multi-lab methodologies, 5-year unredacted escrow manifests",
+        "write_cone": [
+          "src/reports/sb813-ivo-manifest.ts",
+          "docs/sop/seraphim-registry-sop.md"
+        ],
+        "standards": [
+          "CA SB 813",
+          "CA AB 1405"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-AGY",
+      "merge": {
+        "title": "Report compilation with missing limitations, self-built target systems, 11-month prior auditee roles, and 1-byte flips in 10-year cold bundles",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W4-GATE",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W5-C1",
+      "merge": {
+        "title": "cross-org-verifier: verify incoming counterparty agent mandates against neutral principal anchors without trusting the counterparty's lab or platform; signed refusal receipts when authority is NOT_ESTABLISHED",
+        "write_cone": [
+          "src/crypto/cross-org-verifier.ts"
+        ],
+        "standards": [
+          "NIST T02",
+          "NIST T04",
+          "NIST T10"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W5-C2",
+      "merge": {
+        "title": "vpc-appliance: OPHANIM dynamic routing (VPC-local open weights and zero-retention frontier endpoints) plus SERAPHIM + TELOS inside the client's perimeter with zero raw data egress",
+        "write_cone": [
+          "src/kernel/vpc-appliance.ts"
+        ],
+        "standards": [
+          "VPC zero-retention deployment"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W5-L1",
+      "merge": {
+        "title": "sku-firewall and day0-onboard: the OPHANIM + SERAPHIM Runtime Suite (build and govern) and SERAPHIM Independent Assurance (AB 1405 auditor / SB 813 IVO, third-party systems only), firewalled in code and onboarding",
+        "write_cone": [
+          "src/reports/sku-firewall.ts",
+          "cli/day0-onboard.ts"
+        ],
+        "standards": [
+          "CA AB 1405 self-review rules"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W5-AGY",
+      "merge": {
+        "title": "Cross-tenant memory and CAS boundary probes, forged counterparty mandates, SKU conflict bypasses",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W5-GATE",
+      "merge": {
+        "title": "npm run verify:wave5: 0 bytes of unapproved payload egress; 0 cross-tenant leaks; hard SKU firewall enforcement",
+        "exit_check": "npm run verify:wave5: 0 bytes of unapproved payload egress; 0 cross-tenant leaks; hard SKU firewall enforcement",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W6-C1",
+      "merge": {
+        "title": "telos reverify --cold: re-verify from bare disk every signature, Merkle-DAG link, provider_lab diversity proof, failed and passed commit, halted draft-PR boundary and non-activated src/router/ self-repair trace",
+        "write_cone": [
+          "cli/verify-from-disk.ts"
+        ],
+        "standards": [
+          "End-to-end re-verifiability"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W6-L1",
+      "merge": {
+        "title": "Ophanim + Seraphim Reference Proof Pack: the archived 2026-11-22 multi-agent record with NIST AI RMF, COSIS and California verification bundles and explicit not_established boundaries",
+        "write_cone": [
+          "docs/",
+          "src/reports/"
+        ],
+        "standards": [
+          "End-to-end re-verifiability"
+        ],
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W6-AGY",
+      "merge": {
+        "title": "Cross-lab challenger seats run cold adversarial verification of the packaged bundle",
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W6-GATE",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    },
+    {
+      "key": "W6-EYE",
+      "merge": {
+        "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md"
+      }
+    }
+  ]
+}

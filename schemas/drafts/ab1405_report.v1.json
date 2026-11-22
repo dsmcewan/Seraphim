@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seraphim:schemas/ab1405_report.v1.json",
-  "title": "AB1405AuditBundle v1 (DRAFT, not frozen)",
-  "description": "An audit report bundle for California AB 1405 / SB 813 work, labelled by engagement mode, carrying its independence attestation, results bound to evidence digests, remediations, limitations and retention. Roadmap section 4, item 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE). Open choices A1-A8 are in schemas/drafts/README.md. This schema does not make a report compliant with any statute; whether one is, is a legal judgement.",
+  "title": "AB1405AuditBundle v1 (DRAFT, not frozen; roadmap v1.1)",
+  "description": "An audit report bundle for California AB 1405 / SB 813 work: the engagement mode, the models evaluated, the independence attestation, results bound to evidence digests, remediations, limitations and retention. The schema checks shape only; it does not make a report compliant with any statute (A8). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "engagement_id",
     "engagement_mode",
+    "evaluated_models",
     "independence_attestation",
     "scope_and_objectives",
     "results_and_evidence_cids",
@@ -24,7 +25,7 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "engagement_mode": {
-      "description": "What kind of engagement this is. Only the two covered modes carry statutory independence requirements here (draft choice A1).",
+      "description": "The engagement kind; the two covered modes carry the independence requirements (A1).",
       "type": "string",
       "enum": [
         "INTERNAL_GOVERNANCE",
@@ -32,14 +33,51 @@
         "SB813_IVO_ASSESSMENT"
       ]
     },
+    "evaluated_models": {
+      "description": "Every model evaluated (A9).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider_lab",
+          "model_id",
+          "config_sha256"
+        ],
+        "properties": {
+          "provider_lab": {
+            "description": "The model's lab.",
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "ANTHROPIC",
+              "GOOGLE",
+              "XAI",
+              "LOCAL_VPC"
+            ]
+          },
+          "model_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+          }
+        }
+      }
+    },
     "independence_attestation": {
-      "description": "The independence facts the report attests. For a covered mode they must read built_by_auditor false, cooling-off verified true, fee contingent false (draft choice A1).",
+      "description": "The independence facts attested; for a covered mode they must read false, true, false, true (A1, A10).",
       "type": "object",
       "additionalProperties": false,
       "required": [
         "built_by_auditor",
         "twelve_month_cooling_off_verified",
-        "fee_contingent_on_outcome"
+        "fee_contingent_on_outcome",
+        "cross_lab_verifier_enforced"
       ],
       "properties": {
         "built_by_auditor": {
@@ -50,17 +88,20 @@
         },
         "fee_contingent_on_outcome": {
           "type": "boolean"
+        },
+        "cross_lab_verifier_enforced": {
+          "type": "boolean"
         }
       }
     },
     "scope_and_objectives": {
-      "description": "Scope and objectives, including system digests, the period assessed, the statute assessed and the engagement label. Free text in this draft (A2).",
+      "description": "Scope and objectives (free text in this draft, A2).",
       "type": "string",
       "minLength": 1,
       "maxLength": 65536
     },
     "results_and_evidence_cids": {
-      "description": "SHA-256 digests of the evidence the results rest on, lower-case hex. At least one (draft choice A3).",
+      "description": "Evidence digests the results rest on; at least one (A3).",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -71,7 +112,7 @@
       }
     },
     "deficiency_remediations": {
-      "description": "One entry per deficiency. May be empty when none was found (draft choice A4).",
+      "description": "One entry per deficiency; may be empty (A4).",
       "type": "array",
       "maxItems": 4096,
       "items": {
@@ -100,13 +141,13 @@
       }
     },
     "internal_framework_comparison": {
-      "description": "Comparison against the auditee's internal safety framework. Free text in this draft (A2).",
+      "description": "Comparison with the auditee's internal safety framework (A2).",
       "type": "string",
       "minLength": 1,
       "maxLength": 65536
     },
     "explicit_limitations_and_not_established": {
-      "description": "Audit limitations and claims not established. Must not be empty (roadmap section 4).",
+      "description": "Limitations and claims not established; never empty.",
       "type": "array",
       "minItems": 1,
       "maxItems": 4096,
@@ -117,12 +158,12 @@
       }
     },
     "retention_until_ts_epoch": {
-      "description": "Retain until, integer Unix-epoch seconds. The roadmap defines it as issued_ts_epoch + 315576000, but lists no issued_ts_epoch field (draft choice A5).",
+      "description": "Retain until; the roadmap's issued_ts_epoch + 315576000 cannot be checked without an issue time (A5, EYE-D-A5).",
       "type": "integer",
       "minimum": 315576000
     },
     "compliance_statement_sig": {
-      "description": "The qualified human lead's signature over the compliance statement (Ed25519, lower-case hex); null until signed (draft choice A6).",
+      "description": "The qualified human lead's signature; null until signed (A6).",
       "type": [
         "string",
         "null"
@@ -155,6 +196,9 @@
           },
           "fee_contingent_on_outcome": {
             "const": false
+          },
+          "cross_lab_verifier_enforced": {
+            "const": true
           }
         }
       }

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:schemas/model_route_policy.v1.json",
+  "title": "DynamicModelRoutePolicy v1 (DRAFT, not frozen; roadmap v1.1)",
+  "description": "Which labs may serve a task domain, with the distinct-challenger rule, the VPC-only switch, the per-step cost cap, the fallback order and the circuit-breaker threshold, approved by The Eye. Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "route_policy_id",
+    "task_domain",
+    "eligible_provider_labs",
+    "require_distinct_challenger_lab",
+    "vpc_local_only",
+    "max_cost_per_step_micros",
+    "fallback_order",
+    "circuit_breaker_fail_rate",
+    "eye_approval_sig_ed25519"
+  ],
+  "properties": {
+    "route_policy_id": {
+      "description": "This policy's identifier.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "task_domain": {
+      "description": "The task domain the policy routes (draft choice R1).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "eligible_provider_labs": {
+      "description": "Labs eligible for this domain; at least two distinct labs, so build and review can differ.",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "maxItems": 5,
+      "items": {
+        "description": "An eligible lab.",
+        "type": "string",
+        "enum": [
+          "OPENAI",
+          "ANTHROPIC",
+          "GOOGLE",
+          "XAI",
+          "LOCAL_VPC"
+        ]
+      }
+    },
+    "require_distinct_challenger_lab": {
+      "description": "Always true: a challenger never comes from the builder's lab.",
+      "const": true
+    },
+    "vpc_local_only": {
+      "description": "True: only LOCAL_VPC models may be dispatched (verifier check against eligible_provider_labs, R2).",
+      "type": "boolean"
+    },
+    "max_cost_per_step_micros": {
+      "description": "Spend cap per step, in millionths of the currency unit (R3).",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "fallback_order": {
+      "description": "The order labs are tried in; each must be eligible (verifier check, R4).",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 5,
+      "items": {
+        "description": "A lab to try.",
+        "type": "string",
+        "enum": [
+          "OPENAI",
+          "ANTHROPIC",
+          "GOOGLE",
+          "XAI",
+          "LOCAL_VPC"
+        ]
+      }
+    },
+    "circuit_breaker_fail_rate": {
+      "description": "Failure rate in [0, 1] at which the router trips a lab out (draft choice R5).",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "eye_approval_sig_ed25519": {
+      "description": "The Eye's Ed25519 signature approving the policy, lower-case hex; null while it is a draft no router may use (R6).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+    }
+  }
+}

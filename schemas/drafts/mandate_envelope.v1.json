@@ -1,14 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seraphim:schemas/mandate_envelope.v1.json",
-  "title": "SignedMandateEnvelope v1 (DRAFT, not frozen)",
-  "description": "A signed statement of what one task may do: its write-cone, its reversibility ceiling, its spend and its lifetime, chained to the mandate that delegated it. Roadmap section 4, item 2; NIST agent identity tenets 02 and 06. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE). Open choices M1-M8 are in schemas/drafts/README.md. Attenuation against the parent, expiry after issue and the signature itself are verifier checks, not schema rules.",
+  "title": "SignedMandateEnvelope v1 (DRAFT, not frozen; roadmap v1.1)",
+  "description": "A signed statement of what one task may do: its route policy, write-cone, reversibility ceiling, spend and lifetime, chained to the mandate that delegated it (NIST tenets 02 and 06). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "mandate_id",
     "originator_principal_id",
     "parent_mandate_id",
+    "route_policy_id",
     "allowed_write_globs",
     "forbidden_globs",
     "reversibility_ceiling",
@@ -25,20 +26,25 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "originator_principal_id": {
-      "description": "The principal that issued and signed this mandate. Draft choice M1.",
+      "description": "The principal that issued and signed it (M1).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "parent_mandate_id": {
-      "description": "The mandate this one was delegated from; null only for a root mandate. Draft choice M2.",
+      "description": "The delegating mandate; null only for a root mandate (M2).",
       "type": [
         "string",
         "null"
       ],
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
+    "route_policy_id": {
+      "description": "The DynamicModelRoutePolicy this mandate runs under (M9).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
     "allowed_write_globs": {
-      "description": "Repository-relative globs this mandate may write. For a child, a subset of the parent's (verifier check). Draft choices M3, M4.",
+      "description": "Repository-relative globs it may write; a subset of the parent's (verifier check, M3, M4).",
       "type": "array",
       "uniqueItems": true,
       "maxItems": 256,
@@ -48,7 +54,7 @@
       }
     },
     "forbidden_globs": {
-      "description": "Repository-relative globs this mandate may never write, even inside an allowed glob. Draft choice M3.",
+      "description": "Repository-relative globs it may never write (M3).",
       "type": "array",
       "uniqueItems": true,
       "maxItems": 256,
@@ -58,7 +64,7 @@
       }
     },
     "reversibility_ceiling": {
-      "description": "The most consequential kind of action this mandate permits.",
+      "description": "The most consequential action permitted.",
       "type": "string",
       "enum": [
         "READ_ONLY",
@@ -68,28 +74,28 @@
       ]
     },
     "max_spend_micros": {
-      "description": "The spend cap, in millionths of the currency unit. For a child, at most the parent's remaining spend (verifier check). Draft choice M5.",
+      "description": "Spend cap in millionths of the currency unit; a child's at most the parent's remaining (M5).",
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
     },
     "attempt_token": {
-      "description": "The attempt this mandate authorizes; inspectors are accepted only when their command line carries it. Draft choice M6.",
+      "description": "The attempt this mandate authorizes (M6).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "issued_ts_epoch": {
-      "description": "Issue time, integer Unix-epoch seconds (as SCH-1 D1).",
+      "description": "Issue time, integer Unix-epoch seconds.",
       "type": "integer",
       "minimum": 0
     },
     "expires_ts_epoch": {
-      "description": "Expiry time, integer Unix-epoch seconds; after issued_ts_epoch (verifier check).",
+      "description": "Expiry, after issued_ts_epoch (verifier check, M8).",
       "type": "integer",
       "minimum": 1
     },
     "originator_sig_ed25519": {
-      "description": "The originator's Ed25519 signature (64 bytes), lower-case hex. What bytes it signs is draft choice M7.",
+      "description": "The originator's Ed25519 signature, lower-case hex (M7).",
       "type": "string",
       "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
     }

@@ -1,0 +1,198 @@
+// SCH-2 to SCH-5 under roadmap v1.1 section 4: SignedMandateEnvelope (item 3), LedgerEvidenceLine (item 4),
+// AB1405AuditBundle (item 5) and DynamicModelRoutePolicy (item 2). Each carries exactly the roadmap's fields, refuses
+// records that break them, and gets the same verdict from the Node checker and Python jsonschema.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import { check } from "./lib/mini-schema.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const DRAFTS = join(ROOT, "schemas/drafts");
+const load = f => JSON.parse(readFileSync(join(DRAFTS, f), "utf8"));
+const END = "(?![\\s\\S])";
+const LINE_ENDINGS = { LF: "\n", CRLF: "\r\n", CR: "\r", LS: " ", PS: " ", NEL: "\u0085" };
+const LABS = ["OPENAI", "ANTHROPIC", "GOOGLE", "XAI", "LOCAL_VPC"];
+
+// Every pattern in a schema, at any depth: properties, array items, and the if/then branches.
+const allPatterns = (s, at = "$") => !s || typeof s !== "object" ? [] : [
+  ...(typeof s.pattern === "string" ? [[at, s.pattern]] : []),
+  ...Object.entries(s.properties ?? {}).flatMap(([k, v]) => allPatterns(v, `${at}.${k}`)),
+  ...allPatterns(s.items, `${at}[]`), ...allPatterns(s.if, `${at}<if>`), ...allPatterns(s.then, `${at}<then>`),
+];
+const h = c => c.repeat(64);
+const SIG = "ab".repeat(64);
+
+// ---- SCH-5 DynamicModelRoutePolicy (item 2) ----
+const ROUTE = "model_route_policy.v1.json";
+const ROUTE_FIELDS = ["route_policy_id", "task_domain", "eligible_provider_labs", "require_distinct_challenger_lab", "vpc_local_only",
+  "max_cost_per_step_micros", "fallback_order", "circuit_breaker_fail_rate", "eye_approval_sig_ed25519"];
+const route = () => ({ route_policy_id: "rp-code-1", task_domain: "code.build", eligible_provider_labs: ["OPENAI", "ANTHROPIC", "GOOGLE"],
+  require_distinct_challenger_lab: true, vpc_local_only: false, max_cost_per_step_micros: 250000, fallback_order: ["ANTHROPIC", "OPENAI"],
+  circuit_breaker_fail_rate: 0.25, eye_approval_sig_ed25519: null });
+
+// ---- SCH-2 SignedMandateEnvelope (item 3) ----
+const MANDATE = "mandate_envelope.v1.json";
+const MANDATE_FIELDS = ["mandate_id", "originator_principal_id", "parent_mandate_id", "route_policy_id", "allowed_write_globs", "forbidden_globs",
+  "reversibility_ceiling", "max_spend_micros", "attempt_token", "issued_ts_epoch", "expires_ts_epoch", "originator_sig_ed25519"];
+const mandate = () => ({ mandate_id: "m-0002", originator_principal_id: "controller", parent_mandate_id: "m-0001", route_policy_id: "rp-code-1",
+  allowed_write_globs: ["src/crypto/**", "src/leases/*.ts"], forbidden_globs: ["controller/**", "telos/**"], reversibility_ceiling: "REVERSIBLE_WORKTREE",
+  max_spend_micros: 2500000, attempt_token: "att-7f3a", issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, originator_sig_ed25519: SIG });
+
+// ---- SCH-3 LedgerEvidenceLine (item 4) ----
+const LEDGER = "ledger_line.v1.json";
+const LEDGER_FIELDS = ["seq_no", "prev_line_sha256", "merkle_root_sha256", "git_tree_sha256", "mandate_id", "attempt_token", "actor_uid",
+  "provider_lab", "model_id", "event_kind", "claim_status", "artifact_cas_digests", "ts_epoch", "controller_sig_ed25519"];
+const EVENT_KINDS = ["LEASE_GRANTED", "MODEL_DISPATCHED", "PROVIDER_FAILOVER", "LEASE_REVOKED", "ACCESS_REFUSED", "CHECK_FAILED", "CHECK_PASSED", "SELF_REPAIR_QUARANTINED", "MERGE_READY", "EYE_DECISION"];
+const line = () => ({ seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "att-7f3a",
+  actor_uid: "controller", provider_lab: "OPENAI", model_id: "example-code-model", event_kind: "MODEL_DISPATCHED", claim_status: "ESTABLISHED",
+  artifact_cas_digests: [h("4"), h("5")], ts_epoch: 1795373300, controller_sig_ed25519: SIG });
+
+// ---- SCH-4 AB1405AuditBundle (item 5) ----
+const AUDIT = "ab1405_report.v1.json";
+const AUDIT_FIELDS = ["engagement_id", "engagement_mode", "evaluated_models", "independence_attestation", "scope_and_objectives", "results_and_evidence_cids",
+  "deficiency_remediations", "internal_framework_comparison", "explicit_limitations_and_not_established", "retention_until_ts_epoch", "compliance_statement_sig"];
+const ATT = (b, c, f, x) => ({ built_by_auditor: b, twelve_month_cooling_off_verified: c, fee_contingent_on_outcome: f, cross_lab_verifier_enforced: x });
+const audit = () => ({ engagement_id: "eng-2027-001", engagement_mode: "THIRD_PARTY_COVERED_AUDIT",
+  evaluated_models: [{ provider_lab: "GOOGLE", model_id: "example-evaluated-model", config_sha256: h("9") }], independence_attestation: ATT(false, true, false, true),
+  scope_and_objectives: "System digests, period bounds, statute assessed; THIRD_PARTY_COVERED_AUDIT.", results_and_evidence_cids: [h("6")],
+  deficiency_remediations: [{ owner: "auditee-ciso", action: "Rotate the leaked key.", due_ts_epoch: 1800000000 }],
+  internal_framework_comparison: "Compared against the auditee's published safety framework.",
+  explicit_limitations_and_not_established: ["Offline events before the period: not_established."], retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig: null });
+
+// What JSON Schema cannot say; the verifier adds it.
+const verifyRoute = r => [...check(load(ROUTE), r),
+  ...(Array.isArray(r.fallback_order) && Array.isArray(r.eligible_provider_labs) && r.fallback_order.some(l => !r.eligible_provider_labs.includes(l)) ? ["$: fallback_order names a lab that is not eligible"] : [])];
+const verifyMandate = r => [...check(load(MANDATE), r),
+  ...(Number.isInteger(r.issued_ts_epoch) && Number.isInteger(r.expires_ts_epoch) && r.expires_ts_epoch <= r.issued_ts_epoch ? ["$: expires_ts_epoch must be after issued_ts_epoch"] : [])];
+const verifyLine = r => [...check(load(LEDGER), r),
+  ...(Number.isInteger(r.seq_no) && "prev_line_sha256" in r && ((r.seq_no === 0) !== (r.prev_line_sha256 === null)) ? ["$: prev_line_sha256 is null exactly when seq_no is 0"] : []),
+  ...("provider_lab" in r && "model_id" in r && ((r.provider_lab === null) !== (r.model_id === null)) ? ["$: provider_lab and model_id are null together"] : [])];
+const verifyAudit = r => check(load(AUDIT), r);
+
+const SCHEMAS = [
+  { file: ROUTE, fields: ROUTE_FIELDS, good: route, verify: verifyRoute },
+  { file: MANDATE, fields: MANDATE_FIELDS, good: mandate, verify: verifyMandate },
+  { file: LEDGER, fields: LEDGER_FIELDS, good: line, verify: verifyLine },
+  { file: AUDIT, fields: AUDIT_FIELDS, good: audit, verify: verifyAudit },
+];
+
+test("the five v1.1 drafts are present and anchored at both ends at every depth", () => {
+  const files = readdirSync(DRAFTS).filter(f => f.endsWith(".json")).sort();
+  assert.deepEqual(files, ["ab1405_report.v1.json", "agent_identity_chain.v1.json", "ledger_line.v1.json", "mandate_envelope.v1.json", "model_route_policy.v1.json"]);
+  for (const f of files) {
+    assert.match(load(f).title, /roadmap v1\.1/, f);
+    for (const [at, p] of allPatterns(load(f))) {
+      assert.ok(p.startsWith("^") && p.endsWith(END) && !/(^|[^\\])\$/.test(p), `${f} ${at}: ${p}`);
+    }
+  }
+});
+
+for (const { file, fields, good, verify } of SCHEMAS) {
+  test(`${file}: exactly the v1.1 fields, all required, nothing else admitted`, () => {
+    const s = load(file);
+    assert.deepEqual(Object.keys(s.properties), fields);
+    assert.deepEqual(s.required, fields);
+    assert.equal(s.additionalProperties, false);
+    assert.deepEqual(verify(good()), []);
+  });
+  test(`${file}: each missing field and an unknown field are refused`, () => {
+    for (const f of fields) { const r = good(); delete r[f]; assert.ok(verify(r).some(e => e.includes(`missing ${f}`)), f); }
+    assert.ok(verify({ ...good(), signature: "x" }).some(e => e.includes("unexpected field signature")));
+  });
+  test(`${file}: a leading or trailing line ending on any patterned value is refused`, () => {
+    for (const [f, sub] of Object.entries(load(file).properties)) {
+      if (!(sub.pattern ?? sub.items?.pattern)) continue;
+      const base = good()[f]; const sample = Array.isArray(base) ? base[0] : base ?? "x";
+      for (const [n, e] of Object.entries(LINE_ENDINGS)) for (const v of [sample + e, e + sample]) {
+        assert.ok(verify({ ...good(), [f]: Array.isArray(base) ? [v] : v }).some(x => x.includes(f)), `${f} with ${n}`);
+      }
+    }
+  });
+}
+
+test("DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs", () => {
+  const bad = {
+    eligible_provider_labs: [["OPENAI"], ["OPENAI", "OPENAI"], ["OPENAI", "META"], []],
+    require_distinct_challenger_lab: [false, "true", null], vpc_local_only: ["no", null],
+    max_cost_per_step_micros: [-1, 1.5, 9007199254740992], fallback_order: [[], ["OPENAI", "OPENAI"], ["META"]],
+    circuit_breaker_fail_rate: [-0.01, 1.01, "0.2", null], eye_approval_sig_ed25519: ["", "ab".repeat(63)], task_domain: ["", " x"],
+  };
+  for (const [f, vs] of Object.entries(bad)) for (const v of vs) assert.ok(verifyRoute({ ...route(), [f]: v }).some(e => e.includes(f)), `${f}=${JSON.stringify(v)}`);
+  for (const rate of [0, 1, 0.5]) assert.deepEqual(verifyRoute({ ...route(), circuit_breaker_fail_rate: rate }), [], `rate ${rate}`);
+  assert.deepEqual(verifyRoute({ ...route(), eye_approval_sig_ed25519: SIG }), [], "approved");
+  assert.ok(verifyRoute({ ...route(), fallback_order: ["XAI"] }).some(e => e.includes("not eligible")));
+  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: LABS, fallback_order: [...LABS].reverse() }), []);
+});
+
+test("SignedMandateEnvelope: field rules, route policy id included", () => {
+  const bad = {
+    route_policy_id: ["", null, "a b"], parent_mandate_id: ["", "-x"],
+    allowed_write_globs: ["src/**", [""], ["/etc/**"], ["../x"], ["a/../b"], ["a/.."], ["src/**", "src/**"]],
+    reversibility_ceiling: ["read_only", null], max_spend_micros: [-1, 1.5, 9007199254740992],
+    originator_sig_ed25519: ["ab".repeat(63), "AB".repeat(64), ""],
+  };
+  for (const [f, vs] of Object.entries(bad)) for (const v of vs) assert.ok(verifyMandate({ ...mandate(), [f]: v }).some(e => e.includes(f)), `${f}=${JSON.stringify(v)}`);
+  assert.deepEqual(verifyMandate({ ...mandate(), parent_mandate_id: null }), [], "a root mandate");
+  assert.ok(verifyMandate({ ...mandate(), expires_ts_epoch: 1795373295 }).some(e => e.includes("after issued")));
+});
+
+test("LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule", () => {
+  assert.deepEqual(load(LEDGER).properties.event_kind.enum, EVENT_KINDS);
+  for (const k of EVENT_KINDS) assert.deepEqual(verifyLine({ ...line(), event_kind: k }), [], k);
+  assert.deepEqual(verifyLine({ ...line(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null }), [], "an event with no model");
+  assert.ok(verifyLine({ ...line(), provider_lab: null }).some(e => e.includes("null together")));
+  assert.ok(verifyLine({ ...line(), model_id: null }).some(e => e.includes("null together")));
+  for (const [f, v] of [["provider_lab", "META"], ["provider_lab", "openai"], ["model_id", ""], ["event_kind", "DISPATCHED"], ["claim_status", "PASSED"], ["git_tree_sha256", "1".repeat(40)]]) {
+    assert.ok(verifyLine({ ...line(), [f]: v }).some(e => e.includes(f)), `${f}=${v}`);
+  }
+  assert.deepEqual(verifyLine({ ...line(), seq_no: 0, prev_line_sha256: null }), [], "line 0");
+  assert.ok(verifyLine({ ...line(), seq_no: 0 }).some(e => e.includes("seq_no is 0")));
+});
+
+test("AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab", () => {
+  for (const mode of ["THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT"]) {
+    assert.deepEqual(verifyAudit({ ...audit(), engagement_mode: mode }), [], mode);
+    for (const [a, field] of [[ATT(true, true, false, true), "built_by_auditor"], [ATT(false, false, false, true), "twelve_month_cooling_off_verified"],
+      [ATT(false, true, true, true), "fee_contingent_on_outcome"], [ATT(false, true, false, false), "cross_lab_verifier_enforced"]]) {
+      assert.ok(verifyAudit({ ...audit(), engagement_mode: mode, independence_attestation: a }).some(e => e.includes(field)), `${mode} ${field}`);
+    }
+  }
+  assert.deepEqual(verifyAudit({ ...audit(), engagement_mode: "INTERNAL_GOVERNANCE", independence_attestation: ATT(true, false, true, false) }), []);
+  const badModels = [[], [{ provider_lab: "META", model_id: "m", config_sha256: h("9") }], [{ provider_lab: "GOOGLE", model_id: "m" }],
+    [{ provider_lab: "GOOGLE", model_id: "m", config_sha256: h("9"), extra: 1 }], "x"];
+  for (const v of badModels) assert.ok(verifyAudit({ ...audit(), evaluated_models: v }).some(e => e.includes("evaluated_models")), JSON.stringify(v));
+  assert.ok(verifyAudit({ ...audit(), independence_attestation: ATT(false, true, false, true) && { built_by_auditor: false, twelve_month_cooling_off_verified: true, fee_contingent_on_outcome: false } })
+    .some(e => e.includes("missing cross_lab_verifier_enforced")));
+  for (const [f, v] of [["explicit_limitations_and_not_established", []], ["results_and_evidence_cids", []], ["retention_until_ts_epoch", 315575999]]) {
+    assert.ok(verifyAudit({ ...audit(), [f]: v }).some(e => e.includes(f)), f);
+  }
+});
+
+const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });
+test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case", { skip: PY.status !== 0 ? "python3 with jsonschema is not installed" : false }, () => {
+  for (const { file, fields, good } of SCHEMAS) {
+    const s = load(file);
+    const cases = [
+      { name: "good", record: good() }, { name: "unknown field", record: { ...good(), signature: "x" } },
+      ...fields.map(f => { const r = good(); delete r[f]; return { name: `missing ${f}`, record: r }; }),
+      ...Object.entries(s.properties).filter(([, sub]) => sub.pattern ?? sub.items?.pattern).flatMap(([f]) => {
+        const base = good()[f]; const sample = Array.isArray(base) ? base[0] : base ?? "x";
+        return Object.entries(LINE_ENDINGS).map(([n, e]) => ({ name: `${f} + ${n}`, record: { ...good(), [f]: Array.isArray(base) ? [sample + e] : sample + e } }));
+      }),
+    ];
+    if (file === ROUTE) for (const [n, v] of [["one lab", ["OPENAI"]], ["rate 1.01", 1.01], ["challenger false", false]]) {
+      cases.push({ name: n, record: { ...good(), ...(n === "one lab" ? { eligible_provider_labs: v } : n === "rate 1.01" ? { circuit_breaker_fail_rate: v } : { require_distinct_challenger_lab: v }) } });
+    }
+    if (file === LEDGER) cases.push({ name: "no model event", record: { ...good(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null } });
+    if (file === AUDIT) for (const mode of ["INTERNAL_GOVERNANCE", "THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT"]) {
+      cases.push({ name: `${mode} single-lab verifier`, record: { ...good(), engagement_mode: mode, independence_attestation: ATT(false, true, false, false) } });
+    }
+    const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/jsonschema_check.py"), join(DRAFTS, file)], { input: JSON.stringify(cases), encoding: "utf8", maxBuffer: 64 << 20 });
+    assert.equal(run.status, 0, run.stderr);
+    const py = JSON.parse(run.stdout);
+    for (const c of cases) assert.equal(py[c.name], check(s, c.record).length === 0, `${file} / ${c.name}: python=${py[c.name]}`);
+  }
+});

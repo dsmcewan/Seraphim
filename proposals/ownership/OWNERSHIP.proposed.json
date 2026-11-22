@@ -1,33 +1,74 @@
 {
   "schema": "seraphim.ownership/v1",
   "activation_authority": "NONE",
-  "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md, section 2 (seat partition, write-cones, cross-grading prohibition)",
+  "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md, section 2 (dynamic multi-lab seat partition, write-cones, anti-monoculture and self-repair rules); supersedes the v1 encoding",
   "status": "PROPOSAL by the Claude seat. OWNERSHIP.json is The Eye's write-cone; only The Eye installs it at the repository root. Open questions are listed under `open` and in README.md.",
   "path_rules": "Paths are repository-relative, as Git reports them. An entry ending in / covers that directory and everything under it; any other entry covers exactly that file. A forbidden entry always wins over a write entry. A path in no write entry of the seat is refused (default deny).",
   "default": "deny",
   "seats": {
     "CODEX": {
-      "role": "Runtime, crypto, kernel and CLI implementation",
-      "write": ["src/kernel/", "src/crypto/", "src/leases/", "src/pdp/", "src/telemetry/", "src/vault/", "cli/"],
-      "forbid": ["controller/", "OWNERSHIP.json", "telos/", "policy/packs/", "src/reports/", ".ledger/"],
+      "role": "Builder lane A: runtime, crypto, router, kernel and CLI (OpenAI / dynamic code-spec slot, swappable by the router)",
+      "write": [
+        "src/kernel/",
+        "src/crypto/",
+        "src/leases/",
+        "src/router/",
+        "src/pdp/",
+        "src/telemetry/",
+        "src/vault/",
+        "cli/"
+      ],
+      "forbid": [
+        "controller/",
+        "OWNERSHIP.json",
+        "telos/",
+        "policy/packs/",
+        "src/reports/",
+        ".ledger/"
+      ],
       "append_only": false,
       "model_seat": true,
       "may_approve": false,
       "certification": "None. Emits candidate tree + packet only."
     },
     "CLAUDE": {
-      "role": "Policy compilers, statutory crosswalks, audit packagers and VoI probes",
-      "write": ["src/policy-compiler/", "src/rmf/", "src/reports/", "src/voi/", "schemas/drafts/", "docs/sop/"],
-      "forbid": ["controller/", "OWNERSHIP.json", "telos/", ".ledger/", "src/kernel/", "src/crypto/"],
+      "role": "Builder lane B: policy compilers, RMF, statutory reports and VoI (Anthropic / dynamic reasoning-spec slot, swappable by the router)",
+      "write": [
+        "src/policy-compiler/",
+        "src/rmf/",
+        "src/reports/",
+        "src/voi/",
+        "schemas/drafts/",
+        "docs/sop/"
+      ],
+      "forbid": [
+        "controller/",
+        "OWNERSHIP.json",
+        "telos/",
+        ".ledger/",
+        "src/kernel/",
+        "src/crypto/",
+        "src/router/"
+      ],
       "append_only": false,
       "model_seat": true,
       "may_approve": false,
       "certification": "None. Emits candidate tree + packet only."
     },
     "AGY": {
-      "role": "Independent adversarial review and counterexamples",
-      "write": ["reviews/packets/", "challenges/fixtures/"],
-      "forbid": ["src/", "cli/", "controller/", "OWNERSHIP.json", "telos/", ".ledger/"],
+      "role": "Agy and the dynamic challenger pool: a lab distinct from the builder's; structured counterexample and boundary packets only",
+      "write": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ],
+      "forbid": [
+        "src/",
+        "cli/",
+        "controller/",
+        "OWNERSHIP.json",
+        "telos/",
+        ".ledger/"
+      ],
       "append_only": true,
       "append_only_scope": "attempt_token",
       "model_seat": true,
@@ -35,8 +76,12 @@
       "certification": "None. Cannot approve merges; emits structured challenge findings only."
     },
     "CONTROLLER": {
-      "role": "Deterministic airlock, tree-hash verifier and sole ledger writer (Controller + TELOS)",
-      "write": [".ledger/append.jsonl", "cas/sha256/", "state.sqlite"],
+      "role": "SERAPHIM controller + TELOS: zero-LLM deterministic binary, tree-hash verifier and sole ledger writer (gate and scorecard tables in state.sqlite)",
+      "write": [
+        ".ledger/append.jsonl",
+        "cas/sha256/",
+        "state.sqlite"
+      ],
       "forbid": [],
       "append_only": false,
       "model_seat": false,
@@ -46,7 +91,13 @@
     },
     "EYE": {
       "role": "Non-delegable human authority (off-box root key)",
-      "write": ["OWNERSHIP.json", "controller/", "telos/", "schemas/frozen/"],
+      "write": [
+        "OWNERSHIP.json",
+        "controller/",
+        "telos/",
+        "schemas/frozen/",
+        "router/allowlist.json"
+      ],
       "forbid": [],
       "append_only": false,
       "model_seat": false,
@@ -54,23 +105,48 @@
       "certification": "Sole authority to accept or refuse draft PRs, activate control-plane changes, or clear QUARANTINED gates. Never shares its signing key with an agent host, browser or container."
     }
   },
-  "control_plane": ["controller/", "telos/", "OWNERSHIP.json", "schemas/frozen/"],
+  "control_plane": [
+    "controller/",
+    "telos/",
+    "OWNERSHIP.json",
+    "schemas/frozen/",
+    "router/allowlist.json"
+  ],
   "self_repair": {
     "dir": "proposals/self-repair/",
-    "seats": ["CODEX", "CLAUDE"],
+    "seats": [
+      "CODEX",
+      "CLAUDE"
+    ],
     "classification": "CONTROL_PLANE_PROPOSAL",
     "activation_authority": "NONE",
-    "review": "challenged by AGY and the opposite model seat; halts at a locked draft PR awaiting The Eye"
-  },
-  "cross_grading": {
-    "rule": "A model seat never reviews its own seat's output; AGY reviews but never approves; only The Eye approves."
+    "review": "drafted in an isolated worktree, challenged by a rival lab seat, verified against pinned TELOS, halted at a draft PR with activation_authority NONE awaiting The Eye",
+    "triggers": [
+      "src/router/",
+      "controller/",
+      "telos/",
+      "router/allowlist.json"
+    ]
   },
   "open": [
     "O1 Paths in no cone (tests/, scripts/, board/, pantheon/, packages/, proposals/ outside self-repair, docs/ outside docs/sop/, top-level files): default deny refuses every seat. Which seats may write them is The Eye's decision.",
     "O2 'Sibling worktrees' is not a repository path. The verifier refuses any path outside the repository (absolute, or with a .. segment); isolating worktrees is an OS (bwrap) matter.",
     "O3 AGY 'append-only per attempt_token' is read here as: only added files, never modified or deleted, under <cone>/<attempt_token>/ when an attempt token is given.",
-    "O4 'model-calling' code has no path in Seraphim yet, so it is not in control_plane; until it is named, a model-calling change is not recognised as a self-repair candidate.",
+    "O4 Model-calling code is src/router/ in v1.1: a change touching it is classified CONTROL_PLANE_PROPOSAL even inside CODEX's cone. Prompt templates and LEXI specialist-authoring templates (named in Wave 2) have no path yet.",
     "O5 state.sqlite gate tables: the verifier sees the file, not its tables.",
-    "O6 main merge and policy activation are actions, not paths; they are The Eye's and are not checked here."
-  ]
+    "O6 main merge and policy activation are actions, not paths; they are The Eye's and are not checked here.",
+    "O8 Seats are swappable by the router (v1.1), so a seat's provider_lab is not fixed in this file; the cross-lab check takes each side's lab and lineage from the identity chain (AgentIdentityChain.provider_lab) and refuses when either is missing.",
+    "O9 'Base weight lineage' has no field in the v1.1 schemas; it is checked only when both sides state one."
+  ],
+  "cross_lab": {
+    "rule": "A review, challenge or adjudication is refused when the reviewer's provider_lab, or its base weight lineage, matches the author's (PROVIDER_MONOCULTURE_FORBIDDEN).",
+    "labs": [
+      "OPENAI",
+      "ANTHROPIC",
+      "GOOGLE",
+      "XAI",
+      "LOCAL_VPC"
+    ],
+    "labs_required": true
+  }
 }

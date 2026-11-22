@@ -23,11 +23,25 @@ A ticket is a board `work_item`. Its payload carries a `roadmap` field naming a 
 
 ## The roadmap
 
-The categories come from the owner's [GO AI Full Governance roadmap](roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md), one per phase:
+**The board follows [roadmap v1.1](roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md)** (OPHANIM & SERAPHIM), adopted on the owner's instruction. [board/roadmap-v1.1-migration.json](../board/roadmap-v1.1-migration.json) applied it in one board commit. The ticket keys stayed the same, so each ticket's earlier, v1 version remains in its lineage (`supersedes`). The changes:
 
-| Category | Roadmap section |
+- **Schemas.** There are five now:
+  - **SCH-5** (DynamicModelRoutePolicy) is new.
+  - SCH-1 to SCH-4 carry the v1.1 drafts. Their v1 validations are kept under `evidence.superseded_v1`.
+  - **VAL-SCH-V11** replaces VAL-SCH2-4, which is cancelled.
+- **The Eye's decisions use v1.1's numbering:**
+  - EYE-02 is the provider roster (`router/allowlist.json`).
+  - EYE-03 is the key ceremony.
+  - EYE-04 is the rulemaking sync.
+  - The v1 TELOS checker ceremony is kept as **EYE-TELOS-CHECKER**, cancelled.
+  - **EYE-D-SCH5** carries the route-policy choices, including the R2 conflict.
+- **Waves.** Every wave ticket is re-derived from v1.1 section 5. Wave 1 now leads with the multi-lab router (W1-C1), which waits on the signed provider roster (EYE-02).
+
+The [v1 document](roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md) and the 46 tickets first imported from it ([board/roadmap-tickets.json](../board/roadmap-tickets.json)) are kept as history.
+
+| Category | Roadmap v1.1 section |
 |---|---|
-| `frozen-schemas` | Section 4: the four schemas frozen under The Eye's signature before Wave 1 |
+| `frozen-schemas` | Section 4: the five schemas frozen under The Eye's signature before Wave 1 |
 | `wave-1` to `wave-6` | Section 5: the six waves |
 | `eye-decisions` | Section 7: BLK-EYE-01 to 04, plus the decisions the drafts and the gate leave to The Eye |
 | `coordination` | Not a roadmap section: work, results and blockers held outside this repository, so the board shows everything in flight |

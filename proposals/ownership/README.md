@@ -6,6 +6,18 @@ activation_authority: NONE
 
 This is roadmap section 2 encoded as data, plus a verifier that enforces it. The roadmap gives `OWNERSHIP.json` to The Eye's write-cone, so this is a proposal by the Claude seat. Only The Eye installs it, at the repository root, and only The Eye changes it after that. Nothing runs it yet. Codex validates it.
 
+## Roadmap v1.1
+
+The file now encodes [roadmap v1.1](../../docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md) section 2. Compared with v1:
+
+- **Router cone.** CODEX gains `src/router/`, and CLAUDE is forbidden it.
+- **Allowlist.** The Eye gains `router/allowlist.json`, which joins the control plane.
+- **Router lock.** A model seat's change to `src/router/`, `controller/`, `telos/` or `router/allowlist.json` is classified `CONTROL_PLANE_PROPOSAL` with `activation_authority: NONE`, even inside CODEX's own cone. It goes into the quarantined self-repair path (`self_repair.triggers`).
+- **Cross-lab quorum** (`PROVIDER_MONOCULTURE_FORBIDDEN`). Seats are swappable, so this file fixes no seat's lab. `checkReview` takes each side's `provider_lab` and, if stated, its base weight lineage. It refuses a review:
+  - from the same lab, or the same lineage: `PROVIDER_MONOCULTURE`;
+  - where either lab is missing or unknown: `LAB_UNKNOWN`. A missing lab is refused rather than assumed.
+- **CLI.** `review` takes `--author-lab`, `--reviewer-lab`, `--author-lineage` and `--reviewer-lineage`.
+
 ## Files
 
 - **`OWNERSHIP.proposed.json`** gives each seat its role, its `write` and `forbid` entries, whether it may only add files (`append_only`), whether it is a model seat, and whether it may approve. It also lists the control plane, the self-repair directory and the open questions.

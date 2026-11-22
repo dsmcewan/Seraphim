@@ -48,3 +48,11 @@ Requested by the owner. Run by Codex's local bwrap verifier on a detached checko
   - For SCH-1, it reran its tests under the extended `tests/lib/mini-schema.mjs` (`144f46a9…2975`).
   - It reports no independent input matrix for SCH-2 to SCH-4 (as Round 2 was for SCH-1), and no review of their field semantics or of the choices M1 to M8, L1 to L7 and A1 to A8.
 - **Still open:** three-lab review, the signed freeze, and every policy choice remain with The Eye. The record carries no signed acceptance.
+
+## Roadmap v1.1 adopted: earlier validations apply to v1 bytes only
+
+On the owner's instruction, the drafts were re-written for roadmap v1.1. Its section 4 changes the field lists of all four v1 schemas and adds a fifth, DynamicModelRoutePolicy.
+
+**Every validation above stays true of the digests it names.** None of those digests is the current draft: each draft's bytes changed. The v1 SCH-1 draft `1bd81d48…15b8` and the v1 SCH-2 to SCH-4 drafts at `97c3e5b` remain in Git history.
+
+The five v1.1 drafts have not been validated by anyone other than their author. Board ticket VAL-SCH-V11 asks Codex for that validation. The trailing-newline lesson carries over: every v1.1 pattern uses the validated anchor, and the Python cross-check runs on all five.

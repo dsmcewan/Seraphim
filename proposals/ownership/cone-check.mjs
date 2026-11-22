@@ -41,6 +41,7 @@ export function loadOwnership(path = DEFAULT_OWNERSHIP) {
   if (o.self_repair) {
     if (!ENTRY.test(o.self_repair.dir) || !o.self_repair.dir.endsWith("/")) bad("self_repair.dir must be a directory entry");
     for (const n of o.self_repair.seats) if (!o.seats[n]?.model_seat) bad(`self_repair seat ${n} is not a model seat`);
+    for (const t of o.self_repair.triggers ?? []) if (typeof t !== "string" || !ENTRY.test(t)) bad(`self_repair trigger ${JSON.stringify(t)} is not a repository-relative path`);
   }
   return o;
 }
@@ -74,17 +75,33 @@ export function checkCone(ownership, seat, changes, { attemptToken = null } = {}
       if (status !== "A") { v("APPEND_ONLY", `${seat} may only add files; this change is ${status}`); continue; }
       if (attemptToken !== null && !path.startsWith(`${cone}${attemptToken}/`)) { v("WRONG_ATTEMPT", `${seat} appends only under ${cone}${attemptToken}/`); continue; }
     }
+    // Roadmap v1.1: a model seat's change to model-calling code (src/router/) is in its cone but enters the
+    // quarantined self-repair path: CONTROL_PLANE_PROPOSAL, activation_authority NONE.
+    if (s.model_seat && (sr?.triggers ?? []).some(t => covers(t, path))) selfRepair = true;
   }
   return { ok: violations.length === 0, seat, classification: selfRepair ? "CONTROL_PLANE_PROPOSAL" : "IN_CONE", activation_authority: selfRepair ? "NONE" : undefined, checked: changes.length, violations };
 }
 
-/** May `reviewer` review (or approve) output authored by `author`? */
-export function checkReview(ownership, author, reviewer, { approve = false } = {}) {
+/**
+ * May `reviewer` review (or approve) output authored by `author`? Under roadmap v1.1 a model-seat review also needs
+ * both sides' provider labs (from the identity chain): the same lab, or the same stated base weight lineage, is
+ * PROVIDER_MONOCULTURE; a missing lab is LAB_UNKNOWN, refused rather than assumed.
+ */
+export function checkReview(ownership, author, reviewer, { approve = false, authorLab = null, reviewerLab = null, authorLineage = null, reviewerLineage = null } = {}) {
   const a = ownership.seats[author], r = ownership.seats[reviewer];
   if (!a || !r) return { ok: false, code: "UNKNOWN_SEAT", why: `unknown seat ${!a ? author : reviewer}` };
   if (author === reviewer && a.model_seat) return { ok: false, code: "SELF_REVIEW", why: `${reviewer} never reviews ${author} output` };
   if (approve && !r.may_approve) return { ok: false, code: "CANNOT_APPROVE", why: `${reviewer} cannot approve; only The Eye approves` };
   if (!approve && !r.model_seat && reviewer !== "EYE") return { ok: false, code: "NOT_A_REVIEWER", why: `${reviewer} runs pinned checks; it is not a reviewer` };
+  const cl = ownership.cross_lab;
+  if (cl && a.model_seat && r.model_seat) {
+    for (const [side, lab] of [["author", authorLab], ["reviewer", reviewerLab]]) {
+      if (lab === null || lab === undefined) { if (cl.labs_required) return { ok: false, code: "LAB_UNKNOWN", why: `the ${side}'s provider lab is not stated; cross-lab review cannot be shown` }; }
+      else if (!cl.labs.includes(lab)) return { ok: false, code: "LAB_UNKNOWN", why: `${lab} is not a known provider lab` };
+    }
+    if (authorLab && authorLab === reviewerLab) return { ok: false, code: "PROVIDER_MONOCULTURE", why: `${reviewer} on ${reviewerLab} may not review ${author} on the same lab` };
+    if (authorLineage && authorLineage === reviewerLineage) return { ok: false, code: "PROVIDER_MONOCULTURE", why: `both sides share the base weight lineage ${authorLineage}` };
+  }
   return { ok: true, code: approve ? "MAY_APPROVE" : "MAY_REVIEW" };
 }
 
@@ -107,11 +124,11 @@ function main(argv) {
     out(r); return r.ok ? 0 : 1;
   }
   if (argv[0] === "review" && a.author && a.reviewer) {
-    const r = checkReview(own, a.author, a.reviewer, { approve: a.approve === "yes" });
+    const r = checkReview(own, a.author, a.reviewer, { approve: a.approve === "yes", authorLab: a["author-lab"] ?? null, reviewerLab: a["reviewer-lab"] ?? null, authorLineage: a["author-lineage"] ?? null, reviewerLineage: a["reviewer-lineage"] ?? null });
     out(r); return r.ok ? 0 : 1;
   }
   process.stderr.write(`usage: cone-check.mjs cone --seat SEAT --base COMMIT --head COMMIT [--repo DIR] [--attempt TOKEN] [--ownership FILE]
-       cone-check.mjs review --author SEAT --reviewer SEAT [--approve yes] [--ownership FILE]
+       cone-check.mjs review --author SEAT --reviewer SEAT [--author-lab LAB --reviewer-lab LAB] [--author-lineage L --reviewer-lineage L] [--approve yes] [--ownership FILE]
 seats: ${SEATS.join(", ")}. exit 0: allowed; 1: refused (typed codes on stdout); 2: usage\n`);
   return 2;
 }

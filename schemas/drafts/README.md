@@ -1,58 +1,101 @@
-# Schema drafts
+# Schema drafts (roadmap v1.1)
 
-These drafts are written by the Claude seat (roadmap section 2: `schemas/drafts/` is in Claude's write cone). **None of them is frozen.** The Eye freezes them into `schemas/frozen/` under its signature (board ticket SCH-FREEZE), and Codex validates them before that (Claude never reviews Claude's output).
+The Claude seat writes these drafts; roadmap section 2 puts `schemas/drafts/` in Claude's write cone. **None of them is frozen.** Codex validates them (Claude never reviews Claude's output), and The Eye then freezes them into `schemas/frozen/` under its signature (board ticket SCH-FREEZE).
 
-Each draft carries exactly the fields roadmap section 4 lists for it. Where the roadmap leaves a choice open, the draft makes one and lists it here. A listed choice is a proposal, not a decision.
+Since the adoption of [roadmap v1.1](../../docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md) there are **five** drafts. Each has exactly the fields v1.1 section 4 lists, in its order. Where the roadmap leaves a choice open, the draft makes one and lists it below. A listed choice is a proposal, not a decision.
+
+The v1 drafts, and the validations made of them, stay in Git history and in [VALIDATION.md](VALIDATION.md).
+
+| Ticket | Draft | v1.1 item |
+|---|---|---|
+| SCH-1 | `agent_identity_chain.v1.json` | 1 |
+| SCH-5 | `model_route_policy.v1.json` (new in v1.1) | 2 |
+| SCH-2 | `mandate_envelope.v1.json` | 3 |
+| SCH-3 | `ledger_line.v1.json` | 4 |
+| SCH-4 | `ab1405_report.v1.json` | 5 |
+
+## What v1.1 changed
+
+- **AgentIdentityChain.**
+  - `seat_role` is now `BUILDER_CODE`, `BUILDER_POLICY`, `CHALLENGER` or `INSPECTOR`.
+  - `provider_lab` is added: `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI` or `LOCAL_VPC`.
+  - `model_digest` is replaced by `model_id` and `model_config_sha256`.
+- **DynamicModelRoutePolicy** is new.
+- **SignedMandateEnvelope** gains `route_policy_id`.
+- **LedgerEvidenceLine** gains `provider_lab` and `model_id`, and the event kinds `MODEL_DISPATCHED` and `PROVIDER_FAILOVER`.
+- **AB1405AuditBundle** gains `evaluated_models` and `independence_attestation.cross_lab_verifier_enforced`.
+
+## Choices across all drafts
+
+| # | Open in the roadmap | Draft choice |
+|---|---|---|
+| D1 | Timestamps in seconds or milliseconds | Seconds. The roadmap's own durations are in seconds (315,576,000 for ten years; 31,536,000 for twelve months). |
+| D2 | How an Ed25519 public key is encoded | 64 lower-case hex characters. Signatures are 128 hex characters. |
+| P1 | The lab enumeration | `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI`, `LOCAL_VPC`, exactly as v1.1 lists them. A new lab needs a schema change. |
+| S1 | What each signature covers (`originator_sig_ed25519`, `controller_sig_ed25519`, `compliance_statement_sig`, `eye_approval_sig_ed25519`) | Not defined. The acceptance-gate proposal uses RFC 8785 of the record without its signature field. Decided under EYE-D-SIGBYTES. |
 
 ## agent_identity_chain.v1.json (SCH-1)
 
-| # | Open in the roadmap | Draft choice | Why |
-|---|---|---|---|
-| D1 | Timestamps are "integer Unix-epoch seconds or milliseconds" (section 2) | Seconds | The roadmap's own durations are in seconds (315,576,000 for ten years; 31,536,000 for twelve months). One unit per schema avoids a factor-1000 misread. |
-| D2 | The encoding of `ephemeral_pubkey_ed25519` | 64 lower-case hex characters (the raw 32-byte key) | Matches the hex used for every SHA-256 field. |
-| D3 | The form of `model_digest` ("pinned provider/model identifier") | `provider/model`, e.g. `anthropic/<model-id>` | The roadmap calls it an identifier, not a hash. If The Eye wants a hash of a model manifest instead, this field changes. |
-| D4 | Whether `parent_key_epoch_id` can be absent | Required, `null` only for an identity's first epoch | A rotation chain must say where each link comes from; the first link has no parent. Its format is an opaque id until the ledger defines key epochs. |
-| D5 | `expires_ts_epoch` after `issued_ts_epoch` | Required, checked by the verifier | JSON Schema cannot compare two fields. `tests/schemas.test.mjs` shows the check. |
-| D6 | A maximum key lifetime | Not set (NOT_ESTABLISHED) | The roadmap says "short-lived" and gives no bound. Setting one is a policy decision. |
+| # | Open in the roadmap | Draft choice |
+|---|---|---|
+| D3 | The form of `model_id` | The provider's own model name: 1 to 128 characters from `A-Z a-z 0-9 . _ : @ / -`, starting with a letter or digit. The configuration is pinned separately, by `model_config_sha256`. |
+| D4 | Whether `parent_key_epoch_id` can be absent | Required. It is `null` only for an identity's first epoch. |
+| D5 | Expiry after issue | A verifier check. JSON Schema cannot compare two fields. |
+| D6 | A maximum key lifetime | Not set (NOT_ESTABLISHED). |
+
+## model_route_policy.v1.json (SCH-5)
+
+| # | Open in the roadmap | Draft choice |
+|---|---|---|
+| R1 | The form of `task_domain` | An opaque id, such as `code.build`. No taxonomy is defined. |
+| R2 | **`vpc_local_only` against two distinct labs** | **The roadmap conflicts with itself.** `eligible_provider_labs` needs at least 2 distinct labs, but a VPC-only policy can dispatch only `LOCAL_VPC`, so it cannot meet the cross-lab rule. The draft does not resolve this. The Eye decides whether two local checkpoints of different lineage count as distinct, or whether a VPC-only policy is exempt. |
+| R3 | The cost unit | Millionths of the currency unit, an integer up to 2^53−1. The currency is not stated. |
+| R4 | `fallback_order` | 1 to 5 unique labs. Each must be eligible, which the verifier checks. |
+| R5 | `circuit_breaker_fail_rate` | A JSON number from 0 to 1. A fractional number has no canonical form in the acceptance-gate proposal's signed-bytes subset, so if this record is signed, RFC 8785 number handling, or an integer such as parts per million, must be chosen. |
+| R6 | `eye_approval_sig_ed25519` before approval | `null` while the policy is a draft. A router must refuse an unapproved policy. |
 
 ## mandate_envelope.v1.json (SCH-2)
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
-| M1 | The form of `originator_principal_id` | An opaque id, not a UUID. The controller and The Eye issue mandates, and they are principals, not agents. |
-| M2 | Whether `parent_mandate_id` can be absent | It is required, and `null` only for a root mandate. |
-| M3 | Glob syntax | Repository-relative only. The allowed characters are `A-Z a-z 0-9 . _ / * ? { } , @ + -`. No leading `/`, and no `..` path segment (`a..b` is allowed). The schema does not define what `**` or `{a,b}` match: the verifier's glob matcher must be pinned. |
-| M4 | How attenuation is checked | `child ⊂ parent` for globs and `child spend ≤ parent remaining` both need the parent record, so they are verifier checks, not schema rules. For globs that aren't literal, glob containment needs a definition. |
-| M5 | Spend | An integer from 0 to 2^53−1 (the largest integer every JSON parser keeps exact). The currency unit is not stated in the roadmap. |
-| M6 | The form of `attempt_token` | An opaque id. No entropy requirement is set. |
-| M7 | What the signature covers | 128 lower-case hex characters (64 bytes). Which bytes are signed is not defined: for example, the record without the signature field, canonicalized by RFC 8785. Same open question as L7 and A6. |
-| M8 | Expiry after issue | A verifier check, as in SCH-1 D5. |
+| M1 | The form of `originator_principal_id` | An opaque id. The controller and The Eye issue mandates. |
+| M2 | `parent_mandate_id` | Required. It is `null` only for a root mandate. |
+| M3 | Glob syntax | Repository-relative only, with no leading `/` and no `..` segment. The allowed characters are `A-Z a-z 0-9 . _ / * ? { } , @ + -`. The glob matcher must be pinned. |
+| M4 | Attenuation | Child against parent, for globs and spend. A verifier check that needs the parent record. |
+| M5 | Spend | An integer number of micros, 0 to 2^53−1. The currency is not stated. |
+| M6 | `attempt_token` | An opaque id. No entropy requirement is set. |
+| M8 | Expiry after issue | A verifier check. |
+| M9 | `route_policy_id` | Must name an approved policy (SCH-5). Resolving it is a verifier check. |
 
 ## ledger_line.v1.json (SCH-3)
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
-| L1 | Where the chain starts | `seq_no` starts at 0. `prev_line_sha256` is `null` exactly on line 0, which is a verifier check. |
-| L2 | How `merkle_root_sha256` is built | Not defined. The schema checks only its form. |
-| L3 | `git_tree_sha256` | 64 hex characters. Git's default object format is SHA-1 (40 hex), which this refuses, so the field needs SHA-256 repositories or a defined tree hash. |
-| L4 | Whether `mandate_id` and `attempt_token` are always present | Required and non-null, as listed. Whether every event kind (for example `EYE_DECISION`) has a mandate and an attempt is open. |
-| L5 | The form of `actor_uid` | An opaque id, so the controller and The Eye can be actors. An agent's UUID also matches. |
-| L6 | `artifact_cas_digests` | Bare lower-case SHA-256 hex with no `sha256:` prefix, unique. The list may be empty. |
-| L7 | What the signature covers | Same as M7. |
+| L1 | Where the chain starts | `seq_no` starts at 0. `prev_line_sha256` is `null` exactly on line 0. |
+| L2 | How `merkle_root_sha256` is built | Not defined. |
+| L3 | `git_tree_sha256` | 64 hex characters, so Git's SHA-256 object format. The acceptance-gate proposal derives exactly this. |
+| L4 | Whether every event has a mandate and an attempt | Required and non-null, as listed. |
+| L5 | The form of `actor_uid` | An opaque id, so the controller and The Eye can act. |
+| L6 | `artifact_cas_digests` | Bare lower-case SHA-256 hex, unique. The list may be empty. |
+| L8 | `provider_lab` and `model_id` on an event with no model, such as `EYE_DECISION` | Both are `null` together, which the verifier checks. |
 
 ## ab1405_report.v1.json (SCH-4)
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
-| A1 | Independence values | For `THIRD_PARTY_COVERED_AUDIT` and `SB813_IVO_ASSESSMENT`, the schema requires `built_by_auditor: false`, `twelve_month_cooling_off_verified: true` and `fee_contingent_on_outcome: false` (an `if`/`then`). `INTERNAL_GOVERNANCE` is not constrained: the roadmap lists the values without a condition, but an internal review is not a covered audit. |
-| A2 | Structure of `scope_and_objectives` and `internal_framework_comparison` | Free text, 1 to 65,536 code points. The roadmap lists what the scope must contain (digests, period, statute, label), but a structured form is a later decision. |
-| A3 | `results_and_evidence_cids` | At least one unique SHA-256 digest. |
-| A4 | `deficiency_remediations` | May be empty. Each entry has exactly `owner` (an opaque id), `action` and `due_ts_epoch` (seconds). |
-| A5 | Retention | The roadmap defines `retention_until_ts_epoch` as `issued_ts_epoch + 315576000`, but lists no `issued_ts_epoch` field. The rule cannot be checked; the schema only requires at least 315,576,000. Adding the field is a change to the field list, which only The Eye makes. |
-| A6 | `compliance_statement_sig` | `null` until the qualified human lead signs. Whose key it is and what it covers are not defined. |
-| A7 | Limitations | A non-empty list of non-empty strings, as the roadmap requires. |
-| A8 | What the schema establishes | Only the record's shape. It does not make a report compliant with AB 1405 or SB 813, and the statutory report contents were taken from the roadmap's secondary source, not checked against the statute text. |
+| A1 | Independence by mode | For `THIRD_PARTY_COVERED_AUDIT` and `SB813_IVO_ASSESSMENT`, the attestation must read `built_by_auditor: false`, `twelve_month_cooling_off_verified: true`, `fee_contingent_on_outcome: false` and `cross_lab_verifier_enforced: true`. `INTERNAL_GOVERNANCE` is not constrained. |
+| A2 | Scope and the framework comparison | Free text, 1 to 65,536 code points. |
+| A3 | Evidence | At least one unique digest. |
+| A4 | Remediations | May be empty. Each entry has exactly `owner`, `action` and `due_ts_epoch`. |
+| A5 | Retention | `issued_ts_epoch + 315576000` cannot be checked, because no issue time is listed. See EYE-D-A5. |
+| A6 | `compliance_statement_sig` | `null` until the human lead signs. |
+| A7 | Limitations | A non-empty list of non-empty strings. |
+| A8 | What the schema establishes | Shape only. It establishes no statutory compliance, and the contents come from the roadmap's secondary source. |
+| A9 | `evaluated_models` | 1 to 256 entries. Each has exactly `provider_lab`, `model_id` and `config_sha256`. |
+| A10 | `cross_lab_verifier_enforced` | Required in the attestation for every mode, and must be `true` for the covered modes. |
 
-**Pattern anchors (all drafts).** Every `pattern` starts with `^` and ends with `(?![\s\S])`, never `$`. In ECMA-262, the regex dialect JSON Schema specifies, `$` matches only at the end of the string; in Python's `re`, which `jsonschema` uses, `$` also matches before a final line feed. With `$`, Python jsonschema 4.26.0 accepted `agent_uid`, `model_digest`, `sandbox_profile_sha256`, `ephemeral_pubkey_ed25519` and `parent_key_epoch_id` with a trailing `\n`, and the Node checker refused them (Codex, validating SCH-1 at `8d69c55`). `(?![\s\S])` ("no character follows") is a true end of string in both. `tests/schemas.test.mjs` holds every draft to this rule and runs the same cases through Python jsonschema when it is installed.
+## Pattern anchors (all drafts)
 
-**Not in the schema, on purpose:** the signature over this record, and the binding to the workload binary hash and config digest that roadmap Wave 1 item 1 mentions. Section 4 lists neither as a field, so adding them is a change to the frozen field list, which only The Eye makes.
+Every `pattern` starts with `^` and ends with `(?![\s\S])`, never `$`. In ECMA-262, the regex dialect JSON Schema specifies, `$` matches only at the end of the string. In Python's `re`, which `jsonschema` uses, `$` also matches just before a final line feed.
+
+Codex found this while validating SCH-1 at `8d69c55`: Python jsonschema 4.26.0 accepted five fields with a trailing `\n`. `tests/schemas.test.mjs` and `tests/schemas-2-5.test.mjs` hold every draft to the anchor rule, and run the same cases through Python jsonschema when it is installed.

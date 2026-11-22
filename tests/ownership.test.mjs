@@ -16,18 +16,47 @@ const own = loadOwnership();
 const codes = r => r.violations.map(v => v.code);
 const one = (seat, status, path, opts) => checkCone(own, seat, [{ status, path }], opts);
 
-test("the proposal encodes roadmap section 2 exactly", () => {
+test("the proposal encodes roadmap v1.1 section 2 exactly", () => {
   const s = own.seats;
-  assert.deepEqual(s.CODEX.write, ["src/kernel/", "src/crypto/", "src/leases/", "src/pdp/", "src/telemetry/", "src/vault/", "cli/"]);
+  assert.match(own.source, /ROADMAP_v1\.1\.md/);
+  assert.deepEqual(s.CODEX.write, ["src/kernel/", "src/crypto/", "src/leases/", "src/router/", "src/pdp/", "src/telemetry/", "src/vault/", "cli/"]);
   assert.deepEqual(s.CODEX.forbid, ["controller/", "OWNERSHIP.json", "telos/", "policy/packs/", "src/reports/", ".ledger/"]);
   assert.deepEqual(s.CLAUDE.write, ["src/policy-compiler/", "src/rmf/", "src/reports/", "src/voi/", "schemas/drafts/", "docs/sop/"]);
-  assert.deepEqual(s.CLAUDE.forbid, ["controller/", "OWNERSHIP.json", "telos/", ".ledger/", "src/kernel/", "src/crypto/"]);
+  assert.deepEqual(s.CLAUDE.forbid, ["controller/", "OWNERSHIP.json", "telos/", ".ledger/", "src/kernel/", "src/crypto/", "src/router/"]);
   assert.deepEqual(s.AGY.write, ["reviews/packets/", "challenges/fixtures/"]);
   assert.deepEqual(s.AGY.forbid, ["src/", "cli/", "controller/", "OWNERSHIP.json", "telos/", ".ledger/"]);
   assert.deepEqual(s.CONTROLLER.write, [".ledger/append.jsonl", "cas/sha256/", "state.sqlite"]);
-  assert.deepEqual(s.EYE.write, ["OWNERSHIP.json", "controller/", "telos/", "schemas/frozen/"]);
+  assert.deepEqual(s.EYE.write, ["OWNERSHIP.json", "controller/", "telos/", "schemas/frozen/", "router/allowlist.json"]);
+  assert.deepEqual(own.control_plane, ["controller/", "telos/", "OWNERSHIP.json", "schemas/frozen/", "router/allowlist.json"]);
+  assert.deepEqual(own.self_repair.triggers, ["src/router/", "controller/", "telos/", "router/allowlist.json"]);
+  assert.deepEqual(own.cross_lab.labs, ["OPENAI", "ANTHROPIC", "GOOGLE", "XAI", "LOCAL_VPC"]);
   assert.equal(own.activation_authority, "NONE");
   assert.deepEqual(Object.entries(s).filter(([, v]) => v.may_approve).map(([k]) => k), ["EYE"]);
+});
+
+test("v1.1 router lock: CODEX may change src/router/, but the change is quarantined as a control-plane proposal", () => {
+  const r = checkCone(own, "CODEX", [{ status: "M", path: "src/router/dynamic-model-broker.ts" }]);
+  assert.equal(r.ok, true);
+  assert.equal(r.classification, "CONTROL_PLANE_PROPOSAL");
+  assert.equal(r.activation_authority, "NONE");
+  assert.equal(checkCone(own, "CODEX", [{ status: "M", path: "src/crypto/identity-chain.ts" }]).classification, "IN_CONE");
+  assert.deepEqual(codes(one("CLAUDE", "M", "src/router/x.ts")), ["FORBIDDEN"]);
+  assert.deepEqual(codes(one("CODEX", "M", "router/allowlist.json")), ["CONTROL_PLANE"]);
+  assert.deepEqual(codes(one("EYE", "M", "router/allowlist.json")), []);
+});
+
+test("v1.1 cross-lab rule: same lab or same weight lineage is refused; a missing lab is refused, not assumed", () => {
+  const rev = (labs, extra = {}) => checkReview(own, "CODEX", "CLAUDE", { authorLab: labs[0], reviewerLab: labs[1], ...extra });
+  assert.equal(rev(["OPENAI", "ANTHROPIC"]).code, "MAY_REVIEW");
+  assert.equal(rev(["OPENAI", "OPENAI"]).code, "PROVIDER_MONOCULTURE", "a swapped-in seat on the author's lab");
+  assert.equal(rev(["LOCAL_VPC", "LOCAL_VPC"]).code, "PROVIDER_MONOCULTURE");
+  assert.equal(rev(["OPENAI", "ANTHROPIC"], { authorLineage: "base-x", reviewerLineage: "base-x" }).code, "PROVIDER_MONOCULTURE");
+  assert.equal(rev(["OPENAI", "ANTHROPIC"], { authorLineage: "base-x", reviewerLineage: "base-y" }).code, "MAY_REVIEW");
+  assert.equal(rev([null, "ANTHROPIC"]).code, "LAB_UNKNOWN");
+  assert.equal(rev(["OPENAI", null]).code, "LAB_UNKNOWN");
+  assert.equal(rev(["OPENAI", "META"]).code, "LAB_UNKNOWN");
+  assert.equal(checkReview(own, "CLAUDE", "AGY", { authorLab: "ANTHROPIC", reviewerLab: "ANTHROPIC" }).code, "PROVIDER_MONOCULTURE", "the challenger pool too");
+  assert.equal(checkReview(own, "CLAUDE", "EYE", { approve: true }).code, "MAY_APPROVE", "The Eye is not a lab");
 });
 
 test("each seat may change its own cone", () => {
@@ -90,9 +119,10 @@ test("review: no model seat reviews itself; only The Eye approves; the controlle
   assert.equal(checkReview(own, "CODEX", "CODEX").code, "SELF_REVIEW");
   assert.equal(checkReview(own, "CLAUDE", "CLAUDE").code, "SELF_REVIEW");
   assert.equal(checkReview(own, "AGY", "AGY").code, "SELF_REVIEW");
-  assert.equal(checkReview(own, "CLAUDE", "CODEX").ok, true);
-  assert.equal(checkReview(own, "CODEX", "CLAUDE").ok, true);
-  assert.equal(checkReview(own, "CLAUDE", "AGY").ok, true);
+  const labs = { authorLab: "ANTHROPIC", reviewerLab: "OPENAI" };
+  assert.equal(checkReview(own, "CLAUDE", "CODEX", labs).ok, true);
+  assert.equal(checkReview(own, "CODEX", "CLAUDE", { authorLab: "OPENAI", reviewerLab: "ANTHROPIC" }).ok, true);
+  assert.equal(checkReview(own, "CLAUDE", "AGY", { authorLab: "ANTHROPIC", reviewerLab: "GOOGLE" }).ok, true);
   for (const r of ["CODEX", "CLAUDE", "AGY", "CONTROLLER"]) assert.equal(checkReview(own, "CLAUDE", r === "CLAUDE" ? "CODEX" : r, { approve: true }).code, "CANNOT_APPROVE", r);
   assert.equal(checkReview(own, "CLAUDE", "EYE", { approve: true }).code, "MAY_APPROVE");
   assert.equal(checkReview(own, "CLAUDE", "CONTROLLER").code, "NOT_A_REVIEWER");
@@ -141,6 +171,8 @@ test("against real Git: a rename is a deletion and an addition, both checked; mo
   const claude = spawnSync(process.execPath, [CLI, "cone", "--seat", "CLAUDE", "--repo", repo, "--base", base, "--head", head], { encoding: "utf8" });
   assert.equal(JSON.parse(claude.stdout).violations.map(v => v.code).join(), "FORBIDDEN", "CLAUDE may not delete src/kernel/k.ts");
   assert.equal(spawnSync(process.execPath, [CLI, "review", "--author", "CODEX", "--reviewer", "CODEX"], { encoding: "utf8" }).status, 1);
-  assert.equal(spawnSync(process.execPath, [CLI, "review", "--author", "CODEX", "--reviewer", "CLAUDE"], { encoding: "utf8" }).status, 0);
+  assert.equal(spawnSync(process.execPath, [CLI, "review", "--author", "CODEX", "--reviewer", "CLAUDE"], { encoding: "utf8" }).status, 1, "no labs stated");
+  assert.equal(spawnSync(process.execPath, [CLI, "review", "--author", "CODEX", "--reviewer", "CLAUDE", "--author-lab", "OPENAI", "--reviewer-lab", "ANTHROPIC"], { encoding: "utf8" }).status, 0);
+  assert.equal(spawnSync(process.execPath, [CLI, "review", "--author", "CODEX", "--reviewer", "CLAUDE", "--author-lab", "OPENAI", "--reviewer-lab", "OPENAI"], { encoding: "utf8" }).status, 1);
   assert.equal(spawnSync(process.execPath, [CLI], { encoding: "utf8" }).status, 2);
 });

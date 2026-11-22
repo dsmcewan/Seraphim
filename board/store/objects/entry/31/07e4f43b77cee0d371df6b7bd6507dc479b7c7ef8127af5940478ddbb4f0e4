@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"depends_on":[],"key":"VAL-SCH-V11","roadmap":"frozen-schemas","seat":"Codex","state":"ready","title":"Validate the five v1.1 schema drafts (input matrix across Node and Python jsonschema, as SCH-1 round 2)"},"type":"entry","visibility":"board"}

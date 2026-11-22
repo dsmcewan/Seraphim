@@ -1,52 +1,53 @@
 {
   "schema_version": 1,
-  "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+  "source": "docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md",
   "note": "The owner's roadmap categories, one per roadmap phase. Every ticket names exactly one `id`. Removing a category that tickets still use makes `status` report them under NOT IN board/roadmap.json.",
   "categories": [
     {
       "id": "frozen-schemas",
       "title": "Frozen boundary schemas",
-      "description": "Section 4: the four canonical wire formats, frozen under The Eye's signature before any Wave 1 logic."
+      "description": "Section 4: the five canonical wire formats, frozen under The Eye's signature before Wave 1."
     },
     {
       "id": "wave-1",
-      "title": "Wave 1: identity chain, scope attenuation and ephemeral leases",
-      "description": "Days 1-14. NIST agent identity tenets 01-04 and 06; SP 800-53 AC-2, AC-6."
+      "title": "Wave 1: dynamic multi-lab router, identity chain and ephemeral lease kernel",
+      "description": "Days 1-14. NIST tenets 01-04 and 06; SP 800-53 AC-2, AC-6."
     },
     {
       "id": "wave-2",
-      "title": "Wave 2: policy-reasoning airlock, off-device escalation and RSI containment",
+      "title": "Wave 2: SERAPHIM policy airlock, off-device escalation and RSI router lock",
       "description": "Days 15-30. NIST tenets 05, 07, 08; California SB 53 and the 2026-11-18 framework."
     },
     {
       "id": "wave-3",
-      "title": "Wave 3: NIST AI RMF and COSIS SP 800-53 engine",
+      "title": "Wave 3: NIST AI RMF, empirical lab scorecards and COSIS SP 800-53",
       "description": "Days 31-50. AI RMF 1.0, AI 600-1, the critical infrastructure concept note, tenet 09, COSIS overlays."
     },
     {
       "id": "wave-4",
-      "title": "Wave 4: AB 1405 / SB 813 audit compiler and 10-year evidence vault",
+      "title": "Wave 4: AB 1405 / SB 813 audit engine and 10-year evidence vault",
       "description": "Days 51-70. Tenet 10, California AB 1405 (Ch. 178), SB 813 (Ch. 179)."
     },
     {
       "id": "wave-5",
-      "title": "Wave 5: cross-organization mandates and VPC zero-retention packaging",
-      "description": "Days 71-85. Tenets 02, 04, 10 across domains; enterprise deployment isolation."
+      "title": "Wave 5: cross-organization mandates and commercial SKU packaging",
+      "description": "Days 71-85. Tenets 02, 04, 10 across boundaries; VPC zero-retention deployment."
     },
     {
       "id": "wave-6",
-      "title": "Wave 6: cold-repo qualification and end-to-end proof",
-      "description": "Days 86-95, February 2027 launch lock. Full re-verifiability across every standard."
+      "title": "Wave 6: cold-disk qualification and reference proof pack",
+      "description": "Days 86-95, February 2027 launch lock. End-to-end re-verifiability across OPHANIM, SERAPHIM and TELOS."
     },
     {
       "id": "eye-decisions",
       "title": "Decisions reserved for The Eye",
-      "description": "Section 7: governance and legal boundaries no seat may decide (BLK-EYE-01 to 04)."
+      "description": "Section 7 (BLK-EYE-01 to 04, v1.1 numbering) and the decisions the drafts and proposals leave to The Eye."
     },
     {
       "id": "coordination",
       "title": "Coordination records",
       "description": "Work, results and blockers held outside this repository (OPHANIM, LEXI, the Codex coaching thread, the owner's machine), recorded so the board shows everything in flight. Not roadmap deliverables; their evidence lives where the work is."
     }
-  ]
+  ],
+  "previous_source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md (v1)"
 }
