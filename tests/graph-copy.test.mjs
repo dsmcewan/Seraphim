@@ -1,12 +1,14 @@
-// The knowledge-graph copy stays a copy: every file in PROVENANCE.json is byte-identical to its recorded SHA-256, the
-// test manifest names files and tests that exist, every exclusion has a reason the runner knows, and no CI was copied.
+// The knowledge-graph copy stays a copy: every file in PROVENANCE.json is byte-identical to its recorded SHA-256 (or, if
+// changed on purpose later, to the digest its `diverged` entry records, with why and the board ticket); `files` itself is
+// unchanged; the test manifest names files and tests that exist, every exclusion has a reason the runner knows; and no
+// CI was copied.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applies } from "../scripts/test-graph.mjs";
+import { checkRecord, filesDigest } from "./lib/provenance.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const provenance = JSON.parse(readFileSync(join(ROOT, "PROVENANCE.json"), "utf8"));
@@ -15,9 +17,14 @@ const manifest = JSON.parse(readFileSync(join(ROOT, "graph/test-manifest.json"),
 test("every copied file matches the SHA-256 recorded in PROVENANCE.json", () => {
   const files = Object.entries(provenance.files);
   assert.ok(files.length > 400, `expected the board engine and the graph, got ${files.length} files`);
-  const changed = files.filter(([f, h]) => !existsSync(join(ROOT, f)) || `sha256:${createHash("sha256").update(readFileSync(join(ROOT, f))).digest("hex")}` !== h).map(([f]) => f);
-  assert.deepEqual(changed, [], "a copied file changed or disappeared; copies are never edited in place");
+  assert.deepEqual(checkRecord(ROOT, provenance), [], "a copied file changed or disappeared; a deliberate change is recorded in `diverged`");
   for (const own of provenance.seraphim_own) assert.equal(own in provenance.files, false, `${own} is Seraphim's own and must not be listed as a copy`);
+});
+
+// The digest of PROVENANCE.json's `files` map: what the record says was copied. A deliberate later edit of a copy goes in
+// `diverged` and leaves this alone; a change here changes what was copied, and has to be argued in review.
+test("what PROVENANCE.json says was copied is unchanged", () => {
+  assert.equal(filesDigest(provenance), "sha256:8cc28401ce660a56bdd691c97b0c4fd34f404ac51eac5275a751d6dde741a74e");
 });
 
 test("the copy is from one pinned OPHANIM commit and no CI workflow was copied", () => {
