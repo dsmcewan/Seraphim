@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"depends_on":[],"key":"VAL-CONES","roadmap":"wave-1","seat":"Codex","state":"ready","title":"Validate the write-cone proposal: entry-for-entry match with roadmap section 2, refusals, self-repair, review rules, the Git range check"},"type":"entry","visibility":"board"}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "message": "Seat powers: write-cone proposal, its validation and The Eye's decisions",
+  "tickets": [
+    {
+      "key": "POWERS-CONES",
+      "title": "Seat powers: OWNERSHIP.json proposal (roadmap section 2) and a write-cone and review verifier",
+      "roadmap": "wave-1",
+      "seat": "Claude (proposal; The Eye's cone)",
+      "state": "active",
+      "evidence": {
+        "proposal": "proposals/ownership/",
+        "activation_authority": "NONE",
+        "self_audit": "Seraphim's whole history as the CLAUDE seat: 176 of 182 paths refused NOT_IN_CONE (only schemas/drafts/ is in cone): see O1",
+        "tests": "tests/ownership.test.mjs 10/10",
+        "mutations": "8 of 8 deliberate breaks turned the tests red",
+        "related": "W1-L2 (sod-matrix-check) builds on checkReview's self-review rule"
+      },
+      "next": "Codex validation (VAL-CONES), then The Eye's decisions (EYE-D-OWNERSHIP) and installation."
+    },
+    {
+      "key": "VAL-CONES",
+      "title": "Validate the write-cone proposal: entry-for-entry match with roadmap section 2, refusals, self-repair, review rules, the Git range check",
+      "roadmap": "wave-1",
+      "seat": "Codex",
+      "state": "ready"
+    },
+    {
+      "key": "EYE-D-OWNERSHIP",
+      "title": "Decide the write-cone gaps (O1-O7: paths in no cone, worktrees, AGY append-only, model-calling paths, gate tables, actions, the gate's location) and install OWNERSHIP.json",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [
+        "POWERS-CONES",
+        "VAL-CONES"
+      ],
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it. O1 first: under default deny, 176 of 182 paths in this repository belong to no seat.",
+      "reference": "proposals/ownership/README.md"
+    }
+  ]
+}
