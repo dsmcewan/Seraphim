@@ -28,3 +28,23 @@ Each pattern now ends with `(?![\s\S])` instead of `$` (see README, "Pattern anc
 - **Outcome:** the trailing-newline finding is **closed on this exact digest**.
 - **Codex's independent raw receipt:** SHA-256 `dfe7974e51fc28f21663676746b1c17ede5702cdd43fdbb2a9b85fa74c88ba12`.
 - **Still open, with The Eye:** the freeze, the policy choices D1 to D6, and the signature. Codex's recheck message carries no signed acceptance.
+
+## SCH-1 to SCH-4: owner-requested schema check at `97c3e5bde6591a711c209cfec6b63e617b306baa`
+
+Requested by the owner. Run by Codex's local bwrap verifier on a detached checkout of the exact commit.
+
+- **Schema bytes:** all four drafts matched their committed bytes.
+
+  | Draft | SHA-256 |
+  |---|---|
+  | `ab1405_report.v1.json` | `51acfbf6cfb68589dff51cb0387307c04d3c3afbc1e22a7cdd6a60277de21ea8` |
+  | `agent_identity_chain.v1.json` | `1bd81d4837ac6938ce323abc37ad1ef391950be8058627377bcf09944d9915b8` |
+  | `ledger_line.v1.json` | `099e8c0be79e4b9fa48f755a6be6117f3e4854771aab12d41d10b6c6262185a3` |
+  | `mandate_envelope.v1.json` | `56f8c85e02af826d82b23b55fc0fca01a1df33d049a51abad62257433129bd03` |
+- **`npm test`:** 118 passed; 0 failed, skipped, cancelled or TODO. The worktree was clean.
+- **Raw verification receipt:** SHA-256 `9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929`.
+- **Scope:**
+  - The check established that the committed drafts are the ones tested, and that the repository's own tests pass on them, including the Python jsonschema cross-check they contain.
+  - For SCH-1, it reran its tests under the extended `tests/lib/mini-schema.mjs` (`144f46a9…2975`).
+  - It reports no independent input matrix for SCH-2 to SCH-4 (as Round 2 was for SCH-1), and no review of their field semantics or of the choices M1 to M8, L1 to L7 and A1 to A8.
+- **Still open:** three-lab review, the signed freeze, and every policy choice remain with The Eye. The record carries no signed acceptance.
