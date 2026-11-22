@@ -52,7 +52,9 @@ function main() {
     `, ${count("needs-telos")} needing TELOS (${p.environment.telos ? "available" : "OPHANIM_TELOS_ROOT not set"})` +
     `, ${count("needs-bwrap")} needing bwrap (${p.environment.bwrap ? "available" : "not available"}). See graph/test-manifest.json.`);
   const skip = skipPattern(p.left_out);
-  const args = ["--test", "--test-concurrency=2", ...(skip ? ["--test-skip-pattern", skip] : []), ...p.files];
+  // One file at a time: demonstration 8 (graph-d2-concurrency.test.mjs) races two real processes on one ledger and failed once
+  // ("ledger ends mid-line") when another heavy file ran beside it, though it passes alone. The copied test is not edited.
+  const args = ["--test", "--test-concurrency=1", ...(skip ? ["--test-skip-pattern", skip] : []), ...p.files];
   return spawnSync(process.execPath, args, { cwd: REPO, stdio: "inherit" }).status ?? 1;
 }
 

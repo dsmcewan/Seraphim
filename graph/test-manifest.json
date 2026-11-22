@@ -5,7 +5,7 @@
     "commit": "4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c"
   },
   "reasons": {
-    "ophanim-root": "Asserts facts about OPHANIM's own repository root (its package-lock.json, workflows, root package.json scripts, and components that were not copied) at the commit it runs on. Seraphim is a different repository, so the assertion cannot hold here. The test passed in OPHANIM at 4e5cdd2 when run with the pinned TELOS checkout. Always excluded.",
+    "ophanim-root": "Asserts facts about OPHANIM's own repository root at the commit it runs on: its package-lock.json, workflows, root package.json scripts, and components (and those components' tests) that were not copied. Seraphim is a different repository, so the assertion cannot hold here. The test passed in OPHANIM at 4e5cdd2 when run with the pinned TELOS checkout. Always excluded.",
     "needs-telos": "Needs the pinned TELOS checkout: set OPHANIM_TELOS_ROOT to an absolute path of a checkout at the commit pinned in ophanim/governance.mjs. Excluded only when that is not set.",
     "needs-bwrap": "Needs bubblewrap (bwrap) and its user namespaces. It also failed in OPHANIM when run in a container without bwrap. Excluded only when `bwrap --ro-bind / / true` does not succeed."
   },
@@ -202,6 +202,11 @@
       "because": "ophanim-root"
     },
     {
+      "test": "graph op: references with source, version, why, coverage and continuation; each original record is retrievable through the existing ops",
+      "file": "ophanim/graph/graph-context.test.mjs",
+      "because": "ophanim-root"
+    },
+    {
       "test": "demonstration 5: learning reuse -- a new failure on a REAL component is related to the established failure classes, their detectors, previous repairs and lessons, with paths",
       "file": "ophanim/graph/graph-d1-learning.test.mjs",
       "because": "ophanim-root"
@@ -229,6 +234,11 @@
     {
       "test": "hub: determinism and the code facts -- a department's inventory is a function of its size; every cited code fact is located at the commit",
       "file": "ophanim/graph/hub.test.mjs",
+      "because": "ophanim-root"
+    },
+    {
+      "test": "answer: the section-8 queries, each bounded, explained, with its sources and versions",
+      "file": "ophanim/graph/impact.test.mjs",
       "because": "ophanim-root"
     },
     {

@@ -6,3 +6,5 @@ Seraphim's work is tracked on a blackboard: every ticket belongs to a roadmap ca
 node scripts/board.mjs status
 npm test
 ```
+
+The knowledge graph (copied from OPHANIM, with Seraphim's board as one of its sources): see [graph/README.md](graph/README.md).
