@@ -10,5 +10,8 @@
     "board": "node scripts/board.mjs",
     "test:graph": "node scripts/test-graph.mjs",
     "graph": "node graph/cli.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

@@ -6,6 +6,15 @@
     "note": "OPHANIM is archived (read-only). These files are byte-identical copies at the same paths."
   },
   "purpose": "The Pantheon board engine and the knowledge graph (packages/graph, ophanim/graph) with everything they import or read, their tests, documents and data, copied byte for byte from OPHANIM main to the same paths.",
+  "requires": {
+    "npm": {
+      "typescript": "5.9.3"
+    },
+    "why": "ophanim/graph/deps/parse.mjs loads typescript at runtime (createRequire), so no import closure shows it; 5.9.3 is the version OPHANIM 4e5cdd2 locked, and the parser version is written into graph facts. Pinned in package.json devDependencies with package-lock.json: run npm ci before npm test."
+  },
+  "symlinks": {
+    "pantheon/src/config/models.json": "../../../packages/model-client/models.json"
+  },
   "not_copied": "OPHANIM's history, .github/ workflows (no CI is switched on), root package.json and lockfile, the unmerged scripts/blackboard handoff layer (OPHANIM PRs #125, #133, #142, #144), and anything neither the board engine nor the graph reaches.",
   "files": {
     "docs/OPEN-LIMITATIONS.md": "sha256:e6a2c4d1f34fd2aa9d3a8ed057880bd3c1b9db62ad4b80e78bd9d3edc413d0d5",
@@ -197,6 +206,13 @@
     "packages/ledger/index.mjs": "sha256:2d8e55db90b73abf780aacb873bffae30ded58a3c96bb184c4d59565cfc58033",
     "packages/ledger/package.json": "sha256:355e66e19518fb1542f30e1377d290e87f82e92b7832d05a48260ed41eb065b5",
     "packages/ledger/status.mjs": "sha256:7d317feaee1ad795c3267aaa4a96dd5612a03ce84c24e3fed941787a52340fa0",
+    "packages/ledger/tests/append.test.mjs": "sha256:554e654d7061750c99da5a1da6a2d72c4d792d648ab7b9f60a1765d66f8eae9b",
+    "packages/ledger/tests/canonical.test.mjs": "sha256:f74727468a03702ec32d8383c77e563a7cb5dc9ce44ddcb91be2bec92b5a5fb8",
+    "packages/ledger/tests/chain.test.mjs": "sha256:146c605f7b459218ac632a127834bac316ca2a6b77899fc64c96a1fba60c101c",
+    "packages/ledger/tests/domains.test.mjs": "sha256:242e94b884967529decf138323c55df289a1f0a8c993fa78c851de92e2cd7c54",
+    "packages/ledger/tests/home.test.mjs": "sha256:6cc9821ac5218ae55d7a042b321ce233d2bc4d86c4c7cdeb3adb6509597672fe",
+    "packages/ledger/tests/status-proposal.test.mjs": "sha256:86c6346ef15094084adf46bf25902ae8dec6c6b4c310d7f816b83cac48faf80a",
+    "packages/ledger/tests/status.test.mjs": "sha256:f73b010d647c20527d018081b5f28c9858edd64b0fbdf376487fe62be90cef12",
     "packages/model-client/client.mjs": "sha256:679a6b922643891571afa583c0c6becf490a1cf2f2583033413fcd5e417a8faa",
     "packages/model-client/cooldown.mjs": "sha256:c08ef99188645f9df4060ccee271b454bce077c9c49987f3aae4aaa63054bb16",
     "packages/model-client/google-count.mjs": "sha256:859067b574e1d267383d42e9416018bb012d863a36fd01b97e47baa7f1849a66",

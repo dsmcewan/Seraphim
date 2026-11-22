@@ -1,7 +1,7 @@
 {
   "schema": "seraphim.graph-test-manifest/v1",
   "source": "OPHANIM main at 4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c",
-  "evidence": "Classified from three runs in this container (Node 22.23.5, no bwrap): Seraphim with TELOS, Seraphim without TELOS, and the full OPHANIM checkout with TELOS. A test is listed only for the reason those runs show.",
+  "evidence": "Classified from three runs in this container (Node 22.23.5, no bwrap): Seraphim with TELOS, Seraphim without TELOS, and the full OPHANIM checkout with TELOS. A test is listed only for the reason those runs show. Reclassified on 2026-11-22: the three scripts/test-gates/check.test.mjs tests first listed as needs-node24 also fail on Node 24.22.1, reading OPHANIM's .github/workflows/qualification.yml, and pass in the OPHANIM checkout at 4e5cdd2 on Node 24.22.1, so they are ophanim-root.",
   "files": [
     "ophanim/graph/cli.test.mjs",
     "ophanim/graph/deps-cli.test.mjs",
@@ -44,6 +44,13 @@
     "packages/graph/tests/replay.test.mjs",
     "packages/graph/tests/schema.test.mjs",
     "packages/graph/tests/traverse.test.mjs",
+    "packages/ledger/tests/append.test.mjs",
+    "packages/ledger/tests/canonical.test.mjs",
+    "packages/ledger/tests/chain.test.mjs",
+    "packages/ledger/tests/domains.test.mjs",
+    "packages/ledger/tests/home.test.mjs",
+    "packages/ledger/tests/status-proposal.test.mjs",
+    "packages/ledger/tests/status.test.mjs",
     "pantheon/tests/capability-eligibility.test.mjs",
     "pantheon/tests/capability-graph.test.mjs",
     "pantheon/tests/capability-metrics.test.mjs",
@@ -90,17 +97,17 @@
     {
       "file": "scripts/test-gates/check.test.mjs",
       "test": "L-505/L-506 log mode as CI runs it: each npm step is bounded, a hung package suite and an uncounted failure FAIL",
-      "reason": "needs-node24"
+      "reason": "ophanim-root"
     },
     {
       "file": "scripts/test-gates/check.test.mjs",
       "test": "L-505/L-506 run mode as CI runs it: every hung, exited, crashed and killed file FAILS, named, within the bounds",
-      "reason": "needs-node24"
+      "reason": "ophanim-root"
     },
     {
       "file": "scripts/test-gates/check.test.mjs",
       "test": "L-506: a silent process.exit(0) in a file that is NOT real-bwrap FAILS in CI (run mode over every suite); its text log shows nothing",
-      "reason": "needs-node24"
+      "reason": "ophanim-root"
     },
     {
       "file": "ophanim/graph/deps-query.test.mjs",

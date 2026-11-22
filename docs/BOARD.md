@@ -102,10 +102,11 @@ node scripts/board.mjs update --key KEY [--state STATE] [--reason WHY] [--title 
 
 ## Not included
 
-These parts of OPHANIM were left out on purpose: the ledger, the model client, the run, swarm and integrate layers, and the unmerged board-handoff layer (`scripts/blackboard/`, OPHANIM PRs #125, #133, #142 and #144). Bringing any of them over is a separate change.
+These parts of OPHANIM were left out on purpose: the run, swarm and integrate layers, and the unmerged board-handoff layer (`scripts/blackboard/`, OPHANIM PRs #125, #133, #142 and #144). Bringing any of them over is a separate change. The ledger and model-client packages came over later, as part of the knowledge graph ([graph/README.md](../graph/README.md)).
 
 ## Checks
 
 ```sh
-npm test    # the copied engine suites (84 tests) and the roadmap rule (tests/board-roadmap.test.mjs)
+npm ci      # installs the pinned parser (typescript 5.9.3) the knowledge graph's code reader needs
+npm test    # the copied engine suites (84 tests), the roadmap rule (tests/board-roadmap.test.mjs), the graph's guard tests and its runner
 ```

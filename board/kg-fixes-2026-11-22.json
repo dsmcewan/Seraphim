@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "message": "Knowledge graph in Seraphim: clean-machine fixes offered for review; the ledger race; OPHANIM's records left to The Eye",
+  "tickets": [
+    {
+      "key": "KG-HARDEN",
+      "title": "Knowledge graph in Seraphim: npm test green on a clean machine (typescript 5.9.3 pinned, three tests reclassified), the ledger package's own tests, a divergence rule for copies",
+      "roadmap": "wave-3",
+      "state": "offered_review",
+      "offer_ref": "claude/kg-core-import",
+      "seat": "Claude",
+      "write_cone": [
+        "package.json",
+        "package-lock.json",
+        "PROVENANCE.json",
+        "graph/test-manifest.json",
+        "graph/README.md",
+        "packages/ledger/tests/",
+        "tests/graph-parser.test.mjs",
+        "tests/graph-copy.test.mjs",
+        "tests/lib/provenance.mjs",
+        "tests/provenance-check.test.mjs",
+        "tests/suites.test.mjs",
+        "docs/BOARD.md",
+        "README.md"
+      ],
+      "detail": "Fixes to the knowledge-graph copy of 848d446 (KG-SERAPHIM), found by a same-lab review of an earlier, core-only import and confirmed against main. (1) ophanim/graph/deps/parse.mjs loads typescript at runtime and Seraphim never declared it: with NODE_PATH unset, npm test failed 53 graph tests; where a global NODE_PATH supplied it, it was TypeScript 6.0.2, not the 5.9.3 OPHANIM locked. Now pinned exactly, with OPHANIM's lockfile integrity, and guarded by tests/graph-parser.test.mjs. (2) Three scripts/test-gates/check.test.mjs tests were listed as needs-node24, so on Node 24 they ran and failed (they read OPHANIM's .github/workflows/qualification.yml); they pass in OPHANIM at 4e5cdd2 on Node 24, so they are ophanim-root. KG-SERAPHIM's 288/288 was taken on Node 22.23.5 with a global typescript. (3) The ledger package's seven test files are copied and run (47 tests). (4) A copied file changed on purpose is recorded in PROVENANCE.json `diverged` {sha256, why, ticket}; `files` stays 4e5cdd2's and its digest is pinned. (5) Every glob in npm test must match a file. Copied files are unchanged; the only PROVENANCE.json changes are `requires` and the seven ledger tests added to `files`. Awaits an independent review by a non-authoring lab.",
+      "evidence": {
+        "tests": {
+          "command": "npm ci && npm test (NODE_PATH unset)",
+          "node": "v24.22.1",
+          "typescript": "5.9.3",
+          "at_commit": "27c7beca4e5c98195810a650f75d65bd10d66f5e",
+          "without_telos": "163/163, then the graph runner 335/335 (58 listed tests left out by stated reason)",
+          "with_telos": "OPHANIM_TELOS_ROOT at 0c9b539: 163/163, then the graph runner 346/346 (46 left out)"
+        },
+        "before": "main at 848d446 with NODE_PATH unset: graph runner 238 pass, 53 fail; with this container's NODE_PATH: 288 pass, 3 fail (Node 24.22.1)",
+        "reclassified": "the three check.test.mjs tests pass in the OPHANIM checkout at 4e5cdd2 on Node 24.22.1",
+        "divergence": "in a scratch clone: an edit in place fails naming the file; the same edit with its digest rewritten in files fails the pin; the same edit recorded in diverged passes",
+        "reviewed_by": null
+      }
+    },
+    {
+      "key": "KG-LEDGER-RACE",
+      "title": "packages/ledger/chain.mjs: a reader can refuse a live append as a torn tail (OPHANIM KD2-8; unreviewed fix d58ca4b in PR #91)",
+      "roadmap": "wave-3",
+      "depends": [
+        "KG-HARDEN"
+      ],
+      "reason": "waits on KG-HARDEN (the ledger's own tests and the divergence rule); the fix needs its own independent review",
+      "seat": "Claude",
+      "write_cone": [
+        "packages/ledger/chain.mjs",
+        "packages/ledger/tests/append.test.mjs",
+        "packages/ledger/tests/fixtures/"
+      ],
+      "detail": "The copied chain.mjs (4e5cdd2) refuses with `ledger ends mid-line (torn append)` when a reader catches another process mid-append. Observed in OPHANIM CI on 2026-11-21 (push run 44948166909, ophanim/operate/graph-d2-concurrency.test.mjs KD2-8); intermittent (30/30 passes under load locally). OPHANIM PR #91 (branch ophanim/pr90-cloud-handoff, head 12319fb) holds the fix d58ca4b, 'Ledger: distinguish an active append from a persisted torn tail', which changes chain.mjs and extends packages/ledger/tests/append.test.mjs with tests/fixtures/partial-append.mjs; it cannot land in archived OPHANIM and has had no independent review. packages/graph/tests/child.mjs opens the ledger outside the lock while another child appends, so concurrency.test.mjs may meet the same refusal (0 of 30 runs reproduced it). Bringing the fix here changes a copied file: record it in PROVENANCE.json `diverged` with this ticket's key."
+    },
+    {
+      "key": "EYE-D-KG-RECORDS",
+      "title": "Decide whether OPHANIM's records stay in Seraphim (status/ledger, docs/OPEN-LIMITATIONS.md, docs/execution, the lessons registry), copied by 848d446 although the owner had said to leave them in OPHANIM",
+      "roadmap": "eye-decisions",
+      "state": "ready",
+      "seat": "The Eye",
+      "detail": "848d446 (KG-SERAPHIM) copied OPHANIM's records as data the graph's code and tests read: 87 files under status/ledger/, docs/OPEN-LIMITATIONS.md, 18 files under docs/execution/, and ophanim/lessons/corrections.json. The owner, asked on 2026-11-22 while planning a separate import, chose to leave OPHANIM's records in OPHANIM; the copy had already landed. On the owner's instruction they stay for now, and the decision is recorded here. graph/README.md says the graph built here therefore contains OPHANIM's records alongside Seraphim's own repository and board. Removing them means listing the graph tests that then cannot run here in graph/test-manifest.json, each with its reason."
+    }
+  ],
+  "updates": []
+}
