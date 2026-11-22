@@ -6,6 +6,12 @@
     "note": "OPHANIM is archived (read-only). These files are byte-identical copies at the same paths."
   },
   "purpose": "The Pantheon board engine and the knowledge graph (packages/graph, ophanim/graph) with everything they import or read, their tests, documents and data, copied byte for byte from OPHANIM main to the same paths.",
+  "requires": {
+    "npm": {
+      "typescript": "5.9.3"
+    },
+    "why": "ophanim/graph/deps/parse.mjs loads typescript at runtime (createRequire), so no import closure shows it; 5.9.3 is the version OPHANIM 4e5cdd2 locked, and the parser version is written into graph facts. Pinned in package.json devDependencies with package-lock.json: run npm ci before npm test."
+  },
   "not_copied": "OPHANIM's history, .github/ workflows (no CI is switched on), root package.json and lockfile, the unmerged scripts/blackboard handoff layer (OPHANIM PRs #125, #133, #142, #144), and anything neither the board engine nor the graph reaches.",
   "files": {
     "docs/OPEN-LIMITATIONS.md": "sha256:e6a2c4d1f34fd2aa9d3a8ed057880bd3c1b9db62ad4b80e78bd9d3edc413d0d5",
