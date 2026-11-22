@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "message": "Coordination: capability-metrics fix verified locally at 085b33e; live routing needs a cohort and budget",
+  "tickets": [
+    {
+      "key": "COORD-LIVE-ROUTING",
+      "title": "Live multi-lab routing has no approved cohort or budget",
+      "roadmap": "coordination",
+      "seat": "The Eye",
+      "state": "blocked",
+      "reason": "No approved model cohort and no budget for live routing; the provider roster (EYE-02) is part of it.",
+      "depends": [
+        "EYE-02"
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "key": "COORD-METRICS",
+      "merge": {
+        "state": "blocked",
+        "evidence": {
+          "defect": "two real Carbon diagnostic receipts classified as two synthetic board runs",
+          "here": "The copied file stays byte-identical; no provider trial or parallel implementation in the cloud session.",
+          "requirements": [
+            "preserve true board runs, documented legacy schema-less runs and the real practice-pair contract",
+            "distinguishable diagnostics for valid foreign JSON versus malformed JSON",
+            "archived probe receipts contribute zero runs, role outcomes, tokens and dollars to board metrics",
+            "Carbon's prior failures keep their own evidence"
+          ],
+          "source": "Codex coaching thread turn 01a20557-4c39-76fd-b3f8-4e7cfeaf5e9e",
+          "candidate": {
+            "commit": "085b33e392700ab43f84f6fbd8c6cfea2d572348",
+            "author": "the local builder on LEXI (not this session)",
+            "result": "69/69 independent normal-CLI checks and 6 committed tests passed",
+            "behaviour": "excludes schema-less package/configuration files and the two labelled Carbon diagnostic receipts; preserves all 47 genuine historical board runs, including format-less and zero-attempt records",
+            "aggregate_sha256": "6283b6dd58979aabd3668844732da449e92f263fd1171f41926ccc7512e9b9f0",
+            "archive_sha256": "6002a74cdfc8e1ffeb59054760367f2f16888a9d14a1fba59249366627d066c7",
+            "archive_files": 313,
+            "rederived_from_disk": true,
+            "scope": "local functional verification; no governed acceptance",
+            "foreign_board": {
+              "board": "the LEXI unit board (not refs/board/seraphim)",
+              "commit_hex": "8cf065010fd427349c6933b2c96015e69e431422ebcdcdc9d88e96c3d2e16b97",
+              "note": "recorded as plain hex: this store holds no such object, so it is not a link"
+            }
+          },
+          "earlier_trials": [
+            "the first decoder required a literal diagnostic label and scored 57/69; that result and the semantic recount over identical raw output are archived",
+            "a targeted rollback reintroduced the false count and was detected"
+          ],
+          "do_not_rerun": "Preserve both earlier trials; do not rerun them.",
+          "seraphim_copy": "Seraphim still holds the 4e5cdd2 bytes (with the defect) under PROVENANCE.json; re-copying the fixed file is a separate change once the fix is accepted."
+        },
+        "block": {
+          "reason": "Local functional verification passed at 085b33e; governed acceptance waits on a third eligible independent lab for G integration (COORD-GPANEL) and an approved live-routing cohort and budget (COORD-LIVE-ROUTING)."
+        }
+      }
+    }
+  ]
+}
