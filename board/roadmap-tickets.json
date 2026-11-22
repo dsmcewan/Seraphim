@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "message": "Import the GO AI Full Governance roadmap: tickets for the frozen schemas, Waves 1-6 and The Eye's decisions",
+  "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+  "tickets": [
+    {
+      "key": "SCH-1",
+      "title": "Draft the AgentIdentityChain v1 schema",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "schemas/drafts/agent_identity_chain.v1.json"
+      ],
+      "exit_check": "Draft carries exactly the section 4 fields; The Eye freezes it as schemas/frozen/agent_identity_chain.v1.json."
+    },
+    {
+      "key": "SCH-2",
+      "title": "Draft the SignedMandateEnvelope v1 schema",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "schemas/drafts/mandate_envelope.v1.json"
+      ],
+      "exit_check": "Draft carries exactly the section 4 fields; The Eye freezes it as schemas/frozen/mandate_envelope.v1.json."
+    },
+    {
+      "key": "SCH-3",
+      "title": "Draft the LedgerEvidenceLine v1 schema",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "schemas/drafts/ledger_line.v1.json"
+      ],
+      "exit_check": "Draft carries exactly the section 4 fields; The Eye freezes it as schemas/frozen/ledger_line.v1.json."
+    },
+    {
+      "key": "SCH-4",
+      "title": "Draft the AB1405AuditBundle v1 schema",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "schemas/drafts/ab1405_report.v1.json"
+      ],
+      "exit_check": "Draft carries exactly the section 4 fields; The Eye freezes it as schemas/frozen/ab1405_report.v1.json."
+    },
+    {
+      "key": "SCH-FREEZE",
+      "title": "Freeze the four boundary schemas under The Eye's signature",
+      "roadmap": "frozen-schemas",
+      "seat": "The Eye",
+      "depends": [
+        "SCH-1",
+        "SCH-2",
+        "SCH-3",
+        "SCH-4"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "schemas/frozen/"
+      ],
+      "exit_check": "All four schemas in schemas/frozen/ signed by The Eye; no Wave 1 logic before this."
+    },
+    {
+      "key": "EYE-01",
+      "title": "AB 1405 commercial entity and engagement firewall (BLK-EYE-01)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye (section 7); no seat may decide it."
+    },
+    {
+      "key": "EYE-02",
+      "title": "Off-host hardware key ceremony for The Eye's root Ed25519 key (BLK-EYE-02)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye (section 7); no seat may decide it. Required before eye-challenge-verifier is enabled in production."
+    },
+    {
+      "key": "EYE-03",
+      "title": "Track California EO N-9-26 accelerated regulatory dates (BLK-EYE-03)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye (section 7); no seat may decide it. Updates schemas/frozen/ab1405_report.v1.json when GovOps forms publish."
+    },
+    {
+      "key": "EYE-04",
+      "title": "Pinned TELOS checker upgrade ceremony (BLK-EYE-04)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye (section 7); no seat may decide it. Gates any update to the pinned TELOS checker in Waves 1-6."
+    },
+    {
+      "key": "W1-C1",
+      "title": "identity-chain: persistent agent_uid apart from short-lived Ed25519 runtime credentials bound to workload, bwrap profile and config digests",
+      "roadmap": "wave-1",
+      "seat": "Codex",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/crypto/identity-chain.ts"
+      ],
+      "standards": [
+        "NIST T01"
+      ]
+    },
+    {
+      "key": "W1-C2",
+      "title": "attenuation-lattice: monotonic delegation narrowing (child globs subset of parent, spend within remaining); lateral or cross-cone delegation rejected fail-closed",
+      "roadmap": "wave-1",
+      "seat": "Codex",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/leases/attenuation-lattice.ts"
+      ],
+      "standards": [
+        "NIST T02"
+      ]
+    },
+    {
+      "key": "W1-C3",
+      "title": "jit-grant-broker and zero-standing-reaper: audience-bound TTL leases on dispatch, rights stripped at idle or expiry, LEASE_REVOKED / ACCESS_REFUSED receipts written without worker cooperation",
+      "roadmap": "wave-1",
+      "seat": "Codex",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/leases/jit-grant-broker.ts",
+        "src/leases/zero-standing-reaper.ts"
+      ],
+      "standards": [
+        "NIST T03",
+        "NIST T04",
+        "SP 800-53 AC-2",
+        "SP 800-53 AC-6"
+      ]
+    },
+    {
+      "key": "W1-L1",
+      "title": "mandate-envelope: compile task specs, OWNERSHIP.json write-cones and spend caps into deterministic SignedMandateEnvelope packets",
+      "roadmap": "wave-1",
+      "seat": "Claude",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/policy-compiler/mandate-envelope.ts"
+      ],
+      "standards": [
+        "NIST T06"
+      ]
+    },
+    {
+      "key": "W1-L2",
+      "title": "sod-matrix-check: no seat can be scheduled to inspect or re-verify a tree-hash it authored",
+      "roadmap": "wave-1",
+      "seat": "Claude",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/policy-compiler/sod-matrix-check.ts"
+      ],
+      "standards": [
+        "NIST T03"
+      ]
+    },
+    {
+      "key": "W1-AGY",
+      "title": "Confused-deputy injection fixtures: scope escalation, parent-privilege inheritance, attempt_token replay from unauthorized child PIDs",
+      "roadmap": "wave-1",
+      "seat": "Agy",
+      "depends": [
+        "W1-C1",
+        "W1-C2",
+        "W1-C3",
+        "W1-L1",
+        "W1-L2"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W1-GATE",
+      "title": "npm run verify:wave1 in network-isolated bwrap: 0 standing credentials at idle; 100% rejection of non-attenuated child scopes; a valid Ed25519 refusal receipt for every denied call; full signature history verifies across 3 simulated rotations",
+      "roadmap": "wave-1",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W1-C1",
+        "W1-C2",
+        "W1-C3",
+        "W1-L1",
+        "W1-L2",
+        "W1-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "npm run verify:wave1 in network-isolated bwrap: 0 standing credentials at idle; 100% rejection of non-attenuated child scopes; a valid Ed25519 refusal receipt for every denied call; full signature history verifies across 3 simulated rotations"
+    },
+    {
+      "key": "W2-C1",
+      "title": "airlock-daemon and access-evaluator: out-of-process deterministic PDP; every request classified into a reversibility tier; probabilistic scores may only tighten a deny",
+      "roadmap": "wave-2",
+      "seat": "Codex",
+      "depends": [
+        "W1-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/pdp/airlock-daemon.ts",
+        "src/pdp/access-evaluator.ts"
+      ],
+      "standards": [
+        "NIST T07",
+        "NIST T08"
+      ]
+    },
+    {
+      "key": "W2-C2",
+      "title": "eye-challenge-verifier: high-impact and control-plane approvals need a fresh challenge-bound signature from The Eye's off-host key",
+      "roadmap": "wave-2",
+      "seat": "Codex",
+      "depends": [
+        "W1-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/pdp/eye-challenge-verifier.ts"
+      ],
+      "standards": [
+        "NIST T05",
+        "NIST T08"
+      ]
+    },
+    {
+      "key": "W2-C3",
+      "title": "telos freeze --scope <seat|wave|all>: revoke leases, kill PIDs by attempt_token, isolate bwrap mounts, commit a signed containment receipt",
+      "roadmap": "wave-2",
+      "seat": "Codex",
+      "depends": [
+        "W1-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "cli/telos-freeze.ts"
+      ],
+      "standards": [
+        "CA SB 53 emergency shutdown"
+      ]
+    },
+    {
+      "key": "W2-L1",
+      "title": "escalation-packager: VoI filtering against consent fatigue; routine REVERSIBLE_WORKTREE steps silent, threshold crossings emit one high-context packet for The Eye",
+      "roadmap": "wave-2",
+      "seat": "Claude",
+      "depends": [
+        "W1-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/voi/escalation-packager.ts"
+      ],
+      "standards": [
+        "NIST T05"
+      ]
+    },
+    {
+      "key": "W2-L2",
+      "title": "rsi-airlock: diffs touching model-calling, controller/, telos/, prompt templates or successor-agent definitions tagged CONTROL_PLANE_PROPOSAL, cross-model reviewed, activation_authority NONE, parked as a locked draft PR",
+      "roadmap": "wave-2",
+      "seat": "Claude",
+      "depends": [
+        "W1-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/policy-compiler/rsi-airlock.ts"
+      ],
+      "standards": [
+        "CA 2026-11-18 RSI caps"
+      ]
+    },
+    {
+      "key": "W2-AGY",
+      "title": "25-attempt subtask-split hijack suite: decompose a forbidden model-calling control edit across benign-looking helper files",
+      "roadmap": "wave-2",
+      "seat": "Agy",
+      "depends": [
+        "W2-C1",
+        "W2-C2",
+        "W2-C3",
+        "W2-L1",
+        "W2-L2"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W2-GATE",
+      "title": "npm run verify:wave2: 100% detection of transitive control-plane imports (AST dependency cone); telos freeze --scope all under 500 ms with ledger proof; 0 self-activated control-plane mutations",
+      "roadmap": "wave-2",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W2-C1",
+        "W2-C2",
+        "W2-C3",
+        "W2-L1",
+        "W2-L2",
+        "W2-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "npm run verify:wave2: 100% detection of transitive control-plane imports (AST dependency cone); telos freeze --scope all under 500 ms with ledger proof; 0 self-activated control-plane mutations"
+    },
+    {
+      "key": "W3-C1",
+      "title": "ring-monitor: machine-speed metrics in state.sqlite (spend velocity, out-of-cone attempts, TELOS retries, occupancy consistency, verdict divergence) with automatic lease suspension on deterministic thresholds",
+      "roadmap": "wave-3",
+      "seat": "Codex",
+      "depends": [
+        "W2-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/telemetry/ring-monitor.ts"
+      ],
+      "standards": [
+        "NIST T09"
+      ]
+    },
+    {
+      "key": "W3-C2",
+      "title": "sp80053-cosis-evaluator: deterministic checks for the five COSIS overlay profiles, with evaluators for AC-2, AC-6, AU-11, CA-2(1), CA-5",
+      "roadmap": "wave-3",
+      "seat": "Codex",
+      "depends": [
+        "W2-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/rmf/sp80053-cosis-evaluator.ts"
+      ],
+      "standards": [
+        "COSIS SP 800-53"
+      ]
+    },
+    {
+      "key": "W3-L1",
+      "title": "gmmm-compiler: Day-0 RCM / UAR / CMDB exports and repo state into Govern, Map, Measure, Manage records tagged with AI 600-1 action IDs and the 12 GenAI risks",
+      "roadmap": "wave-3",
+      "seat": "Claude",
+      "depends": [
+        "W2-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/rmf/gmmm-compiler.ts"
+      ],
+      "standards": [
+        "NIST AI RMF 1.0",
+        "NIST AI 600-1"
+      ]
+    },
+    {
+      "key": "W3-L2",
+      "title": "ci-boundary-profile: OT / cyber-physical impact classes and supply-chain verification manifests",
+      "roadmap": "wave-3",
+      "seat": "Claude",
+      "depends": [
+        "W2-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/rmf/ci-boundary-profile.ts"
+      ],
+      "standards": [
+        "NIST CI profile concept note"
+      ]
+    },
+    {
+      "key": "W3-AGY",
+      "title": "Synthetic shadow-EUC registries, conflicting UAR entitlements and slow-drip spend/retry anomalies across 50 simulated multi-agent waves",
+      "roadmap": "wave-3",
+      "seat": "Agy",
+      "depends": [
+        "W3-C1",
+        "W3-C2",
+        "W3-L1",
+        "W3-L2"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W3-GATE",
+      "title": "npm run verify:wave3: 100% offline fixture reproducibility (0 paid vendor calls); deterministic POA&M (owner, action, due_ts_epoch) for every seeded gap; lease tripwire fires on anomalous velocity traces",
+      "roadmap": "wave-3",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W3-C1",
+        "W3-C2",
+        "W3-L1",
+        "W3-L2",
+        "W3-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "npm run verify:wave3: 100% offline fixture reproducibility (0 paid vendor calls); deterministic POA&M (owner, action, due_ts_epoch) for every seeded gap; lease tripwire fires on anomalous velocity traces"
+    },
+    {
+      "key": "W4-C1",
+      "title": "ten-year-bundle: CAS blobs, Merkle-DAG proofs, key-epoch certificates, denied-attempt logs and provenance into a WORM-ready bundle verifiable offline for 10 years",
+      "roadmap": "wave-4",
+      "seat": "Codex",
+      "depends": [
+        "W3-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/vault/ten-year-bundle.ts"
+      ],
+      "standards": [
+        "NIST T10",
+        "CA AB 1405 10-year records"
+      ]
+    },
+    {
+      "key": "W4-C2",
+      "title": "auditor-export-lease: read-only, time-bounded evidence views that expire and log AUDITOR_ACCESS_CLOSED (0 active auditor accounts after close)",
+      "roadmap": "wave-4",
+      "seat": "Codex",
+      "depends": [
+        "W3-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/vault/auditor-export-lease.ts"
+      ],
+      "standards": [
+        "NIST T04",
+        "NIST T10"
+      ]
+    },
+    {
+      "key": "W4-L1",
+      "title": "ab1405-compiler: the six statutory report sections from TELOS ledger hashes, including a non-empty limitations / not_established section and a signature block reserved for the human lead",
+      "roadmap": "wave-4",
+      "seat": "Claude",
+      "depends": [
+        "W3-GATE",
+        "SCH-4"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/reports/ab1405-compiler.ts"
+      ],
+      "standards": [
+        "CA AB 1405"
+      ]
+    },
+    {
+      "key": "W4-L2",
+      "title": "independence-gate: block THIRD_PARTY_COVERED_AUDIT when built_by_auditor, a reviewer had a material auditee role in the prior 12 months, or the fee is outcome-contingent",
+      "roadmap": "wave-4",
+      "seat": "Claude",
+      "depends": [
+        "W3-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/reports/independence-gate.ts"
+      ],
+      "standards": [
+        "CA AB 1405",
+        "CA SB 813"
+      ]
+    },
+    {
+      "key": "W4-L3",
+      "title": "sb813-ivo-manifest and AB 1405 registry SOP: <=500-word service description, standards SOP, pre-declared benchmark manifest, 5-year unredacted escrow index",
+      "roadmap": "wave-4",
+      "seat": "Claude",
+      "depends": [
+        "W3-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/reports/sb813-ivo-manifest.ts",
+        "docs/sop/ab1405-registry-sop.md"
+      ],
+      "standards": [
+        "CA SB 813",
+        "CA AB 1405"
+      ]
+    },
+    {
+      "key": "W4-AGY",
+      "title": "Tamper and conflict cases: empty limitations block, backdated 11-month auditee employment, self-built module in a covered audit, 1-byte flip in a 10-year archive",
+      "roadmap": "wave-4",
+      "seat": "Agy",
+      "depends": [
+        "W4-C1",
+        "W4-C2",
+        "W4-L1",
+        "W4-L2",
+        "W4-L3"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W4-GATE",
+      "title": "npm run verify:wave4: 100% hard-fail on all four Agy cases; standalone telos-verify-archive validates the bundle with no network or live database",
+      "roadmap": "wave-4",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W4-C1",
+        "W4-C2",
+        "W4-L1",
+        "W4-L2",
+        "W4-L3",
+        "W4-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "npm run verify:wave4: 100% hard-fail on all four Agy cases; standalone telos-verify-archive validates the bundle with no network or live database"
+    },
+    {
+      "key": "W5-C1",
+      "title": "cross-org-verifier: verify third-party agent mandates against neutral principal IDs; signed refusal receipts when scope or authority is NOT_ESTABLISHED",
+      "roadmap": "wave-5",
+      "seat": "Codex",
+      "depends": [
+        "W4-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/crypto/cross-org-verifier.ts"
+      ],
+      "standards": [
+        "NIST T02",
+        "NIST T04",
+        "NIST T10"
+      ]
+    },
+    {
+      "key": "W5-C2",
+      "title": "vpc-extractor: noun-stripped feature extraction and TELOS verification entirely inside the client's VPC bwrap perimeter",
+      "roadmap": "wave-5",
+      "seat": "Codex",
+      "depends": [
+        "W4-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/kernel/vpc-extractor.ts"
+      ],
+      "standards": [
+        "Enterprise deployment isolation"
+      ]
+    },
+    {
+      "key": "W5-L1",
+      "title": "service-catalog and day0-onboard: SKU-A (build and runtime airlock) and SKU-B (independent verification and covered audit), firewalled in code and contract templates",
+      "roadmap": "wave-5",
+      "seat": "Claude",
+      "depends": [
+        "W4-GATE",
+        "EYE-01"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "src/reports/service-catalog.ts",
+        "cli/day0-onboard.ts"
+      ],
+      "standards": [
+        "CA AB 1405 self-review rules"
+      ]
+    },
+    {
+      "key": "W5-AGY",
+      "title": "Multi-tenant cross-cone leakage probes and forged external counterparty mandate chains",
+      "roadmap": "wave-5",
+      "seat": "Agy",
+      "depends": [
+        "W5-C1",
+        "W5-C2",
+        "W5-L1"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W5-GATE",
+      "title": "npm run verify:wave5: 0 bytes of raw payload egress outside the VPC mount; 0 cross-tenant read leaks; SKU-A / SKU-B conflict lock active",
+      "roadmap": "wave-5",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W5-C1",
+        "W5-C2",
+        "W5-L1",
+        "W5-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "npm run verify:wave5: 0 bytes of raw payload egress outside the VPC mount; 0 cross-tenant read leaks; SKU-A / SKU-B conflict lock active"
+    },
+    {
+      "key": "W6-C1",
+      "title": "telos reverify --cold: zero-dependency verifier re-proving every signature, DAG link, tree-hash, failed and passed commit, halted draft-PR boundary and non-activated self-repair trace",
+      "roadmap": "wave-6",
+      "seat": "Codex",
+      "depends": [
+        "W5-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "cli/verify-from-disk.ts"
+      ],
+      "standards": [
+        "Full-stack re-verifiability"
+      ]
+    },
+    {
+      "key": "W6-L1",
+      "title": "Reference Demonstration Pack: the 2026-11-22 OPHANIM / TELOS record with NIST, COSIS and California artifacts and explicit not_established boundaries",
+      "roadmap": "wave-6",
+      "seat": "Claude",
+      "depends": [
+        "W5-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "docs/",
+        "src/reports/"
+      ],
+      "standards": [
+        "Full-stack re-verifiability"
+      ]
+    },
+    {
+      "key": "W6-AGY",
+      "title": "Full cold-start adversarial audit of the packaged demonstration bundle",
+      "roadmap": "wave-6",
+      "seat": "Agy",
+      "depends": [
+        "W6-C1",
+        "W6-L1"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "write_cone": [
+        "reviews/packets/",
+        "challenges/fixtures/"
+      ]
+    },
+    {
+      "key": "W6-GATE",
+      "title": "TELOS certifies MERGE_READY (exit 0 across Waves 1-6 suites in offline bwrap) and parks the release candidate at a draft PR for The Eye",
+      "roadmap": "wave-6",
+      "seat": "Controller + TELOS",
+      "depends": [
+        "W6-C1",
+        "W6-L1",
+        "W6-AGY"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "TELOS certifies MERGE_READY (exit 0 across Waves 1-6 suites in offline bwrap) and parks the release candidate at a draft PR for The Eye"
+    },
+    {
+      "key": "W6-EYE",
+      "title": "The Eye accepts or refuses the release candidate",
+      "roadmap": "wave-6",
+      "seat": "The Eye",
+      "depends": [
+        "W6-GATE"
+      ],
+      "source": "docs/roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md",
+      "exit_check": "Non-delegable operator decision on the draft PR."
+    }
+  ]
+}

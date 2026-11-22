@@ -21,6 +21,29 @@ The board's objects and refs are committed because a cloud session's container i
 
 A ticket is a board `work_item`. Its payload carries a `roadmap` field naming a category `id` from `board/roadmap.json`. The engine keeps that field unchanged; `scripts/board.mjs` refuses to add a ticket, or move one, to a category that isn't declared. If a category is later removed while tickets still use it, `status` lists those tickets under **NOT IN board/roadmap.json** and `status --json` names the category in `unknown_categories`, rather than hiding them.
 
+## The roadmap
+
+The categories come from the owner's [GO AI Full Governance roadmap](roadmap/GO_AI_FULL_GOVERNANCE_ROADMAP.md), one per phase:
+
+| Category | Roadmap section |
+|---|---|
+| `frozen-schemas` | Section 4: the four schemas frozen under The Eye's signature before Wave 1 |
+| `wave-1` to `wave-6` | Section 5: the six waves |
+| `eye-decisions` | Section 7: BLK-EYE-01 to 04 |
+
+[board/roadmap-tickets.json](../board/roadmap-tickets.json) holds the 46 tickets imported from it:
+- one ticket per build item;
+- one Agy challenge ticket and one TELOS exit-gate ticket per wave;
+- The Eye's four decisions, the schema freeze, and the final release decision.
+
+Each ticket records its `seat`, `write_cone`, `standards` and, where the roadmap gives one, its `exit_check`.
+
+The dependencies follow the roadmap's rule that no wave starts until the previous wave's gate is certified. Wave 1 waits on the schema freeze. Two more links come from the roadmap's text:
+- the AB 1405 compiler (W4-L1) waits on the AB1405AuditBundle schema (SCH-4);
+- the SKU catalogue (W5-L1) waits on the engagement firewall decision (EYE-01).
+
+The paths and `.ts` file names are the roadmap's, recorded as written; no code for them exists yet.
+
 ## Commands
 
 Run from the repository root with Node 22 or later.
@@ -31,6 +54,7 @@ node scripts/board.mjs categories
 node scripts/board.mjs status [--roadmap CATEGORY] [--state STATE] [--json]
 node scripts/board.mjs add --key KEY --title TITLE --roadmap CATEGORY \
   [--depends A,B] [--state STATE] [--reason WHY] [--detail TEXT] [--author human|controller|anthropic|openai|xai|agy_google]
+node scripts/board.mjs import --file TICKETS.json   # many tickets in one commit; all or nothing
 node scripts/board.mjs update --key KEY [--state STATE] [--reason WHY] [--title T] [--roadmap CATEGORY] [--detail TEXT]
 ```
 

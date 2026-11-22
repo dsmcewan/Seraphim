@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, realpathSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -95,4 +95,48 @@ test("a malformed roadmap file is refused", () => {
   const b = scratch([{ id: "Bad Id", title: "x" }]); b.ok("init");
   const r = b.run("categories");
   assert.notEqual(r.status, 0);
+});
+
+test("import adds every ticket in one commit, or none when any is invalid", () => {
+  const b = scratch(); b.ok("init");
+  const head = b.status().commit;
+  const bad = join(b.dir, "bad.json");
+  writeFileSync(bad, JSON.stringify({ schema_version: 1, tickets: [
+    { key: "A-1", title: "a", roadmap: "core" },
+    { key: "B-1", title: "b", roadmap: "nope" },
+  ] }));
+  const r = b.run("import", "--file", bad);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /B-1: roadmap category "nope"/);
+  assert.equal(b.status().commit, head);
+
+  const forward = join(b.dir, "forward.json");
+  writeFileSync(forward, JSON.stringify({ schema_version: 1, tickets: [
+    { key: "B-1", title: "b", roadmap: "core", depends: ["A-1"] },
+    { key: "A-1", title: "a", roadmap: "core" },
+  ] }));
+  assert.match(b.run("import", "--file", forward).stderr, /neither on the board nor earlier/);
+
+  const good = join(b.dir, "good.json");
+  writeFileSync(good, JSON.stringify({ schema_version: 1, tickets: [
+    { key: "A-1", title: "a", roadmap: "core", seat: "Codex" },
+    { key: "B-1", title: "b", roadmap: "infra", depends: ["A-1"] },
+  ] }));
+  assert.equal(JSON.parse(b.ok("import", "--file", good)).count, 2);
+  const s = b.status();
+  assert.deepEqual(s.groups.core.map(i => [i.key, i.state, i.seat]), [["A-1", "ready", "Codex"]]);
+  assert.deepEqual(s.groups.infra.map(i => [i.key, i.state]), [["B-1", "blocked"]]);
+  assert.match(b.run("import", "--file", good).stderr, /already exists/);
+});
+
+test("the committed roadmap tickets all name declared categories and existing dependencies", () => {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const declared = new Set(JSON.parse(readFileSync(join(root, "board/roadmap.json"), "utf8")).categories.map(c => c.id));
+  const { tickets } = JSON.parse(readFileSync(join(root, "board/roadmap-tickets.json"), "utf8"));
+  const keys = new Set();
+  for (const t of tickets) {
+    assert.ok(declared.has(t.roadmap), `${t.key}: ${t.roadmap}`);
+    for (const d of t.depends ?? []) assert.ok(keys.has(d), `${t.key} depends on ${d}`);
+    keys.add(t.key);
+  }
 });

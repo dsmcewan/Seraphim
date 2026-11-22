@@ -129,9 +129,11 @@ async function main() {
       const title = roadmap.categories.find(c => c.id === g)?.title ?? "NOT IN board/roadmap.json";
       console.log(`\n${g} (${title})`);
       for (const i of list.sort((a, b) => a.key.localeCompare(b.key))) {
+        const auto = i.depends_on?.length ? `waits on ${i.depends_on.join(", ")}` : null;
         const deps = i.depends_on?.length ? `  after ${i.depends_on.join(",")}` : "";
-        const why = i.block?.reason ? `  blocked: ${i.block.reason}` : "";
-        console.log(`  ${i.key.padEnd(14)} ${i.state.padEnd(17)} ${i.title}${deps}${why}`);
+        const why = i.block?.reason && i.block.reason !== auto ? `  blocked: ${i.block.reason}` : "";
+        const seat = i.seat ? `[${i.seat}] ` : "";
+        console.log(`  ${i.key.padEnd(10)} ${i.state.padEnd(9)} ${seat}${i.title}${deps}${why}`);
       }
     }
     if (!items.length) console.log("\n(no tickets)");
@@ -156,6 +158,36 @@ async function main() {
     if (state === "blocked") payload.block = { reason: typeof args.reason === "string" ? args.reason : depends_on.length ? `waits on ${depends_on.join(", ")}` : fail("a blocked ticket needs --reason") };
     const r = await write(board, ref, head, args, [{ kind: "work_item", payload }], `add ${args.key} [${args.roadmap}]`);
     console.log(JSON.stringify({ action: "added", key: args.key, roadmap: args.roadmap, state, commit: r.commit }, null, 2));
+    return;
+  }
+
+  if (cmd === "import") {
+    // Many tickets in one commit, checked as a whole before anything is written: every category declared,
+    // every key new and unique, every dependency on the board or earlier in the file.
+    if (typeof args.file !== "string") fail("import needs --file");
+    const doc = JSON.parse(readFileSync(resolve(args.file), "utf8"));
+    if (doc.schema_version !== 1 || !Array.isArray(doc.tickets) || !doc.tickets.length) fail(`${args.file}: expected {schema_version:1, tickets:[...]}`);
+    const declared = new Set(loadRoadmap().categories.map(c => c.id));
+    const { board, head } = open({ ref });
+    const items = itemsOf(board, ref);
+    const seen = new Set(items.map(i => i.key));
+    const entries = [];
+    for (const t of doc.tickets) {
+      for (const k of ["key", "title", "roadmap"]) if (typeof t[k] !== "string" || !t[k]) fail(`ticket ${t.key ?? "?"}: missing ${k}`);
+      if (!declared.has(t.roadmap)) fail(`ticket ${t.key}: roadmap category "${t.roadmap}" is not declared in board/roadmap.json`);
+      if (seen.has(t.key)) fail(`ticket ${t.key} already exists or is listed twice`);
+      const { key, title, roadmap, depends = [], state: given, reason, ...extra } = t;
+      if (!Array.isArray(depends)) fail(`ticket ${key}: depends must be an array`);
+      for (const d of depends) if (!seen.has(d)) fail(`ticket ${key}: depends on ${d}, which is neither on the board nor earlier in the file`);
+      const state = given ?? (depends.length ? "blocked" : "ready");
+      if (!WORK_STATES.has(state)) fail(`ticket ${key}: state must be one of ${[...WORK_STATES].join("|")}`);
+      const payload = { ...extra, key, title, roadmap, state, depends_on: depends, artifact_slots: [] };
+      if (state === "blocked") payload.block = { reason: reason ?? (depends.length ? `waits on ${depends.join(", ")}` : fail(`ticket ${key}: a blocked ticket needs a reason`)) };
+      entries.push({ kind: "work_item", payload });
+      seen.add(key);
+    }
+    const r = await write(board, ref, head, args, entries, doc.message ?? `import ${entries.length} tickets from ${args.file}`);
+    console.log(JSON.stringify({ action: "imported", count: entries.length, commit: r.commit }, null, 2));
     return;
   }
 
@@ -192,6 +224,7 @@ async function main() {
   categories                   list the roadmap categories
   status [--roadmap C] [--state S] [--json]
   add --key K --title T --roadmap C [--depends A,B] [--state S] [--reason R] [--detail D] [--author A]
+  import --file F.json         add many tickets in one commit ({schema_version:1, tickets:[{key,title,roadmap,depends?,state?,reason?,...}]})
   update --key K [--state S] [--reason R] [--title T] [--roadmap C] [--detail D] [--author A]`);
   if (cmd !== undefined && cmd !== "help") process.exit(2);
 }
