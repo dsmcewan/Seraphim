@@ -4,6 +4,7 @@ Seraphim's work is tracked on a blackboard: every ticket belongs to a roadmap ca
 
 ```sh
 node scripts/board.mjs status
+npm ci
 npm test
 ```
 

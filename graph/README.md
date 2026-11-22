@@ -59,10 +59,12 @@ The board contributes 171 facts at board commit `27128ac2…`. The status ledger
 
 ## The graph's tests in Seraphim
 
+Run `npm ci` first. The code reader (`ophanim/graph/deps/parse.mjs`) loads the `typescript` package at runtime, and it is pinned at 5.9.3, the version OPHANIM locked, as a dev dependency. `tests/graph-parser.test.mjs` fails, naming `npm ci`, if the parser would come from anywhere else or at another version, a global `NODE_PATH` included.
+
 `npm test` runs:
 - the board tests;
-- Seraphim's tests, including the two graph guard tests;
-- `node scripts/test-graph.mjs`, which runs the 45 copied graph test files.
+- Seraphim's tests, including the graph guard tests;
+- `node scripts/test-graph.mjs`, which runs the 52 copied test files: the graph's 45 and the ledger package's 7.
 
 The runner leaves out exactly the tests `graph/test-manifest.json` lists, for a reason that applies here. A left-out test is removed from the run, not counted as passed. The runner's first line, on stderr, says how many tests were left out and why.
 
@@ -73,10 +75,10 @@ The runner leaves out exactly the tests `graph/test-manifest.json` lists, for a 
 
 | Reason | Tests | When left out | Evidence |
 |---|---|---|---|
-| `ophanim-root` | 40 | always | They assert facts about OPHANIM's own repository: its root `package.json` suites, lockfile, CI workflows, components and register. Each **passed** in the full OPHANIM checkout in the same container, so the copy is not what breaks them. |
+| `ophanim-root` | 43 | always | They assert facts about OPHANIM's own repository: its root `package.json` suites, lockfile, CI workflows, components and register. Each **passed** in the full OPHANIM checkout in the same container, so the copy is not what breaks them. Three in `scripts/test-gates/check.test.mjs`, which read OPHANIM's `.github/workflows/qualification.yml`, were first listed as `needs-node24`; on Node 24 they fail here and pass in OPHANIM, so they were moved here on 2026-11-22. |
 | `needs-full-history` | 2 | always | They read OPHANIM's commit history, which was not carried over. They also failed in the shallow OPHANIM checkout here. |
 | `needs-antigravity-sdk` | 1 | unless `PANTHEON_ANTIGRAVITY_PYTHON` is set | Its scripted pipeline needs the google-antigravity Python SDK. It also failed in OPHANIM here. |
-| `needs-node24` | 3 | on Node older than 24 | They match Node 24's test-runner output. OPHANIM requires Node 24; they also failed in OPHANIM here, on Node 22. |
+| `needs-node24` | 0 | on Node older than 24 | None listed since 2026-11-22 (see `ophanim-root`); the runner keeps the reason. |
 | `needs-telos` | 12 | unless `OPHANIM_TELOS_ROOT` is an existing absolute directory | They need a TELOS checkout at the commit pinned in `ophanim/governance.mjs` (`0c9b539`). |
 
 **Results in this container:**
@@ -88,7 +90,14 @@ The runner leaves out exactly the tests `graph/test-manifest.json` lists, for a 
 
 In each run, 3 of those counts are file-level lines for the three files whose every test is left out. Before anything was left out, the same 45 files gave 342 tests here.
 
-The whole `npm test` (149 board and Seraphim tests, then the graph runner) took about 25 seconds in this container, and passed in both runs.
+Those runs had a global `typescript` 6.0.2 on `NODE_PATH`; without one, 53 graph tests failed, and on Node 24 the three `check.test.mjs` tests above failed too. After the parser pin, the reclassification and the ledger tests, on Node 24.22.1 after `npm ci` with `NODE_PATH` unset (2026-11-22):
+
+| Run | Ran | Passed | Failed |
+|---|---|---|---|
+| With TELOS at `0c9b539` | 346 | 346 | 0 |
+| Without TELOS | 335 | 335 | 0 |
+
+The board and Seraphim tests before the runner: 159 of 159 in both.
 
 `tests/graph-copy.test.mjs` fails if a manifest entry goes stale (its test no longer exists), if an entry's reason is unknown to the runner, or if the counts per reason change.
 
@@ -96,4 +105,5 @@ The whole `npm test` (149 board and Seraphim tests, then the graph runner) took 
 
 - **Keys are per run.** Each run builds the graph with synthetic keys made for that process. Who holds the keys for a real graph is the owner's decision (`docs/knowledge-graph/architecture.md`, section 16).
 - **Known defect, copied unchanged.** At `4e5cdd2`, the capability-metrics CLI counts real Carbon diagnostic receipts passed with `--runs` as synthetic board runs. The copy keeps that code byte-identical. The owner's local builder is fixing it, and no parallel fix is made here (board ticket COORD-METRICS).
+- **Copies are not edited in place.** A deliberate change to a copied file is recorded in PROVENANCE.json's `diverged` map, with its new digest, why, and the board ticket that made it; its original digest stays in `files`, whose digest `tests/graph-copy.test.mjs` pins.
 - **No history.** OPHANIM's history was not carried over. PROVENANCE.json names the source commit; the history is in the archived repository.
