@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ref": "refs/board/seraphim",
+  "message": "Owner-requested fresh Seraphim board; ticket only, no work items, no dispatch",
+  "provenance": {
+    "owner_request": "fresh board in Seraphim; tickets are associated with a roadmap category",
+    "date": "2026-11-22",
+    "engine_source": "dsmcewan/OPHANIM@4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c (see PROVENANCE.json)",
+    "author_meaning": "Owner-delegated initialization recorded by the coordinator (author vendor `human`); no human assessment or completion is asserted."
+  },
+  "entries": [
+    {
+      "kind": "ticket",
+      "payload": {
+        "title": "Seraphim roadmap board",
+        "goal": "Track Seraphim work as tickets, each filed under one roadmap category from board/roadmap.json.",
+        "acceptance": [{
+          "type": "human_ack",
+          "prompt": "The owner acknowledges each roadmap category's outcome. Initialization, ticket creation and state changes do not satisfy this criterion."
+        }],
+        "constraints": [
+          "Every ticket (work_item) carries a `roadmap` field naming a category declared in board/roadmap.json.",
+          "Write only through scripts/board.mjs or the engine's publish() with the expected current commit; never edit refs or stored objects by hand.",
+          "Commit board/store/objects and board/store/refs after every write so other seats see the change."
+        ],
+        "forbidden": [
+          "No fabricated completion or self-certified acceptance.",
+          "Initialization starts no worker, scheduler, provider or background process."
+        ],
+        "references": ["docs/BOARD.md", "board/roadmap.json", "PROVENANCE.json"]
+      }
+    }
+  ]
+}

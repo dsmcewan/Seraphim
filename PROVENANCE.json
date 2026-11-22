@@ -1,0 +1,36 @@
+{
+  "source": {
+    "repo": "dsmcewan/OPHANIM",
+    "commit": "4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c",
+    "branch": "main",
+    "note": "OPHANIM is archived (read-only). These files are byte-identical copies at the same paths."
+  },
+  "purpose": "The Pantheon board engine (content-addressed store, refs with compare-and-swap, leases and fencing, schema, controller) and the board tests that need nothing outside it.",
+  "not_copied": "The ledger, model client, run/swarm/integrate layers, and the unmerged scripts/blackboard handoff layer (OPHANIM PRs #125, #133, #142, #144).",
+  "files": {
+    "packages/ledger/canonical.mjs": "sha256:7b51c9cafaef5cb59694d567a89c56ffcda58df9bba3ac3e1320f58251ddbd2b",
+    "pantheon/src/board/canon.mjs": "sha256:232ac2924b9aafd8df33f0b4d45c89843dc790b3a0061925b01b6457766463ed",
+    "pantheon/src/board/cas.mjs": "sha256:332c83cfd67a38b18fdf6211aea581548b2187d2434b8738282c2b0777b13288",
+    "pantheon/src/board/controller.mjs": "sha256:da9c608e2eeab21fd3b385894517bcfffb115c2d2d49e7bac5b2efbd2d587821",
+    "pantheon/src/board/dag.mjs": "sha256:2cfb0e612f32fc74623d75af37e4efb6d27740032c7b3849dfbdefe619fcdb77",
+    "pantheon/src/board/index.mjs": "sha256:bb6dedc9d3a41122c3680670a9d27f8595cf175c9e3bbaaa3fff1c4e69211457",
+    "pantheon/src/board/merge.mjs": "sha256:d305981829164cd0c530c8e308a282448751fe4d8ddca9e0fe611d588d38453b",
+    "pantheon/src/board/policy.mjs": "sha256:6e3ecab9fc9ce3f8d44c394a68c69471873505f0d9f4560a683b143344ed0076",
+    "pantheon/src/board/project.mjs": "sha256:e10b5a064210de03db28072633ef6ddf4a167cdad389f6d8299c2b6dfb3842d6",
+    "pantheon/src/board/refs.mjs": "sha256:fb89c01de550233c080c12bdfde59c1ae2c6c7a602034626e2528a6ebb41e902",
+    "pantheon/src/board/runtime.mjs": "sha256:2f816217e008e273e434a5b7c2bc687912fcdd73fcd8bae339ca136c17851667",
+    "pantheon/src/board/schema.mjs": "sha256:d7986c946bd5046f0703f0b97099ce3520a0255658bd8ffacfb4d291f51cbfd5",
+    "pantheon/src/seat/lock.mjs": "sha256:71a68dbab0653b442e1ab0e9847e7e796caba8c5c02bd0feaa335fa437cab8a8",
+    "pantheon/tests/board-budget-binding.test.mjs": "sha256:0daa697b3b082f622474f9eb936ca21a3d325913c18109964e64c75fa7bc64b3",
+    "pantheon/tests/board-cas.test.mjs": "sha256:a100c2618e32de8ad89b0e3cc496b6d634dfd3fc53cb9a2b769fedeea5c873e5",
+    "pantheon/tests/board-controller.test.mjs": "sha256:5e5264026fa84ecf3a6b25087b0367001d57e931d96a47d6d978ea890d3f0806",
+    "pantheon/tests/board-fencing.test.mjs": "sha256:3756c18f93298c4c96f504bb58c7c5ddc7d2ab9c7bad5b154696d6c6f302cc23",
+    "pantheon/tests/board-helper.mjs": "sha256:fe67a1b08243fd4f81e927cc1d9dc78770ace828d9c3b53d83b37e6e812f2c22",
+    "pantheon/tests/board-lock-domain.test.mjs": "sha256:c9a744c8525cfcc31b37ecdfb1a5b23c8e814f8df264eef1e7e4f0014251c05b",
+    "pantheon/tests/board-merge-spend.test.mjs": "sha256:708f4a4855394b75eff3bb469484d209889d80690d07bd476527cab1dca22e25",
+    "pantheon/tests/board-merge.test.mjs": "sha256:d435f31071a509344c0109844934c05bc789eb7ab70a91f132e0506017b520ea",
+    "pantheon/tests/board-project-records.test.mjs": "sha256:be745943b511a3bc301fdef2f653ffcfb79830f74a9e38433ecbec2e6db30907",
+    "pantheon/tests/board-refs.test.mjs": "sha256:798ebaa906f11787d4e0fdfda50802c2c293acc75a494382d0897b243521f671",
+    "pantheon/tests/board-schema.test.mjs": "sha256:d5c9793e687ae49bbe1128ae32a302bd679ea639a85eb0e4df5e10d0b5147bdb"
+  }
+}

@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+// The Seraphim board: the Pantheon board engine (copied from OPHANIM, see PROVENANCE.json) with one rule
+// added on top. Every ticket (a board work_item) names a roadmap category from board/roadmap.json.
+//
+// The engine itself is unchanged. Its work_item schema keeps extra payload fields, so the category rides on
+// the item as `roadmap`; this script refuses any write whose category is not declared, and `status` reports
+// items whose category has since been removed instead of hiding them.
+//
+// Durable state: board/store/objects and board/store/refs are committed to git, because a cloud container
+// is discarded and Git is the only storage every seat shares. board/store/runtime (leases, spend log, ref
+// log) is local chrome and is ignored. Every write goes through the engine's publish() with `expect` set to
+// the head this command read, so a concurrent write is refused, never silently overwritten.
+import { readFileSync, mkdirSync, existsSync, realpathSync } from "node:fs";
+import { resolve, join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { openBoard } from "../pantheon/src/board/index.mjs";
+import { publish } from "../pantheon/src/board/dag.mjs";
+import { boardState } from "../pantheon/src/board/controller.mjs";
+import { isCid, codecOf } from "../pantheon/src/board/canon.mjs";
+import { WORK_STATES, AUTHOR_KINDS } from "../pantheon/src/board/schema.mjs";
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// Overrides exist for tests and scratch boards; the committed board uses the defaults.
+const ROOT = resolve(process.env.SERAPHIM_BOARD_ROOT ?? join(REPO, "board", "store"));
+const SEED = resolve(process.env.SERAPHIM_BOARD_SEED ?? join(REPO, "board", "seed.json"));
+const ROADMAP = resolve(process.env.SERAPHIM_ROADMAP ?? join(REPO, "board", "roadmap.json"));
+
+const fail = (msg, code = 2) => { console.error(`board: ${msg}`); process.exit(code); };
+
+export function loadRoadmap(path = ROADMAP) {
+  const r = JSON.parse(readFileSync(path, "utf8"));
+  if (r.schema_version !== 1 || !Array.isArray(r.categories)) throw Error(`${path}: expected {schema_version:1, categories:[]}`);
+  const ids = new Set();
+  for (const c of r.categories) {
+    if (typeof c.id !== "string" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(c.id)) throw Error(`${path}: category id "${c.id}" must be lower-case kebab-case`);
+    if (typeof c.title !== "string" || !c.title) throw Error(`${path}: category "${c.id}" needs a title`);
+    if (ids.has(c.id)) throw Error(`${path}: duplicate category "${c.id}"`);
+    ids.add(c.id);
+  }
+  return r;
+}
+
+function parseArgs(argv) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith("--")) { out._.push(a); continue; }
+    const k = a.slice(2);
+    const v = argv[i + 1];
+    if (v === undefined || v.startsWith("--")) { out[k] = true; continue; }
+    out[k] = v; i++;
+  }
+  return out;
+}
+
+function author(args) {
+  const vendor = args.author ?? "human";
+  if (!AUTHOR_KINDS.has(vendor)) fail(`--author must be one of ${[...AUTHOR_KINDS].join("|")}`);
+  return { vendor };
+}
+
+function open({ create = false, ref } = {}) {
+  if (create) {
+    mkdirSync(ROOT, { recursive: true, mode: 0o700 });
+    if (realpathSync(ROOT) !== ROOT) fail(`canonical board directory required at ${ROOT}`);
+  } else if (!existsSync(ROOT)) fail("board is not initialized; run `node scripts/board.mjs init`");
+  const board = openBoard(ROOT);
+  const head = board.refs.resolve(ref);
+  if (existsSync(board.refs.refPath(ref)) && (!isCid(head) || codecOf(head) !== "commit")) {
+    fail(`malformed board ref ${ref}; inspect it, do not reset it`);
+  }
+  return { board, head };
+}
+
+function seed() {
+  const s = JSON.parse(readFileSync(SEED, "utf8"));
+  if (s.schema_version !== 1 || typeof s.ref !== "string" || !s.ref.startsWith("refs/board/")) fail("unexpected board/seed.json");
+  return s;
+}
+
+async function write(board, ref, head, args, entries, msg) {
+  const r = await publish({ ...board, ref, expect: head, author: author(args), msg, entries });
+  if (!r.ok) fail(`${r.code}: ${r.why}`, 1);
+  return r;
+}
+
+const itemsOf = (board, ref) => boardState({ ...board, ref }).items;
+const findItem = (items, key) => items.find(i => i.key === key);
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const cmd = args._[0];
+  const { ref } = seed();
+
+  if (cmd === "init") {
+    const s = seed();
+    const { board, head } = open({ create: true, ref });
+    if (head) { console.log(JSON.stringify({ action: "preserved_existing", ref, commit: head }, null, 2)); return; }
+    const r = await write(board, ref, null, args, s.entries, s.message);
+    console.log(JSON.stringify({ action: "initialized", ref, commit: r.commit }, null, 2));
+    return;
+  }
+
+  if (cmd === "categories") {
+    for (const c of loadRoadmap().categories) console.log(`${c.id}\t${c.title}${c.description ? `\t${c.description}` : ""}`);
+    return;
+  }
+
+  if (cmd === "status" || cmd === "list") {
+    const roadmap = loadRoadmap();
+    const known = new Set(roadmap.categories.map(c => c.id));
+    const { board, head } = open({ ref });
+    const state = boardState({ ...board, ref });
+    let items = state.items;
+    if (args.roadmap) items = items.filter(i => i.roadmap === args.roadmap);
+    if (args.state) items = items.filter(i => i.state === args.state);
+    const groups = {};
+    for (const i of items) (groups[i.roadmap ?? "(none)"] ??= []).push(i);
+    if (args.json) {
+      console.log(JSON.stringify({ ref, commit: head, ticket: state.ticket?.title ?? null, groups,
+        unknown_categories: Object.keys(groups).filter(g => !known.has(g)) }, null, 2));
+      return;
+    }
+    console.log(`board ${ref} @ ${head}`);
+    const order = [...roadmap.categories.map(c => c.id), ...Object.keys(groups).filter(g => !known.has(g))];
+    for (const g of order) {
+      const list = groups[g];
+      if (!list) continue;
+      const title = roadmap.categories.find(c => c.id === g)?.title ?? "NOT IN board/roadmap.json";
+      console.log(`\n${g} (${title})`);
+      for (const i of list.sort((a, b) => a.key.localeCompare(b.key))) {
+        const deps = i.depends_on?.length ? `  after ${i.depends_on.join(",")}` : "";
+        const why = i.block?.reason ? `  blocked: ${i.block.reason}` : "";
+        console.log(`  ${i.key.padEnd(14)} ${i.state.padEnd(17)} ${i.title}${deps}${why}`);
+      }
+    }
+    if (!items.length) console.log("\n(no tickets)");
+    return;
+  }
+
+  if (cmd === "add") {
+    for (const k of ["key", "title", "roadmap"]) if (typeof args[k] !== "string") fail(`add needs --${k}`);
+    const roadmap = loadRoadmap();
+    if (!roadmap.categories.some(c => c.id === args.roadmap)) {
+      fail(`roadmap category "${args.roadmap}" is not declared in board/roadmap.json (declared: ${roadmap.categories.map(c => c.id).join(", ") || "none"})`);
+    }
+    const { board, head } = open({ ref });
+    const items = itemsOf(board, ref);
+    if (findItem(items, args.key)) fail(`ticket ${args.key} already exists; use \`update\``);
+    const depends_on = typeof args.depends === "string" ? args.depends.split(",").filter(Boolean) : [];
+    for (const d of depends_on) if (!findItem(items, d)) fail(`--depends names ${d}, which is not on the board`);
+    const state = args.state ?? (depends_on.length ? "blocked" : "ready");
+    if (!WORK_STATES.has(state)) fail(`--state must be one of ${[...WORK_STATES].join("|")}`);
+    const payload = { key: args.key, title: args.title, roadmap: args.roadmap, state, depends_on, artifact_slots: [] };
+    if (typeof args.detail === "string") payload.detail = args.detail;
+    if (state === "blocked") payload.block = { reason: typeof args.reason === "string" ? args.reason : depends_on.length ? `waits on ${depends_on.join(", ")}` : fail("a blocked ticket needs --reason") };
+    const r = await write(board, ref, head, args, [{ kind: "work_item", payload }], `add ${args.key} [${args.roadmap}]`);
+    console.log(JSON.stringify({ action: "added", key: args.key, roadmap: args.roadmap, state, commit: r.commit }, null, 2));
+    return;
+  }
+
+  if (cmd === "update") {
+    if (typeof args.key !== "string") fail("update needs --key");
+    const { board, head } = open({ ref });
+    const items = itemsOf(board, ref);
+    const cur = findItem(items, args.key);
+    if (!cur) fail(`ticket ${args.key} is not on the board`);
+    const { slot, cid, links, ...prev } = cur;
+    const next = { ...prev };
+    if (typeof args.title === "string") next.title = args.title;
+    if (typeof args.detail === "string") next.detail = args.detail;
+    if (typeof args.roadmap === "string") {
+      if (!loadRoadmap().categories.some(c => c.id === args.roadmap)) fail(`roadmap category "${args.roadmap}" is not declared in board/roadmap.json`);
+      next.roadmap = args.roadmap;
+    }
+    if (typeof args.state === "string") {
+      if (!WORK_STATES.has(args.state)) fail(`--state must be one of ${[...WORK_STATES].join("|")}`);
+      next.state = args.state;
+    }
+    if (next.state === "blocked") {
+      if (typeof args.reason === "string") next.block = { reason: args.reason };
+      else if (!next.block?.reason) fail("a blocked ticket needs --reason");
+    } else delete next.block;
+    if (!next.roadmap) fail(`ticket ${args.key} has no roadmap category; pass --roadmap`);
+    const r = await write(board, ref, head, args, [{ kind: "work_item", payload: next }], `update ${args.key}`);
+    console.log(JSON.stringify({ action: "updated", key: args.key, roadmap: next.roadmap, state: next.state, commit: r.commit }, null, 2));
+    return;
+  }
+
+  console.log(`usage: node scripts/board.mjs <command>
+  init                         create the board from board/seed.json (an existing board is preserved)
+  categories                   list the roadmap categories
+  status [--roadmap C] [--state S] [--json]
+  add --key K --title T --roadmap C [--depends A,B] [--state S] [--reason R] [--detail D] [--author A]
+  update --key K [--state S] [--reason R] [--title T] [--roadmap C] [--detail D] [--author A]`);
+  if (cmd !== undefined && cmd !== "help") process.exit(2);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

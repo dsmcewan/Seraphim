@@ -1,0 +1,3 @@
+node_modules/
+# Local board chrome: leases, spend and ref logs. Objects and refs are committed.
+board/store/runtime/

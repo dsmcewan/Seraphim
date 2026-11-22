@@ -1,0 +1,10 @@
+{
+  "name": "seraphim",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test pantheon/tests/*.test.mjs tests/*.test.mjs",
+    "board": "node scripts/board.mjs"
+  }
+}

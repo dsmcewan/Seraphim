@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "note": "The owner's roadmap categories. Every ticket names exactly one `id` from this list. Removing a category that tickets still use makes `status` report them under NOT IN board/roadmap.json.",
+  "categories": []
+}
