@@ -55,3 +55,38 @@ test("filesDigest does not depend on key order, and changes with any digest", ()
   assert.notEqual(filesDigest({ files: { "a.mjs": sha("one"), "b.mjs": sha("three") } }), a);
   assert.match(a, /^sha256:[0-9a-f]{64}$/);
 });
+
+test("a diverged entry without a well-formed sha256 is refused, even when the file is unchanged", () => {
+  for (const entry of [{ why: "fix", ticket: "KG-LEDGER-RACE" }, { sha256: "abc", why: "fix", ticket: "KG-LEDGER-RACE" }]) {
+    const problems = checkRecord(tree({ "a.mjs": "one" }), { files: { "a.mjs": sha("one") }, diverged: { "a.mjs": entry } });
+    assert.equal(problems.length, 1, JSON.stringify(entry)); assert.match(problems[0], /a\.mjs.*sha256/);
+  }
+});
+
+// A copied symlink is recorded in `symlinks` {path: target}; its `files` digest is of the bytes it points at.
+const linked = () => {
+  const root = tree({ "b/t.json": "data", "b/u.json": "data" });
+  fs.mkdirSync(path.join(root, "a")); fs.symlinkSync("../b/t.json", path.join(root, "a/l.json"));
+  return root;
+};
+const linkRecord = { files: { "a/l.json": sha("data"), "b/t.json": sha("data") }, symlinks: { "a/l.json": "../b/t.json" } };
+
+test("a copy recorded as a symlink passes while it is that symlink", () => {
+  assert.deepEqual(checkRecord(linked(), linkRecord), []);
+});
+
+test("a copy recorded as a symlink is refused when it becomes a regular file or points elsewhere, even with the same bytes", () => {
+  const plain = linked(); fs.rmSync(path.join(plain, "a/l.json")); fs.writeFileSync(path.join(plain, "a/l.json"), "data");
+  const elsewhere = linked(); fs.rmSync(path.join(elsewhere, "a/l.json")); fs.symlinkSync("../b/u.json", path.join(elsewhere, "a/l.json"));
+  for (const root of [plain, elsewhere]) {
+    const problems = checkRecord(root, linkRecord);
+    assert.equal(problems.length, 1, problems.join("; ")); assert.match(problems[0], /a\/l\.json.*symlink/);
+  }
+});
+
+test("a symlink the record lists as a regular file, or a symlink entry for a path never copied, is refused", () => {
+  const unlisted = checkRecord(linked(), { files: linkRecord.files });
+  assert.equal(unlisted.length, 1, unlisted.join("; ")); assert.match(unlisted[0], /a\/l\.json.*symlink/);
+  const stray = checkRecord(linked(), { ...linkRecord, symlinks: { ...linkRecord.symlinks, "c/x.json": "../b/t.json" } });
+  assert.equal(stray.length, 1, stray.join("; ")); assert.match(stray[0], /c\/x\.json/);
+});
