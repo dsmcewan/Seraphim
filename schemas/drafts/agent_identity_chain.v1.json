@@ -19,7 +19,7 @@
     "agent_uid": {
       "description": "Persistent logical identity of the agent, unchanged across key rotations. A UUID in lower-case canonical form.",
       "type": "string",
-      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
     },
     "seat_role": {
       "description": "The seat this identity acts as.",
@@ -29,17 +29,17 @@
     "model_digest": {
       "description": "The pinned provider/model identifier the seat runs on, as provider/model (for example anthropic/<model-id>). Draft choice D3.",
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}/[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$"
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}/[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}(?![\\s\\S])"
     },
     "sandbox_profile_sha256": {
       "description": "SHA-256 of the bwrap sandbox policy the workload runs under, lower-case hex.",
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "ephemeral_pubkey_ed25519": {
       "description": "The short-lived Ed25519 public key (32 bytes), lower-case hex. Draft choice D2.",
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "issued_ts_epoch": {
       "description": "Issue time, integer Unix-epoch seconds. Draft choice D1.",
@@ -54,7 +54,7 @@
     "parent_key_epoch_id": {
       "description": "The key epoch this link chains from; null only for an identity's first epoch. Draft choice D4.",
       "type": ["string", "null"],
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     }
   }
 }
