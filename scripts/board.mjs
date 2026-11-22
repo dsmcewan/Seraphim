@@ -164,9 +164,15 @@ async function main() {
   if (cmd === "import") {
     // Many tickets in one commit, checked as a whole before anything is written: every category declared,
     // every key new and unique, every dependency on the board or earlier in the file.
+    // `updates` ([{key, merge}]) changes existing tickets in the same commit: merge's fields replace the ticket's,
+    // under the same checks, and a field set to null is removed. key, slot, cid and links cannot be merged.
     if (typeof args.file !== "string") fail("import needs --file");
     const doc = JSON.parse(readFileSync(resolve(args.file), "utf8"));
-    if (doc.schema_version !== 1 || !Array.isArray(doc.tickets) || !doc.tickets.length) fail(`${args.file}: expected {schema_version:1, tickets:[...]}`);
+    doc.tickets ??= [];
+    doc.updates ??= [];
+    if (doc.schema_version !== 1 || !Array.isArray(doc.tickets) || !Array.isArray(doc.updates) || !(doc.tickets.length + doc.updates.length)) {
+      fail(`${args.file}: expected {schema_version:1, tickets:[...], updates:[...]}`);
+    }
     const declared = new Set(loadRoadmap().categories.map(c => c.id));
     const { board, head } = open({ ref });
     const items = itemsOf(board, ref);
@@ -186,8 +192,27 @@ async function main() {
       entries.push({ kind: "work_item", payload });
       seen.add(key);
     }
-    const r = await write(board, ref, head, args, entries, doc.message ?? `import ${entries.length} tickets from ${args.file}`);
-    console.log(JSON.stringify({ action: "imported", count: entries.length, commit: r.commit }, null, 2));
+    const updated = new Set();
+    for (const u of doc.updates) {
+      if (!u || typeof u.key !== "string" || !u.merge || typeof u.merge !== "object" || Array.isArray(u.merge)) fail(`update ${u?.key ?? "?"}: expected {key, merge:{...}}`);
+      if (updated.has(u.key)) fail(`update ${u.key} is listed twice`);
+      const cur = items.find(i => i.key === u.key);
+      if (!cur) fail(`update ${u.key}: no such ticket on the board`);
+      for (const k of ["key", "slot", "cid", "links"]) if (k in u.merge) fail(`update ${u.key}: ${k} cannot be merged`);
+      const { slot, cid, links, ...prev } = cur;
+      const next = { ...prev, ...u.merge };
+      for (const [k, v] of Object.entries(u.merge)) if (v === null) delete next[k];
+      if (!declared.has(next.roadmap)) fail(`update ${u.key}: roadmap category "${next.roadmap}" is not declared in board/roadmap.json`);
+      if (!WORK_STATES.has(next.state)) fail(`update ${u.key}: state must be one of ${[...WORK_STATES].join("|")}`);
+      if (!Array.isArray(next.depends_on ?? [])) fail(`update ${u.key}: depends_on must be an array`);
+      for (const d of next.depends_on ?? []) if (d === u.key || !seen.has(d)) fail(`update ${u.key}: depends on ${d}, which is ${d === u.key ? "itself" : "not on the board"}`);
+      if (next.state === "blocked" && !next.block?.reason) fail(`update ${u.key}: a blocked ticket needs block.reason`);
+      if (next.state !== "blocked") delete next.block;
+      entries.push({ kind: "work_item", payload: next });
+      updated.add(u.key);
+    }
+    const r = await write(board, ref, head, args, entries, doc.message ?? `import ${doc.tickets.length} tickets and ${updated.size} updates from ${args.file}`);
+    console.log(JSON.stringify({ action: "imported", added: doc.tickets.length, updated: updated.size, commit: r.commit }, null, 2));
     return;
   }
 

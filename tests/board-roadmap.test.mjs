@@ -122,11 +122,47 @@ test("import adds every ticket in one commit, or none when any is invalid", () =
     { key: "A-1", title: "a", roadmap: "core", seat: "Codex" },
     { key: "B-1", title: "b", roadmap: "infra", depends: ["A-1"] },
   ] }));
-  assert.equal(JSON.parse(b.ok("import", "--file", good)).count, 2);
+  assert.equal(JSON.parse(b.ok("import", "--file", good)).added, 2);
   const s = b.status();
   assert.deepEqual(s.groups.core.map(i => [i.key, i.state, i.seat]), [["A-1", "ready", "Codex"]]);
   assert.deepEqual(s.groups.infra.map(i => [i.key, i.state]), [["B-1", "blocked"]]);
   assert.match(b.run("import", "--file", good).stderr, /already exists/);
+});
+
+test("import updates existing tickets in the same commit, under the same checks, all or nothing", () => {
+  const b = scratch(); b.ok("init");
+  b.ok("add", "--key", "A-1", "--title", "a", "--roadmap", "core");
+  b.ok("add", "--key", "B-1", "--title", "b", "--roadmap", "core", "--detail", "old");
+  const head = b.status().commit;
+  const file = (d) => { const p = join(b.dir, `u-${Math.random()}.json`); writeFileSync(p, JSON.stringify({ schema_version: 1, ...d })); return p; };
+  const refusals = [
+    [{ updates: [{ key: "Z-9", merge: { state: "done" } }] }, /no such ticket/],
+    [{ updates: [{ key: "A-1", merge: { roadmap: "nope" } }] }, /not declared/],
+    [{ updates: [{ key: "A-1", merge: { depends_on: ["A-1"] } }] }, /itself/],
+    [{ updates: [{ key: "A-1", merge: { depends_on: ["GHOST"] } }] }, /not on the board/],
+    [{ updates: [{ key: "A-1", merge: { state: "blocked" } }] }, /needs block.reason/],
+    [{ updates: [{ key: "A-1", merge: { key: "X" } }] }, /cannot be merged/],
+    [{ updates: [{ key: "A-1", merge: { state: "done" } }, { key: "A-1", merge: { state: "ready" } }] }, /listed twice/],
+    [{ tickets: [{ key: "C-1", title: "c", roadmap: "core" }], updates: [{ key: "A-1", merge: { state: "bogus" } }] }, /state must be/],
+  ];
+  for (const [d, re] of refusals) {
+    const r = b.run("import", "--file", file(d));
+    assert.equal(r.status, 2, JSON.stringify(d)); assert.match(r.stderr, re);
+    assert.equal(b.status().commit, head, "nothing written");
+  }
+  const out = JSON.parse(b.ok("import", "--file", file({
+    tickets: [{ key: "C-1", title: "c", roadmap: "infra" }],
+    updates: [
+      { key: "A-1", merge: { evidence: { receipt: "abc" }, depends_on: ["C-1"], state: "blocked", block: { reason: "waits on C-1" } } },
+      { key: "B-1", merge: { detail: null, roadmap: "infra" } },
+    ],
+  })));
+  assert.deepEqual([out.added, out.updated], [1, 2]);
+  const s = b.status();
+  const a = s.groups.core.find(i => i.key === "A-1");
+  assert.deepEqual([a.state, a.depends_on, a.evidence, a.links.supersedes.length], ["blocked", ["C-1"], { receipt: "abc" }, 1]);
+  const bb = s.groups.infra.find(i => i.key === "B-1");
+  assert.equal("detail" in bb, false);
 });
 
 test("the committed roadmap tickets all name declared categories and existing dependencies", () => {

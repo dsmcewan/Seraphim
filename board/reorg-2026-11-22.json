@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "message": "Reorganize onto the board: Eye decisions, validation receipts, the acceptance gate, coordination records and blockers",
+  "tickets": [
+    {
+      "key": "EYE-D-SCH1",
+      "title": "Settle SCH-1 draft choices D1-D6 (seconds, hex key, model_digest form, parent epoch, expiry check, key lifetime)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "reference": "schemas/drafts/README.md#agent_identity_chainv1json-sch-1"
+    },
+    {
+      "key": "EYE-D-SCH2",
+      "title": "Settle SCH-2 draft choices M1-M8 (principal ids, glob syntax and matcher, attenuation, spend unit, attempt token)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "reference": "schemas/drafts/README.md#mandate_envelopev1json-sch-2"
+    },
+    {
+      "key": "EYE-D-SCH3",
+      "title": "Settle SCH-3 draft choices L1-L7 (genesis line, Merkle construction, SHA-256 git trees, mandate on every event, actor ids)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "reference": "schemas/drafts/README.md#ledger_linev1json-sch-3"
+    },
+    {
+      "key": "EYE-D-SCH4",
+      "title": "Settle SCH-4 draft choices A1-A8 (independence by mode, free-text scope, evidence, retention, signature, statutory scope)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "reference": "schemas/drafts/README.md#ab1405_reportv1json-sch-4"
+    },
+    {
+      "key": "EYE-D-SIGBYTES",
+      "title": "Define which bytes each signature covers (M7, L7, A6); the acceptance-gate proposal uses RFC 8785 of the record without its signature",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it."
+    },
+    {
+      "key": "EYE-D-A5",
+      "title": "Retention evidence for SCH-4 (A5): what establishes issuance, and whether retention is at least or exactly issued + 315576000",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "analysis": {
+        "bytes_alone": "NOT_ESTABLISHED: retention_until 2000000000 with issue time 1684424000 (exactly 315576000 s) and 1684424001 (315575999 s, one short) are identical report bytes, so no byte-only check can tell them apart.",
+        "evidence_needed": "A statement from an authorized issuer naming the issuance event, the report digest (SHA-256 of the canonical report) and the issue time, verified with a pinned key; the earliest such statement counts. A timestamp token over the digest proves only that the bytes existed by that time, not issuance (coach correction).",
+        "choice": "At least vs exactly: issue time 1684423999 gives 315576001 s, which passes a minimum of 315576000 and fails exact equality.",
+        "field_gaps": "The field list has no issued_ts_epoch and the ledger has no issuance event kind; adding either is a field-list change.",
+        "clock": "A one-second case can sit within a clock's stated accuracy; policy may need to treat that as NOT_ESTABLISHED.",
+        "source": "Claude's answer and the Codex coach's feedback, recorded in the designated Codex coaching thread"
+      }
+    },
+    {
+      "key": "EYE-D-GATE",
+      "title": "Activate the acceptance gate (where it runs, which candidate directory, which key) after Codex validation and the key ceremony",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "depends": [
+        "ACCEPT-GATE",
+        "EYE-02"
+      ],
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it. Until a key id is pinned the gate refuses everything (NO_TRUSTED_KEY)."
+    },
+    {
+      "key": "VAL-SCH2-4",
+      "title": "Independent input-matrix validation of SCH-2 to SCH-4 at 97c3e5b (as SCH-1 round 2), across Node and Python jsonschema",
+      "roadmap": "frozen-schemas",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "prior_check": {
+          "by": "Codex (owner-requested)",
+          "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+          "kind": "digest match + full repository test run in local bwrap",
+          "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+          "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+          "scope_limit": "not an independent input matrix or semantic review",
+          "record": "schemas/drafts/VALIDATION.md"
+        }
+      }
+    },
+    {
+      "key": "VAL-GATE",
+      "title": "Validate the acceptance-gate proposal at 1d4ed87: tree hash vs git, refusals, log tampering, archive replay, interruption",
+      "roadmap": "wave-1",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "candidate_commit": "1d4ed87e0bfc43d50d91668bd3a17c45b65360a8",
+        "gate_sha256": "10eb95aa2a3f6b618c66c6e34eab67ff72b5990d78b08337e7b5aee8cf6fc196",
+        "tests_sha256": "172c00766c3d2acedd54500dae99c9a26474958e16fccbc72e080450fa42b178"
+      }
+    },
+    {
+      "key": "REVIEW-3LAB-SCH",
+      "title": "Three-lab review of the four schema drafts before the freeze",
+      "roadmap": "frozen-schemas",
+      "seat": "Controller",
+      "state": "blocked",
+      "reason": "No third eligible non-authoring lab is available (the G integration panel gap, COORD-GPANEL)."
+    },
+    {
+      "key": "COORD-102",
+      "title": "OPHANIM #102 routing: cooldown ordering (older success released before a newer failure's deadline D must not reopen admission before D)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "active",
+      "evidence": {
+        "repaired_candidate": "5bbcbd04da9a5ad51f0f96ecc9f29f371c4967a0",
+        "result": "4/4 targeted offline controls passed",
+        "verifier_receipt_sha256": "de299a758a6ee1c4452e5f873a2ed39ef204c0be4f3780fdf0bfe639fb2eab51",
+        "original_overlap_receipt_sha256": "d5189733a8e11aa1121572e142e05c1a83ff6196fe20caac987fada4b9cf4865",
+        "incumbent": "A remains incumbent",
+        "note": "The earlier 16-pair controlled run belongs only to the original R1; do not duplicate the trial."
+      }
+    },
+    {
+      "key": "COORD-134",
+      "title": "OPHANIM #134: matched intentional empty creation vs untouched absence, changed vs same bytes in a pre-existing granted file, protected siblings throughout",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "active",
+      "evidence": {
+        "specification": "Codex coaching thread turn 01a20536-4ab2-76ff-b6b0-2aaf3f03324f"
+      }
+    },
+    {
+      "key": "COORD-141",
+      "title": "OPHANIM #141 local component result",
+      "roadmap": "coordination",
+      "seat": "Codex (local)",
+      "state": "blocked",
+      "reason": "Local component result only; incumbent retained pending matched live proof.",
+      "evidence": {
+        "commit": "e2d3270eaaf3c0f526d7f6379935c41c73fd3483",
+        "result": "14/14 offline checks passed"
+      }
+    },
+    {
+      "key": "COORD-115",
+      "title": "OPHANIM #115 local component result",
+      "roadmap": "coordination",
+      "seat": "Codex (local)",
+      "state": "blocked",
+      "reason": "Local component result only; incumbent retained pending matched live proof.",
+      "evidence": {
+        "commit": "bca9f65347bbefd4384426945445b727c57b9721",
+        "result": "29 shipped tests, 12 distinct independent controls, 2 mutation checks passed",
+        "verifier_receipt_sha256": "1116122e958da16888c12065d6595007d4ae7847ed49dc816a3333741f3e5c74"
+      }
+    },
+    {
+      "key": "COORD-GOV",
+      "title": "Governor repair (OPHANIM)",
+      "roadmap": "coordination",
+      "seat": "assigned elsewhere",
+      "state": "active",
+      "evidence": {
+        "note": "Active assignment reported by Codex; not worked here."
+      }
+    },
+    {
+      "key": "COORD-GPANEL",
+      "title": "G integration panel needs a third eligible non-authoring lab",
+      "roadmap": "coordination",
+      "seat": "The Eye",
+      "state": "blocked",
+      "reason": "No third eligible non-authoring lab is available."
+    },
+    {
+      "key": "COORD-BRIDGE",
+      "title": "Repoint the LEXI collaboration bridge at Seraphim (repo, target, this session, Codex thread 01a20485-a19d-79a2-a245-41a35ca6ba24)",
+      "roadmap": "coordination",
+      "seat": "The Eye",
+      "state": "blocked",
+      "reason": "Config lives on LEXI; it still names archived OPHANIM #87, the old Claude session and the old Codex thread. Only the owner's machine can change it."
+    },
+    {
+      "key": "COORD-MCP-PUSH",
+      "title": "Local Seraphim MCP board writes from LEXI reach GitHub",
+      "roadmap": "coordination",
+      "seat": "The Eye",
+      "state": "blocked",
+      "reason": "Six reported pushes from LEXI never reached dsmcewan/Seraphim; the cause was not diagnosed because the push output was not available here."
+    },
+    {
+      "key": "COORD-CARBON",
+      "title": "Carbon 4 research team per ticket (gemini-4-carbon via the Antigravity SDK)",
+      "roadmap": "coordination",
+      "seat": "The Eye",
+      "state": "blocked",
+      "reason": "Keys are only on the Windows machine; its Remote Control folder was never visible to this session; no per-team budget (--gemini-api-primary) has been set."
+    },
+    {
+      "key": "COORD-ANNOUNCE",
+      "title": "Evidence-exporter announcement text and AI Seraphim graphic labels",
+      "roadmap": "coordination",
+      "seat": "Claude",
+      "state": "done",
+      "evidence": {
+        "note": "Text edited and graphic labels corrected (typos fixed; readiness claims softened to 'in build' / 'roadmap'); delivered in session. Link URLs and the 52 Hertz line left to the owner."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "SCH-1",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/agent_identity_chain.v1.json",
+          "draft_sha256": "1bd81d4837ac6938ce323abc37ad1ef391950be8058627377bcf09944d9915b8",
+          "open_choices_doc": "schemas/drafts/README.md",
+          "validations": [
+            {
+              "by": "Codex",
+              "round": 1,
+              "at_commit": "8d69c55396399b3f65cc262c5b8bc39780f42b9f",
+              "draft_sha256": "e904fbed95d064cb01165168f5bccec7a92edba1f913566cc7aa5eddc42926e8",
+              "result": "finding: Python jsonschema 4.26.0 accepted a trailing LF on five wire fields",
+              "receipt_sha256": "d89c7d91e4ed770c15a513f1371ad2bb72b12f29058a999d4a89b5053dc84bd5"
+            },
+            {
+              "by": "Codex",
+              "round": 2,
+              "at_commit": "782b96c350a79994acba98e3c623bfbf33f2b9de",
+              "result": "finding closed on this digest; 102/102; 36-input matrix, 72 verdicts across Node and Python",
+              "receipt_sha256": "dfe7974e51fc28f21663676746b1c17ede5702cdd43fdbb2a9b85fa74c88ba12"
+            },
+            {
+              "by": "Codex (owner-requested)",
+              "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+              "kind": "digest match + full repository test run in local bwrap",
+              "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+              "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+              "scope_limit": "not an independent input matrix or semantic review",
+              "record": "schemas/drafts/VALIDATION.md"
+            }
+          ],
+          "record": "schemas/drafts/VALIDATION.md"
+        },
+        "decisions": [
+          "EYE-D-SCH1",
+          "EYE-D-SIGBYTES"
+        ],
+        "next": "The Eye freezes (SCH-FREEZE)."
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/mandate_envelope.v1.json",
+          "draft_sha256": "56f8c85e02af826d82b23b55fc0fca01a1df33d049a51abad62257433129bd03",
+          "open_choices_doc": "schemas/drafts/README.md",
+          "validations": [
+            {
+              "by": "Codex (owner-requested)",
+              "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+              "kind": "digest match + full repository test run in local bwrap",
+              "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+              "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+              "scope_limit": "not an independent input matrix or semantic review",
+              "record": "schemas/drafts/VALIDATION.md"
+            }
+          ],
+          "record": "schemas/drafts/VALIDATION.md"
+        },
+        "decisions": [
+          "EYE-D-SCH2",
+          "EYE-D-SIGBYTES"
+        ],
+        "next": "Codex matrix validation (VAL-SCH2-4), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/ledger_line.v1.json",
+          "draft_sha256": "099e8c0be79e4b9fa48f755a6be6117f3e4854771aab12d41d10b6c6262185a3",
+          "open_choices_doc": "schemas/drafts/README.md",
+          "validations": [
+            {
+              "by": "Codex (owner-requested)",
+              "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+              "kind": "digest match + full repository test run in local bwrap",
+              "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+              "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+              "scope_limit": "not an independent input matrix or semantic review",
+              "record": "schemas/drafts/VALIDATION.md"
+            }
+          ],
+          "record": "schemas/drafts/VALIDATION.md"
+        },
+        "decisions": [
+          "EYE-D-SCH3",
+          "EYE-D-SIGBYTES"
+        ],
+        "next": "Codex matrix validation (VAL-SCH2-4), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/ab1405_report.v1.json",
+          "draft_sha256": "51acfbf6cfb68589dff51cb0387307c04d3c3afbc1e22a7cdd6a60277de21ea8",
+          "open_choices_doc": "schemas/drafts/README.md",
+          "validations": [
+            {
+              "by": "Codex (owner-requested)",
+              "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+              "kind": "digest match + full repository test run in local bwrap",
+              "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+              "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+              "scope_limit": "not an independent input matrix or semantic review",
+              "record": "schemas/drafts/VALIDATION.md"
+            }
+          ],
+          "record": "schemas/drafts/VALIDATION.md"
+        },
+        "decisions": [
+          "EYE-D-SCH4",
+          "EYE-D-SIGBYTES",
+          "EYE-D-A5"
+        ],
+        "next": "Codex matrix validation (VAL-SCH2-4), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-FREEZE",
+      "merge": {
+        "depends_on": [
+          "SCH-1",
+          "SCH-2",
+          "SCH-3",
+          "SCH-4",
+          "VAL-SCH2-4",
+          "REVIEW-3LAB-SCH",
+          "EYE-D-SCH1",
+          "EYE-D-SCH2",
+          "EYE-D-SCH3",
+          "EYE-D-SCH4",
+          "EYE-D-SIGBYTES",
+          "EYE-D-A5"
+        ],
+        "block": {
+          "reason": "waits on the four drafts, Codex's matrix validation of SCH-2 to SCH-4, the three-lab review, and The Eye's six decisions"
+        }
+      }
+    },
+    {
+      "key": "ACCEPT-GATE",
+      "merge": {
+        "seat": "Claude (proposal; controller cone)",
+        "evidence": {
+          "commit": "1d4ed87e0bfc43d50d91668bd3a17c45b65360a8",
+          "activation_authority": "NONE",
+          "files": {
+            "proposals/acceptance-gate/gate.mjs": "10eb95aa2a3f6b618c66c6e34eab67ff72b5990d78b08337e7b5aee8cf6fc196",
+            "proposals/acceptance-gate/README.md": "aa5c8adb53e6a97ddacb5bf365b811355b3bcd8aedc3a961ae15c4ac75233aef",
+            "tests/acceptance-gate.test.mjs": "172c00766c3d2acedd54500dae99c9a26474958e16fccbc72e080450fa42b178"
+          },
+          "tests": "12/12; full suite 130/130",
+          "mutations": "10 of 10 deliberate breaks turned the tests red",
+          "limits": "log lines unsigned (tail truncation needs an external anchor); accepted_ts_epoch is unsigned local time; no Eye key yet"
+        },
+        "next": "Codex validation (VAL-GATE), then The Eye's activation (EYE-D-GATE)."
+      }
+    },
+    {
+      "key": "W1-C1",
+      "merge": {
+        "depends_on": [
+          "SCH-FREEZE",
+          "ACCEPT-GATE"
+        ],
+        "block": {
+          "reason": "waits on SCH-FREEZE and an acceptance gate (ACCEPT-GATE)"
+        }
+      }
+    }
+  ]
+}

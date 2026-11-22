@@ -29,7 +29,8 @@ The categories come from the owner's [GO AI Full Governance roadmap](roadmap/GO_
 |---|---|
 | `frozen-schemas` | Section 4: the four schemas frozen under The Eye's signature before Wave 1 |
 | `wave-1` to `wave-6` | Section 5: the six waves |
-| `eye-decisions` | Section 7: BLK-EYE-01 to 04 |
+| `eye-decisions` | Section 7: BLK-EYE-01 to 04, plus the decisions the drafts and the gate leave to The Eye |
+| `coordination` | Not a roadmap section: work, results and blockers held outside this repository, so the board shows everything in flight |
 
 [board/roadmap-tickets.json](../board/roadmap-tickets.json) holds the 46 tickets imported from it:
 - one ticket per build item;
@@ -44,6 +45,26 @@ The dependencies follow the roadmap's rule that no wave starts until the previou
 
 The paths and `.ts` file names are the roadmap's, recorded as written; no code for them exists yet.
 
+### Reorganization of 2026-11-22
+
+Everything that lived only in documents and the coordination chat is now on the board. [board/reorg-2026-11-22.json](../board/reorg-2026-11-22.json) and its correction [board/reorg-2026-11-22-fix.json](../board/reorg-2026-11-22-fix.json) record it.
+
+- **Evidence on the schema tickets.** SCH-1 to SCH-4 carry their draft digests and every validation, with its commit, result and receipt SHA-256, under `evidence`.
+- **The Eye's open choices as tickets:** EYE-D-SCH1 to EYE-D-SCH4, EYE-D-SIGBYTES, and EYE-D-A5, which carries the retention analysis and the coach's correction. SCH-FREEZE waits on them, on Codex's matrix validation of SCH-2 to SCH-4 (VAL-SCH2-4), and on the three-lab review (REVIEW-3LAB-SCH).
+- **The acceptance gate.**
+  - ACCEPT-GATE carries the gate's digests, tests and limits.
+  - VAL-GATE is Codex's validation of the gate.
+  - EYE-D-GATE is The Eye's decision to activate it.
+  - W1-GATE (Wave 1's certification) waits on that activation.
+- **The `coordination` category:**
+  - OPHANIM work held on LEXI: #102, #134, #141, #115 and the governor repair, with their commits and receipts.
+  - The G-panel gap.
+  - The bridge and MCP-push blockers on the owner's machine.
+  - The blocked Carbon research team.
+  - The finished announcement.
+
+Read any ticket's full record with `node scripts/board.mjs status --json`.
+
 ## Commands
 
 Run from the repository root with Node 22 or later.
@@ -54,7 +75,7 @@ node scripts/board.mjs categories
 node scripts/board.mjs status [--roadmap CATEGORY] [--state STATE] [--json]
 node scripts/board.mjs add --key KEY --title TITLE --roadmap CATEGORY \
   [--depends A,B] [--state STATE] [--reason WHY] [--detail TEXT] [--author human|controller|anthropic|openai|xai|agy_google]
-node scripts/board.mjs import --file TICKETS.json   # many tickets in one commit; all or nothing
+node scripts/board.mjs import --file TICKETS.json   # new tickets and {key, merge} updates in one commit; all or nothing
 node scripts/board.mjs update --key KEY [--state STATE] [--reason WHY] [--title T] [--roadmap CATEGORY] [--detail TEXT]
 ```
 

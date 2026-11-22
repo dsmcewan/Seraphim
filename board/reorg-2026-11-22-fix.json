@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "message": "Correct the reorganization: the acceptance gate gates Wave 1's certification (W1-GATE), not the Wave 1 builds",
+  "updates": [
+    { "key": "W1-C1", "merge": { "depends_on": ["SCH-FREEZE"], "block": { "reason": "waits on SCH-FREEZE" } } },
+    { "key": "W1-GATE", "merge": { "depends_on": ["W1-C1", "W1-C2", "W1-C3", "W1-L1", "W1-L2", "W1-AGY", "EYE-D-GATE"],
+        "block": { "reason": "waits on the Wave 1 builds, the Agy challenge, and an activated acceptance gate (EYE-D-GATE)" } } }
+  ]
+}

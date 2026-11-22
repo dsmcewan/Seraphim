@@ -42,6 +42,11 @@
       "id": "eye-decisions",
       "title": "Decisions reserved for The Eye",
       "description": "Section 7: governance and legal boundaries no seat may decide (BLK-EYE-01 to 04)."
+    },
+    {
+      "id": "coordination",
+      "title": "Coordination records",
+      "description": "Work, results and blockers held outside this repository (OPHANIM, LEXI, the Codex coaching thread, the owner's machine), recorded so the board shows everything in flight. Not roadmap deliverables; their evidence lives where the work is."
     }
   ]
 }

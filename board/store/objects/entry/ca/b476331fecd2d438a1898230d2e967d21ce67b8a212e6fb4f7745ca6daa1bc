@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"block":{"reason":"No third eligible non-authoring lab is available."},"depends_on":[],"key":"COORD-GPANEL","roadmap":"coordination","seat":"The Eye","state":"blocked","title":"G integration panel needs a third eligible non-authoring lab"},"type":"entry","visibility":"board"}
