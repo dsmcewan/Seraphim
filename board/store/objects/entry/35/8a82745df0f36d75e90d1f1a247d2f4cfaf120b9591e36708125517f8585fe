@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"depends_on":[],"key":"VAL-KG","roadmap":"wave-3","seat":"Codex","state":"ready","title":"Validate the knowledge-graph copy and board source: provenance hashes, the manifest's classification, the board projection, the runner"},"type":"entry","visibility":"board"}

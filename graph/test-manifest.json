@@ -1,0 +1,366 @@
+{
+  "schema": "seraphim.graph-test-manifest/v1",
+  "source": "OPHANIM main at 4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c",
+  "evidence": "Classified from three runs in this container (Node 22.23.5, no bwrap): Seraphim with TELOS, Seraphim without TELOS, and the full OPHANIM checkout with TELOS. A test is listed only for the reason those runs show.",
+  "files": [
+    "ophanim/graph/cli.test.mjs",
+    "ophanim/graph/deps-cli.test.mjs",
+    "ophanim/graph/deps-code.test.mjs",
+    "ophanim/graph/deps-declared.test.mjs",
+    "ophanim/graph/deps-manifests.test.mjs",
+    "ophanim/graph/deps-measure.test.mjs",
+    "ophanim/graph/deps-parse.test.mjs",
+    "ophanim/graph/deps-python.test.mjs",
+    "ophanim/graph/deps-query.test.mjs",
+    "ophanim/graph/deps-runtime.test.mjs",
+    "ophanim/graph/deps-text.test.mjs",
+    "ophanim/graph/deps-weave.test.mjs",
+    "ophanim/graph/extract-deps-queries.test.mjs",
+    "ophanim/graph/extract-deps.test.mjs",
+    "ophanim/graph/extract.test.mjs",
+    "ophanim/graph/graph-context.test.mjs",
+    "ophanim/graph/graph-d1-concurrency.test.mjs",
+    "ophanim/graph/graph-d1-learning.test.mjs",
+    "ophanim/graph/graph-d1-reassess.test.mjs",
+    "ophanim/graph/graph-d1-why.test.mjs",
+    "ophanim/graph/graph-d1-work.test.mjs",
+    "ophanim/graph/graph-lane-learning.test.mjs",
+    "ophanim/graph/hub.test.mjs",
+    "ophanim/graph/impact.test.mjs",
+    "ophanim/graph/lessons.test.mjs",
+    "ophanim/graph/pentest/e-federation.test.mjs",
+    "ophanim/graph/pentest/f-graph-integrity.test.mjs",
+    "ophanim/ledger/layering.test.mjs",
+    "ophanim/lessons/corrections.test.mjs",
+    "ophanim/operate/graph-d2-demo11.test.mjs",
+    "ophanim/operate/graph-d2-real.test.mjs",
+    "packages/graph/tests/checkpoint-equality.test.mjs",
+    "packages/graph/tests/checkpoint-format.test.mjs",
+    "packages/graph/tests/checkpoint.test.mjs",
+    "packages/graph/tests/concurrency.test.mjs",
+    "packages/graph/tests/events.test.mjs",
+    "packages/graph/tests/federation.test.mjs",
+    "packages/graph/tests/ledger.test.mjs",
+    "packages/graph/tests/replay.test.mjs",
+    "packages/graph/tests/schema.test.mjs",
+    "packages/graph/tests/traverse.test.mjs",
+    "pantheon/tests/capability-eligibility.test.mjs",
+    "pantheon/tests/capability-graph.test.mjs",
+    "pantheon/tests/capability-metrics.test.mjs",
+    "scripts/test-gates/check.test.mjs"
+  ],
+  "reasons": {
+    "ophanim-root": {
+      "when": "always",
+      "why": "Asserts facts about OPHANIM's own repository (its root package.json suites, lockfile, CI workflows, components, history or register), not about the graph's code. Each passed in the full OPHANIM checkout at 4e5cdd2 in this same container and fails here only because Seraphim is a different repository."
+    },
+    "needs-full-history": {
+      "when": "always",
+      "why": "Reads OPHANIM's commit history, which was not carried over; it also failed in the shallow OPHANIM checkout here."
+    },
+    "needs-antigravity-sdk": {
+      "when": "unless PANTHEON_ANTIGRAVITY_PYTHON is set",
+      "why": "Its scripted pipeline requires the google-antigravity Python SDK (IMPLEMENTER_TRANSPORT); it also failed in OPHANIM here."
+    },
+    "needs-node24": {
+      "when": "when Node is older than 24",
+      "why": "Matches Node 24's test-runner output; OPHANIM requires Node 24 and it also failed in OPHANIM here on Node 22."
+    },
+    "needs-telos": {
+      "when": "when OPHANIM_TELOS_ROOT is not an existing absolute directory",
+      "why": "Needs a TELOS checkout at the commit pinned in ophanim/governance.mjs (0c9b539ddbb08e1464603faf786e0d5cdfc33fb8)."
+    }
+  },
+  "exclusions": [
+    {
+      "file": "ophanim/operate/graph-d2-demo11.test.mjs",
+      "test": "demonstration 11 (KD2-7), SYNTHETIC: an owner-authorized unplanned item is investigated and planned with graph-derived relationships, blocked on a shared missing prerequisite, unlocked when it lands, executed, verified and reviewed by scripted seats, and its records update the graph",
+      "reason": "needs-antigravity-sdk"
+    },
+    {
+      "file": "ophanim/graph/graph-context.test.mjs",
+      "test": "graph op: references with source, version, why, coverage and continuation; each original record is retrievable through the existing ops",
+      "reason": "needs-full-history"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-why.test.mjs",
+      "test": "why it exists (KD1-6): REAL components -- the requirement and the decision from what the sources state, each a labelled join with its basis",
+      "reason": "needs-full-history"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "L-505/L-506 log mode as CI runs it: each npm step is bounded, a hung package suite and an uncounted failure FAIL",
+      "reason": "needs-node24"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "L-505/L-506 run mode as CI runs it: every hung, exited, crashed and killed file FAILS, named, within the bounds",
+      "reason": "needs-node24"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "L-506: a silent process.exit(0) in a file that is NOT real-bwrap FAILS in CI (run mode over every suite); its text log shows nothing",
+      "reason": "needs-node24"
+    },
+    {
+      "file": "ophanim/graph/deps-query.test.mjs",
+      "test": "A RUNTIME STATE the real controller produced is composed once: Slice B2's board source states the obligations and what each depends on, this directory's source the attempts on the same nodes, both at the controller commit",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "A HEAD THE CONTROLLER DIED AT is read as it stands: the attempt at the gate is an execution whose outcome is the row's status, a failed attempt keeps the digest of its reason and never the text; resumed, the same attempt is accepted and the repair resolved",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "ARTIFACTS: an accepted output and a confirmed effect each with its digest, produced by its obligation; no input or output VALUE is in any fact",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "ATTEMPTS: each an execution with its worker and outcome, depending on its obligation; a held obligation keeps both rejected attempts",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "GRAPH: observed after the board source over the same state directory, the two meet on the obligation nodes with no conflict -- the dependency between obligations is the board source's alone, an attempt's dependence on its obligation is this source's, and both are at the same version; a second state directory is a second source that shares the obligation nodes of equal ids",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "OBLIGATIONS: each on the board source's node id, with only what the board source does not state (the state's name, the reason, the digest of its spec, its effect key, its accepted digest); no depends-on between obligations, which is the board source's",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "READ ONLY: reading the head leaves every file of the state directory exactly as it was",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "RELEASES AND ATTEMPTS IN FLIGHT: every release and each change of release are on the state node; a worker is described as the active release registers it, with every version it had; an interrupted attempt and one still running are outcomes, not gaps",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "THE STATE: one record node with the real head commit id, the revision, the counts, the releases and the active release",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "UNRESOLVED: an effect naming a missing obligation, an effect not confirmed, a worker in no release and an attempt with no outcome are recorded so, never dropped or filled in; a dependsOn naming a missing obligation is the board source's to state, and this source states neither it nor the edge",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "UNVERIFIED CHAIN: a state whose chain does not verify is recorded unavailable with the reason and gives no facts",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/deps-runtime.test.mjs",
+      "test": "VERSION: the controller commit at the board head, as its 64 hex; two readings of one head are identical; after the state advances the earlier version still reads as it did",
+      "reason": "needs-telos"
+    },
+    {
+      "file": "ophanim/graph/cli.test.mjs",
+      "test": "cli: a real process run builds the graph at the commit and answers from it",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/cli.test.mjs",
+      "test": "cli: every section-8 query about a real component is answered, bounded, with its sources and versions",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/cli.test.mjs",
+      "test": "cli: hub-readiness -- the determination on this repository, sized from its own graph, with its criteria and verdict",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/cli.test.mjs",
+      "test": "cli: the Slice D part 1 queries -- why-exists and learning on real components, shared-prerequisites on a synthetic work ledger",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/cli.test.mjs",
+      "test": "cli: the dependency questions (Slice B2, KD2-8) about real subjects, each with its sources and versions",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps-queries.test.mjs",
+      "test": "query: what a change to a lockfile entry, to the TELOS pin, or to a workflow reaches -- explained, sourced, bounded",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps-queries.test.mjs",
+      "test": "query: what a component needs from its environment -- variable names, programs, hosts, files, packages; run-time and test apart",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps-queries.test.mjs",
+      "test": "query: what depends on @google/genai -- the resolved version, its importers (run-time and test apart), its declaration, its reach",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps-queries.test.mjs",
+      "test": "query: which manifest authorized changes to a file, and under which region limit -- quoted; coordinator-only governance",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps.test.mjs",
+      "test": "deps: a manifest's grants, region limits and coordinator-only paths are recorded as quoted",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps.test.mjs",
+      "test": "deps: an alias resolves through the workspace or is a gap; the version is the lockfile's resolved one, not the declared range",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps.test.mjs",
+      "test": "deps: test needs are kept apart from run-time needs",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract-deps.test.mjs",
+      "test": "deps: the real repository at its commit -- every new source current, counts cross-checked against independent readings",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract.test.mjs",
+      "test": "extract: mutation runners are read as TEXT, never imported -- every committed runner's mutations, targets and deciding tests",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract.test.mjs",
+      "test": "extract: suites and workflows through the gate's own reader at the commit",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract.test.mjs",
+      "test": "extract: the real repository at its commit -- files, modules, tests, symbols, imports, contracts, commits; withheld paths counted, never read",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/extract.test.mjs",
+      "test": "extract: the register's ids are mentions, never dependencies; an id no entry defines is unresolved",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-context.test.mjs",
+      "test": "dossier: the graph view is a versioned DERIVED entry inside the budget; without a graph the dossier is exactly as before",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-context.test.mjs",
+      "test": "graph op: bounded in nodes, depth and bytes whatever the request asks; a forged continuation is refused",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-context.test.mjs",
+      "test": "graph op: without a graph it is UNAVAILABLE, and a citation of it cannot be confirmed unchanged (stale, never presumed valid)",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-learning.test.mjs",
+      "test": "demonstration 5: learning reuse -- a new failure on a REAL component is related to the established failure classes, their detectors, previous repairs and lessons, with paths",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-learning.test.mjs",
+      "test": "learning: mutation outcomes are OBSERVED with their run from a runner's own summary (a SYNTHETIC summary over the REAL runner table): killed -> detected, survived -> a detection gap",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-learning.test.mjs",
+      "test": "learning: shares-failure-mechanism-with is admitted ONLY from a declared basis; similar text is at most a hypothesis, never established nor shown as such (demonstration 12)",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-reassess.test.mjs",
+      "test": "demonstration 2: a Slice B impact of a REAL component maps onto the work resting on its consumers; unrelated work untouched (REAL repository, SYNTHETIC work)",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-why.test.mjs",
+      "test": "why it exists: the joins are RECORDED as derived introduced-because-of of the registered rule, from the assertions that state them; again is a no-op",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/graph-d1-work.test.mjs",
+      "test": "demonstration 1: two or more independent items requiring one capability or component -- one shared prerequisite, reported with each item's requirement and whether it EXISTS (SYNTHETIC work; REAL capability graph and repository)",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/hub.test.mjs",
+      "test": "hub: determinism and the code facts -- a department's inventory is a function of its size; every cited code fact is located at the commit",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/impact.test.mjs",
+      "test": "answer: the section-8 queries, each bounded, explained, with its sources and versions",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/impact.test.mjs",
+      "test": "impact: a contract change reaches what carries it and their consumers",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/impact.test.mjs",
+      "test": "impact: a real component change reaches its consumers, tests, suites, workflows, ticket and citing records; unrelated work is untouched",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/impact.test.mjs",
+      "test": "impact: only change-carrying relationships are followed -- a qualification is reported one hop, never propagated; a mention is never followed",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/graph/impact.test.mjs",
+      "test": "trace: a real component traced backward through its requirement, evidence, commits and corrections; a link no source states is a GAP",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/lessons/corrections.test.mjs",
+      "test": "every correction class names an existing detector test, or states why it has none and the next step",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "ophanim/operate/graph-d2-real.test.mjs",
+      "test": "KD2-5 a relevant failure mechanism becomes a PROPOSAL to the coordinator, written as a record, once; the lessons registry and the register are never edited",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "L-503 the test-lint step as CI runs it: an unsuppressed finding or a reasonless suppression FAILS the job, a reasoned one passes; the report and the JSON record are kept",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "L-503: coverage FAILS a workflow whose test-lint step stops enforcing -- report-only, its exit status discarded, disabled, narrowed to some paths, or a test:lint that is not the lint",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "a clean fixture repository PASSES both gate steps as CI runs them (the bounds do not fail healthy files)",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "coverage FAILS a workflow that runs the gate on real-bwrap files only, drops a step bound, or overrides the gate bounds",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "every suite CI runs is enumerated from package.json, every test file is in a suite, every workflow test command is known",
+      "reason": "ophanim-root"
+    },
+    {
+      "file": "scripts/test-gates/check.test.mjs",
+      "test": "run mode bounds: the defaults are well below the 25-minute job, and the file bound exceeds every timeout a test declares",
+      "reason": "ophanim-root"
+    }
+  ]
+}

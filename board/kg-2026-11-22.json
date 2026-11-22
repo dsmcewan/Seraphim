@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "message": "Knowledge graph in Seraphim; record the capability-metrics defect held by the local builder",
+  "tickets": [
+    {
+      "key": "KG-SERAPHIM",
+      "title": "Knowledge graph in Seraphim: OPHANIM's graph copied with provenance, the board as a graph source, the graph's tests in npm test",
+      "roadmap": "wave-3",
+      "seat": "Claude",
+      "state": "active",
+      "evidence": {
+        "readme": "graph/README.md",
+        "copied_from": "OPHANIM main 4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c",
+        "manifest": "graph/test-manifest.json",
+        "tests": "graph runner: 299/299 with TELOS 0c9b539, 288/288 without; 58 listed tests left out by stated reason (40 OPHANIM-root, 12 needs-TELOS, 3 Node 24, 2 history, 1 SDK)",
+        "mutations": "4 of 4 deliberate breaks of the board source turned its tests red"
+      },
+      "next": "Codex validation (VAL-KG)."
+    },
+    {
+      "key": "VAL-KG",
+      "title": "Validate the knowledge-graph copy and board source: provenance hashes, the manifest's classification, the board projection, the runner",
+      "roadmap": "wave-3",
+      "seat": "Codex",
+      "state": "ready"
+    },
+    {
+      "key": "COORD-METRICS",
+      "title": "Capability metrics CLI at 4e5cdd2 counts real Carbon diagnostic receipts passed with --runs as synthetic board runs",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "active",
+      "evidence": {
+        "defect": "two real Carbon diagnostic receipts classified as two synthetic board runs",
+        "requirements": [
+          "preserve true board runs, documented legacy schema-less runs and the real practice-pair contract",
+          "distinguishable diagnostics for valid foreign JSON versus malformed JSON",
+          "archived probe receipts contribute zero runs, role outcomes, tokens and dollars to board metrics",
+          "Carbon's prior failures keep their own evidence"
+        ],
+        "source": "Codex coaching thread turn 01a20557-4c39-76fd-b3f8-4e7cfeaf5e9e",
+        "here": "The copied file stays byte-identical; no provider trial or parallel implementation in the cloud session."
+      }
+    }
+  ]
+}

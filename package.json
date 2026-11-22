@@ -2,9 +2,13 @@
   "name": "seraphim",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test pantheon/tests/*.test.mjs tests/*.test.mjs",
-    "board": "node scripts/board.mjs"
+    "test": "node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs",
+    "board": "node scripts/board.mjs",
+    "test:graph": "node scripts/test-graph.mjs",
+    "graph": "node graph/cli.mjs"
   }
 }
