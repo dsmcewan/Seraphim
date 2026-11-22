@@ -41,5 +41,5 @@ test("the test manifest names copied test files and tests that exist, each with 
   }
   const counts = {};
   for (const e of manifest.exclusions) counts[e.reason] = (counts[e.reason] ?? 0) + 1;
-  assert.deepEqual(counts, { "ophanim-root": 40, "needs-full-history": 2, "needs-antigravity-sdk": 1, "needs-node24": 3, "needs-telos": 12 });
+  assert.deepEqual(counts, { "ophanim-root": 43, "needs-full-history": 2, "needs-antigravity-sdk": 1, "needs-telos": 12 });
 });
