@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "message": "BOARD-TOOL-FIELDS offered for review at 15fc72b; BUG-BOARD-SLOT-CLOBBER's note on Seraphim's own tool corrected",
+  "tickets": [
+    {
+      "key": "BOARD-TOOL-FIELDS",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "seat": "Claude",
+      "offer_ref": "claude/kg-core-import",
+      "title": "Board tool: a new ticket may not set slot, cid, links, depends_on, block or artifact_slots (the path to BUG-BOARD-SLOT-CLOBBER through scripts/board.mjs)",
+      "detail": "Found while applying the bug-report import: the tool refused slot on an update but not on a new ticket, and on a scratch copy of the board a probe ticket took EYE-D-SCH1's slot. depends_on, block and artifact_slots on a new ticket were silently overwritten by the tool's own values. scripts/board.mjs is Seraphim's own, so this does not wait on EYE-D-ENGINE-FIX; the copied engine is unchanged.",
+      "evidence": {
+        "candidate_commit": "15fc72bcf791ebffe076b8ca547ba777dc4e624f",
+        "files": {
+          "scripts/board.mjs": "changed",
+          "tests/board-roadmap.test.mjs": "a test added"
+        },
+        "tests": "tests/board-roadmap.test.mjs 12/12 on Node 24.22.1 and 22.23.4; dropping slot or depends_on from the check turns the new test red; npm test 258/258, graph runner 337/337",
+        "replay": "no board/*.json file sets any of the six fields on a new ticket",
+        "reviewed_by": null
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "merge": {
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: boardState spreads the payload after slot. Seraphim's own tool refused slot on an update but not on a new ticket: on a scratch copy of the board, a new ticket carrying slot item:EYE-D-SCH1 was imported and shown with that slot. That path is closed by BOARD-TOOL-FIELDS (15fc72b); the engine itself is unchanged and waits on EYE-D-ENGINE-FIX",
+          "what": "payload.slot = \"item:PUBLIC\" on a supervisor item",
+          "where": "pantheon/src/board/controller.mjs (items projection)",
+          "checked_through_tool": "run on a scratch copy of the board store, 2026-11-23, by the cloud Claude seat (this session)"
+        }
+      }
+    }
+  ]
+}
