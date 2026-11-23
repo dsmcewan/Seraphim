@@ -57,3 +57,14 @@ test("a ledger line commits to the full canonical bytes of every earlier line, s
   assert.equal(ledgerMerkleRoot([...lines, line(3, "99")], 3), ledgerMerkleRoot(lines, 3), "a later line does not change an earlier root");
   assert.throws(() => ledgerMerkleRoot(lines, 4), /MERKLE_RANGE/);
 });
+
+// S2 A, as tightened 2026-11-23: text is hashed exactly as written. Nothing on the signing or verifying path normalizes
+// Unicode, so the two ways of writing "café" (NFC, one code point for é; NFD, e plus a combining accent) are different
+// bytes, different signatures and different roots. A verifier that normalized would compute a root the writer never did.
+test("text is hashed exactly as written: NFC and NFD forms of the same word give different canonical bytes and roots", () => {
+  const nfc = { ...line(0, "ab"), note: "café" }, nfd = { ...line(0, "ab"), note: "café" };
+  assert.equal(nfc.note.normalize("NFD"), nfd.note, "the two notes are canonically equivalent Unicode");
+  assert.notEqual(canonical(nfc), canonical(nfd));
+  assert.ok(canonical(nfc).includes("café") && canonical(nfd).includes("café"), "each is kept as written");
+  assert.notEqual(ledgerMerkleRoot([nfc], 1), ledgerMerkleRoot([nfd], 1));
+});
