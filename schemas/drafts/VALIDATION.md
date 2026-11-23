@@ -56,3 +56,7 @@ On the owner's instruction, the drafts were re-written for roadmap v1.1. Its sec
 **Every validation above stays true of the digests it names.** None of those digests is the current draft: each draft's bytes changed. The v1 SCH-1 draft `1bd81d48…15b8` and the v1 SCH-2 to SCH-4 drafts at `97c3e5b` remain in Git history.
 
 The five v1.1 drafts have not been validated by anyone other than their author. Board ticket VAL-SCH-V11 asks Codex for that validation. The trailing-newline lesson carries over: every v1.1 pattern uses the validated anchor, and the Python cross-check runs on all five.
+
+## The Eye's decisions of 2026-11-23: the v1.1 drafts revised before any validation
+
+The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B. Board ticket SCH-REV-1 revised all five drafts (see README, "What The Eye's decisions of 2026-11-23 changed"). No one had validated the first v1.1 digests, at `60ea6ad`, so no validation is superseded. The VAL-SCH-V11 brief written for `60ea6ad` is withdrawn, and a new brief pins the revised digests.

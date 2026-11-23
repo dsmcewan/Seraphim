@@ -3,6 +3,11 @@
   "$id": "seraphim:schemas/mandate_envelope.v1.json",
   "title": "SignedMandateEnvelope v1 (DRAFT, not frozen; roadmap v1.1)",
   "description": "A signed statement of what one task may do: its route policy, write-cone, reversibility ceiling, spend and lifetime, chained to the mandate that delegated it (NIST tenets 02 and 06). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
+  "x-seraphim-signature": {
+    "field": "originator_sig_ed25519",
+    "algorithm": "Ed25519",
+    "signed_bytes": "UTF-8 of \"seraphim-sig-v1\\n\" + \"seraphim:schemas/mandate_envelope.v1.json\" + \"\\n\" + RFC 8785 (JCS) canonical JSON of the record without originator_sig_ed25519; every number an integer (EYE-D-SIGBYTES B)"
+  },
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -95,7 +100,7 @@
       "minimum": 1
     },
     "originator_sig_ed25519": {
-      "description": "The originator's Ed25519 signature, lower-case hex (M7).",
+      "description": "The originator's Ed25519 signature, 128 lower-case hex, over the bytes x-seraphim-signature names (S1, EYE-D-SIGBYTES B). (M7)",
       "type": "string",
       "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
     }

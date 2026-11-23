@@ -2,13 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seraphim:schemas/agent_identity_chain.v1.json",
   "title": "AgentIdentityChain v1 (DRAFT, not frozen; roadmap v1.1)",
-  "description": "One link of an agent's identity chain: a persistent logical identity bound to a short-lived Ed25519 key and to the provider lab, model, model configuration, sandbox profile and key epoch it runs under (NIST agent identity tenet 01). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
+  "description": "One link of an agent's identity chain: a persistent logical identity bound to a short-lived Ed25519 key and to the provider lab, model, model configuration, sandbox profile and key epoch it runs under, and the base weights it descends from (NIST agent identity tenet 01). Source: docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md section 4. Draft by the Claude seat for The Eye to freeze (SCH-FREEZE); open choices are in schemas/drafts/README.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "agent_uid",
     "seat_role",
     "provider_lab",
+    "base_weight_lineage",
     "model_id",
     "model_config_sha256",
     "sandbox_profile_sha256",
@@ -43,6 +44,14 @@
         "XAI",
         "LOCAL_VPC"
       ]
+    },
+    "base_weight_lineage": {
+      "description": "The base model weights this seat's model descends from, as a lower-case lineage id; fine-tunes of one base share it. Required to be a string on LOCAL_VPC, where it is what makes two local checkpoints distinct (EYE-D-SCH5 A, D7); null allowed for a frontier lab, whose lab already distinguishes it.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])"
     },
     "model_id": {
       "description": "The provider's model identifier, as the provider names it (draft choice D3).",
@@ -81,6 +90,23 @@
         "null"
       ],
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    }
+  },
+  "if": {
+    "required": [
+      "provider_lab"
+    ],
+    "properties": {
+      "provider_lab": {
+        "const": "LOCAL_VPC"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "base_weight_lineage": {
+        "type": "string"
+      }
     }
   }
 }

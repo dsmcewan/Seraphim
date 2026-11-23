@@ -21,17 +21,23 @@ const allPatterns = (s, at = "$") => !s || typeof s !== "object" ? [] : [
   ...(typeof s.pattern === "string" ? [[at, s.pattern]] : []),
   ...Object.entries(s.properties ?? {}).flatMap(([k, v]) => allPatterns(v, `${at}.${k}`)),
   ...allPatterns(s.items, `${at}[]`), ...allPatterns(s.if, `${at}<if>`), ...allPatterns(s.then, `${at}<then>`),
+  ...(s.allOf ?? []).flatMap((b, i) => allPatterns(b, `${at}<allOf ${i}>`)),
 ];
 const h = c => c.repeat(64);
 const SIG = "ab".repeat(64);
 
 // ---- SCH-5 DynamicModelRoutePolicy (item 2) ----
+// The Eye's decisions of 2026-11-23 change two fields from v1.1's list: eligible_vpc_lineages is added (EYE-D-SCH5 A),
+// and circuit_breaker_fail_rate becomes the integer circuit_breaker_fail_rate_ppm (EYE-D-SIGBYTES B).
 const ROUTE = "model_route_policy.v1.json";
-const ROUTE_FIELDS = ["route_policy_id", "task_domain", "eligible_provider_labs", "require_distinct_challenger_lab", "vpc_local_only",
-  "max_cost_per_step_micros", "fallback_order", "circuit_breaker_fail_rate", "eye_approval_sig_ed25519"];
-const route = () => ({ route_policy_id: "rp-code-1", task_domain: "code.build", eligible_provider_labs: ["OPENAI", "ANTHROPIC", "GOOGLE"],
+const ROUTE_FIELDS = ["route_policy_id", "task_domain", "eligible_provider_labs", "eligible_vpc_lineages", "require_distinct_challenger_lab", "vpc_local_only",
+  "max_cost_per_step_micros", "fallback_order", "circuit_breaker_fail_rate_ppm", "eye_approval_sig_ed25519"];
+const route = () => ({ route_policy_id: "rp-code-1", task_domain: "code.build", eligible_provider_labs: ["OPENAI", "ANTHROPIC", "GOOGLE"], eligible_vpc_lineages: [],
   require_distinct_challenger_lab: true, vpc_local_only: false, max_cost_per_step_micros: 250000, fallback_order: ["ANTHROPIC", "OPENAI"],
-  circuit_breaker_fail_rate: 0.25, eye_approval_sig_ed25519: null });
+  circuit_breaker_fail_rate_ppm: 250000, eye_approval_sig_ed25519: null });
+// A VPC-only policy: one lab, two base-weight lineages.
+const vpcRoute = () => ({ ...route(), route_policy_id: "rp-vpc-1", eligible_provider_labs: ["LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a", "example-base-b"],
+  vpc_local_only: true, fallback_order: ["LOCAL_VPC"] });
 
 // ---- SCH-2 SignedMandateEnvelope (item 3) ----
 const MANDATE = "mandate_envelope.v1.json";
@@ -51,16 +57,17 @@ const line = () => ({ seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h
   artifact_cas_digests: [h("4"), h("5")], ts_epoch: 1795373300, controller_sig_ed25519: SIG });
 
 // ---- SCH-4 AB1405AuditBundle (item 5) ----
+// compliance_statement_sig is renamed compliance_statement_sig_ed25519 (EYE-D-SIGBYTES B).
 const AUDIT = "ab1405_report.v1.json";
 const AUDIT_FIELDS = ["engagement_id", "engagement_mode", "evaluated_models", "independence_attestation", "scope_and_objectives", "results_and_evidence_cids",
-  "deficiency_remediations", "internal_framework_comparison", "explicit_limitations_and_not_established", "retention_until_ts_epoch", "compliance_statement_sig"];
+  "deficiency_remediations", "internal_framework_comparison", "explicit_limitations_and_not_established", "retention_until_ts_epoch", "compliance_statement_sig_ed25519"];
 const ATT = (b, c, f, x) => ({ built_by_auditor: b, twelve_month_cooling_off_verified: c, fee_contingent_on_outcome: f, cross_lab_verifier_enforced: x });
 const audit = () => ({ engagement_id: "eng-2027-001", engagement_mode: "THIRD_PARTY_COVERED_AUDIT",
   evaluated_models: [{ provider_lab: "GOOGLE", model_id: "example-evaluated-model", config_sha256: h("9") }], independence_attestation: ATT(false, true, false, true),
   scope_and_objectives: "System digests, period bounds, statute assessed; THIRD_PARTY_COVERED_AUDIT.", results_and_evidence_cids: [h("6")],
   deficiency_remediations: [{ owner: "auditee-ciso", action: "Rotate the leaked key.", due_ts_epoch: 1800000000 }],
   internal_framework_comparison: "Compared against the auditee's published safety framework.",
-  explicit_limitations_and_not_established: ["Offline events before the period: not_established."], retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig: null });
+  explicit_limitations_and_not_established: ["Offline events before the period: not_established."], retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig_ed25519: null });
 
 // What JSON Schema cannot say; the verifier adds it.
 const verifyRoute = r => [...check(load(ROUTE), r),
@@ -105,7 +112,7 @@ for (const { file, fields, good, verify } of SCHEMAS) {
   test(`${file}: a leading or trailing line ending on any patterned value is refused`, () => {
     for (const [f, sub] of Object.entries(load(file).properties)) {
       if (!(sub.pattern ?? sub.items?.pattern)) continue;
-      const base = good()[f]; const sample = Array.isArray(base) ? base[0] : base ?? "x";
+      const base = good()[f]; const sample = (Array.isArray(base) ? base[0] : base) ?? "x";
       for (const [n, e] of Object.entries(LINE_ENDINGS)) for (const v of [sample + e, e + sample]) {
         assert.ok(verify({ ...good(), [f]: Array.isArray(base) ? [v] : v }).some(x => x.includes(f)), `${f} with ${n}`);
       }
@@ -115,16 +122,34 @@ for (const { file, fields, good, verify } of SCHEMAS) {
 
 test("DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs", () => {
   const bad = {
-    eligible_provider_labs: [["OPENAI"], ["OPENAI", "OPENAI"], ["OPENAI", "META"], []],
+    eligible_provider_labs: [["OPENAI"], ["OPENAI", "OPENAI"], ["OPENAI", "META"], [], ["LOCAL_VPC"]],
     require_distinct_challenger_lab: [false, "true", null], vpc_local_only: ["no", null],
     max_cost_per_step_micros: [-1, 1.5, 9007199254740992], fallback_order: [[], ["OPENAI", "OPENAI"], ["META"]],
-    circuit_breaker_fail_rate: [-0.01, 1.01, "0.2", null], eye_approval_sig_ed25519: ["", "ab".repeat(63)], task_domain: ["", " x"],
+    circuit_breaker_fail_rate_ppm: [-1, 1000001, 0.25, 250000.5, "250000", null], eye_approval_sig_ed25519: ["", "ab".repeat(63)], task_domain: ["", " x"],
   };
   for (const [f, vs] of Object.entries(bad)) for (const v of vs) assert.ok(verifyRoute({ ...route(), [f]: v }).some(e => e.includes(f)), `${f}=${JSON.stringify(v)}`);
-  for (const rate of [0, 1, 0.5]) assert.deepEqual(verifyRoute({ ...route(), circuit_breaker_fail_rate: rate }), [], `rate ${rate}`);
+  for (const rate of [0, 1000000, 500000]) assert.deepEqual(verifyRoute({ ...route(), circuit_breaker_fail_rate_ppm: rate }), [], `rate ${rate}`);
+  assert.ok(verifyRoute({ ...route(), circuit_breaker_fail_rate: 0.25 }).some(e => e.includes("unexpected field circuit_breaker_fail_rate")), "the fractional field is gone");
   assert.deepEqual(verifyRoute({ ...route(), eye_approval_sig_ed25519: SIG }), [], "approved");
   assert.ok(verifyRoute({ ...route(), fallback_order: ["XAI"] }).some(e => e.includes("not eligible")));
-  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: LABS, fallback_order: [...LABS].reverse() }), []);
+  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: LABS, eligible_vpc_lineages: ["example-base-a"], fallback_order: [...LABS].reverse() }), []);
+});
+
+test("DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)", () => {
+  assert.deepEqual(verifyRoute(vpcRoute()), [], "VPC-only with two lineages");
+  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["LOCAL_VPC", "OPENAI"] }), [], "a frontier lab and one local lineage");
+  const refused = {
+    "VPC-only with one lineage": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a"] }, "eligible_vpc_lineages"],
+    "VPC-only with no lineage": [{ ...vpcRoute(), eligible_vpc_lineages: [] }, "eligible_vpc_lineages"],
+    "VPC-only with a frontier lab eligible": [{ ...vpcRoute(), eligible_provider_labs: ["LOCAL_VPC", "OPENAI"] }, "eligible_provider_labs"],
+    "VPC-only with a repeated lineage": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a", "example-base-a"] }, "eligible_vpc_lineages"],
+    "lineages differing only in case": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a", "Example-base-a"] }, "eligible_vpc_lineages"],
+    "LOCAL_VPC alone without vpc_local_only": [{ ...vpcRoute(), vpc_local_only: false }, "eligible_provider_labs"],
+    "LOCAL_VPC eligible with no lineage": [{ ...route(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"] }, "eligible_vpc_lineages"],
+    "a lineage without LOCAL_VPC": [{ ...route(), eligible_vpc_lineages: ["example-base-a"] }, "eligible_provider_labs"],
+    "a lineage id with a line ending": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a", "example-base-b\n"] }, "eligible_vpc_lineages"],
+  };
+  for (const [n, [r, field]] of Object.entries(refused)) assert.ok(verifyRoute(r).some(e => e.includes(field)), n);
 });
 
 test("SignedMandateEnvelope: field rules, route policy id included", () => {
@@ -179,12 +204,23 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
       { name: "good", record: good() }, { name: "unknown field", record: { ...good(), signature: "x" } },
       ...fields.map(f => { const r = good(); delete r[f]; return { name: `missing ${f}`, record: r }; }),
       ...Object.entries(s.properties).filter(([, sub]) => sub.pattern ?? sub.items?.pattern).flatMap(([f]) => {
-        const base = good()[f]; const sample = Array.isArray(base) ? base[0] : base ?? "x";
+        const base = good()[f]; const sample = (Array.isArray(base) ? base[0] : base) ?? "x";
         return Object.entries(LINE_ENDINGS).map(([n, e]) => ({ name: `${f} + ${n}`, record: { ...good(), [f]: Array.isArray(base) ? [sample + e] : sample + e } }));
       }),
     ];
-    if (file === ROUTE) for (const [n, v] of [["one lab", ["OPENAI"]], ["rate 1.01", 1.01], ["challenger false", false]]) {
-      cases.push({ name: n, record: { ...good(), ...(n === "one lab" ? { eligible_provider_labs: v } : n === "rate 1.01" ? { circuit_breaker_fail_rate: v } : { require_distinct_challenger_lab: v }) } });
+    if (file === ROUTE) {
+      const vpc = vpcRoute();
+      for (const [n, r] of Object.entries({
+        "one lab": { ...good(), eligible_provider_labs: ["OPENAI"] }, "challenger false": { ...good(), require_distinct_challenger_lab: false },
+        "rate above 1e6": { ...good(), circuit_breaker_fail_rate_ppm: 1000001 }, "fractional rate": { ...good(), circuit_breaker_fail_rate_ppm: 0.5 },
+        "v1.1 fractional field": { ...good(), circuit_breaker_fail_rate: 0.25 },
+        "VPC-only two lineages": vpc, "VPC-only one lineage": { ...vpc, eligible_vpc_lineages: ["example-base-a"] },
+        "VPC-only with OPENAI": { ...vpc, eligible_provider_labs: ["LOCAL_VPC", "OPENAI"] }, "LOCAL_VPC alone, not VPC-only": { ...vpc, vpc_local_only: false },
+        "LOCAL_VPC without lineage": { ...good(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"] },
+        "mixed with one lineage": { ...good(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"] },
+        "lineage without LOCAL_VPC": { ...good(), eligible_vpc_lineages: ["example-base-a"] },
+        "VPC-only, vpc_local_only missing": (({ vpc_local_only, ...r }) => r)(vpc),
+      })) cases.push({ name: n, record: r });
     }
     if (file === LEDGER) cases.push({ name: "no model event", record: { ...good(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null } });
     if (file === AUDIT) for (const mode of ["INTERNAL_GOVERNANCE", "THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT"]) {

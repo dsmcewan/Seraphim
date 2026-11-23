@@ -3,7 +3,10 @@
 // ignore. Python jsonschema (tests/cross/) is the second, independent implementation the drafts are held to.
 const KNOWN = new Set(["$schema", "$id", "title", "description", "type", "required", "properties",
   "additionalProperties", "pattern", "enum", "const", "minimum", "maximum", "minLength", "maxLength",
-  "items", "minItems", "maxItems", "uniqueItems", "if", "then"]);
+  "items", "minItems", "maxItems", "uniqueItems", "if", "then", "allOf", "contains",
+  // An annotation (Draft 2020-12 lets a schema carry unknown keywords as annotations): what a record's signature
+  // covers (EYE-D-SIGBYTES B). It never changes a verdict; schemas/drafts/signed-bytes.mjs reads it.
+  "x-seraphim-signature"]);
 
 const typeOf = v => v === null ? "null" : Array.isArray(v) ? "array" : Number.isInteger(v) ? "integer" : typeof v;
 
@@ -50,6 +53,10 @@ export function check(schema, value, path = "$") {
       else if (schema.additionalProperties === false) errors.push(`${path}: unexpected field ${k}`);
     }
   }
+  if (t === "array" && schema.contains && !value.some(v => check(schema.contains, v, path).length === 0)) {
+    errors.push(`${path}: no item matches ${JSON.stringify(schema.contains)}`);
+  }
+  for (const sub of schema.allOf ?? []) errors.push(...check(sub, value, path));
   if ("if" in schema && check(schema.if, value, path).length === 0) errors.push(...check(schema.then, value, path));
   return errors;
 }

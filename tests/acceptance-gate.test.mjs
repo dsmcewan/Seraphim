@@ -277,6 +277,17 @@ test("CLI: exit 0 accepted, 1 refused with a typed code, 2 usage", () => {
   assert.equal(run("nonsense").status, 2);
 });
 
+test("signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused", () => {
+  const W = world();
+  const d = signDecision(W.eye, { tree_sha256: treeHash(W.candidate), subject: "SCH-2" });
+  const { sig_ed25519, ...rest } = d;
+  assert.equal(signedBytes(d).toString("utf8"), `seraphim-sig-v1\n${DECISION_SCHEMA}\n${canonical(rest)}`);
+  const bare = { ...rest, sig_ed25519: sign(null, Buffer.from(canonical(rest)), W.eye.privateKey).toString("hex") };
+  writeFileSync(W.decisionPath, JSON.stringify(bare));
+  refused(() => accept(W.args), "BAD_SIGNATURE");
+  assert.equal(existsSync(W.logPath) ? readFileSync(W.logPath, "utf8") : "", "", "nothing recorded");
+});
+
 test("canonical form: sorted keys, no whitespace, only safe integers", () => {
   assert.equal(canonical({ b: 1, a: [true, null, "x\n"] }), '{"a":[true,null,"x\\n"],"b":1}');
   refused(() => canonical({ a: 1.5 }), "NOT_CANONICAL");

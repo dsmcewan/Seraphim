@@ -81,10 +81,15 @@ export function canonical(v) {
   refuse("NOT_CANONICAL", `${typeof v} has no canonical form`);
 }
 
-/** The bytes an Eye signature covers: the canonical decision without its signature field. */
+/** The signature domain The Eye chose for every Seraphim record (EYE-D-SIGBYTES B, 2026-11-23). */
+export const SIG_DOMAIN = "seraphim-sig-v1";
+
+/** The bytes an Eye signature covers: the domain prefix, the decision schema, then the canonical decision without its
+ *  signature field. The prefix binds the signature to this record type, so no other signed Seraphim record verifies as
+ *  a decision. */
 export function signedBytes(decision) {
   const { sig_ed25519, ...rest } = decision;
-  return Buffer.from(canonical(rest), "utf8");
+  return Buffer.from(`${SIG_DOMAIN}\n${DECISION_SCHEMA}\n${canonical(rest)}`, "utf8");
 }
 
 const SPKI_ED25519 = Buffer.from("302a300506032b6570032100", "hex");

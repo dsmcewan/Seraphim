@@ -2,7 +2,7 @@
 
 The Claude seat writes these drafts; roadmap section 2 puts `schemas/drafts/` in Claude's write cone. **None of them is frozen.** Codex validates them (Claude never reviews Claude's output), and The Eye then freezes them into `schemas/frozen/` under its signature (board ticket SCH-FREEZE).
 
-Since the adoption of [roadmap v1.1](../../docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md) there are **five** drafts. Each has exactly the fields v1.1 section 4 lists, in its order. Where the roadmap leaves a choice open, the draft makes one and lists it below. A listed choice is a proposal, not a decision.
+Since the adoption of [roadmap v1.1](../../docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md) there are **five** drafts. Each has exactly the fields v1.1 section 4 lists, in its order, except where The Eye has decided otherwise (below). Where the roadmap leaves a choice open, the draft makes one and lists it below. A listed choice is a proposal, not a decision, unless it is marked **Decided**.
 
 The v1 drafts, and the validations made of them, stay in Git history and in [VALIDATION.md](VALIDATION.md).
 
@@ -25,6 +25,18 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 - **LedgerEvidenceLine** gains `provider_lab` and `model_id`, and the event kinds `MODEL_DISPATCHED` and `PROVIDER_FAILOVER`.
 - **AB1405AuditBundle** gains `evaluated_models` and `independence_attestation.cross_lab_verifier_enforced`.
 
+## What The Eye's decisions of 2026-11-23 changed
+
+The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B ([packets](../../docs/decision-packets/)). Board ticket SCH-REV-1 carries the revision.
+
+- **AgentIdentityChain** gains `base_weight_lineage`, after `provider_lab` (D7).
+- **DynamicModelRoutePolicy:**
+  - gains `eligible_vpc_lineages`, after `eligible_provider_labs` (R2);
+  - `circuit_breaker_fail_rate` becomes the integer `circuit_breaker_fail_rate_ppm` (R5).
+- **AB1405AuditBundle:** `compliance_statement_sig` becomes `compliance_statement_sig_ed25519` (A6).
+- **Every signed draft** names its signature field and signed bytes in an `x-seraphim-signature` annotation (S1). [`signed-bytes.mjs`](signed-bytes.mjs) builds the bytes.
+- **LedgerEvidenceLine:** `prev_line_sha256` is defined to cover the previous line's signature (L1).
+
 ## Choices across all drafts
 
 | # | Open in the roadmap | Draft choice |
@@ -32,7 +44,8 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 | D1 | Timestamps in seconds or milliseconds | Seconds. The roadmap's own durations are in seconds (315,576,000 for ten years; 31,536,000 for twelve months). |
 | D2 | How an Ed25519 public key is encoded | 64 lower-case hex characters. Signatures are 128 hex characters. |
 | P1 | The lab enumeration | `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI`, `LOCAL_VPC`, exactly as v1.1 lists them. A new lab needs a schema change. |
-| S1 | What each signature covers (`originator_sig_ed25519`, `controller_sig_ed25519`, `compliance_statement_sig`, `eye_approval_sig_ed25519`) | Not defined. The acceptance-gate proposal uses RFC 8785 of the record without its signature field. Decided under EYE-D-SIGBYTES. |
+| S1 | What each signature covers (`originator_sig_ed25519`, `controller_sig_ed25519`, `compliance_statement_sig_ed25519`, `eye_approval_sig_ed25519`) | **Decided (EYE-D-SIGBYTES B).** Ed25519 over UTF-8 of `"seraphim-sig-v1\n"` + the schema's `$id` + `"\n"` + the RFC 8785 (JCS) form of the record without its own signature field. Only strings, safe integers, booleans, null, arrays and objects; a fraction is refused. The prefix stops one record type's signature from verifying as another's. SCH-1 has no signature field, so S1 does not apply to it. |
+| S2 | A number written `1.0` on the wire | Open, found while building S1. JavaScript reads `1.0` as the integer 1 and signs `1`. Python reads it as a float, which is refused. JSON Schema 2020-12 counts `1.0` as an integer. A verifier should refuse any number token with a fraction or exponent before parsing, so that every implementation reads the same bytes; `signed-bytes.mjs` works on parsed values and cannot see the token. |
 
 ## agent_identity_chain.v1.json (SCH-1)
 
@@ -42,17 +55,19 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 | D4 | Whether `parent_key_epoch_id` can be absent | Required. It is `null` only for an identity's first epoch. |
 | D5 | Expiry after issue | A verifier check. JSON Schema cannot compare two fields. |
 | D6 | A maximum key lifetime | Not set (NOT_ESTABLISHED). |
+| D7 | `base_weight_lineage` (EYE-D-SCH5 A) | **Decided field; its form is a draft choice.** A lower-case id of 1 to 64 characters from `a-z 0-9 . _ -`, so case can't make two lineages distinct. It must be a string on `LOCAL_VPC`, and may be `null` on a frontier lab, whose lab already distinguishes it. Fine-tunes of one base model share a lineage. Who declares a checkpoint's lineage, and on what evidence, is listed with the VPC digests in `router/allowlist.json` (EYE-02). |
 
 ## model_route_policy.v1.json (SCH-5)
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
 | R1 | The form of `task_domain` | An opaque id, such as `code.build`. No taxonomy is defined. |
-| R2 | **`vpc_local_only` against two distinct labs** | **The roadmap conflicts with itself.** `eligible_provider_labs` needs at least 2 distinct labs, but a VPC-only policy can dispatch only `LOCAL_VPC`, so it cannot meet the cross-lab rule. The draft does not resolve this. The Eye decides whether two local checkpoints of different lineage count as distinct, or whether a VPC-only policy is exempt. |
+| R2 | `vpc_local_only` against two distinct labs | **Decided (EYE-D-SCH5 A).** Inside `LOCAL_VPC`, a distinct base-weight lineage counts as distinct, enforced by four rules in `allOf`:<br>(1) with `vpc_local_only` true, `eligible_provider_labs` is exactly `["LOCAL_VPC"]` and there are at least 2 lineages;<br>(2) with it false, at least 2 labs;<br>(3) `LOCAL_VPC` eligible requires at least 1 lineage;<br>(4) a lineage requires `LOCAL_VPC`.<br>Lineages are unique, 0 to 16. |
 | R3 | The cost unit | Millionths of the currency unit, an integer up to 2^53−1. The currency is not stated. |
 | R4 | `fallback_order` | 1 to 5 unique labs. Each must be eligible, which the verifier checks. |
-| R5 | `circuit_breaker_fail_rate` | A JSON number from 0 to 1. A fractional number has no canonical form in the acceptance-gate proposal's signed-bytes subset, so if this record is signed, RFC 8785 number handling, or an integer such as parts per million, must be chosen. |
+| R5 | The failure rate | **Decided (EYE-D-SIGBYTES B): integers only.** `circuit_breaker_fail_rate_ppm`, an integer from 0 to 1,000,000. |
 | R6 | `eye_approval_sig_ed25519` before approval | `null` while the policy is a draft. A router must refuse an unapproved policy. |
+| R7 | Fallback inside `LOCAL_VPC` | `fallback_order` lists labs, not lineages, so it can't order lineages inside a VPC-only policy. Open, with R1, R3, R4 and R6 (EYE-D-SCH5). |
 
 ## mandate_envelope.v1.json (SCH-2)
 
@@ -71,7 +86,7 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
-| L1 | Where the chain starts | `seq_no` starts at 0. `prev_line_sha256` is `null` exactly on line 0. |
+| L1 | Where the chain starts, and what it hashes | `seq_no` starts at 0. `prev_line_sha256` is `null` exactly on line 0. **Decided (EYE-D-SIGBYTES B):** it is the SHA-256 of the previous line's full canonical bytes, signature included, so a re-signed line breaks the chain. |
 | L2 | How `merkle_root_sha256` is built | Not defined. |
 | L3 | `git_tree_sha256` | 64 hex characters, so Git's SHA-256 object format. The acceptance-gate proposal derives exactly this. |
 | L4 | Whether every event has a mandate and an attempt | Required and non-null, as listed. |
@@ -88,7 +103,7 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 | A3 | Evidence | At least one unique digest. |
 | A4 | Remediations | May be empty. Each entry has exactly `owner`, `action` and `due_ts_epoch`. |
 | A5 | Retention | `issued_ts_epoch + 315576000` cannot be checked, because no issue time is listed. See EYE-D-A5. |
-| A6 | `compliance_statement_sig` | `null` until the human lead signs. |
+| A6 | `compliance_statement_sig_ed25519` | **Renamed and defined (EYE-D-SIGBYTES B).** It is the human lead's Ed25519 signature over the whole bundle, under S1, and `null` until the lead signs. |
 | A7 | Limitations | A non-empty list of non-empty strings. |
 | A8 | What the schema establishes | Shape only. It establishes no statutory compliance, and the contents come from the roadmap's secondary source. |
 | A9 | `evaluated_models` | 1 to 256 entries. Each has exactly `provider_lab`, `model_id` and `config_sha256`. |
@@ -99,3 +114,23 @@ The v1 drafts, and the validations made of them, stay in Git history and in [VAL
 Every `pattern` starts with `^` and ends with `(?![\s\S])`, never `$`. In ECMA-262, the regex dialect JSON Schema specifies, `$` matches only at the end of the string. In Python's `re`, which `jsonschema` uses, `$` also matches just before a final line feed.
 
 Codex found this while validating SCH-1 at `8d69c55`: Python jsonschema 4.26.0 accepted five fields with a trailing `\n`. `tests/schemas.test.mjs` and `tests/schemas-2-5.test.mjs` hold every draft to the anchor rule, and run the same cases through Python jsonschema when it is installed.
+
+## Tests
+
+| File | What it checks |
+|---|---|
+| `tests/schemas.test.mjs` | SCH-1 |
+| `tests/schemas-2-5.test.mjs` | SCH-2 to SCH-5, including R2's four rules |
+| `tests/signed-bytes.test.mjs` | S1. Each signed draft names its field. The exact bytes are checked, and are independent of key order and of the signature. A fraction is refused. A signature binds one record type. A second construction in Python (`tests/cross/jcs_bytes.py`) gives the same bytes. |
+
+The Node checker (`tests/lib/mini-schema.mjs`) now also implements `allOf` and `contains`, and accepts the `x-seraphim-signature` annotation without letting it change a verdict. Thirteen deliberate breaks of the new rules each turned the tests red. Each break was one of:
+- one of R2's four rules removed;
+- lineages not unique;
+- the rate a number again;
+- SCH-1's VPC rule removed;
+- an upper-case lineage allowed;
+- the prefix dropped;
+- the signature kept in its own bytes;
+- fractions allowed;
+- `contains` ignored;
+- `allOf` ignored.
