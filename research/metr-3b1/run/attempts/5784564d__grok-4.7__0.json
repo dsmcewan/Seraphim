@@ -1,0 +1,8 @@
+{
+ "task": "5784564d",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "f0e32f72115ebf94244bc2ddd8f5b02e26b18eaec04a031a2c447ebd8ff3ec40",
+ "error": "RemoteDisconnected('Remote end closed connection without response')"
+}

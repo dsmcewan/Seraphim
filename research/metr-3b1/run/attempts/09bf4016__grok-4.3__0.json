@@ -1,0 +1,18 @@
+{
+ "task": "09bf4016",
+ "vendor": "xai",
+ "model": "grok-4.3",
+ "run": 0,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "served_model": "grok-4.3",
+ "input_tokens": 1381,
+ "output_tokens": 224,
+ "seconds": 17.5,
+ "answer": "<file path=\"scripts/spread-lint.mjs\">\nexport function payloadSpreadsAfterFields(text, file) {\n  const hits = [];\n  const lines = text.split(/\\r?\\n/);\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i];\n    if (!/\\.\\.\\..*?\\.payload/.test(line)) continue;\n    const objMatch = line.match(/(\\{[^}]*\\.\\.\\..*?payload[^}]*\\})/);\n    if (!objMatch) continue;\n    const obj = objMatch[1];\n    const spreadIdx = obj.indexOf(\"...\");\n    const before = obj.slice(1, spreadIdx);\n    const fields = [];\n    const re = /(?:^|,)\\s*(\\w+)/g;\n    let m;\n    while ((m = re.exec(before)) !== null) {\n      fields.push(m[1]);\n    }\n    if (fields.length) hits.push({ line: i + 1, overridable: fields });\n  }\n  return hits;\n}\n</file>",
+ "passed": false,
+ "files_written": [
+  "scripts/spread-lint.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "est.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ [ 'slot', 'cid', 'links' ], [ 'slot', 'cid', 'bytes' ], [ 'slot', 'cid' ], [ 'slot', 'cid', 'visibility', 'author' ], [ 'artifacts', 'bytes' ], [ 'const', 'cid' ] ],\n    expected: [ [ 'slot', 'cid', 'links' ], [ 'slot', 'cid', 'bytes' ], [ 'slot', 'cid' ], [ 'slot', 'cid', 'visibility', 'author' ], [ 'cid', 'bytes' ], [ 'slot', 'cid' ] ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+}
