@@ -4,12 +4,14 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 
 | Brief | Board ticket | Commit | Covers |
 |---|---|---|---|
-| [VAL-SCH-V11.md](VAL-SCH-V11.md) | VAL-SCH-V11 | `5784564` | The five roadmap v1.1 schema drafts |
+| [VAL-SCH-V11.md](VAL-SCH-V11.md) | VAL-SCH-V11 | `28b2837` | The five roadmap v1.1 schema drafts |
 | [VAL-GATE.md](VAL-GATE.md) | VAL-GATE | `5784564` | The acceptance gate proposal |
 | [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `60ea6ad` | Seat powers, write-cones and the cross-lab review rule |
 | [VAL-KG.md](VAL-KG.md) | VAL-KG | `60ea6ad` | The knowledge graph copy, its board source and test runner |
-| [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `7f82fe8` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
+| [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `28b2837` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
 On 2026-11-23, after The Eye's decisions EYE-D-SCH5 A and EYE-D-SIGBYTES B, the VAL-SCH-V11 and VAL-GATE briefs were rewritten for `5784564`. Their first versions, for `60ea6ad`, are withdrawn. The VAL-CONES and VAL-KG files did not change between the two commits, so those briefs stand.
+
+Later on 2026-11-23, after part 2 of EYE-D-SCH5, VAL-SCH-V11 and VAL-ALLOWLIST were re-pinned to `28b2837`. VAL-GATE stays at `5784564`, because the gate didn't change.

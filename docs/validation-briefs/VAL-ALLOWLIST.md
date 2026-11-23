@@ -1,14 +1,14 @@
 # Validation brief: VAL-ALLOWLIST (the router allowlist schema and proposed roster)
 
-**Board ticket:** VAL-ALLOWLIST. **Commit:** `7f82fe86295b399fb24ad3fe530e1b1d44c4fa44`. **Seat:** Codex. **Source:** roadmap v1.1 section 7 (BLK-EYE-02), and The Eye's decision EYE-02 option A of 2026-11-23 (`docs/decision-packets/EYE-02.md`).
+**Board ticket:** VAL-ALLOWLIST. **Commit:** `28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c`. **Seat:** Codex. **Source:** roadmap v1.1 section 7 (BLK-EYE-02), and The Eye's decision EYE-02 option A of 2026-11-23 (`docs/decision-packets/EYE-02.md`).
 
-`proposals/router-allowlist/` is an inert proposal with `activation_authority: NONE`. It drafts `router/allowlist.json`, the roster the router may dispatch to. It contains a schema, the proposed version-1 roster, and a verifier. The roster is OpenAI, Anthropic and Google, with no VPC and a quorum of 2. Every lab is `PENDING_ATTESTATION` until The Eye supplies its zero-retention agreement reference and model ids. The rules and the open choices AL1 to AL7 are in its README.
+`proposals/router-allowlist/` is an inert proposal with `activation_authority: NONE`. It drafts `router/allowlist.json`, the roster the router may dispatch to. It contains a schema, the proposed version-1 roster, and a verifier. The roster is OpenAI, Anthropic and Google, with no VPC and a quorum of 2. Every lab is `PENDING_ATTESTATION` until The Eye supplies its zero-retention agreement reference and model ids. Since EYE-D-SCH5 R1 C, it also holds `task_domains`, the list of domains route policies may name. The proposal leaves the list empty for The Eye to fill in. The rules and the open choices AL1 to AL8 are in its README. **This brief replaces the one written for `7f82fe8`.**
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 7f82fe86295b399fb24ad3fe530e1b1d44c4fa44
+git checkout --detach 28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -16,11 +16,11 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 
 | File | SHA-256 |
 |---|---|
-| `proposals/router-allowlist/router_allowlist.v1.json` | `8ec1932ff9cba63ee902170284a612e7b4db1c99ec6ffc466272bbbd73eb2bdf` |
-| `proposals/router-allowlist/allowlist.proposed.json` | `672b685210aa8aaec5e2725189529e35d40d638d54ce2d8f3ba32cd15131b758` |
-| `proposals/router-allowlist/allowlist.mjs` | `137c436f175334abcd5f4e85ed860f69c3f132b54c1c07d5664143c05b23b572` |
-| `proposals/router-allowlist/README.md` | `487eaa273c3ca4d7523ccd9cefa7f89633d5969758ce80e9a890a5e6d0d1d539` |
-| `tests/router-allowlist.test.mjs` | `543a322f75384a88b28442ea6ac2d6b7cc831866b3119b5bd302b0e372873c1e` |
+| `proposals/router-allowlist/router_allowlist.v1.json` | `fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb` |
+| `proposals/router-allowlist/allowlist.proposed.json` | `5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054` |
+| `proposals/router-allowlist/allowlist.mjs` | `d971326d24ce56faf437ee4975f487ea12dbc326a58e7c1c3b6700c1071a07b9` |
+| `proposals/router-allowlist/README.md` | `fa1c4adebb7529644fe912682835e6b613d7b79fe0618da50eb6da52967b2b7a` |
+| `tests/router-allowlist.test.mjs` | `3d937b383b86bf007ee506dce753ba694d8777cebce8cfa479187eb075edb5fd` |
 | `tests/lib/mini-schema.mjs` (shared) | `7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c` |
 | `schemas/drafts/signed-bytes.mjs` (shared) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` |
 | `tests/cross/jsonschema_check.py` (shared) | `80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413` |
@@ -28,7 +28,8 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 **Builder's own run here (Node 22.23.5, Python jsonschema 4.26.0):**
 - `node --test tests/router-allowlist.test.mjs` gives 9/9.
 - Sixteen deliberate breaks of the verifier and schema each turned it red.
-- The full `npm test` gives 184/184.
+- Ten more breaks of the part 2 rules each turned the schema or allowlist tests red.
+- The full `npm test` gives 185/185.
 
 This is not a validation.
 
@@ -62,7 +63,8 @@ This is not a validation.
 
    Say whether chaining by digest alone is enough, or whether the chain needs an external anchor, as the gate's log does.
 6. **Cross-implementation agreement.** Node and Python jsonschema reach the same verdict on every schema case, including line endings at every depth (array items and `allOf`/`if`/`then` branches). The lookahead in the `base_url` pattern is the newest construct, so test it in both.
-7. **Open choices AL1 to AL7.** Are they complete? In particular, is **AL6** stated honestly? AL6 says the Google endpoint, Vertex AI rather than the Gemini API, is an assumption that depends on which service the zero-retention agreement covers.
+7. **`task_domains`.** It uses SCH-5's grammar, with each domain listed once. An empty list is a blocker to signing, not an error. Checking a policy's domain against the list is the router's job (AL8). Is that the right place for it?
+8. **Open choices AL1 to AL8.** Are they complete? In particular, is **AL6** stated honestly? AL6 says the Google endpoint, Vertex AI rather than the Gemini API, is an assumption that depends on which service the zero-retention agreement covers.
 
 ## What to send back
 

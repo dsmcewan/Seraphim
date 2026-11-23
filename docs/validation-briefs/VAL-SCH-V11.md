@@ -1,14 +1,14 @@
 # Validation brief: VAL-SCH-V11 (the five v1.1 schema drafts, as revised for The Eye's decisions)
 
-**Board ticket:** VAL-SCH-V11. **Commit:** `5784564dfb2129eabbb9b11100eb498adbcb477a`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 option A and EYE-D-SIGBYTES option B (`docs/decision-packets/`, recorded on the board).
+**Board ticket:** VAL-SCH-V11. **Commit:** `28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A) and EYE-D-SIGBYTES B (`docs/decision-packets/`, recorded on the board).
 
-There are five Draft 2020-12 JSON Schemas, and `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers. **This brief replaces the one written for `60ea6ad`.** Those drafts were never validated, and every one of them has changed since. Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digests only (`schemas/drafts/VALIDATION.md`).
+There are five Draft 2020-12 JSON Schemas, and `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers. **This brief replaces the ones written for `60ea6ad` and `5784564`.** If you already have results on `5784564`, they carry over for SCH-1, SCH-3 and SCH-4. In SCH-2, only `max_spend_micros`'s description changed. In SCH-5, only the R1, R4 and R7 changes are new. Those drafts were never validated, and every one of them has changed since. Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digests only (`schemas/drafts/VALIDATION.md`).
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 5784564dfb2129eabbb9b11100eb498adbcb477a
+git checkout --detach 28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -17,20 +17,20 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | File | SHA-256 |
 |---|---|
 | `schemas/drafts/agent_identity_chain.v1.json` (SCH-1) | `7f30a46b465ddd88437cf1fa98e99ba96507d954963ab007caff9c79b52b2d20` |
-| `schemas/drafts/model_route_policy.v1.json` (SCH-5) | `4e4f02e52033755bb43f5b7027378d7e5df58a57c2195ede3b27709809906a44` |
-| `schemas/drafts/mandate_envelope.v1.json` (SCH-2) | `f6f0945bdc299458e7e0d8dfb10ea75127493441aa5e9668937f159f61c03730` |
+| `schemas/drafts/model_route_policy.v1.json` (SCH-5) | `6d54dfaec501cb198392b48ef7ca6dcd3d6bad02f6c0ef5a474b85e515b7355f` |
+| `schemas/drafts/mandate_envelope.v1.json` (SCH-2) | `dcc096868c9b081b64d16986bcdde48a2867404ca07e3522faf8ba34ac20ab7b` |
 | `schemas/drafts/ledger_line.v1.json` (SCH-3) | `8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d` |
 | `schemas/drafts/ab1405_report.v1.json` (SCH-4) | `65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60` |
 | `schemas/drafts/signed-bytes.mjs` (S1) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` |
-| `schemas/drafts/README.md` (choices and decisions) | `a17fd8529edee7d5c11e1145e515f4c1bff3f970d74576e963e4da3683629b8e` |
+| `schemas/drafts/README.md` (choices and decisions) | `8c7fd45d28d215a449ef6e73b962f034c232d4770b0171210c2cb5a9fbf80cf3` |
 | `tests/schemas.test.mjs` | `4048a3872364675c29707a36588a72a507742b847135ac0d5218d74ff2efd5fc` |
-| `tests/schemas-2-5.test.mjs` | `e0ad5316deb2e9c2b3906986b3c735c36f3671a804ace978658f5394d59739cd` |
+| `tests/schemas-2-5.test.mjs` | `a06ac48e9f11ab304ea7b72debb5824e918dd94b34afa93db234499e35dfc392` |
 | `tests/signed-bytes.test.mjs` | `f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b` |
 | `tests/lib/mini-schema.mjs` | `7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c` |
 | `tests/cross/jsonschema_check.py` | `80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413` |
 | `tests/cross/jcs_bytes.py` | `98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3` |
 
-**Builder's own run here (Node 22.23.5, Python jsonschema 4.26.0):** `node --test tests/schemas.test.mjs tests/schemas-2-5.test.mjs tests/signed-bytes.test.mjs` gives 33/33. Thirteen deliberate breaks of the new rules each turned it red (they are listed in the README). The full `npm test` gives 175/175. This is not a validation.
+**Builder's own run here (Node 22.23.5, Python jsonschema 4.26.0):** `node --test tests/schemas.test.mjs tests/schemas-2-5.test.mjs tests/signed-bytes.test.mjs` gives 34/34. Thirteen deliberate breaks of the R2 and S1 rules, and ten of the part 2 rules, each turned it red. The full `npm test` gives 185/185. This is not a validation.
 
 ## What The Eye decided, which the drafts must encode
 
@@ -41,6 +41,13 @@ Before testing anything, check the files below against these SHA-256 digests (`s
   - `circuit_breaker_fail_rate` becomes `circuit_breaker_fail_rate_ppm`;
   - `compliance_statement_sig` becomes `compliance_statement_sig_ed25519`;
   - `prev_line_sha256` covers the previous line's signature.
+
+- **EYE-D-SCH5 part 2.**
+  - **R1 C:** `task_domain` is lower case, with 2 to 4 dot-separated parts.
+  - **R3 A:** micros are millionths of a US dollar, in SCH-5 and SCH-2 (M5).
+  - **R4 C:** `fallback_order` is the build-dispatch order; an eligible lab not listed only reviews and challenges.
+  - **R6 A:** a policy is withdrawn only by a signed replacement.
+  - **R7 A:** `fallback_vpc_lineages` is ordered the same way. It is non-empty exactly when `LOCAL_VPC` is in `fallback_order`, and each lineage in it must be eligible.
 
 ## What to test
 
@@ -71,7 +78,8 @@ Before testing anything, check the files below against these SHA-256 digests (`s
    - Route policy: the challenger rule is fixed `true`, and the rate stays within 0 to 1,000,000 ppm.
    - Audit bundle: covered modes still require the four attestation values.
    - Ledger: lab and model are `null` together, and the genesis rule holds.
-8. **Open choices.** Are all choices the drafts still make where neither v1.1 nor a decision speaks listed in the README? That includes D7's form and R7 (fallback within `LOCAL_VPC`). Name any that's missing.
+8. **Part 2 as decided.** Try to get the domain grammar to admit two spellings of one domain. Try to get a VPC fallback through with no lineage order, or a lineage that isn't eligible. Say whether "unlisted means review only" is expressible and testable as written.
+9. **Open choices.** Are all choices the drafts still make where neither v1.1 nor a decision speaks listed in the README? That includes D7's form and R7 (fallback within `LOCAL_VPC`). Name any that's missing.
 
 ## What to send back
 

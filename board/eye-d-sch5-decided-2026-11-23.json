@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "message": "Record The Eye EYE-D-SCH5 part 2: R1 C, R3 A, R4 C, R6 A, R7 A; SCH-REV-2 starts",
+  "tickets": [
+    {
+      "key": "SCH-REV-2",
+      "title": "Revise SCH-5 (and SCH-2 M5) for EYE-D-SCH5 part 2: task_domain grammar, US-dollar micros, fallback semantics, fallback_vpc_lineages; add task_domains to the allowlist proposal",
+      "roadmap": "frozen-schemas",
+      "state": "active",
+      "seat": "Claude",
+      "decisions": [
+        "EYE-D-SCH5"
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-SCH5",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "R2": {
+            "content": "Distinct means a distinct lab, or, inside LOCAL_VPC, a distinct base-weight lineage. A VPC-only policy needs at least 2 local checkpoints of different base lineage; the challenger differs from the builder in lineage. Fine-tunes of one base are one lineage.",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "option": "A",
+            "packet": "docs/decision-packets/EYE-D-SCH5.md",
+            "packet_sha256": "2d9eb2d1baadbc3cefd8bbdddcc6fe42c2ebd023517388e0deac14be329dc591",
+            "recorded_by": "Claude"
+          },
+          "R5": "Settled by EYE-D-SIGBYTES B: circuit_breaker_fail_rate_ppm, an integer from 0 to 1,000,000.",
+          "R1": {
+            "option": "C",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": "docs/decision-packets/EYE-D-SCH5-2.md",
+            "packet_sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68",
+            "content": "task_domain is lower-case, dot-separated, 2 to 4 parts; the list of domains in use is kept by The Eye in router/allowlist.json, changed by signed amendment."
+          },
+          "R3": {
+            "option": "A",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": "docs/decision-packets/EYE-D-SCH5-2.md",
+            "packet_sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68",
+            "content": "Micros are millionths of a US dollar in SCH-5 and SCH-2 (settles M5); the router converts at published price lists."
+          },
+          "R4": {
+            "option": "C",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": "docs/decision-packets/EYE-D-SCH5-2.md",
+            "packet_sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68",
+            "content": "fallback_order is the build-dispatch order; an eligible lab not in it serves review and challenge only."
+          },
+          "R6": {
+            "option": "A",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": "docs/decision-packets/EYE-D-SCH5-2.md",
+            "packet_sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68",
+            "content": "The Eye approval signature stays in the record; a policy is withdrawn by a signed replacing policy recorded as an EYE_DECISION ledger line."
+          },
+          "R7": {
+            "option": "A",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": "docs/decision-packets/EYE-D-SCH5-2.md",
+            "packet_sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68",
+            "content": "fallback_vpc_lineages orders lineages, each eligible, non-empty exactly when LOCAL_VPC is in fallback_order; an eligible lineage not in it serves review and challenge only."
+          }
+        },
+        "next": null
+      }
+    },
+    {
+      "key": "EYE-D-SCH2",
+      "merge": {
+        "settled": {
+          "M5": "US dollars, settled with EYE-D-SCH5 R3 A on 2026-11-23"
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "state": "blocked",
+        "depends_on": [
+          "SCH-REV-2"
+        ],
+        "block": {
+          "reason": "SCH-5 and SCH-2 change under SCH-REV-2; a new brief follows, and results on 5784564 carry over for the unchanged parts"
+        }
+      }
+    },
+    {
+      "key": "VAL-ALLOWLIST",
+      "merge": {
+        "state": "blocked",
+        "depends_on": [
+          "SCH-REV-2"
+        ],
+        "block": {
+          "reason": "the allowlist gains task_domains under SCH-REV-2; a new brief follows"
+        }
+      }
+    }
+  ]
+}
