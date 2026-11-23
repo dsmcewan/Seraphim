@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "message": "CRITICAL-PATH: the path to the schema freeze and the launch lock, from the planning session on ccr-731cf5c5-fu8h7g, checked and recorded",
+  "tickets": [
+    {
+      "key": "CRITICAL-PATH",
+      "roadmap": "coordination",
+      "state": "done",
+      "seat": "Claude (planner)",
+      "title": "Critical path to the schema freeze, Wave 1 and the February 2027 launch lock (board at 622fd1d)",
+      "detail": "Written by the Claude planning session on branch ccr-731cf5c5-fu8h7g (docs/plans/2026-11-23-critical-path.md) and checked against the board at 622fd1d by walking depends_on over unfinished tickets; recorded at the owner's go-ahead on 2026-11-23. Findings: (1) Day 95 of the roadmap's six waves lands in February 2027 only if Wave 1 starts by 2026-11-26 (Day 95 = 2027-02-28); a 1 December start lands it on 2027-03-05. The roadmap freezes the schemas before Wave 1 (v1.1 section 4), so a 26 November start would need the freeze within three days, and 11 tickets stand before it. (2) Longest chain to the freeze: EYE-03, EYE-02-SIGN, ROSTER-XAI, REVIEW-3LAB-SCH, SCH-FREEZE. EYE-03 waits on nothing but a device, so it runs alongside Codex's validations, not after them. (3) Of Codex's 16 ready tickets, five are on a path to anything else: VAL-ALLOWLIST (44 tickets behind it), VAL-ROSTER-XAI (42), VAL-SCH-V11 (39), VAL-GATE (32), VAL-SCH4-SPLIT (17); the other 11 unblock one ticket or none. The order Codex takes them in is the dispatcher's call.",
+      "evidence": {
+        "plan": {
+          "path": "docs/plans/2026-11-23-critical-path.md",
+          "branch": "ccr-731cf5c5-fu8h7g",
+          "commit": "0a7848fc0a298583f140f544ca6162bbdd9b9430",
+          "sha256": "c6c732cc09fecba0e1e1ddd0e8b8a750cf71168d3db5f8f728c289805a2a4148"
+        },
+        "board_read": "622fd1dceece700c22345891ca84cd41a042baef",
+        "method": "scripts/board.mjs status --json; depends_on walked over tickets not done or cancelled",
+        "checked": {
+          "before SCH-FREEZE": "11 unfinished",
+          "before W1-GATE": "21 unfinished, chain of 8 counting the target",
+          "before W6-EYE": "57 unfinished, chain of 24 counting the target",
+          "seats before W6-EYE": "Codex 18, Google 17, The Eye 8, Controller + TELOS 6, Agy 6, Claude 1 (SCH-REV-4), Controller 1 (REVIEW-3LAB-SCH)",
+          "Day 95": "Day 1 2026-11-26 gives 2027-02-28; Day 1 2026-12-01 gives 2027-03-05"
+        },
+        "corrections_to_the_plan": [
+          "Its freeze table puts EYE-03 at step 2, after the validations; EYE-03 depends on nothing and belongs at step 1. The chain of five holds with the freeze as step 5.",
+          "Its seat count for the 57 before launch omits Claude 1 (SCH-REV-4) and Controller 1 (REVIEW-3LAB-SCH)."
+        ],
+        "not_established": [
+          "Whether the roadmap's Days are calendar days; both counts assume so.",
+          "How long any ticket takes; the board records dependencies, not durations."
+        ]
+      }
+    },
+    {
+      "key": "EYE-D-LAUNCH",
+      "roadmap": "eye-decisions",
+      "state": "ready",
+      "seat": "The Eye",
+      "title": "The launch date: hold February 2027 or move the lock into March, and whether any Wave 1 build may start before the schema freeze",
+      "detail": "From CRITICAL-PATH. Holding February needs Wave 1 to start by 2026-11-26, which needs the freeze first, and the freeze waits on EYE-03. Options in the plan: move the launch lock into March; shorten or overlap waves (the roadmap makes each wave wait on the previous wave's gate); or start the Wave 1 builds that do not need a frozen schema before the freeze (the plan names W1-C2 and W1-C3 once Codex has validated SCH-1 and SCH-2).",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "source": "docs/plans/2026-11-23-critical-path.md on ccr-731cf5c5-fu8h7g"
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-03",
+      "merge": {
+        "detail": "The Eye performs the ceremony alone, on dedicated offline hardware isolated from every machine running an agent. Packet: docs/decision-packets/EYE-03-key-ceremony.md (choices K1 device, K2 backup, K3 where the public key file goes; Claude recommends A, A and eye/root.trusted-key.json). Claude never handles the key; The Eye tells Claude the public key id, which Claude records. It decides the launch date (CRITICAL-PATH): it is first on the longest chain to the schema freeze, and each day without a device moves the freeze, and so Wave 1, by a day."
+      }
+    }
+  ]
+}
