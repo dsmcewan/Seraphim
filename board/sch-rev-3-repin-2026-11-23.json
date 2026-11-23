@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "message": "SCH-REV-3 and VAL-SCH-V11 re-pinned to c9d81fd: the local builder's six glob escapes pinned as tests",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SCH-REV-3",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md, re-pinned in cbc609f",
+          "candidate_commit": "c9d81fda9a13c423d05db6c0c3aa694f731d0d83",
+          "commits": [
+            "6fc160f SCH-1 (D6 B, D3 A)",
+            "44e7ca2 SCH-2 (M1 B, M3 B, M4 B, M6 B)",
+            "2e281f4 SCH-3 (L4 B, L5 B, REPORT_ISSUED, L2 A text)",
+            "4768d5e merkle.mjs (L2 A)",
+            "2a3f9b8 SCH-4 (A5, A3 B)",
+            "39116e7 README",
+            "c9d81fd SCH-2 tests: the six glob escapes found at 8106de8, and a test of what the pattern means"
+          ],
+          "cross_implementation": "Python jsonschema 4.26.0 and Ajv agree with the hand-written checker on every new case; node tests/fuzz/schema-fuzz.mjs --cases 10000: 60,000 cases, 0 disagreements",
+          "deliberate_breaks": "22, each caught (listed at the end of schemas/drafts/README.md)",
+          "merkle": "Certificate Transparency's reference vectors (every prefix of 8 leaves) and an independent Python implementation on 0 to 70 leaves",
+          "reviewed_by": null,
+          "tests": "npm ci && npm test, NODE_PATH unset, SERAPHIM_NO_DASHBOARD=1, Node 24.22.1: 231/231, graph runner 335/335; the schema, signed-bytes, Merkle and Ajv files 47/47 on Node 24.22.1 and 22.23.4",
+          "glob_escapes": "The local builder found that the pattern at 8106de8 admitted {,/etc/passwd}, {..,..}/controller/gate.ts, src/{..}/controller/gate.ts, {a,../b}, src/.?/controller/gate.ts and src/?./x. M3 B refuses all six in both glob fields; with the old pattern put back, the new tests fail."
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md",
+          "candidate_commit": "c9d81fda9a13c423d05db6c0c3aa694f731d0d83",
+          "carries_over_from": "e9b7ae2 for SCH-5, signed-bytes.mjs and its test, tests/lib/mini-schema.mjs, the Python JSON Schema and JCS checkers and the Ajv test (byte-identical)",
+          "note": "Schema files and modules byte-identical to 39116e7; tests/schemas-2-5.test.mjs and the README changed (the six glob escapes and a test of what the pattern means). Since e9b7ae2: SCH-1 changed only in two descriptions; SCH-2 to SCH-4, the README and the tests changed; merkle.mjs, tests/merkle.test.mjs and tests/cross/merkle_check.py are new."
+        }
+      }
+    },
+    {
+      "key": "SCH-1",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at c9d81fd), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at c9d81fd), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at c9d81fd), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at c9d81fd), then the freeze."
+      }
+    }
+  ]
+}
