@@ -3,3 +3,4 @@ run/wt/
 run/wt-score/
 metr-data/
 run/wt-score*/
+run/attempts/*.partial
