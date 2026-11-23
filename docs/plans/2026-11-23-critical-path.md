@@ -29,6 +29,25 @@ The router (W1-C1) still waits on the freeze and the signed roster, and Wave 1 c
 
 **Not decided:** the launch date, and whether "each wave waits on the previous wave's gate" is a rule or a default.
 
+## What PR #4 changes (its board at `b679efb7`, 169 tickets; open, not merged)
+
+PR #4 records the client and engagement register ([plan](2026-11-23-client-engagement-register.md)). It adds six tickets, makes W4-L2 wait on REGISTER-CONFLICT, and makes SCH-4-FREEZE wait on SCH-4-ENGAGEMENT-REF. I ran the same count on its board at `fb574ea`. The same script reproduces this plan's figures on the default branch's board, so the two columns are comparable.
+
+| Target | Default branch (163 tickets) | With PR #4 (169 tickets) |
+|---|---|---|
+| Schema freeze | 11 unfinished, 5 steps | 11 unfinished, 5 steps |
+| Wave 1 certified | 21 unfinished, 8 steps | 21 unfinished, 8 steps |
+| SCH-4 freeze | 10 unfinished, 5 steps | 11 unfinished, 5 steps |
+| Launch (W6-EYE) | 57 unfinished, 24 steps | 62 unfinished, 24 steps |
+
+- **The freeze and Wave 1 are untouched.** The register is Wave 4 work.
+- **Five more tickets stand before launch:** EYE-D-REGISTER, RES-CA-CHAPTERED, SCH-4-ENGAGEMENT-REF, REGISTER-SCHEMA and REGISTER-CONFLICT. Of the 62, Google holds 34 (it was 30) and The Eye 9 (it was 8). The longest chain does not grow.
+- **VAL-SCH4-SPLIT should wait for SCH-4-ENGAGEMENT-REF.** That ticket changes the schema VAL-SCH4-SPLIT validates. The board makes neither wait on the other: both are ready. Codex can run now and no Google seat can, so left alone the validation runs first, and its brief is then pinned again and the validation repeated. Codex's first four stay as they are. The fifth is held until SCH-4-ENGAGEMENT-REF lands.
+- **The SCH-4 freeze now has new work for the Google seat on its path.** Until now the Google-held ticket before it was a draft already written.
+- **Nothing waits on REGISTER-ACCESS.** W4-L2 waits on REGISTER-CONFLICT only, so as recorded the launch could be reached without per-engagement access control. Raised with the board's writer.
+
+If PR #4 changes before it merges, these figures are read again.
+
 ## The finding that matters most
 
 **The February 2027 launch lock is out of reach on the roadmap's own day counts, unless Wave 1 starts by 26 November.** The six waves take 95 days (roadmap v1.1 section 5). Day 95 lands in February only if Day 1 is 26 November 2026 or earlier:
@@ -75,7 +94,7 @@ Codex has 15 validations ready. Five are on a path to anything else:
 | 2 | VAL-ALLOWLIST | 40 | On the freeze path; the roster signature waits on it |
 | 3 | VAL-ROSTER-XAI | 38 | On the freeze path; the three-lab review waits on it |
 | 4 | VAL-GATE | 32 | Wave 1's certification waits on the gate |
-| 5 | VAL-SCH4-SPLIT | 16 | Wave 4's audit compiler waits on it |
+| 5 | VAL-SCH4-SPLIT | 16 | Wave 4's audit compiler waits on it. Held if PR #4 merges, until SCH-4-ENGAGEMENT-REF lands (see "What PR #4 changes"). |
 
 VAL-SCH-V11 goes first although VAL-ALLOWLIST has one more ticket behind it: work can start on VAL-SCH-V11's result today, while VAL-ALLOWLIST's result can't be used until The Eye's key exists.
 
