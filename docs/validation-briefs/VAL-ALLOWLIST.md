@@ -1,14 +1,14 @@
 # Validation brief: VAL-ALLOWLIST (the router allowlist schema and proposed roster)
 
-**Board ticket:** VAL-ALLOWLIST. **Commit:** `28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c`. **Seat:** Codex. **Source:** roadmap v1.1 section 7 (BLK-EYE-02), and The Eye's decision EYE-02 option A of 2026-11-23 (`docs/decision-packets/EYE-02.md`).
+**Board ticket:** VAL-ALLOWLIST. **Commit:** `947b5d139ecca9e1c4a7c289735be4118542a9dc`. **Seat:** Codex. **Source:** roadmap v1.1 section 7 (BLK-EYE-02), and The Eye's decision EYE-02 option A of 2026-11-23 (`docs/decision-packets/EYE-02.md`).
 
-`proposals/router-allowlist/` is an inert proposal with `activation_authority: NONE`. It drafts `router/allowlist.json`, the roster the router may dispatch to. It contains a schema, the proposed version-1 roster, and a verifier. The roster is OpenAI, Anthropic and Google, with no VPC and a quorum of 2. Every lab is `PENDING_ATTESTATION` until The Eye supplies its zero-retention agreement reference and model ids. Since EYE-D-SCH5 R1 C, it also holds `task_domains`, the list of domains route policies may name. The proposal leaves the list empty for The Eye to fill in. The rules and the open choices AL1 to AL8 are in its README. **This brief replaces the one written for `7f82fe8`.**
+`proposals/router-allowlist/` is an inert proposal with `activation_authority: NONE`. It drafts `router/allowlist.json`, the roster the router may dispatch to. It contains a schema, the proposed version-1 roster, and a verifier. The roster is OpenAI, Anthropic and Google, with no VPC and a quorum of 2. Every lab is `PENDING_ATTESTATION` until The Eye supplies its zero-retention agreement reference and model ids. Since EYE-D-SCH5 R1 C, it also holds `task_domains`, the list of domains route policies may name. The proposal leaves the list empty for The Eye to fill in. The rules and the open choices AL1 to AL9 are in its README. Since the reflection experiment `ownership/parsed-url`, the verifier also parses every endpoint URL (`urlRefusal`). **This brief replaces the ones written for `7f82fe8` and `28b2837`.** The schema and the proposed roster are unchanged since `28b2837`; the verifier, its README and its tests changed.
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c
+git checkout --detach 947b5d139ecca9e1c4a7c289735be4118542a9dc
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -18,18 +18,19 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 |---|---|
 | `proposals/router-allowlist/router_allowlist.v1.json` | `fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb` |
 | `proposals/router-allowlist/allowlist.proposed.json` | `5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054` |
-| `proposals/router-allowlist/allowlist.mjs` | `d971326d24ce56faf437ee4975f487ea12dbc326a58e7c1c3b6700c1071a07b9` |
-| `proposals/router-allowlist/README.md` | `fa1c4adebb7529644fe912682835e6b613d7b79fe0618da50eb6da52967b2b7a` |
-| `tests/router-allowlist.test.mjs` | `3d937b383b86bf007ee506dce753ba694d8777cebce8cfa479187eb075edb5fd` |
+| `proposals/router-allowlist/allowlist.mjs` | `04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51` |
+| `proposals/router-allowlist/README.md` | `42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c` |
+| `tests/router-allowlist.test.mjs` | `afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff` |
 | `tests/lib/mini-schema.mjs` (shared) | `7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c` |
 | `schemas/drafts/signed-bytes.mjs` (shared) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` |
 | `tests/cross/jsonschema_check.py` (shared) | `80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413` |
 
 **Builder's own run here (Node 22.23.5, Python jsonschema 4.26.0):**
-- `node --test tests/router-allowlist.test.mjs` gives 9/9.
+- `node --test tests/router-allowlist.test.mjs` gives 10/10.
 - Sixteen deliberate breaks of the verifier and schema each turned it red.
 - Ten more breaks of the part 2 rules each turned the schema or allowlist tests red.
-- The full `npm test` gives 185/185.
+- The full `npm test` gives 215/215.
+- `tests/schemas-ajv.test.mjs` compiles this schema under Ajv in strict mode, as a third implementation.
 
 This is not a validation.
 
@@ -64,7 +65,8 @@ This is not a validation.
    Say whether chaining by digest alone is enough, or whether the chain needs an external anchor, as the gate's log does.
 6. **Cross-implementation agreement.** Node and Python jsonschema reach the same verdict on every schema case, including line endings at every depth (array items and `allOf`/`if`/`then` branches). The lookahead in the `base_url` pattern is the newest construct, so test it in both.
 7. **`task_domains`.** It uses SCH-5's grammar, with each domain listed once. An empty list is a blocker to signing, not an error. Checking a policy's domain against the list is the router's job (AL8). Is that the right place for it?
-8. **Open choices AL1 to AL8.** Are they complete? In particular, is **AL6** stated honestly? AL6 says the Google endpoint, Vertex AI rather than the Gemini API, is an assumption that depends on which service the zero-retention agreement covers.
+8. **The parsed-URL check.** Every `base_url` must agree with the platform's URL parser: it parses, its parsed form is its own text, and its host is a DNS name. The pattern alone admitted `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. Try to find a URL that passes both the pattern and `urlRefusal` but reaches a host other than the one written, for example through internationalized names, trailing dots or percent-encoding. Say whether refusing every IP address (AL9) is right.
+9. **Open choices AL1 to AL9.** Are they complete? In particular, is **AL6** stated honestly? AL6 says the Google endpoint, Vertex AI rather than the Gemini API, is an assumption that depends on which service the zero-retention agreement covers.
 
 ## What to send back
 
