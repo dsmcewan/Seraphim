@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "message": "SCH-REV-4: the differential fuzzer now covers audit_record.v1.json (1b63ceb)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SCH-REV-4",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH4-SPLIT.md (b777740)",
+          "candidate_commit": "f3d1b7fafea2f06e51de4f871a50c5e6e907aea8",
+          "covers": "LA-5, LA-6, LA-7, LA-9, LA-10, LA-12, LA-13, LA-14, LA-18, LA-19: a shared envelope; authority records (kind, applicability and basis, dates, exceptions checked, verification status, who established it); findings keeping a control's result, applicability and a met obligation apart; exactly one engagement block (covered audit, SB 813 IVO assessment, internal review); retention classes; A5 as kept by T1",
+          "draft": "schemas/drafts/audit_record.v1.json (SCH-4 restructured); ab1405_report.v1.json stays, marked superseded, until SCH-4-FREEZE",
+          "files": {
+            "schemas/drafts/README.md": "02a13f0559f05d9dfac1ed0a6afd8f8e3b6512319d6dc747de448f12cdfcd7be",
+            "schemas/drafts/audit_record.v1.json": "cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2",
+            "tests/schemas-audit-record.test.mjs": "27fc5d34e29210f9d6854c3b9c8b98556be596f57c2800edecd403bfaaccc5bf"
+          },
+          "limits": "every statutory element is the outside-lab audit's reading, NOT_ESTABLISHED until counsel confirms it; the statute text could not be read in this environment",
+          "reviewed_by": null,
+          "tests": "tests/schemas-audit-record.test.mjs 8/8, with a reference verifier and Python jsonschema and Ajv agreeing with the hand-written checker on 300-odd cases; ten deliberate breaks of the schema each turned it red; npm test 247/247, graph runner 337/337 on Node 24.22.1; schema files 56/56 on Node 22.23.4",
+          "fuzz": "node tests/fuzz/schema-fuzz.mjs --cases 10000 at 1b63ceb: audit_record 10,000 cases, 0 disagreements (70,000 over all seven schemas, 0); seeds 1, 2 and 3 on audit_record alone, 30,000 cases, 0; with \"$\" anchors planted in a copy, 26 disagreements found (Python accepting what Node and Ajv refuse). A standing target since 1b63ceb."
+        }
+      }
+    }
+  ]
+}
