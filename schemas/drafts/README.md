@@ -116,7 +116,10 @@ L9 (no cost on the ledger line) is still open and is not part of these decisions
 | L9 | Cost on the ledger | **Open, found 2026-11-23.** No ledger line carries a cost; spend appears only as a cap on the mandate and the route policy. So the roadmap's "cost per verified merge" and an A/B test's cost figures have no source of record. Adding a spend field to the line is a schema change for The Eye (EYE-D-SCH3). |
 | L8 | `provider_lab` and `model_id` on an event with no model, such as `EYE_DECISION` | **Decided (EYE-D-SCH3 L8 A).** Both are `null` together, which the verifier checks. |
 
-## ab1405_report.v1.json (SCH-4)
+## ab1405_report.v1.json (SCH-4, superseded by audit_record.v1.json)
+
+**Superseded (EYE-D-LEGAL S1, 2026-11-23).** An outside-lab legal-authority audit found that this draft mixes three engagement types in one record, treats cross-lab review as legal independence, and records no authority for its claims (`docs/legal-audits/2026-11-23-authority-audit.md`). Its restructure is `audit_record.v1.json`, below. This file stays until The Eye freezes SCH-4 (SCH-4-FREEZE); its choices below are kept for the record, and A5 carries over.
+
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
@@ -124,12 +127,43 @@ L9 (no cost on the ledger line) is still open and is not part of these decisions
 | A2 | Scope and the framework comparison | **Decided (EYE-D-SCH4 A2 A).** Free text, 1 to 65,536 code points, until counsel says what structure the law requires. |
 | A3 | Evidence | **Decided (EYE-D-SCH4 A3 B).** At least one unique digest, and they are the same content-addressed digests the ledger records in `artifact_cas_digests`, so every item resolves to an artifact the ledger can show. |
 | A4 | Remediations | **Decided (EYE-D-SCH4 A4 A).** May be empty. Each entry has exactly `owner`, `action` and `due_ts_epoch`. |
-| A5 | Retention | **Decided (EYE-D-A5): at least ten years from a signed issuance.** `issued_ts_epoch` is added, and the verifier requires `retention_until_ts_epoch ≥ issued_ts_epoch + 315576000`; retaining longer passes. The ledger establishes the issue: the earliest `REPORT_ISSUED` line naming the bundle's digest counts, and a bundle claiming a later issue fails. A margin inside the controller clock's stated accuracy is NOT_ESTABLISHED. A timestamp token over the digest proves the bytes existed, not that they were issued. Counsel confirms the legal reading (COUNSEL-AB1405). |
+| A5 | Retention | **Decided (EYE-D-A5): at least ten years from a signed issuance.** `issued_ts_epoch` is added, and the verifier requires `retention_until_ts_epoch ≥ issued_ts_epoch + 315576000`; retaining longer passes. **Fixed seconds kept (EYE-D-LEGAL T1, 2026-11-23)** after the audit showed 315,576,000 s is not ten calendar years: over issue dates in 2027 to 2126, a retention up to 12 hours short of the calendar anniversary passes for 132 of 300 sampled dates, and one to the exact anniversary is refused for the other 168. The Eye kept the fixed rule knowing this; counsel reviews it (COUNSEL-AB1405, LA-11). The ledger establishes the issue: the earliest `REPORT_ISSUED` line naming the bundle's digest counts, and a bundle claiming a later issue fails. A margin inside the controller clock's stated accuracy is NOT_ESTABLISHED. A timestamp token over the digest proves the bytes existed, not that they were issued. Counsel confirms the legal reading (COUNSEL-AB1405). |
 | A6 | `compliance_statement_sig_ed25519` | **Renamed and defined (EYE-D-SIGBYTES B).** It is the human lead's Ed25519 signature over the whole bundle, under S1, and `null` until the lead signs. |
 | A7 | Limitations | **Decided (EYE-D-SCH4 A7 A).** A non-empty list of non-empty strings. |
 | A8 | What the schema establishes | **Decided (EYE-D-SCH4 A8 A).** Shape only. It establishes no statutory compliance, and the contents come from the roadmap's secondary source; qualified counsel reviews the statutory content before the freeze (COUNSEL-AB1405). |
 | A9 | `evaluated_models` | **Decided (EYE-D-SCH4 A9 A).** 1 to 256 entries. Each has exactly `provider_lab`, `model_id` and `config_sha256`. |
 | A10 | `cross_lab_verifier_enforced` | **Decided (EYE-D-SCH4 A10 A).** Required in the attestation for every mode, and must be `true` for the covered modes. |
+
+## audit_record.v1.json (SCH-4 restructured, SCH-REV-4)
+
+The Eye's Final Decision **EYE-D-LEGAL S1** (2026-11-23): restructure SCH-4 now, so counsel reviews a concrete draft. The findings it answers are LA-5, LA-6, LA-7, LA-9, LA-10, LA-12, LA-13, LA-14, LA-18 and LA-19 of `docs/legal-audits/2026-11-23-authority-audit.md`. **Every statutory element is the audit's reading, NOT_ESTABLISHED until counsel confirms it** (COUNSEL-AB1405); the statute text could not be read in this environment. The schema checks shape only (A8).
+
+| Part | What it holds | Finding |
+|---|---|---|
+| The envelope | `record_id`, `engagement_type`, `evaluated_models`, `evidence_cas_digests` (the ledger's digests, A3 B), `limitations_and_not_established` (never empty), `issued_ts_epoch`, `retention`, `record_sig_ed25519` | |
+| `authority_records` | One per law, framework, order, contract or Seraphim policy relied on: `citation`, `source_version`, `authority_kind` (the eight kinds of `proposals/roadmap-v1.2/CROSSWALK.md`), `applicability` (`APPLIES`, `CONDITIONAL`, `NOT_APPLICABLE`, `NOT_ESTABLISHED`) with its basis, `effective_date`, `operative_date`, `exceptions_checked`, `verification_status`, and `established_by`, which `ESTABLISHED` requires | LA-14, LA-18, LA-19 |
+| `findings` | Three kinds kept apart: `CONTROL_RESULT`, `APPLICABILITY` and `OBLIGATION_SATISFIED`. The last two name their authority records. | LA-14 |
+| `covered_audit` | The auditor and registration status (`REGISTRY_NOT_OPEN` before the registry exists); the report elements, with the internal-framework assessment covering implementation and adherence; the full independence conditions; the signer's own dated compliance statement, with their authority. The six report elements are scope and objectives, results, remediations, the framework assessment, the limitations and the statement; counsel maps each to its clause. | LA-5, LA-9, LA-10 |
+| `ivo_assessment` | Designation status and date, approved criteria apart from the methodologies the applicant submitted, and a fee not contingent on the result | LA-6, LA-13 |
+| `internal_review` | The reviewer, and `statutory_audit: false`: an internal review claims no statutory compliance | LA-5 |
+| `retention.retention_class` | `AB1405_AUDIT_DOCUMENTATION` (at least 315,576,000 s from the ledger's issue, EYE-D-A5 as kept by T1), `SB813_REDACTED_REPORT_INFORMATION`, `SB53_DISCLOSURE`, `SERAPHIM_VOLUNTARY_ARCHIVE` | LA-12 |
+
+**The schema's rules.**
+- Exactly the block matching `engagement_type` is an object; the other two are `null`.
+- A covered audit requires every independence condition: no financial or business interest, not built or operated by the auditor, no review of its own work, no engagement employment conflict, no subject-matter employment within the prior 12 months, no unresolved impartiality threat, competence established, and no fee contingent on the outcome. It also requires Seraphim's own cross-lab rule (`SERAPHIM_VOLUNTARY`, EYE-D-SCH4 A1), which improves the review but is not legal independence.
+- A covered audit keeps `AB1405_AUDIT_DOCUMENTATION`.
+- An SB 813 IVO's fee is not contingent on the result.
+- Dates are real `YYYY-MM-DD` dates or `null`, never guessed.
+
+**The verifier's rules** (reference: `verifyRecord` in `tests/schemas-audit-record.test.mjs`).
+- A finding names only listed authorities and listed evidence.
+- An authority is listed once.
+- An `OBLIGATION_SATISFIED` finding is `ESTABLISHED` only if every authority it names is enacted or contractual, applies, has an established reading with its exceptions checked, and, for a law with a later trigger, is operative by the record's issue. Anything less fails the record rather than passing it.
+- A compliance statement's date and the signer's signature are set together.
+- An auditor has a registration number exactly when registered.
+- An IVO has a designation date exactly when designated.
+
+`record_sig_ed25519` authenticates the record's bytes; it is not the auditor's statement (LA-10).
 
 ## Pattern anchors (all drafts)
 
@@ -146,6 +180,7 @@ Two further checks came from the builder team's reflection experiments (2026-11-
 | `tests/schemas.test.mjs` | SCH-1 |
 | `tests/schemas-2-5.test.mjs` | SCH-2 to SCH-5, including R2's four rules |
 | `tests/merkle.test.mjs` | L2 A. `merkle.mjs` against Certificate Transparency's reference vectors (every prefix of 8 leaves), a second implementation in Python (`tests/cross/merkle_check.py`, 0 to 70 leaves), and the ledger rules: line 0 has the empty root, a re-signed line changes every later root, a later line never changes an earlier one. S2 A's no-normalization rule: the NFC and NFD forms of the same word give different canonical bytes and roots (breaking `canonical()` to normalize to either form turns it red). |
+| `tests/schemas-audit-record.test.mjs` | SCH-REV-4. `audit_record.v1.json`: the conventions (anchored patterns, closed objects, the signature annotation); exactly one engagement block per type; every independence condition and the cross-lab rule for covered audits; authority records and dates; the reference verifier's obligation rule both ways; retention by class; the record signature; and Python jsonschema and Ajv agreeing with the hand-written checker on over 300 cases. Ten deliberate breaks of the schema each turned it red. |
 | `tests/signed-bytes.test.mjs` | S1. Each signed draft names its field. The exact bytes are checked, and are independent of key order and of the signature. A fraction is refused. A signature binds one record type. A second construction in Python (`tests/cross/jcs_bytes.py`) gives the same bytes. |
 
 The Node checker (`tests/lib/mini-schema.mjs`) now also implements `allOf` and `contains`, and accepts the `x-seraphim-signature` annotation without letting it change a verdict. Thirteen deliberate breaks of the new rules each turned the tests red. Each break was one of:

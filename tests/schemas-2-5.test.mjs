@@ -127,11 +127,11 @@ const SCHEMAS = [
   { file: AUDIT, fields: AUDIT_FIELDS, good: audit, verify: verifyAudit },
 ];
 
-test("the five v1.1 drafts are present and anchored at both ends at every depth", () => {
+test("the five v1.1 drafts, and SCH-4 restructured (SCH-REV-4), are present and anchored at both ends at every depth", () => {
   const files = readdirSync(DRAFTS).filter(f => f.endsWith(".json")).sort();
-  assert.deepEqual(files, ["ab1405_report.v1.json", "agent_identity_chain.v1.json", "ledger_line.v1.json", "mandate_envelope.v1.json", "model_route_policy.v1.json"]);
+  assert.deepEqual(files, ["ab1405_report.v1.json", "agent_identity_chain.v1.json", "audit_record.v1.json", "ledger_line.v1.json", "mandate_envelope.v1.json", "model_route_policy.v1.json"]);
   for (const f of files) {
-    assert.match(load(f).title, /roadmap v1\.1/, f);
+    assert.match(load(f).title, f === "audit_record.v1.json" ? /SCH-4 restructured for EYE-D-LEGAL S1/ : /roadmap v1\.1/, f);
     for (const [at, p] of allPatterns(load(f))) {
       assert.ok(p.startsWith("^") && p.endsWith(END) && !/(^|[^\\])\$/.test(p), `${f} ${at}: ${p}`);
     }

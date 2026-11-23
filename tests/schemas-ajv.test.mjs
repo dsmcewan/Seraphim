@@ -18,7 +18,7 @@ const FILES = [...readdirSync(join(ROOT, "schemas/drafts")).filter(f => f.endsWi
 const load = f => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
 
 test("every schema compiles under Ajv in strict mode", () => {
-  assert.equal(FILES.length, 6);
+  assert.equal(FILES.length, 7, "the five v1.1 drafts, audit_record.v1.json (SCH-4 restructured, SCH-REV-4) and the allowlist");
   for (const f of FILES) assert.doesNotThrow(() => compile(load(f)), f);
   assert.throws(() => compile({ type: "string", format: "uuid" }), /unknown format/);
   assert.throws(() => compile({ type: "string", "x-other": 1 }), /unknown keyword/);
