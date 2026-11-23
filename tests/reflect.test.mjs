@@ -15,7 +15,7 @@ const refl = (more = {}) => ({ schema: REFLECTION_SCHEMA, team: "schemas", work:
 
 test("every repository path that was built tonight belongs to exactly one specialist team", () => {
   assert.deepEqual(Object.keys(TEAMS), ["schemas", "gate", "ownership", "graph", "research", "seats"]);
-  const cases = { "schemas/drafts/ledger_line.v1.json": "schemas", "tests/signed-bytes.test.mjs": "schemas", "proposals/acceptance-gate/gate.mjs": "gate", "proposals/router-allowlist/allowlist.mjs": "ownership",
+  const cases = { "schemas/drafts/ledger_line.v1.json": "schemas", "tests/signed-bytes.test.mjs": "schemas", "proposals/acceptance-gate/gate.mjs": "gate", "proposals/router-allowlist/allowlist.mjs": "ownership", "proposals/roadmap-v1.2/CROSSWALK.md": "schemas",
     "graph/cli.mjs": "graph", "scripts/build-dashboard.mjs": "graph", "tests/dashboard.test.mjs": "graph", "research/optimize.mjs": "research", "coach/coach.mjs": "seats", "seats/ab.mjs": "seats", "reflect/reflect.mjs": "seats", "tests/reflect.test.mjs": "seats" };
   for (const [p, t] of Object.entries(cases)) assert.equal(teamOf(p), t, p);
   assert.equal(teamOf("README.md"), null); assert.equal(teamOf("pantheon/src/board/dag.mjs"), null, "the copied OPHANIM code is no team's to rebuild");
