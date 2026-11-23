@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-LAUNCH decided by The Eye: four Wave 1 builds may start after VAL-SCH-V11, and four later builds pulled forward to W1-GATE",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-LAUNCH",
+      "merge": {
+        "state": "done",
+        "block": null,
+        "decision": {
+          "content": "Option 1 plus the pull-forwards. (1) Four Wave 1 builds (W1-C2, W1-L2, W1-C3, W1-L1) may start once Codex has validated the schemas they use (VAL-SCH-V11), before the freeze: each builds against the validated schema digests and is re-validated if a frozen digest differs. W1-C1 still waits on the freeze, and W1-GATE still waits on the freeze, the signed roster and the gate's activation. This amends roadmap v1.1 section 4 (freeze before Wave 1 code) for those four builds. (2) W3-L1, W3-L2, W4-C2 and W5-C1 may start on Wave 1's certified results (W1-GATE), without waiting for the gate of the wave before them.",
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "option": "1 plus the pull-forwards from option 2",
+          "owner_words": "EYE-D-LAUNCH: option 1 plus the pull-forwards Its not about b8g deal",
+          "decided_in": "the planning session on branch ccr-731cf5c5-fu8h7g, 2026-11-23T17:33:17Z; Claude read the words from that session's transcript, a message typed in the owner's app",
+          "packet": {
+            "path": "docs/plans/2026-11-23-launch-options.md",
+            "branch": "ccr-731cf5c5-fu8h7g",
+            "commit": "edd57cf863b20c9c9ff874673f2185381a49f85c",
+            "sha256": "8dfdba79df95b4808ee6944233c1ede3d4e675b7147b45f8162959d5f38e3d34"
+          },
+          "put_as": "the launch-options plan, whose planner recommended option 1 plus the pull-forwards and settling the date once the freeze date is known",
+          "recorded_by": "Claude",
+          "starts_early": [
+            "W1-C2",
+            "W1-L2",
+            "W1-C3",
+            "W1-L1"
+          ],
+          "pulled_forward": [
+            "W3-L1",
+            "W3-L2",
+            "W4-C2",
+            "W5-C1"
+          ],
+          "not_decided": [
+            "The launch date: options 3 (a release without Wave 5) and 4 (move the lock into March) are open. The words' second sentence, read as 'it's not a big deal', is not recorded as a decision.",
+            "Full overlap of the waves (the rest of option 2): not chosen.",
+            "Whether every wave's builds waiting on the previous wave's gate is a rule or a default: roadmap v1.1 gives each wave a TELOS exit gate and consecutive day ranges, but no sentence says the next wave waits on it.",
+            "Who builds W1-C1 to W1-C3 and the other Codex-seated wave builds under EYE-D-SEATS."
+          ]
+        }
+      }
+    },
+    {
+      "key": "W1-C2",
+      "merge": {
+        "depends_on": [
+          "VAL-SCH-V11"
+        ],
+        "depends_on_before": [
+          "SCH-FREEZE"
+        ],
+        "block": {
+          "reason": "waits on VAL-SCH-V11 (EYE-D-LAUNCH: may start before the freeze)"
+        },
+        "early_start": {
+          "decision": "EYE-D-LAUNCH",
+          "schemas": [
+            "SCH-1"
+          ],
+          "condition": "Starts once Codex has validated the schemas it uses (VAL-SCH-V11). Builds against the validated schema digests and records them; if a frozen digest differs, the build is re-validated against the change before W1-GATE."
+        }
+      }
+    },
+    {
+      "key": "W1-L2",
+      "merge": {
+        "depends_on": [
+          "VAL-SCH-V11"
+        ],
+        "depends_on_before": [
+          "SCH-FREEZE"
+        ],
+        "block": {
+          "reason": "waits on VAL-SCH-V11 (EYE-D-LAUNCH: may start before the freeze)"
+        },
+        "early_start": {
+          "decision": "EYE-D-LAUNCH",
+          "schemas": [
+            "SCH-1"
+          ],
+          "condition": "Starts once Codex has validated the schemas it uses (VAL-SCH-V11). Builds against the validated schema digests and records them; if a frozen digest differs, the build is re-validated against the change before W1-GATE."
+        }
+      }
+    },
+    {
+      "key": "W1-C3",
+      "merge": {
+        "depends_on": [
+          "VAL-SCH-V11"
+        ],
+        "depends_on_before": [
+          "SCH-FREEZE"
+        ],
+        "block": {
+          "reason": "waits on VAL-SCH-V11 (EYE-D-LAUNCH: may start before the freeze)"
+        },
+        "early_start": {
+          "decision": "EYE-D-LAUNCH",
+          "schemas": [
+            "SCH-2",
+            "SCH-3"
+          ],
+          "condition": "Starts once Codex has validated the schemas it uses (VAL-SCH-V11). Builds against the validated schema digests and records them; if a frozen digest differs, the build is re-validated against the change before W1-GATE."
+        }
+      }
+    },
+    {
+      "key": "W1-L1",
+      "merge": {
+        "depends_on": [
+          "VAL-SCH-V11"
+        ],
+        "depends_on_before": [
+          "SCH-FREEZE"
+        ],
+        "block": {
+          "reason": "waits on VAL-SCH-V11 (EYE-D-LAUNCH: may start before the freeze)"
+        },
+        "early_start": {
+          "decision": "EYE-D-LAUNCH",
+          "schemas": [
+            "SCH-2",
+            "SCH-5"
+          ],
+          "condition": "Starts once Codex has validated the schemas it uses (VAL-SCH-V11). Builds against the validated schema digests and records them; if a frozen digest differs, the build is re-validated against the change before W1-GATE."
+        }
+      }
+    },
+    {
+      "key": "W1-GATE",
+      "merge": {
+        "depends_on": [
+          "W1-C1",
+          "W1-C2",
+          "W1-C3",
+          "W1-L1",
+          "W1-L2",
+          "W1-AGY",
+          "EYE-D-GATE",
+          "SCH-FREEZE",
+          "EYE-02-SIGN"
+        ],
+        "depends_on_before": [
+          "W1-C1",
+          "W1-C2",
+          "W1-C3",
+          "W1-L1",
+          "W1-L2",
+          "W1-AGY",
+          "EYE-D-GATE"
+        ],
+        "block": {
+          "reason": "waits on the Wave 1 builds, the Agy challenge, the schema freeze, the signed roster (EYE-02-SIGN) and an activated acceptance gate (EYE-D-GATE); EYE-D-LAUNCH lets four builds start before the freeze, not the gate"
+        }
+      }
+    },
+    {
+      "key": "W3-L1",
+      "merge": {
+        "depends_on": [
+          "W1-GATE"
+        ],
+        "depends_on_before": [
+          "W2-GATE"
+        ],
+        "block": {
+          "reason": "waits on W1-GATE (EYE-D-LAUNCH: pulled forward from W2-GATE)"
+        },
+        "pull_forward": {
+          "decision": "EYE-D-LAUNCH",
+          "basis": "the planner's reading of ticket titles only; nobody has checked the build's real technical dependencies",
+          "start_condition": "Before it starts, the implementer confirms the build needs only Wave 1's certified results. If it needs more, it goes back to waiting on W2-GATE, and Claude records that on the board."
+        }
+      }
+    },
+    {
+      "key": "W3-L2",
+      "merge": {
+        "depends_on": [
+          "W1-GATE"
+        ],
+        "depends_on_before": [
+          "W2-GATE"
+        ],
+        "block": {
+          "reason": "waits on W1-GATE (EYE-D-LAUNCH: pulled forward from W2-GATE)"
+        },
+        "pull_forward": {
+          "decision": "EYE-D-LAUNCH",
+          "basis": "the planner's reading of ticket titles only; nobody has checked the build's real technical dependencies",
+          "start_condition": "Before it starts, the implementer confirms the build needs only Wave 1's certified results. If it needs more, it goes back to waiting on W2-GATE, and Claude records that on the board."
+        }
+      }
+    },
+    {
+      "key": "W4-C2",
+      "merge": {
+        "depends_on": [
+          "W1-GATE"
+        ],
+        "depends_on_before": [
+          "W3-GATE"
+        ],
+        "block": {
+          "reason": "waits on W1-GATE (EYE-D-LAUNCH: pulled forward from W3-GATE)"
+        },
+        "pull_forward": {
+          "decision": "EYE-D-LAUNCH",
+          "basis": "the planner's reading of ticket titles only; nobody has checked the build's real technical dependencies",
+          "start_condition": "Before it starts, the implementer confirms the build needs only Wave 1's certified results. If it needs more, it goes back to waiting on W3-GATE, and Claude records that on the board."
+        }
+      }
+    },
+    {
+      "key": "W5-C1",
+      "merge": {
+        "depends_on": [
+          "W1-GATE"
+        ],
+        "depends_on_before": [
+          "W4-GATE"
+        ],
+        "block": {
+          "reason": "waits on W1-GATE (EYE-D-LAUNCH: pulled forward from W4-GATE)"
+        },
+        "pull_forward": {
+          "decision": "EYE-D-LAUNCH",
+          "basis": "the planner's reading of ticket titles only; nobody has checked the build's real technical dependencies",
+          "start_condition": "Before it starts, the implementer confirms the build needs only Wave 1's certified results. If it needs more, it goes back to waiting on W4-GATE, and Claude records that on the board."
+        }
+      }
+    }
+  ]
+}
