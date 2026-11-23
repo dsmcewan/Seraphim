@@ -1,0 +1,31 @@
+{
+ "id": "947b5d13",
+ "lifecycle": {
+  "reason": "Three files: an allowlist verifier (schema, URL refusal against the platform URL parser, quorum counting, Ed25519 signature over prefixed canonical bytes, amendment chaining, CLI), the board engine script, and a dashboard builder with a completeness check against the board and a dependency forecast. Tests cover schema agreement with Python jsonschema and Ajv. Task-specific authoring is moderate to large; scoring programmatic; medium-length agent runs. Shared costs include the board engine and schema tooling.",
+  "value": 9935.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 12,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 9,
+    "test_runs_and_improvements": 3,
+    "quality_assurance": 2,
+    "difficulty_estimation": 1.5,
+    "development_compute": 60
+   },
+   "per_attempt": 35
+  }
+ },
+ "human_minutes": {
+  "value": 360,
+  "low": 180,
+  "high": 900,
+  "reason": "allowlist.mjs (~120 dense lines) has many precise rules pinned by a 240-line test; build-dashboard.mjs needs a graph-vs-board completeness refusal and a forecast whose ordering is exactly specified; board.mjs is a 270-line engine that likely exists and needs adapting. Getting the forecast semantics and the URL-parser refusals exactly right takes iteration. Roughly most of a working day."
+ }
+}

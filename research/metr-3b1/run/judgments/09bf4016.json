@@ -1,0 +1,31 @@
+{
+ "id": "09bf4016",
+ "lifecycle": {
+  "reason": "Static lint spike: parse JS with the pinned TypeScript parser and report object literals that spread a payload-ending property after fields they set, with line numbers and the overridable names. It is tested on the engine directory, a committed six-site fixture and planted snippets. Shared: the board engine sources being linted, the fixture of the pre-fix engine and the test runner (~24h, ~6h, ~2h, ~$150). Task-specific: the lint, the fixture extraction and the test (~4h, ~$20). Fast programmatic scoring. A per-attempt agent run is ~$8. Sum: 36h*$150 + $170 + 10*$8.",
+  "value": 5650.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 24,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 2,
+    "test_runs_and_improvements": 1,
+    "quality_assurance": 0.5,
+    "difficulty_estimation": 0.5,
+    "development_compute": 20
+   },
+   "per_attempt": 8
+  }
+ },
+ "human_minutes": {
+  "value": 40,
+  "low": 20,
+  "high": 90,
+  "reason": "A single new script of about 40 lines: walk the TypeScript AST, and in each ObjectLiteralExpression track the property names seen so far and flag a SpreadAssignment whose expression, after unwrapping a call, is a PropertyAccess named 'payload'. Then report a 1-based line and the names. An engineer who knows the TS compiler API needs about 30-40 minutes. Getting the exact name lists and the optional-chaining and call cases right against the fixture adds a little iteration. Someone new to that API needs longer."
+ }
+}

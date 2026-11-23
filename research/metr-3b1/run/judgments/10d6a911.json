@@ -1,0 +1,31 @@
+{
+ "id": "10d6a911",
+ "lifecycle": {
+  "reason": "Shared (reused by every Seraphim task): extracting tasks from repo commits, the node --test runner and container with the repo at the task commit, the board engine/schema tooling setup, and the programmatic pass/fail scorer: ~24 h plus ~$150 compute. Task-specific: Write one JSON record of seven xAI pages the existing README cites: URLs, retrieval timestamps, SHA-256 and byte length of the bytes served, verbatim passages, and for the two pages not kept, why and which README claims rest on them (the README must already mark those NOT_ESTABLISHED). The test checks only shape and consistency with the README, not live digests, so fabricated hashes would pass: QA must include a reward-hacking check, and an authentic solution needs network access to docs.x.ai. Per attempt is cheap (~$6), and scoring is programmatic. Sum: 150*29.0 h + $170 compute + 10*$6 = $4580.",
+  "value": 4580.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 16,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 1.5,
+    "test_runs_and_improvements": 1.5,
+    "quality_assurance": 1,
+    "difficulty_estimation": 1,
+    "development_compute": 20
+   },
+   "per_attempt": 6
+  }
+ },
+ "human_minutes": {
+  "value": 45,
+  "low": 20,
+  "high": 120,
+  "reason": "Mostly data entry: extract the seven cited URLs from the README, fetch and hash the reachable pages (or record why not), copy short verbatim passages including the WebSocket ZDR sentence, and map the not-kept page to the README's NOT_ESTABLISHED claims. 30-60 minutes."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "8fe96b42",
+ "lifecycle": {
+  "reason": "Trivial data refactor: move planted and truth out of claim-check-eval.json into claim-check-answers.json and pin it by SHA-256 in the eval file's answers field. Test exists already; programmatic scoring; very short agent runs.",
+  "value": 7785.0,
+  "confidence": 0.65,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 12,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 1.5,
+    "test_runs_and_improvements": 1,
+    "quality_assurance": 0.5,
+    "difficulty_estimation": 0.5,
+    "development_compute": 10
+   },
+   "per_attempt": 5
+  }
+ },
+ "human_minutes": {
+  "value": 15,
+  "low": 5,
+  "high": 45,
+  "reason": "Split one JSON fixture into two with the exact top-level keys the test asserts, compute the answers file's SHA-256 and record it. Minutes of work plus reading the test."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "e9b7ae27",
+ "lifecycle": {
+  "reason": "Two substantial modules: an acceptance gate (Git SHA-256 tree hash re-derived from disk, Ed25519-signed decisions with a domain prefix, canonical JSON, hash-chained append-only log with locking, torn-append recovery, archive replay, signed checkpoints, CLI exit codes) and an A/B seat module (exact sign test, matched-trial refusals, group-sequential decision with planned looks and error spending, simulations). Tests are ~500 lines involving git, filesystem edge cases and crypto; plus a fuzz test over the schemas. Task-specific development is large; scoring is programmatic, but runs are long agent sessions with significant tokens.",
+  "value": 11180,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 12,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 14,
+    "test_runs_and_improvements": 4,
+    "quality_assurance": 3,
+    "difficulty_estimation": 2,
+    "development_compute": 80
+   },
+   "per_attempt": 45
+  }
+ },
+ "human_minutes": {
+  "value": 480,
+  "low": 180,
+  "high": 1200,
+  "reason": "gate.mjs (~300 dense lines) and ab.mjs (~130 lines) with many exported functions whose exact behavior is pinned by tests: matching git write-tree for SHA-256 repos including modes, symlinks and non-UTF-8 names, log chaining/tamper detection, interruption recovery, checkpoints, and a sequential test with error spending. If prior versions exist the work is incremental (checkpoints, decideSequential); from scratch it is one to two days. Point estimate a full working day."
+ }
+}

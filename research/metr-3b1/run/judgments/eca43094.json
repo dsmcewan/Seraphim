@@ -1,0 +1,31 @@
+{
+ "id": "eca43094",
+ "lifecycle": {
+  "reason": "Repo-commit task in the board engine: six security-flavoured engine fixes pinned by a 224-line node:test file using the engine's API (publish, merge, schedule, acceptanceStatus). Shared: the copied Pantheon board engine, its test helper and the node test runner (~40h build, ~10h debugging with model runs, ~4h review, ~$300 compute). Task-specific: writing the six reproductions, the controller fix (the delta at this commit is the acceptanceStatus spread-order follow-up), the provenance hash record, and a deliberate-break check (~12.5h, ~$60 compute). Scoring is programmatic (node --test, seconds); a per-attempt agent run on a large engine context costs ~$25. Sum: 66.5h*$150 + $360 + 10*$25.",
+  "value": 10585.0,
+  "confidence": 0.45,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 40,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 6,
+    "test_runs_and_improvements": 3,
+    "quality_assurance": 2,
+    "difficulty_estimation": 1.5,
+    "development_compute": 60
+   },
+   "per_attempt": 25
+  }
+ },
+ "human_minutes": {
+  "value": 60,
+  "low": 20,
+  "high": 300,
+  "reason": "The visible test pins six fixes, but the summary says the earlier pass already fixed boardState's projections, so at this commit the failing case is acceptanceStatus's branch-side artifact list spreading the payload after cid. An engineer new to the repo has to run the test, read a 430-line controller and the engine's acceptance model, find the spread and swap its order, and update PROVENANCE.json's hash. That is about an hour. If more of the six fixes are missing from the starting state, it could take several hours."
+ }
+}

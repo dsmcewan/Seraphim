@@ -1,0 +1,31 @@
+{
+ "id": "7381350f",
+ "lifecycle": {
+  "reason": "Small change: replace the date pattern in gen-audit-record.mjs with a Gregorian-calendar regex (month lengths, leap years) and regenerate audit_record.v1.json. The grammar test even contains the target pattern. Little task-specific development beyond the grammar test; programmatic scoring with node --test and Python re; short agent runs.",
+  "value": 7895.0,
+  "confidence": 0.65,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 12,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 2,
+    "test_runs_and_improvements": 1,
+    "quality_assurance": 0.5,
+    "difficulty_estimation": 0.5,
+    "development_compute": 15
+   },
+   "per_attempt": 8
+  }
+ },
+ "human_minutes": {
+  "value": 25,
+  "low": 10,
+  "high": 75,
+  "reason": "The test file states the exact date pattern in its grammar table, so the work is to find the DATE helper in the generator, substitute the pattern, and regenerate the schema; a little longer if one writes the leap-year regex oneself or has to work out how regeneration is run."
+ }
+}

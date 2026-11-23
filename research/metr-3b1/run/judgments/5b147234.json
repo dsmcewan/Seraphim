@@ -1,0 +1,31 @@
+{
+ "id": "5b147234",
+ "lifecycle": {
+  "reason": "Commit a generator that reproduces an existing schema JSON byte for byte, with a --check mode and --out option. One 30-line test. Very little task-specific design; mostly shared infrastructure. Cheap programmatic scoring.",
+  "value": 7645.0,
+  "confidence": 0.55,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 2,
+    "test_runs_and_improvements": 1,
+    "quality_assurance": 1,
+    "difficulty_estimation": 0.5,
+    "development_compute": 20
+   },
+   "per_attempt": 5
+  }
+ },
+ "human_minutes": {
+  "value": 35,
+  "low": 15,
+  "high": 120,
+  "reason": "Read the committed audit_record.v1.json, write a script that builds the same object and serializes it identically (JSON.stringify with 2-space indent plus newline), and add --check/--out handling with the required stderr message. The faithful helper-based generator takes longer, but byte equality is easy to reach."
+ }
+}

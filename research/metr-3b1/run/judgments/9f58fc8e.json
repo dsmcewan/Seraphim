@@ -1,0 +1,31 @@
+{
+ "id": "9f58fc8e",
+ "lifecycle": {
+  "reason": "Dashboard build script: collect board tickets from the knowledge graph, run three completeness checks against the board (set and state equality, dependency resolution, downstream count equal to the graph's reverse closure), render into an HTML template with safe JSON embedding, and read it back. Shared: the knowledge-graph build (seraphimGraph, views, closure), the board engine and the HTML template (~40h, ~10h, ~3h, ~$300). Task-specific: the script, its test and checking it against the live board (~8h, ~$40). The test does a real graph build (~3s). Programmatic scoring. A per-attempt agent run that has to explore graph APIs is ~$20. Sum: 61h*$150 + $340 + 10*$20.",
+  "value": 9690,
+  "confidence": 0.45,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 40,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 3,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 4,
+    "test_runs_and_improvements": 2,
+    "quality_assurance": 1,
+    "difficulty_estimation": 1,
+    "development_compute": 40
+   },
+   "per_attempt": 20
+  }
+ },
+ "human_minutes": {
+  "value": 150,
+  "low": 60,
+  "high": 360,
+  "reason": "The whole file has to be written new against unfamiliar internal APIs: the graph's view (subjects, node, assertions and their source ids, attributes), ticketId, the SERAPHIM_BOARD_SOURCE filter, closure() with its direction, depth, types and coverage options, observed[source].version for the commit, openBoard and boardState for boardItems, and the template's __BOARD__ placeholder and 'const BOARD =' line format for embedded(). The checks and the escaping of '<' are simple once the data model is understood, but discovering that model across the graph and board packages takes most of the time. About 2.5 hours."
+ }
+}

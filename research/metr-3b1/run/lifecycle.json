@@ -1,0 +1,162 @@
+[
+ {
+  "id": "09bf4016",
+  "human_minutes": 40,
+  "lifecycle_usd": 1206,
+  "lifecycle_usd_10runs": 486,
+  "per_attempt": 8,
+  "judge_total": 5650.0
+ },
+ {
+  "id": "10d6a911",
+  "human_minutes": 45,
+  "lifecycle_usd": 1138,
+  "lifecycle_usd_10runs": 598,
+  "per_attempt": 6,
+  "judge_total": 4580.0
+ },
+ {
+  "id": "12bbc090",
+  "human_minutes": 150,
+  "lifecycle_usd": 2414,
+  "lifecycle_usd_10runs": 1064,
+  "per_attempt": 15,
+  "judge_total": 5365.0
+ },
+ {
+  "id": "15fc72bc",
+  "human_minutes": 20,
+  "lifecycle_usd": 1188,
+  "lifecycle_usd_10runs": 468,
+  "per_attempt": 8,
+  "judge_total": 6975.0
+ },
+ {
+  "id": "28b28372",
+  "human_minutes": 150,
+  "lifecycle_usd": 3254,
+  "lifecycle_usd_10runs": 1454,
+  "per_attempt": 20,
+  "judge_total": 9505.0
+ },
+ {
+  "id": "309b85b5",
+  "human_minutes": 120,
+  "lifecycle_usd": 1698,
+  "lifecycle_usd_10runs": 798,
+  "per_attempt": 10,
+  "judge_total": 4930.0
+ },
+ {
+  "id": "35349493",
+  "human_minutes": 90,
+  "lifecycle_usd": 1849,
+  "lifecycle_usd_10runs": 949,
+  "per_attempt": 10,
+  "judge_total": 8550.0
+ },
+ {
+  "id": "5784564d",
+  "human_minutes": 180,
+  "lifecycle_usd": 3999,
+  "lifecycle_usd_10runs": 1749,
+  "per_attempt": 25,
+  "judge_total": 10100
+ },
+ {
+  "id": "5b147234",
+  "human_minutes": 35,
+  "lifecycle_usd": 944,
+  "lifecycle_usd_10runs": 494,
+  "per_attempt": 5,
+  "judge_total": 7645.0
+ },
+ {
+  "id": "7215cf31",
+  "human_minutes": 90,
+  "lifecycle_usd": 2189,
+  "lifecycle_usd_10runs": 839,
+  "per_attempt": 15,
+  "judge_total": 7790
+ },
+ {
+  "id": "7381350f",
+  "human_minutes": 25,
+  "lifecycle_usd": 1201,
+  "lifecycle_usd_10runs": 481,
+  "per_attempt": 8,
+  "judge_total": 7895.0
+ },
+ {
+  "id": "739c1070",
+  "human_minutes": 150,
+  "lifecycle_usd": 1940,
+  "lifecycle_usd_10runs": 860,
+  "per_attempt": 12,
+  "judge_total": 5030.0
+ },
+ {
+  "id": "8fe96b42",
+  "human_minutes": 15,
+  "lifecycle_usd": 878,
+  "lifecycle_usd_10runs": 428,
+  "per_attempt": 5,
+  "judge_total": 7785.0
+ },
+ {
+  "id": "947b5d13",
+  "human_minutes": 360,
+  "lifecycle_usd": 4621,
+  "lifecycle_usd_10runs": 1471,
+  "per_attempt": 35,
+  "judge_total": 9935.0
+ },
+ {
+  "id": "9f58fc8e",
+  "human_minutes": 150,
+  "lifecycle_usd": 2689,
+  "lifecycle_usd_10runs": 889,
+  "per_attempt": 20,
+  "judge_total": 9690
+ },
+ {
+  "id": "b79752af",
+  "human_minutes": 300,
+  "lifecycle_usd": 3036,
+  "lifecycle_usd_10runs": 1236,
+  "per_attempt": 20,
+  "judge_total": 5650.0
+ },
+ {
+  "id": "e78f3f70",
+  "human_minutes": 150,
+  "lifecycle_usd": 2509,
+  "lifecycle_usd_10runs": 1159,
+  "per_attempt": 15,
+  "judge_total": 8910.0
+ },
+ {
+  "id": "e9b7ae27",
+  "human_minutes": 480,
+  "lifecycle_usd": 6054,
+  "lifecycle_usd_10runs": 2004,
+  "per_attempt": 45,
+  "judge_total": 11180
+ },
+ {
+  "id": "eca43094",
+  "human_minutes": 60,
+  "lifecycle_usd": 3509,
+  "lifecycle_usd_10runs": 1259,
+  "per_attempt": 25,
+  "judge_total": 10585.0
+ },
+ {
+  "id": "f3d1b7fa",
+  "human_minutes": 240,
+  "lifecycle_usd": 3301,
+  "lifecycle_usd_10runs": 1051,
+  "per_attempt": 25,
+  "judge_total": 9065.0
+ }
+]

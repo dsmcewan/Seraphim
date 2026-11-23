@@ -1,0 +1,31 @@
+{
+ "id": "5784564d",
+ "lifecycle": {
+  "reason": "Two coupled tickets: revise five JSON Schema drafts (new base_weight_lineage, eligible_vpc_lineages allOf rules, ppm integer, renamed sig field, x-seraphim-signature annotation), a domain-prefixed signed-bytes module with Python cross-check, and a domain prefix in the acceptance gate's decision signature. Four large test files (~50KB) including Node/Python validator agreement and a git-tree-hash gate. Shared: repo test runner, mini-schema checker, Python cross-check scripts, task extraction from board commits. Task-specific: spec from Eye decisions, test authoring, checking the tests are not over-fitted to the reference. Programmatic scoring; per attempt is agent tokens over a large context plus a fast node --test run.",
+  "value": 10100,
+  "confidence": 0.45,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 10,
+    "test_runs_and_improvements": 4,
+    "quality_assurance": 2,
+    "difficulty_estimation": 3,
+    "development_compute": 100
+   },
+   "per_attempt": 25
+  }
+ },
+ "human_minutes": {
+  "value": 180,
+  "low": 90,
+  "high": 420,
+  "reason": "Moderate-to-large multi-file revision: edit five schema drafts precisely to satisfy detailed field-order, allOf and pattern tests, write a small canonical-JSON signed-bytes module, and change the gate's signing to use the prefix. Existing files and tests give strong guidance, but the volume of exact assertions and cross-validator agreement takes iteration."
+ }
+}

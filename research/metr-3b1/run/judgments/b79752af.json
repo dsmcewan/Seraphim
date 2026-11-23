@@ -1,0 +1,31 @@
+{
+ "id": "b79752af",
+ "lifecycle": {
+  "reason": "Shared (reused by every Seraphim task): extracting tasks from repo commits, the node --test runner and container with the repo at the task commit, the board engine/schema tooling setup, and the programmatic pass/fail scorer: ~24 h plus ~$150 compute. Task-specific: Three files: a strict JSON Schema whose regex patterns (paths, digests with no trailing newline, lab names) must agree with a hand-written checker on 12 cases under Ajv 2020; a completion-packet builder/verifier that re-derives Git's SHA-256 tree id from git archive and per-file digests; and board.mjs changes that refuse offered_review writes without a verifying packet, with a SHA-256 allowlist of pre-rule import files. Tests are programmatic but need git with sha256 object format and ajv in the image. Task-specific work: environment checks (git version, ajv), checking the tests are not trivially passable, and a review of the schema/verifier parity. Per attempt ~$20 of tokens; scoring cost negligible. Sum: 150*35.0 h + $200 compute + 10*$20 = $5650.",
+  "value": 5650.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 16,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 4,
+    "test_runs_and_improvements": 3,
+    "quality_assurance": 1.5,
+    "difficulty_estimation": 2.5,
+    "development_compute": 50
+   },
+   "per_attempt": 20
+  }
+ },
+ "human_minutes": {
+  "value": 300,
+  "low": 150,
+  "high": 600,
+  "reason": "Most work of the five: learn the board CLI and engine API, write a strict 2020-12 schema whose patterns match a JS checker on edge cases, implement Git SHA-256 tree hashing (or find the acceptance gate's treeHash), digest and verify against commits, and wire the offer rule and the pre-packet allowlist into board.mjs import/update paths. About 4-6 hours."
+ }
+}

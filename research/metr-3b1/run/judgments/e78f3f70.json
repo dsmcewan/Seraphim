@@ -1,0 +1,31 @@
+{
+ "id": "e78f3f70",
+ "lifecycle": {
+  "reason": "New reflect/reflect.mjs (~140 lines): six specialist teams with path ownership covering every tracked file, reflection packet validation with many refusal cases (vague improvements, bounds, cost, paths), merge, experiment proposals cheapest-first with control-plane marking, digest, and a CLI. One 9KB test that also scans git ls-files. Shared harness; moderate task-specific spec. Programmatic scoring.",
+  "value": 8910.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 6,
+    "test_runs_and_improvements": 2.5,
+    "quality_assurance": 1.5,
+    "difficulty_estimation": 2,
+    "development_compute": 60
+   },
+   "per_attempt": 15
+  }
+ },
+ "human_minutes": {
+  "value": 150,
+  "low": 70,
+  "high": 360,
+  "reason": "A new module with a bespoke data model and many exact test expectations (team map covering repo paths, refusal heuristics such as the vagueness regex, experiment ordering and research effort via planEffort, CLI output). Requires reading the tests closely and some repo exploration."
+ }
+}

@@ -1,0 +1,654 @@
+[
+ {
+  "id": "e9b7ae27",
+  "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+  "tickets": [
+   "ACCEPT-GATE",
+   "VAL-GATE",
+   "EXPERIMENTS-DAY",
+   "SEAT-AB"
+  ],
+  "brief": [
+   {
+    "key": "ACCEPT-GATE",
+    "title": "Acceptance gate proposal: re-derive the tree hash from disk and verify the Eye-signed decision with the pinned Ed25519 key before recording acceptance",
+    "detail": "Owner-requested. Built by Claude as proposals/acceptance-gate/ with activation_authority NONE (controller cone); awaiting the signing-prefix change (GATE-PREFIX), Codex validation, then The Eye's activation and key (EYE-03).",
+    "next": "Codex validation (VAL-GATE), then The Eye's activation (EYE-D-GATE)."
+   },
+   {
+    "key": "VAL-GATE",
+    "title": "Validate the acceptance-gate proposal at e9b7ae2: tree hash vs git, the signing prefix, checkpoints, refusals, log tampering, archive replay, interruption"
+   },
+   {
+    "key": "EXPERIMENTS-DAY",
+    "title": "The five day-cost experiments from the first reflections: sequential A/B test, gate checkpoint, schema fuzzer, further A/B measures, live dashboard"
+   },
+   {
+    "key": "SEAT-AB",
+    "title": "A/B testing models in seats: the incumbent is kept unless the challenger's lead is shown on matched live runs judged by another lab"
+   }
+  ],
+  "message": "Run the five day-cost experiments from the first reflections\n\nBuilt and judged on their stated measures:\n- seats/sequential-test: kept. decideSequential fixes the looks before\n  the test and splits the error across them. In simulation, peeking\n  every 10 pairs promoted an equal challenger 5.8% of the time; the\n  planned looks, under 1%. A small lead is detected less often.\n- gate/anchored-log: kept. A signed checkpoint of the log's length and\n  last line; replay --checkpoint refuses a log cut off at the end.\n- schemas/differential-fuzz: kept. 180,000 mutated records over three\n  seeds, no disagreement between the hand-written checker, Ajv and\n  Python; with the original anchor bug planted it is found 59 times in\n  10,000.\n\nInvestigated by the builder (no research team can run):\n- seats/more-measures: the drafted ledger line can record gate\n  survival, boundary attempts and drift, but not confabulation or\n  cost. Recorded as open choice L9 for EYE-D-SCH3.\n- graph/live-page: discarded. A published page can fetch only its own\n  files.\n\nThe schemas' bytes are unchanged. The gate and seats/ab.mjs changed.\nThe full npm test run is in progress at commit time.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/acceptance-gate.test.mjs",
+   "tests/schema-fuzz.test.mjs",
+   "tests/seats-ab.test.mjs"
+  ],
+  "impl": [
+   "proposals/acceptance-gate/gate.mjs",
+   "seats/ab.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 77,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "5784564d",
+  "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+  "tickets": [
+   "GATE-PREFIX",
+   "SCH-REV-1"
+  ],
+  "brief": [
+   {
+    "key": "GATE-PREFIX",
+    "title": "Acceptance gate: sign the decision record under the EYE-D-SIGBYTES B domain prefix",
+    "next": "Codex validation (VAL-GATE, brief at 5784564)."
+   },
+   {
+    "key": "SCH-REV-1",
+    "title": "Revise the v1.1 drafts for EYE-D-SCH5 A and EYE-D-SIGBYTES B: base-weight lineage in SCH-1 and SCH-5, a signature domain prefix in every schema, circuit_breaker_fail_rate_ppm, compliance_statement_sig_ed25519",
+    "next": "Codex validation (VAL-SCH-V11, brief at 5784564)."
+   }
+  ],
+  "message": "SCH-REV-1 and GATE-PREFIX: apply The Eye's decisions EYE-D-SCH5 A and EYE-D-SIGBYTES B\n\nSchemas:\n- SCH-1 gains base_weight_lineage, which must be a string on LOCAL_VPC.\n- SCH-5 gains eligible_vpc_lineages, with four allOf rules: inside\n  LOCAL_VPC, a distinct base-weight lineage counts as distinct.\n- circuit_breaker_fail_rate becomes the integer\n  circuit_breaker_fail_rate_ppm.\n- compliance_statement_sig becomes compliance_statement_sig_ed25519.\n- prev_line_sha256 now covers the previous line's signature.\n- Each signed draft names its signature field and signed bytes in an\n  x-seraphim-signature annotation.\n- schemas/drafts/signed-bytes.mjs builds the bytes:\n  seraphim-sig-v1, then the $id, then JCS without the signature field.\n  Integers only.\n- A Python construction (tests/cross/jcs_bytes.py) gives the same bytes.\n\nThe gate signs its decision under the same prefix. A signature over the\nbare canonical bytes is now refused.\n\nmini-schema implements allOf and contains. 13 deliberate breaks of the\nnew schema rules, and one of the gate prefix, each turned the tests red.\n\nResults: npm test 175/175; graph runner 335/335, and 346/346 with\nTELOS at 0c9b539.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/acceptance-gate.test.mjs",
+   "tests/schemas-2-5.test.mjs",
+   "tests/schemas.test.mjs",
+   "tests/signed-bytes.test.mjs"
+  ],
+  "impl": [
+   "proposals/acceptance-gate/gate.mjs",
+   "schemas/drafts/ab1405_report.v1.json",
+   "schemas/drafts/agent_identity_chain.v1.json",
+   "schemas/drafts/ledger_line.v1.json",
+   "schemas/drafts/mandate_envelope.v1.json",
+   "schemas/drafts/model_route_policy.v1.json",
+   "schemas/drafts/signed-bytes.mjs"
+  ],
+  "impl_new": [
+   "schemas/drafts/signed-bytes.mjs"
+  ],
+  "lines_changed": 222,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "947b5d13",
+  "commit": "947b5d139ecca9e1c4a7c289735be4118542a9dc",
+  "tickets": [
+   "ALLOWLIST-DRAFT",
+   "VAL-ALLOWLIST"
+  ],
+  "brief": [
+   {
+    "key": "ALLOWLIST-DRAFT",
+    "title": "Draft the router/allowlist.json schema and the proposed initial roster per EYE-02 A (OpenAI, Anthropic, Google; no VPC; zero retention attested by The Eye)",
+    "next": "Codex validation (VAL-ALLOWLIST), then The Eye's attestation and signature (EYE-02-SIGN, after EYE-03)."
+   },
+   {
+    "key": "VAL-ALLOWLIST",
+    "title": "Validate the allowlist schema and proposed roster"
+   }
+  ],
+  "message": "Run the four hours-cost experiments; forecast what will block; rebuild the dashboard\n\nExperiments (docs/reflections/2026-11-23-experiments.md):\n- schemas/ajv: 1,161 cases, 0 disagreements with the hand-written\n  checker. Kept as a third check (tests/schemas-ajv.test.mjs).\n- ownership/parsed-url: found real gaps. The URL pattern admitted hosts\n  that parse as another address (0x7f.0.0.1, 127.1, 010.010.010.010)\n  and impossible ports. Kept: urlRefusal in the allowlist verifier.\n- ownership/shared-cone: only 8 of 886 tracked paths are owned, and a\n  shared cone is refused by the verifier's own rule. Discarded as\n  proposed; three workable variants recorded under O1.\n- graph/rebuild-on-write: the board tool rebuilds the dashboard after a\n  write to this repository's board. Kept.\n\nDashboard: for every ticket it now shows what blocks it now and what\nwill block it next, plus tickets next in line and tickets waiting on\nsomething outside the board. It names the three-lab review as the\nschema freeze's next blocker. 7 deliberate breaks of the forecast each\nfailed the test.\n\nThe module tests pass; the full npm test run is in progress at commit\ntime.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/dashboard.test.mjs",
+   "tests/router-allowlist.test.mjs",
+   "tests/schemas-ajv.test.mjs"
+  ],
+  "impl": [
+   "proposals/router-allowlist/allowlist.mjs",
+   "scripts/board.mjs",
+   "scripts/build-dashboard.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 59,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "10d6a911",
+  "commit": "10d6a911249508a701d39adf6b1497b98efa9c94",
+  "tickets": [
+   "VAL-ROSTER-XAI",
+   "IMP-XAI-TERMS"
+  ],
+  "brief": [
+   {
+    "key": "VAL-ROSTER-XAI",
+    "title": "Validate the roster amendment adding xAI: the lab entry, amend.mjs's chaining and refusals, and the README's account of xAI's endpoint and zero-retention terms",
+    "detail": "Candidate 9e4c67f6a7efb07887c08ab134ccd0d6f90a3366. Files and SHA-256: proposals/router-allowlist/amend.mjs 69b7605d0bbdb8af6f0096fdfa7e778460a6d889f7e0232d5739f97dc3f7f501; proposals/router-allowlist/amendments/xai.lab.json aa45267e488f04e69043124371bbb23c049a42b0ff94975e9c7b3e51ea3eacd0; proposals/router-allowlist/amendments/README.md c011038038149286f0af37e7ec0a272a93ea2f28be2aa6827fb43cd0bd826876; tests/router-allowlist-amend.test.mjs d9a375bfff525db5b5d15fab68257251f0f203e3118e3e913f05ce2a909eed13. Check: version N+1 chains to the full digest of the Eye-signed version N; labs already approved are carried byte-identical; an unsigned or wrongly signed previous version, a lab already listed, an invalid result and an issue time not later are each refused; allowlist.mjs check --previous accepts the output; the README's statements about https://api.x.ai/v1 and xAI's zero data retention match xAI's current documentation. VAL-ALLOWLIST's pinned files are unchanged. Claude wrote this; a non-Anthropic lab validates it."
+   },
+   {
+    "key": "IMP-XAI-TERMS",
+    "title": "Keep the xAI documentation the roster amendment relies on, with its date and SHA-256",
+    "detail": "proposals/router-allowlist/amendments/README.md summarizes xAI's endpoint and zero-data-retention terms from one reading, with no copy kept."
+   }
+  ],
+  "message": "IMP-XAI-TERMS: keep the xAI documentation the roster amendment relies on\n\nReflection cycle 2 (ownership/terms-not-kept). xai-sources-2026-11-23.json\nrecords, for each of the seven pages the README cites, when it was read,\nthe SHA-256 and length of the bytes served, and the passages relied on,\neach checked verbatim against the page's text. Five docs.x.ai pages are\nkept. The two on x.ai (the enterprise terms and the console changelog)\nare not: the proxy refused x.ai, and after the host was allowed the\nretry was refused by the session's permission check. The record says so.\n\nKeeping the copies corrected the README in three places:\n- the WebSocket caveat overstated: under ZDR, chaining by\n  previous_response_id works on the same open connection, from memory;\n  only a response no longer in memory fails, and only then must the\n  router resend the full context;\n- three ZDR points rest on the enterprise terms alone, and are now\n  NOT_ESTABLISHED until a copy is kept;\n- the 10% premium is stated on the Regional endpoints page too.\n\ntests/router-allowlist-xai-sources.test.mjs, 3 tests: dropping\nNOT_ESTABLISHED, restoring the old caveat, or dropping a source each\nturn it red.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/router-allowlist-xai-sources.test.mjs"
+  ],
+  "impl": [
+   "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json"
+  ],
+  "impl_new": [
+   "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json"
+  ],
+  "lines_changed": 143,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "15fc72bc",
+  "commit": "15fc72bcf791ebffe076b8ca547ba777dc4e624f",
+  "tickets": [
+   "BOARD-TOOL-FIELDS",
+   "VAL-BOARD-TOOL-FIELDS"
+  ],
+  "brief": [
+   {
+    "key": "BOARD-TOOL-FIELDS",
+    "title": "Board tool: a new ticket may not set slot, cid, links, depends_on, block or artifact_slots (the path to BUG-BOARD-SLOT-CLOBBER through scripts/board.mjs)",
+    "detail": "Found while applying the bug-report import: the tool refused slot on an update but not on a new ticket, and on a scratch copy of the board a probe ticket took EYE-D-SCH1's slot. depends_on, block and artifact_slots on a new ticket were silently overwritten by the tool's own values. scripts/board.mjs is Seraphim's own, so this does not wait on EYE-D-ENGINE-FIX; the copied engine is unchanged."
+   },
+   {
+    "key": "VAL-BOARD-TOOL-FIELDS",
+    "title": "Validate BOARD-TOOL-FIELDS: the board tool refuses reserved fields on a new ticket (at 15fc72b)",
+    "detail": "Codex validates the Claude-built candidate BOARD-TOOL-FIELDS against the brief; The Eye accepts or rejects it after the result (EYE-D-CLAUDE-WORK A)."
+   }
+  ],
+  "message": "Board tool: a new ticket may not set slot, cid, links, depends_on, block or artifact_slots\n\nThe local builder's finding 4.1 (BUG-BOARD-SLOT-CLOBBER) says the\ncopied engine lets a payload's slot overwrite the item's, and that\nSeraphim's own tool refuses to merge slot. That holds for updates; a\nnew ticket in an import file could still carry slot, and on a scratch\ncopy of the board a probe ticket took EYE-D-SCH1's slot. The engine\nstays as copied (EYE-D-ENGINE-FIX); this closes the path through\nscripts/board.mjs, which is Seraphim's own.\n\nThe same check refuses depends_on, block and artifact_slots on a new\nticket, which the tool sets itself from depends and reason: before,\nthey were silently overwritten (a near-miss on this branch earlier\ntoday). No board file in board/ uses any of the six fields.\n\nTest: tests/board-roadmap.test.mjs refuses each field with nothing\nwritten, keeps A-1's slot alone, and still refuses an update that\nmoves a slot. Dropping slot or depends_on from the check turns it red.\nnpm test 258/258, graph runner 337/337 on Node 24.22.1; board tests\n12/12 on Node 22.23.4.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/board-roadmap.test.mjs"
+  ],
+  "impl": [
+   "scripts/board.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 7,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "eca43094",
+  "commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+  "tickets": [
+   "BUG-BOARD-APPROVAL-LAUNDER",
+   "BUG-BOARD-LEASE-FENCE",
+   "BUG-BOARD-OFFER-DRIFT",
+   "BUG-BOARD-OURS-POLICY",
+   "BUG-BOARD-SELF-ACCEPT",
+   "BUG-BOARD-SLOT-CLOBBER",
+   "VAL-ENGINE-FIX"
+  ],
+  "brief": [
+   {
+    "key": "BUG-BOARD-APPROVAL-LAUNDER",
+    "title": "Board engine: an approval on another slot, or one its reviewer later replaced, still satisfies bound-review (reported finding 3.5)"
+   },
+   {
+    "key": "BUG-BOARD-LEASE-FENCE",
+    "title": "Board engine: the LEASE_REQUIRED fence can be bypassed (reported finding 3.3)"
+   },
+   {
+    "key": "BUG-BOARD-OFFER-DRIFT",
+    "title": "Board engine: an unreviewed second revision can be scheduled for integration, because an offer follows a mutable ref (reported finding 3.2)"
+   },
+   {
+    "key": "BUG-BOARD-OURS-POLICY",
+    "title": "Board engine: the \"ours\" merge policy for the root ticket is not implemented and falls through to take-theirs (reported finding 3.4)"
+   },
+   {
+    "key": "BUG-BOARD-SELF-ACCEPT",
+    "title": "Board engine: a worker's own passing repro can mark work accepted, because the artifact's author is dropped (reported finding 3.1)"
+   },
+   {
+    "key": "BUG-BOARD-SLOT-CLOBBER",
+    "title": "Board engine: a ticket's payload can overwrite its slot name, leaking supervisor-only items past a slot filter (reported finding 4.1)"
+   },
+   {
+    "key": "VAL-ENGINE-FIX",
+    "title": "Validate the six board-engine fixes (EYE-D-ENGINE-FIX) at eca4309",
+    "detail": "Codex validates the fixes for BUG-BOARD-SELF-ACCEPT, OFFER-DRIFT, LEASE-FENCE, OURS-POLICY, APPROVAL-LAUNDER and SLOT-CLOBBER against the brief: each reproduction against the old engine, a hunt for other routes past each fix, the accepted costs (a slot two leases cover is held by both; a refreshed seat branch keeps its own ticket; supervisor critiques do not count), and the provenance record. Claude built the fixes and does not validate them."
+   }
+  ],
+  "message": "Board engine: SLOT-CLOBBER in acceptance's branch-side artifact list too\n\nThe first pass fixed boardState's projections but not acceptanceStatus's own list\nof a branch's artifacts, which still spread the payload after cid. The artifact\nvalidator accepts extra fields, so rev 2 naming rev 1's cid in its payload borrowed\nrev 1's passing controller run when acceptance was judged on a branch with no\nartifact named. New reproduction in tests/board-engine-fixes.test.mjs, red before\nthe fix; the deliberate-break run is now 14 breaks, each caught by its own test.\nA sweep of the board engine finds no other payload spread before derived fields.\nnpm test: 603/603 on Node 24 and Node 22.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/board-engine-fixes.test.mjs"
+  ],
+  "impl": [
+   "PROVENANCE.json",
+   "pantheon/src/board/controller.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 8,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "35349493",
+  "commit": "353494933530e95425be4458ad68e0228add858a",
+  "tickets": [
+   "COACH"
+  ],
+  "brief": [
+   {
+    "key": "COACH",
+    "title": "Coach stage: a cross-lab seat coaches work between implement and review (owner direction: the Codex coach built into OPHANIM)"
+   }
+  ],
+  "message": "Coach: enforce rotation (EYE-D-COACH C1, decided by The Eye)\n\nvalidatorRefusal refuses a validator whose seat or lab coached the same\nwork (COACH_VALIDATES). Agy coaches what Codex validates.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/coach.test.mjs"
+  ],
+  "impl": [
+   "coach/coach.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 16,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "9f58fc8e",
+  "commit": "9f58fc8ee50bb8ec8bcddfbd9dae3f4d6a4934a9",
+  "tickets": [
+   "DASH-HORIZON"
+  ],
+  "brief": [
+   {
+    "key": "DASH-HORIZON",
+    "title": "Seraphim Horizon dashboard: the board as a roadmap horizon (A) and as next moves ranked by what they unblock (B); The Eye picks"
+   }
+  ],
+  "message": "Dashboard: build it from the knowledge graph, proved complete against the board\n\nnpm run dashboard builds docs/dashboard/seraphim-horizon.html from one\ngraph build (about 2.8 s). Before writing, it checks that:\n- the graph holds exactly the board's tickets, in the board's states;\n- every dependency is a ticket or is listed as unresolved;\n- every ticket's downstream count equals the graph's own closure.\nA failed check writes nothing. --check says whether the page is current.\n\nThe hand-made snapshot was 3 tickets behind (94 of 97); the rebuilt page\nhas all 97. tests/dashboard.test.mjs passes, and 4 deliberate breaks of\nthe checks each failed it. The full npm test run was stopped before it\nfinished, so it is not claimed here.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/dashboard.test.mjs"
+  ],
+  "impl": [
+   "scripts/build-dashboard.mjs"
+  ],
+  "impl_new": [
+   "scripts/build-dashboard.mjs"
+  ],
+  "lines_changed": 85,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "b79752af",
+  "commit": "b79752af7fe63e8ecd25e8ff350177130cb0b988",
+  "tickets": [
+   "EXP-PACKET-ON-OFFER"
+  ],
+  "brief": [
+   {
+    "key": "EXP-PACKET-ON-OFFER",
+    "title": "Experiment graph/packet-on-offer: a completion-packet schema, and the board tool refusing an offer for review without a valid packet",
+    "detail": "Approach spike, costed at a day; kept or discarded on the stated measure."
+   }
+  ],
+  "message": "EXP-PACKET-ON-OFFER: an offer for review carries a completion packet (kept)\n\nExperiment graph/packet-on-offer from reflection cycle 2 (EYE-D-REFLECT-2),\nfor the roadmap's rule (v1.1 section 6 rule 3): seats emit strict JSON\ncompletion packets, not prose handoffs.\n\n- scripts/completion-packet.mjs builds and verifies a packet: the six\n  roadmap fields and its tickets. tree_sha256 is re-derived from\n  git archive with the acceptance gate's treeHash; a test shows it\n  equals what a SHA-256 Git repository computes for the same files. A\n  null model_id must be quarantined with why.\n- schemas/proposals/completion_packet.v1.json: its shape. Ajv and the\n  hand-written check agree on 12 cases. It is not in schemas/drafts/,\n  whose set the schema suites pin as the v1.1 schemas.\n- scripts/board.mjs refuses an offer for review (a new ticket in\n  offered_review, or an update setting it) unless\n  evidence.completion_packet names the ticket and verifies. The CLI's\n  update can no longer offer. The 47 import files already committed are\n  listed by SHA-256 in board/pre-packet-imports.json and replay as they\n  were.\n\nThe measure, met:\n- refusals: no packet, a wrong tree, another ticket's packet, a\n  malformed packet, a bare offering update, the CLI's update;\n- every one of the 25 tickets now offered can be given a packet that\n  verifies (25/25), and all 69 file digests recorded in their evidence\n  match their commits.\n\nReplaying all 47 committed imports from the seed gives the same result\nwith and without the rule. 36 of them fail either way: they need\ntickets that the board got from other writes, such as CLI adds and the\nbase's board ref. That is a finding for the check-in's replay step.\n\nSix deliberate breaks each turned the tests red. Tests 7/7 in the two\nnew files; schema, team and board suites 74/74.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/board-completion-packet.test.mjs",
+   "tests/board-offer-packet.test.mjs"
+  ],
+  "impl": [
+   "schemas/proposals/completion_packet.v1.json",
+   "scripts/board.mjs",
+   "scripts/completion-packet.mjs"
+  ],
+  "impl_new": [
+   "schemas/proposals/completion_packet.v1.json",
+   "scripts/completion-packet.mjs"
+  ],
+  "lines_changed": 167,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "739c1070",
+  "commit": "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "tickets": [
+   "EXP-REPLAY-TEST"
+  ],
+  "brief": [
+   {
+    "key": "EXP-REPLAY-TEST",
+    "title": "Experiment graph/replay-test: rebuild the board from the base's board ref and the branch's imports, and compare it with the committed board",
+    "detail": "Approach spike, costed at a day; kept or discarded on the stated measure."
+   }
+  ],
+  "message": "EXP-REPLAY-TEST: the board rebuilt from the base's ref equals the committed board (kept)\n\nExperiment graph/replay-test from reflection cycle 3 (The Eye's decision\nEYE-D-REPLAY). The check-in's rebuild after a base move had never been\nshown to work. scripts/board-replay.mjs makes it exact:\n- plan: the board's own history from the head back to the base's board\n  ref (read from git at the base commit), each write matched to the\n  import file whose message it carries. A write with no file, two files\n  with one message, or a history that misses the base's ref is a\n  problem, not a guess.\n- rebuild: a copy of the store, the ref set back to the base's, each\n  file imported in order.\n- compare: ticket by ticket (missing, extra, or which fields differ).\n\nThe measure, met: from 0676e71, 23 writes, all matched to files and\nreplayed; the rebuilt board equals the committed board (151 tickets),\nfield for field.\n\nThe check-in's old instruction replayed every *-2026-11-23.json file in\nthe order it was added: 39 files, 16 of them already in the base's\nboard, so they would have been applied twice. The plan replays exactly\nthe writes the board made.\n\nFive breaks, each caught by its own test:\n- the plan missing the file committed on the base;\n- rebuilding on the head instead of the base;\n- comparing keys only, not fields;\n- a write with no file passing silently;\n- one file left out of the replay.\n\nThe last is a one-off break rather than a suite test, so the suite pays\nfor one rebuild, not two. Tests 3/3; npm test 295/295 and the graph\nrunner 337/337 on Node 24 and 22.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/board-replay.test.mjs"
+  ],
+  "impl": [
+   "scripts/board-replay.mjs"
+  ],
+  "impl_new": [
+   "scripts/board-replay.mjs"
+  ],
+  "lines_changed": 104,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "09bf4016",
+  "commit": "09bf401660fdeb1e5a40b30ba5a3f41c27445c12",
+  "tickets": [
+   "EXP-SPREAD-LINT"
+  ],
+  "brief": [
+   {
+    "key": "EXP-SPREAD-LINT",
+    "title": "Experiment graph/spread-lint: a static test refusing a payload spread after fields the engine derives in pantheon/src/board",
+    "detail": "Approach spike, costed at hours; kept or discarded on the stated measure."
+   }
+  ],
+  "message": "EXP-SPREAD-LINT: refuse a payload spread after fields the literal sets (kept)\n\nExperiment graph/spread-lint from reflection cycle 2 (EYE-D-REFLECT-2).\nscripts/spread-lint.mjs parses with the pinned TypeScript parser and\nreports every object literal that spreads a payload (e.payload,\ne?.payload, a.entry.payload, view.payload(h)) after a property it sets.\n\nThe measure, met:\n- all six SLOT-CLOBBER sites of the engine before EYE-D-ENGINE-FIX are\n  found (tests/fixtures/slot-clobber-43ce7ac.mjs holds them, so the\n  test needs no clone history), with what each could override;\n- none in pantheon/src/board now;\n- five planted spellings found; a payload spread first is allowed.\n\nRun over all of pantheon/src it finds one more site, outside the board\nengine: ledger/cycle-kinds.mjs:282, the latent spread already noted\n(nothing reads the field it could override). Left unchanged.\n\ntests/board-spread-lint.test.mjs, 3 tests. Not following a called\npayload, refusing a payload spread first, and putting the engine bug\nback each turn it red.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/board-spread-lint.test.mjs"
+  ],
+  "impl": [
+   "scripts/spread-lint.mjs"
+  ],
+  "impl_new": [
+   "scripts/spread-lint.mjs"
+  ],
+  "lines_changed": 47,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "5b147234",
+  "commit": "5b1472344c25023af43b90783c1157168929c7fb",
+  "tickets": [
+   "IMP-AUDIT-GEN"
+  ],
+  "brief": [
+   {
+    "key": "IMP-AUDIT-GEN",
+    "title": "Commit the generator of schemas/drafts/audit_record.v1.json, with a test that regenerating gives identical bytes",
+    "detail": "The schema was generated by a script outside the repository, so nobody else could regenerate it."
+   }
+  ],
+  "message": "IMP-AUDIT-GEN: commit audit_record.v1.json's generator beside it\n\nReflection cycle 2 (schemas/generator-outside): the schema was generated\nby a script that lived only in the builder's scratch space, so nobody\nelse could rebuild it. schemas/drafts/gen-audit-record.mjs is that\nscript, unchanged in what it builds, with auditRecordSchemaText() and a\n--check mode. tests/schemas-audit-record-gen.test.mjs: regenerating\ngives the committed bytes exactly, and --check fails on a schema edited\nby hand. Changing the generator without regenerating turns both red.\nThe schema itself is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/schemas-audit-record-gen.test.mjs"
+  ],
+  "impl": [
+   "schemas/drafts/gen-audit-record.mjs"
+  ],
+  "impl_new": [
+   "schemas/drafts/gen-audit-record.mjs"
+  ],
+  "lines_changed": 151,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "8fe96b42",
+  "commit": "8fe96b4201a1d40b27bbc3d6fea5eeda834b5112",
+  "tickets": [
+   "IMP-EVAL-ANSWERS",
+   "VAL-RESEARCH-CHECKER"
+  ],
+  "brief": [
+   {
+    "key": "IMP-EVAL-ANSWERS",
+    "title": "Keep the claim checker's evaluation answers apart from what a checker is shown",
+    "detail": "research/fixtures/claim-check-eval.json holds sources, findings, planted and truth together. Before EXP-CLAIM-CHECK-RUN, the answers move to their own file, pinned by digest, and the run's checker gets only checkClaim's arguments. The answers are already in git history since b3005ea, so a checker seat with repository access cannot be used on this set. Re-pins VAL-RESEARCH-CHECKER."
+   },
+   {
+    "key": "VAL-RESEARCH-CHECKER",
+    "title": "Validate the claim checker (RESEARCH-CHECKER): the cross-lab admission, the verbatim-quote rule, the verdict aggregation, the evaluation set and the measure",
+    "detail": "Candidate 309b85b5239eb91b973f3be69420924bb3495fbe. Files and SHA-256: research/claim-checker.mjs 34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5; research/fixtures/claim-check-eval.json 6321bb503dfd2196de634719fae296b313c7eb108fb6a82f086feb7ff8fab165; research/README.md 4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026; tests/research-claim-checker.test.mjs aae56cdd1faaac2e69369c3ae101fdf012ddeb194a647af09e80baa8e2468a92. Check: a refused checker is never called; support, partial support and contradiction need a verbatim quote of at most 2,000 characters, never normalized; failures are never support; a contradiction is never hidden; the evaluation set's truth is consistent with its sources and is never shown to a checker; plantedRecall lists exactly what citationIntegrity calls unsupported. Try to get unsupported support past the module. Claude wrote this; a non-Anthropic lab validates it."
+   }
+  ],
+  "message": "IMP-EVAL-ANSWERS: the claim checker's answers apart from what it is shown\n\nReflection cycle 2 (research/answers-readable): the evaluation set kept\nthe answers (planted, truth) in the same file as the findings and\nsources. They are now research/fixtures/claim-check-answers.json, pinned\nby SHA-256 in claim-check-eval.json, which holds only what a checker is\nshown. Findings, sources and answers are unchanged.\n\nThe answers are in this repository's history since b3005ea, so moving\nthem protects nothing from a seat that can read the repository. The\nmeasured run's checker must get only checkClaim's arguments; a new test\npins that the checker's turn receives the claim and its source's text\nand nothing else.\n\nTests 12/12 (2 new). Answers put back in the shown file, the answers\nedited without updating the pin, and one extra argument passed to the\nchecker each turn them red.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/research-claim-checker.test.mjs"
+  ],
+  "impl": [
+   "research/fixtures/claim-check-answers.json",
+   "research/fixtures/claim-check-eval.json"
+  ],
+  "impl_new": [
+   "research/fixtures/claim-check-answers.json"
+  ],
+  "lines_changed": 92,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "e78f3f70",
+  "commit": "e78f3f70f2bc622d20bdc7a554ce19027858f7b8",
+  "tickets": [
+   "REFLECT"
+  ],
+  "brief": [
+   {
+    "key": "REFLECT",
+    "title": "Self-reflection and specialized builder teams: what could we improve (with evidence), what alternatives could we try (each with a test)"
+   }
+  ],
+  "message": "Add self-reflection and specialized builder teams\n\nreflect/reflect.mjs (activation_authority NONE):\n- six specialist teams, each owning the paths it builds;\n- a reflection answers what the team could improve (with evidence from\n  the work) and what alternatives it could try (each with a test and a\n  bounded cost); a resolution to be more careful is refused;\n- alternatives become experiment proposals, cheapest first: a model\n  goes to a seat A/B test, a question to a research team, an approach\n  to a spike; one that touches the control plane is marked and needs\n  The Eye;\n- a reflection activates nothing.\n\ndocs/reflections/2026-11-23.json holds the first reflections, one per\nteam, on the day's real work: 11 improvements and 11 proposals.\n\ntests/reflect.test.mjs passes 5/5, and 15 deliberate breaks each\nfailed it. The full npm test run had not finished at commit time.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/reflect.test.mjs"
+  ],
+  "impl": [
+   "reflect/reflect.mjs"
+  ],
+  "impl_new": [
+   "reflect/reflect.mjs"
+  ],
+  "lines_changed": 139,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "309b85b5",
+  "commit": "309b85b5239eb91b973f3be69420924bb3495fbe",
+  "tickets": [
+   "RESEARCH-CHECKER"
+  ],
+  "brief": [
+   {
+    "key": "RESEARCH-CHECKER",
+    "title": "A second seat checks each key research finding against its cited source (the sources' largest gap: unsupported claims); citationIntegrity measures its verdicts",
+    "detail": "Approved by The Eye (EYE-D-EXPERIMENTS, 2026-11-23). Measure, from docs/reflections/2026-11-23.json: citation integrity on 20 findings with 5 planted unsupported claims; the checker must list all 5. The module calls no provider (as research/ and coach/); running the measure needs a model key for the checker seat."
+   }
+  ],
+  "message": "RESEARCH-CHECKER: the claim checker (RO3), and its evaluation set\n\nThe Eye approved both remaining experiments (EYE-D-EXPERIMENTS); this\nbuilds the first. A second seat, from a lab other than the\nresearcher's, checks each key finding against the source it cites.\nIt calls no provider: the caller supplies the checker's turn.\n\n- admitChecker: the cross-lab rule of proposals/ownership; a refused\n  checker is never called.\n- One request per cited source; an uncited claim is not sent; an\n  unreadable source is unverifiable and costs nothing.\n- supported, partially_supported and contradicted need a quote of at\n  most 2,000 characters that occurs verbatim in the source, never\n  normalized; otherwise unverifiable. A thrown, refused or malformed\n  answer is never support.\n- claimVerdict: any contradiction wins; else the strongest support.\n- plantedRecall over research/fixtures/claim-check-eval.json: twenty\n  findings about a fictional relay, five planted unsupported claims;\n  it lists exactly what citationIntegrity calls unsupported.\n\nTests: 10, scripted checkers only. A checker that calls everything\nsupported, with real quotes, passes the quote rule and misses all\nfive: only the measure catches it. Eleven deliberate breaks each\nturned the tests red; two survived the first run and two added tests\nnow catch them. npm test 257/257, graph runner 337/337 (Node 24.22.1);\nresearch tests 17/17 on Node 22.23.4. The real measure needs a model\nseat from another lab and its key.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/research-claim-checker.test.mjs"
+  ],
+  "impl": [
+   "research/claim-checker.mjs",
+   "research/fixtures/claim-check-eval.json"
+  ],
+  "impl_new": [
+   "research/claim-checker.mjs",
+   "research/fixtures/claim-check-eval.json"
+  ],
+  "lines_changed": 158,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "7215cf31",
+  "commit": "7215cf316d3e2ea6257de9da5fd20884cf333081",
+  "tickets": [
+   "RESEARCH-OPT"
+  ],
+  "brief": [
+   {
+    "key": "RESEARCH-OPT",
+    "title": "Research optimization for the Carbon team: effort rule, overlap refusal, yield per billed request"
+   }
+  ],
+  "message": "Research optimization: apply the seven sources' terms and patterns\n\nAll seven sources were read in full; docs/research/research-on-research.md\nrecords their key terms and patterns and what each changed here.\n\nresearch/optimize.mjs gains:\n- tool-call tiers (a fact's coordinator 10, a comparison's specialists\n  15), lowered by the guard and never raised;\n- four practice lines in the coordinator's brief;\n- tokens and evidence per 1,000 tokens in the yield;\n- marginalStop: advice to stop after a billed round that added nothing;\n- servedModelMismatches: nodes answered by another model;\n- citationIntegrity: Claim Attribution, Citation Faithfulness and their\n  harmonic mean, from a checker's verdicts (the checker is not built).\n\n7 tests; 15 more deliberate breaks each turned them red.\nnpm test 199/199.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/research-optimize.test.mjs"
+  ],
+  "impl": [
+   "research/optimize.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 73,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "7381350f",
+  "commit": "7381350f20550cc4bf5e5c0a72743550974d676e",
+  "tickets": [
+   "SCH-DATE-REAL",
+   "VAL-SCH4-SPLIT"
+  ],
+  "brief": [
+   {
+    "key": "SCH-DATE-REAL",
+    "title": "Dates in the schema drafts are real calendar dates: the pattern encodes the calendar (EYE-D-DATES A)",
+    "detail": "The date pattern admits 2027-02-30 and 2026-04-31. Under EYE-D-DATES A it encodes the Gregorian calendar, leap years included, checked by the three implementations and the grammar test. Re-pins the briefs that pin a changed draft."
+   },
+   {
+    "key": "VAL-SCH4-SPLIT",
+    "title": "Validate the restructured SCH-4 (SCH-REV-4) across Node and Python jsonschema, as VAL-SCH-V11"
+   }
+  ],
+  "message": "SCH-DATE-REAL: dates in audit_record.v1.json are real calendar dates (EYE-D-DATES A)\n\nThe Eye's decision EYE-D-DATES A: the date pattern encodes the Gregorian\ncalendar (each month's own length, February 29 only in a leap year), so\nno second check is needed. gen-audit-record.mjs changes and the schema\nis regenerated; the four uses are all in audit_record.v1.json.\n\nTest first. The grammar now admits real dates only, and against the old\npattern the calendar test failed. The generation tests passed until\ntheir near misses learned to move a digit up or down by one; then\ngeneration found the old pattern's gap too (8 disagreements in\nJavaScript on one seed, 15 in Python over three).\n\nThe calendar test checks month ends, 2028-02-29, 2000-02-29, 0000-02-29,\n2027-02-29, 2100-02-29 and 1900-02-29, in JavaScript and Python. Breaks:\nevery century treated as a leap year (caught by the calendar test only),\nand April given 31 days (caught by all three). The schema suites pass\n44/44; the full fuzz gives 70,000 cases, 0 disagreements.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/schemas-pattern-grammar.test.mjs"
+  ],
+  "impl": [
+   "schemas/drafts/audit_record.v1.json",
+   "schemas/drafts/gen-audit-record.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 12,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "28b28372",
+  "commit": "28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c",
+  "tickets": [
+   "SCH-REV-2"
+  ],
+  "brief": [
+   {
+    "key": "SCH-REV-2",
+    "title": "Revise SCH-5 (and SCH-2 M5) for EYE-D-SCH5 part 2: task_domain grammar, US-dollar micros, fallback semantics, fallback_vpc_lineages; add task_domains to the allowlist proposal",
+    "next": "Codex validation (VAL-SCH-V11 and VAL-ALLOWLIST, briefs at 28b2837)."
+   }
+  ],
+  "message": "SCH-REV-2: apply EYE-D-SCH5 part 2 (R1 C, R3 A, R4 C, R6 A, R7 A)\n\nSCH-5:\n- task_domain takes a grammar: lower case, 2 to 4 dot-separated parts.\n- Micros are millionths of a US dollar. This also settles SCH-2's M5.\n- fallback_order is the build-dispatch order. An eligible lab not in it\n  serves review and challenge only.\n- fallback_vpc_lineages orders lineages the same way. Two allOf rules\n  and a verifier check that each listed lineage is eligible.\n- A policy is withdrawn only by a signed replacement.\n\nAllowlist: gains task_domains, which the proposal leaves for The Eye\nto list (a fifth blocker to signing).\n\n10 deliberate breaks of the new rules each turned the tests red.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65",
+  "tests": [
+   "tests/router-allowlist.test.mjs",
+   "tests/schemas-2-5.test.mjs"
+  ],
+  "impl": [
+   "proposals/router-allowlist/allowlist.mjs",
+   "proposals/router-allowlist/allowlist.proposed.json",
+   "proposals/router-allowlist/router_allowlist.v1.json",
+   "schemas/drafts/mandate_envelope.v1.json",
+   "schemas/drafts/model_route_policy.v1.json"
+  ],
+  "impl_new": [],
+  "lines_changed": 84,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "f3d1b7fa",
+  "commit": "f3d1b7fafea2f06e51de4f871a50c5e6e907aea8",
+  "tickets": [
+   "SCH-REV-4"
+  ],
+  "brief": [
+   {
+    "key": "SCH-REV-4",
+    "title": "Restructure SCH-4 for the legal-authority audit (EYE-D-LEGAL S1): a shared evidence envelope, an authority record per claim, separate covered-audit, SB 813 and internal-governance records, the six report elements, the full independence conditions",
+    "detail": "Findings to address: LA-5, LA-6, LA-7, LA-9, LA-10, LA-12, LA-13, LA-14, LA-18, LA-19 (docs/legal-audits/2026-11-23-authority-audit.md). Keep: SCH-3's REPORT_ISSUED link (the earliest REPORT_ISSUED line naming the report digest is its issuance), A3 B evidence digests, A5 as kept by T1 (315,576,000 s). Statutory content stays NOT_ESTABLISHED until counsel confirms it."
+   }
+  ],
+  "message": "SCH-REV-4: restructure SCH-4 as audit_record.v1.json (EYE-D-LEGAL S1)\n\nThe Eye's Final Decision: draft the split now, so counsel reviews a\nconcrete draft. Answers LA-5, 6, 7, 9, 10, 12, 13, 14, 18 and 19 of the\noutside-lab legal-authority audit. Every statutory element is the\naudit's reading, NOT_ESTABLISHED until counsel confirms it.\n\n- A shared envelope; authority_records (kind, applicability and its\n  basis, effective and operative dates, exceptions checked,\n  verification status, who established it); findings that keep a\n  control's result, an authority's applicability and a met obligation\n  apart; exactly one engagement block: covered_audit (registration\n  status, report elements with an implementation-and-adherence\n  framework assessment, the full independence conditions plus the\n  voluntary cross-lab rule, the signer's own dated statement),\n  ivo_assessment (designation, approved criteria apart from submitted\n  methodologies) or internal_review (statutory_audit: false);\n  retention classes kept apart. A5 carries over as kept by T1.\n- ab1405_report.v1.json stays, marked superseded, until SCH-4-FREEZE.\n\nTests: tests/schemas-audit-record.test.mjs, 8 tests, with a reference\nverifier (an obligation is met only on enacted or contractual,\napplicable, established authority, operative by issue) and Python\njsonschema and Ajv agreeing with the hand-written checker on over 300\ncases. Ten deliberate breaks of the schema each turned it red. The Ajv\nand drafts-list tests now count the new file. npm test 247/247, graph\nrunner 337/337 (Node 24.22.1); schema files 56/56 on Node 22.23.4.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "tests/schemas-2-5.test.mjs",
+   "tests/schemas-ajv.test.mjs",
+   "tests/schemas-audit-record.test.mjs"
+  ],
+  "impl": [
+   "schemas/drafts/audit_record.v1.json"
+  ],
+  "impl_new": [
+   "schemas/drafts/audit_record.v1.json"
+  ],
+  "lines_changed": 829,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ },
+ {
+  "id": "12bbc090",
+  "commit": "12bbc09036f41a1d37a85e704a95312288765d2c",
+  "tickets": [
+   "KG-LEDGER-RACE"
+  ],
+  "brief": [
+   {
+    "key": "KG-LEDGER-RACE",
+    "title": "packages/ledger/chain.mjs: a reader can refuse a live append as a torn tail (OPHANIM KD2-8; unreviewed fix d58ca4b in PR #91)",
+    "detail": "The copied chain.mjs (4e5cdd2) refuses with `ledger ends mid-line (torn append)` when a reader catches another process mid-append. Observed in OPHANIM CI on 2026-11-21 (push run 44948166909, ophanim/operate/graph-d2-concurrency.test.mjs KD2-8); intermittent (30/30 passes under load locally). OPHANIM PR #91 (branch ophanim/pr90-cloud-handoff, head 12319fb) holds the fix d58ca4b, 'Ledger: distinguish an active append from a persisted torn tail', which changes chain.mjs and extends packages/ledger/tests/append.test.mjs with tests/fixtures/partial-append.mjs; it cannot land in archived OPHANIM and has had no independent review. packages/graph/tests/child.mjs opens the ledger outside the lock while another child appends, so concurrency.test.mjs may meet the same refusal (0 of 30 runs reproduced it). Bringing the fix here changes a copied file: record it in PROVENANCE.json `diverged` with this ticket's key.",
+    "next": "Independent review by a lab other than Anthropic (the porter) and other than d58ca4b's author; its acceptance also waits on KG-HARDEN's review."
+   }
+  ],
+  "message": "Ledger: a reader waits for a live append instead of refusing it as torn (KG-LEDGER-RACE)\n\nA reader that caught another process mid-append saw a line without its\nfinal newline and refused with \"ledger ends mid-line (torn append)\"\n(OPHANIM CI 2026-11-21, KD2-8). This ports OPHANIM PR #91's d58ca4b,\nwhich never landed in OPHANIM:\n\n- read() reads again while another writer holds an unexpired lock,\n  until the line is complete or lockTimeoutMs passes. A tail with no\n  writer, a stale lock, or an append's own torn tail is still refused,\n  and nothing is repaired or discarded.\n- append() loops until every byte is written, so a short write can no\n  longer leave half a line on disk.\n\nTests: d58ca4b's worker test, in which the writer publishes half a\nsigned line and is released only after the reader has seen it twice,\nthen the same missing newline with no writer is refused. Plus a new\ntest: an append refuses a torn tail at once rather than waiting out\nlockTimeoutMs (without it, removing the writer's own-lock flag went\nunnoticed and the append waited 10 s).\n\nBoth copied files are recorded in PROVENANCE.json `diverged` with this\nticket; the fixture is listed as Seraphim's own.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
+  "tests": [
+   "packages/ledger/tests/append.test.mjs"
+  ],
+  "impl": [
+   "PROVENANCE.json",
+   "packages/ledger/chain.mjs"
+  ],
+  "impl_new": [],
+  "lines_changed": 57,
+  "reference_passes": true,
+  "baseline_fails": true,
+  "usable": true
+ }
+]

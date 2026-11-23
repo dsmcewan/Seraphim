@@ -1,0 +1,42 @@
+You will be shown data about a task, and then asked a question about the task. Your job is to read the question and the task data closely, and then provide a good assessment and answer to the question about the task.
+<task_data>
+{
+"task_id": "<family>/<task>", "task_version": "<version>", "datetime_created": "<date>",
+"task_source": "<HCAST, SWAA, RE-Bench, MirrorCode or TH2>",
+"instructions": "<the instructions the agent is given>",
+"scoring_instructions": "...",
+"readme": "<the task's README, or null>",
+"compose": "<the task's Docker compose file, or null>",
+"repo_link": "<link to the task's source code>",
+"meta": {
+"summary.md": "<a short summary of the task>"
+},
+"relevant_files": {
+"manifest.yaml": "<file contents>",
+"<task>.py": "<file contents>",
+...
+}
+}
+</task_data>
+Estimate the cost to develop the task and to run and score it 10 times. Account for tasks that require manual scoring (and so use human time at human cost for scoring). Itemize the different potential costs (including compute costs, costs from the task taking a long time to run, costs to run scoring, any associated recruitment and management costs for specialized labor) and then sum them up. Assume all human time (engineering, domain experts, manual scoring) costs $150 per hour. Give your estimate in dollars.
+
+Also include a "breakdown" object in your json. Give the development work in hours for each phase, once for the shared part and once for the task_specific part:
+- shared: development that other variants of the same task would reuse (a shared harness, environment or grader)
+- task_specific: development specific to this task
+
+Phases:
+- initial_implementation: choosing the task, the spec and the scoring design, and writing the task, environment and scorer until it runs
+- test_runs_and_improvements: model runs to check the task works, reading their transcripts, and fixes and features after test runs, QA and review
+- quality_assurance: a human QA run, reward-hacking checks, review
+- difficulty_estimation: human baselines or human time estimates
+- development_compute: compute and tokens used during development, in dollars
+
+Also give per_attempt: the cost to run and score one attempt, in dollars.
+```json
+{"reason": "...", "value": 7800, "confidence": 0.6, "breakdown": {"shared": {"initial_implementation": 24, "test_runs_and_improvements": 10, "quality_assurance": 3, "difficulty_estimation": 0, "development_compute": 200}, "task_specific": {"initial_implementation": 3, "test_runs_and_improvements": 2, "quality_assurance": 1, "difficulty_estimation": 4, "development_compute": 50}, "per_attempt": 50}}
+```
+value = 150 * (all phase hours) + development_compute (both parts) + 10 * per_attempt
+You may reason and output text before your answer. Give your answer in json within a json block with keys value, reason, and confidence (as a probability) like:
+```json
+{"reason": "your reason", "value": value, "confidence": confidence}
+```

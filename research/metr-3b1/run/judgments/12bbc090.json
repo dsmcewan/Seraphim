@@ -1,0 +1,31 @@
+{
+ "id": "12bbc090",
+ "lifecycle": {
+  "reason": "Shared (reused by every Seraphim task): extracting tasks from repo commits, the node --test runner and container with the repo at the task commit, the board engine/schema tooling setup, and the programmatic pass/fail scorer: ~24 h plus ~$150 compute. Task-specific: Port of an existing fix (d58ca4b) to packages/ledger/chain.mjs: read() re-reads while a live, unexpired lock is held until the line completes or lockTimeoutMs passes; append() refuses its own torn tail at once and loops until all bytes are written; PROVENANCE.json gains a diverged entry with the file's sha256. Scoring is node --test on one file (programmatic). Task-specific work: framing the ticket, checking the worker/latch concurrency test is deterministic rather than flaky (the source CI failure was intermittent), and confirming the tests fail without the fix. Per attempt: an agent run over a ~500-line locking module plus a 62 KB provenance file, ~$15 of tokens, negligible scoring cost. Sum: 150*33.5 h + $190 compute + 10*$15 = $5365.",
+  "value": 5365.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 16,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 3,
+    "test_runs_and_improvements": 3,
+    "quality_assurance": 1.5,
+    "difficulty_estimation": 2,
+    "development_compute": 40
+   },
+   "per_attempt": 15
+  }
+ },
+ "human_minutes": {
+  "value": 150,
+  "low": 60,
+  "high": 360,
+  "reason": "Reading a ~500-line ledger module with lock, stale-lock and caching logic; implementing a bounded re-read loop in read() that uses fs.readFileSync (the test mocks it), a write-all loop in append(), and the immediate refusal of a torn tail under one's own lock; then computing the file hash for PROVENANCE.json. The change is small, but concurrency semantics and running the slow SY5 tests make it a 2-3 hour job."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "739c1070",
+ "lifecycle": {
+  "reason": "Shared (reused by every Seraphim task): extracting tasks from repo commits, the node --test runner and container with the repo at the task commit, the board engine/schema tooling setup, and the programmatic pass/fail scorer: ~24 h plus ~$150 compute. Task-specific: A ~110-line script that walks the board's commit chain from the head back to the base's board ref (read from git at a fixed base commit), matches each write to an import file by message, replays the files through the board CLI on a copied store, and compares tickets field by field. The tests need the repository's full git history back to 0676e71 and its real committed board (150+ tickets, 23+ writes), so the task environment must ship a deep clone. Task-specific work: the environment, checking that the replay is deterministic, and review. Per attempt ~$12 of tokens; scoring runs 23+ CLI imports, which is cheap. Sum: 150*31.5 h + $185 compute + 10*$12 = $5030.",
+  "value": 5030.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 16,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 2.5,
+    "test_runs_and_improvements": 2.5,
+    "quality_assurance": 1,
+    "difficulty_estimation": 1.5,
+    "development_compute": 35
+   },
+   "per_attempt": 12
+  }
+ },
+ "human_minutes": {
+  "value": 150,
+  "low": 75,
+  "high": 360,
+  "reason": "Needs an understanding of the Pantheon board engine (openBoard, refs, store entries with parents/msg, boardState) and of how imports are named and messaged, plus git show of the base's ref; then plan, rebuild and compare functions that handle the edge case of a file committed on the base and a CLI write with no file. Roughly 2-3 hours for someone new to the repo."
+ }
+}

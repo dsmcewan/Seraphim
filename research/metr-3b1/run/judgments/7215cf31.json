@@ -1,0 +1,31 @@
+{
+ "id": "7215cf31",
+ "lifecycle": {
+  "reason": "Pure-JS policy and metrics module around a copied research-team runner: effort rule, overlap refusal (Jaccard with subject names), a runNode guard, yield per request and per token, marginal stop, served-model mismatches and citation integrity. The test file pins exact numbers and runs the real team with scripted sessions. Shared: the research-team runner, fit-matrix limits and the test runner (~30h, ~8h, ~3h, ~$250). Task-specific: reading the seven sources, designing the measures, the tests and their exact expected values (~8h, ~$40). Programmatic scoring. A per-attempt agent run is ~$15. Sum: 49h*$150 + $290 + 10*$15.",
+  "value": 7790,
+  "confidence": 0.45,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 8,
+    "quality_assurance": 3,
+    "difficulty_estimation": 0,
+    "development_compute": 250
+   },
+   "task_specific": {
+    "initial_implementation": 4,
+    "test_runs_and_improvements": 2,
+    "quality_assurance": 1,
+    "difficulty_estimation": 1,
+    "development_compute": 40
+   },
+   "per_attempt": 15
+  }
+ },
+ "human_minutes": {
+  "value": 90,
+  "low": 45,
+  "high": 240,
+  "reason": "The summary says research/optimize.mjs 'gains' features, so planEffort, overlapRefusal and yieldOf probably exist already. The new work is TOOL_CALLS and PRACTICE in the brief, lowering tool_calls in the guard, tokens and per-1k-token yield, marginalStop, servedModelMismatches and citationIntegrity. Every expected value and error code is in the test (for example 0.375 and 0.511, MARGINAL_INPUT, CITATION_INPUT). The edge cases need care: a node recorded twice counts once, a round that billed nothing is skipped, cf can be null. The integration test needs the guard to fit runResearchTeam's runNode contract. About 1.5 hours. Writing the whole module from scratch would push it toward 3-4 hours."
+ }
+}

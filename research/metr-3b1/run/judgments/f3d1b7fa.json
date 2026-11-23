@@ -1,0 +1,31 @@
+{
+ "id": "f3d1b7fa",
+ "lifecycle": {
+  "reason": "Write a new 829-line JSON Schema 2020-12 draft (audit_record.v1.json) restructuring SCH-4: shared envelope, authority records, findings, three mutually exclusive engagement blocks via conditionals, independence constants, retention class rules, anchored patterns, signature annotation. Must agree across the repo's hand-written checker, Ajv strict and Python jsonschema and fit the existing drafts test. Task-specific work is spec/test authoring for a dense schema plus reference solution; fully programmatic scoring with node --test (seconds of CPU), so per-attempt cost is mostly agent tokens for a moderately long run. Shared: board-commit-to-task harness, test runner, schema tooling.",
+  "value": 9065.0,
+  "confidence": 0.55,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 12,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 6,
+    "test_runs_and_improvements": 2,
+    "quality_assurance": 1.5,
+    "difficulty_estimation": 1,
+    "development_compute": 40
+   },
+   "per_attempt": 25
+  }
+ },
+ "human_minutes": {
+  "value": 240,
+  "low": 120,
+  "high": 540,
+  "reason": "Dense but fully specified by the test: the record builder and negative cases define almost every field and constraint. Starting from the old ab1405_report draft, an engineer must learn the mini-schema checker's supported subset, encode the engagement-type exclusivity and independence rules with if/then/const, keep patterns anchored with the END lookahead, and iterate until three validators agree. About half a day."
+ }
+}

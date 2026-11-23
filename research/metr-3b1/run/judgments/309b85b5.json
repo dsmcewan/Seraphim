@@ -1,0 +1,31 @@
+{
+ "id": "309b85b5",
+ "lifecycle": {
+  "reason": "Shared (reused by every Seraphim task): extracting tasks from repo commits, the node --test runner and container with the repo at the task commit, the board engine/schema tooling setup, and the programmatic pass/fail scorer: ~24 h plus ~$150 compute. Task-specific: A self-contained module (~100 lines: admitChecker via the existing cross-lab checkReview, checkClaims with verbatim-quote downgrade, claimVerdict, plantedRecall) and a 20-finding evaluation fixture with 5 planted unsupported claims whose quotes must appear verbatim in sources. No provider calls, no network; scoring is one node --test file. Task-specific work: specifying the fixture, checking the tests reach the existing citationIntegrity correctly, and a light reward-hacking review. Per attempt ~$10 of tokens. Sum: 150*31.0 h + $180 compute + 10*$10 = $4930.",
+  "value": 4930.0,
+  "confidence": 0.55,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 16,
+    "test_runs_and_improvements": 6,
+    "quality_assurance": 2,
+    "difficulty_estimation": 0,
+    "development_compute": 150
+   },
+   "task_specific": {
+    "initial_implementation": 2.5,
+    "test_runs_and_improvements": 2,
+    "quality_assurance": 1,
+    "difficulty_estimation": 1.5,
+    "development_compute": 30
+   },
+   "per_attempt": 10
+  }
+ },
+ "human_minutes": {
+  "value": 120,
+  "low": 60,
+  "high": 240,
+  "reason": "The tests specify the behaviour tightly. An engineer must read checkReview and citationIntegrity (for example, faithfulness 0.75 means 15 of 20 supported), write the module, and author 8 short sources and 20 findings with exact quotes and the right verdict mix. About 2 hours."
+ }
+}

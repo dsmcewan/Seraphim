@@ -1,0 +1,31 @@
+{
+ "id": "28b28372",
+ "lifecycle": {
+  "reason": "SCH-REV-2: revise SCH-5/SCH-2 schemas (task_domain grammar, USD micros wording, fallback_vpc_lineages with allOf rules and verifier check) and extend the router-allowlist proposal, its JSON and JSON schema with a task_domains block. Two large tests (~40KB). Shared harness as for other Seraphim tasks; task-specific spec and test writing moderate. Programmatic scoring.",
+  "value": 9505.0,
+  "confidence": 0.45,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 8,
+    "test_runs_and_improvements": 3,
+    "quality_assurance": 2,
+    "difficulty_estimation": 2.5,
+    "development_compute": 80
+   },
+   "per_attempt": 20
+  }
+ },
+ "human_minutes": {
+  "value": 150,
+  "low": 75,
+  "high": 360,
+  "reason": "Five files to update against two long, exact test suites: schema edits with conditional rules, an allowlist verifier change, and matching proposal JSON. Mostly careful editing of existing artifacts guided by tests."
+ }
+}

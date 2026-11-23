@@ -1,0 +1,31 @@
+{
+ "id": "15fc72bc",
+ "lifecycle": {
+  "reason": "Small CLI-hardening ticket on Seraphim's board tool: refuse six reserved fields on a new ticket in import, with a test that drives the real CLI against a scratch board. Shared: the board engine, the CLI (scripts/board.mjs with roadmap rules, import, update) and its scratch-board test harness (~30h build, ~8h fixes, ~3h review, ~$200 compute). Task-specific: the probe on a scratch board that found the bug, the check and its test case, and validation (~3.5h, ~$20 compute). Scoring is programmatic and fast. A per-attempt agent run is short, ~$8. Sum: 41.5h*$150 + $220 + 10*$8.",
+  "value": 6975.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 8,
+    "quality_assurance": 3,
+    "difficulty_estimation": 0,
+    "development_compute": 200
+   },
+   "task_specific": {
+    "initial_implementation": 1.5,
+    "test_runs_and_improvements": 1,
+    "quality_assurance": 0.5,
+    "difficulty_estimation": 0.5,
+    "development_compute": 20
+   },
+   "per_attempt": 8
+  }
+ },
+ "human_minutes": {
+  "value": 20,
+  "low": 10,
+  "high": 60,
+  "reason": "The change is a loop of about six lines in the import path of an existing 500-line CLI, run before the payload is built. Each refusal needs the right message ('C-1: <field> ... engine sets it / use depends / use reason / this tool sets it'). The other test cases already pass, and the test file says exactly what is wanted. Reading the import code, adding the check and running the suite takes about 20 minutes. It would take much longer only if the starting file were missing and the whole CLI had to be written."
+ }
+}

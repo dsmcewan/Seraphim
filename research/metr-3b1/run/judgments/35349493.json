@@ -1,0 +1,31 @@
+{
+ "id": "35349493",
+ "lifecycle": {
+  "reason": "Single module coach/coach.mjs (~160 lines): admission via cross-lab rule, packet and answer validation, a bounded coaching loop, hash-chained log with verify/append, validator rotation refusal. One 11KB test file. Relies on shared ownership/cone-check and canonical-JSON modules. Programmatic scoring, cheap runs.",
+  "value": 8550.0,
+  "confidence": 0.5,
+  "breakdown": {
+   "shared": {
+    "initial_implementation": 30,
+    "test_runs_and_improvements": 10,
+    "quality_assurance": 4,
+    "difficulty_estimation": 0,
+    "development_compute": 300
+   },
+   "task_specific": {
+    "initial_implementation": 5,
+    "test_runs_and_improvements": 2,
+    "quality_assurance": 1.5,
+    "difficulty_estimation": 1.5,
+    "development_compute": 50
+   },
+   "per_attempt": 10
+  }
+ },
+ "human_minutes": {
+  "value": 90,
+  "low": 40,
+  "high": 240,
+  "reason": "One dense module against a single test file with many refusal codes and a hash-chained log; reuses existing checkReview and canonical helpers. If most of coach.mjs predates the commit, the change (validatorRefusal) is far smaller; estimate assumes writing most of the module."
+ }
+}
