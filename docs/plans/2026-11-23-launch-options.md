@@ -2,6 +2,16 @@
 
 **Planner:** Claude. **Read from:** the board on PR #3 at `978ad37`, and roadmap v1.1. **For:** The Eye's decision EYE-D-LAUNCH. A plan only: it changes nothing.
 
+## Decided
+
+The Eye decided on 2026-11-23: **"EYE-D-LAUNCH: option 1 plus the pull-forwards"**.
+
+- **Option 1 is on.** A Wave 1 build may start once Codex has validated the schemas it uses, before the freeze: W1-C2, W1-L2, W1-C3 and W1-L1. W1-C1 still waits on the signed roster.
+- **The three pull-forwards are on:** W3-L1 and W3-L2, W4-C2, and W5-C1 may start on Wave 1's results.
+- **Not decided:** the date (Options 3 and 4), and full wave overlap, which was not chosen. The Eye added that it's not a big deal, which I take to be about the date.
+
+The decision was sent to the board's writer to record; this file is the plan it was made from.
+
 It follows [the critical-path plan](2026-11-23-critical-path.md). The waves take 95 days, so a February lock needs Wave 1 to start by 26 November. The freeze that Wave 1 waits on is not close: it runs through the key ceremony (EYE-03), which has no device yet.
 
 ## How many days have to be found
