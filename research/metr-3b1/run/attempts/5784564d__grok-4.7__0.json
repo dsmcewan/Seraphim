@@ -1,0 +1,16 @@
+{
+ "task": "5784564d",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "f0e32f72115ebf94244bc2ddd8f5b02e26b18eaec04a031a2c447ebd8ff3ec40",
+ "served_model": "grok-4.7",
+ "input_tokens": 31735,
+ "output_tokens": 20,
+ "seconds": 107.6,
+ "answer": "I'll inspect the drafts and tests so the schema and signature-prefix changes match the acceptance rules exactly.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "]: python jsonschema: valid rotated\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-xai_grok-4.7/tests/schemas.test.mjs:126:12)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\u2716 tests/signed-bytes.test.mjs (43.259579ms)\n  'test failed'\n"
+}

@@ -1,0 +1,16 @@
+{
+ "task": "5b147234",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "db9a4731a8fe9c7599e38cda9151da47939e3c27ae60777a0783cb5df5008a66",
+ "served_model": "grok-4.7",
+ "input_tokens": 11549,
+ "output_tokens": 21,
+ "seconds": 20.1,
+ "answer": "I'll inspect the committed schema bytes and any existing generator patterns so the new script can regenerate that file exactly.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/schemas-audit-record-gen.test.mjs (39.223297ms)\n  'test failed'\n"
+}
