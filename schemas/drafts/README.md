@@ -166,4 +166,6 @@ SCH-REV-3's new rules were broken on purpose too, 22 times, and each break turne
 - in `merkle.mjs`: halving instead of a power-of-two split, no leaf prefix, no node prefix, the signature left out, a line committing to itself;
 - in the bundle: `issued_ts_epoch` not required, removed, fractional or negative (the last two needed a test of their own).
 
+The local builder reported six escapes against the glob pattern at `8106de8`. Braces hid a leading `/` or a `..` segment from the lookaheads (`{,/etc/passwd}`, `{..,..}/controller/gate.ts`, `src/{..}/controller/gate.ts`, `{a,../b}`), and `?` matched a dot (`src/.?/controller/gate.ts`, `src/?./x`). M3 B's pattern refuses all six, in both glob fields. The tests now list them, and a test of what the pattern means checks 20,000 generated paths: every glob admitted must be plain path segments with an optional trailing `/**`. With the old pattern put back, both tests fail. The three-implementation fuzzer could not find this class, because all three agreed the strings were valid.
+
 After the revision, `node tests/fuzz/schema-fuzz.mjs --cases 10000` gave 60,000 cases over the six schemas with no disagreement between the three implementations.

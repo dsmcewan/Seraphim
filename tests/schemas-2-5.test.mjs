@@ -231,7 +231,10 @@ test("SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use 
     assert.deepEqual(verifyMandate({ ...mandate(), allowed_write_globs: g }), [], JSON.stringify(g));
     assert.deepEqual(verifyMandate({ ...mandate(), forbidden_globs: g }), [], `forbidden ${JSON.stringify(g)}`);
   }
-  for (const g of ["src/leases/*.ts", "**", "src/**/x", "src/*", "src/?.ts", "a{b,c}", "src/", "./src/**", "src/./x", "src//x", "src/**/", "/etc/**", "../x", "a/../b", "x".repeat(257)]) {
+  // The six escapes the local builder reported against the pattern at 8106de8: braces hide a leading "/" or a ".."
+  // segment from the lookaheads, and "?" matches a dot. Brace expansion or fnmatch then leaves the repository.
+  const ESCAPES = ["{,/etc/passwd}", "{..,..}/controller/gate.ts", "src/{..}/controller/gate.ts", "{a,../b}", "src/.?/controller/gate.ts", "src/?./x"];
+  for (const g of ["src/leases/*.ts", "**", "src/**/x", "src/*", "src/?.ts", "a{b,c}", "src/", "./src/**", "src/./x", "src//x", "src/**/", "/etc/**", "../x", "a/../b", "x".repeat(257), ...ESCAPES]) {
     assert.ok(verifyMandate({ ...mandate(), allowed_write_globs: [g] }).some(e => e.includes("allowed_write_globs")), g);
     assert.ok(verifyMandate({ ...mandate(), forbidden_globs: [g] }).some(e => e.includes("forbidden_globs")), `forbidden ${g}`);
   }
@@ -241,6 +244,29 @@ test("SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use 
   }
   const p = load(MANDATE).properties;
   assert.match(p.originator_principal_id.description, /M1 B/); assert.match(p.allowed_write_globs.description, /M3 B/); assert.match(p.attempt_token.description, /M6 B/);
+});
+
+test("SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)", () => {
+  // The three-implementation fuzzer cannot find a pattern that is wrong in what it means, since every implementation
+  // agrees on it. This checks the meaning: random strings over a hostile alphabet, and anything admitted must be plain.
+  const literal = g => { const body = g.endsWith("/**") ? g.slice(0, -3) : g;
+    return g.length <= 256 && body.split("/").every(seg => /^[A-Za-z0-9._@+-]+$/.test(seg) && seg !== "." && seg !== ".."); };
+  // Paths of 1 to 4 segments: mostly ordinary names (including the legal ".hidden" and "..x"), sometimes a hostile token
+  // or a name with one spliced in; an optional trailing /**; now and then a leading "/".
+  const SAFE = ["src", "a", "b.ts", "x_y", "0", "a-b", "c@d", "e+f", ".hidden", "..x", "x.."];
+  const HOSTILE = [".", "..", "*", "**", "?", "{", "}", ",", "{a,b}", "\\", " ", "~", "", "%2e", "[a]"];
+  let seed = 0x5eed, admitted = 0;
+  const rand = n => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed % n; };
+  const pick = a => a[rand(a.length)];
+  const segment = () => { const r = rand(8); return r === 0 ? pick(HOSTILE) : r === 1 ? pick(SAFE) + pick(HOSTILE) + pick(SAFE) : pick(SAFE); };
+  const p = load(MANDATE).properties;
+  for (let i = 0; i < 20000; i++) {
+    const g = (rand(12) === 0 ? "/" : "") + Array.from({ length: 1 + rand(4) }, segment).join("/") + (rand(3) === 0 ? "/**" : "");
+    for (const f of ["allowed_write_globs", "forbidden_globs"]) {
+      if (check(p[f], [g]).length === 0) { admitted++; assert.ok(literal(g), `${f} admits ${JSON.stringify(g)}`); }
+    }
+  }
+  assert.ok(admitted > 1000, `the generator must also produce admissible globs (${admitted})`);
 });
 
 test("SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)", () => {
@@ -378,6 +404,8 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
       "untyped issuer": { originator_principal_id: "controller" }, "eye issuer": { originator_principal_id: EYE }, "agent issuer": { originator_principal_id: AGENT },
       "upper-case eye key": { originator_principal_id: `eye:${"E".repeat(64)}` }, "star glob": { allowed_write_globs: ["src/leases/*.ts"] }, "whole-repo glob": { allowed_write_globs: ["**"] },
       "inner globstar": { forbidden_globs: ["src/**/x"] }, "exact path": { allowed_write_globs: ["README.md"] }, "long glob": { allowed_write_globs: ["x".repeat(257)] },
+      "brace escape": { allowed_write_globs: ["{,/etc/passwd}"] }, "brace dotdot": { forbidden_globs: ["{..,..}/controller/gate.ts"] },
+      "question-mark dot": { allowed_write_globs: ["src/.?/controller/gate.ts"] },
       "short token": { attempt_token: "a".repeat(31) }, "long token": { attempt_token: "a".repeat(65) }, "64-hex token": { attempt_token: "f".repeat(64) },
     })) cases.push({ name: n, record: { ...good(), ...change } });
     if (file === LEDGER) for (const [n, r] of Object.entries({
