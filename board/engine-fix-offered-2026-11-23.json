@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "message": "The six BUG-BOARD tickets offered for review at eca4309 (EYE-D-ENGINE-FIX); VAL-ENGINE-FIX ready for Codex with its brief",
+  "tickets": [
+    {
+      "key": "VAL-ENGINE-FIX",
+      "roadmap": "coordination",
+      "state": "ready",
+      "seat": "Codex",
+      "title": "Validate the six board-engine fixes (EYE-D-ENGINE-FIX) at eca4309",
+      "detail": "Codex validates the fixes for BUG-BOARD-SELF-ACCEPT, OFFER-DRIFT, LEASE-FENCE, OURS-POLICY, APPROVAL-LAUNDER and SLOT-CLOBBER against the brief: each reproduction against the old engine, a hunt for other routes past each fix, the accepted costs (a slot two leases cover is held by both; a refreshed seat branch keeps its own ticket; supervisor critiques do not count), and the provenance record. Claude built the fixes and does not validate them.",
+      "evidence": {
+        "brief": "docs/validation-briefs/VAL-ENGINE-FIX.md",
+        "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+        "files": {
+          "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+          "pantheon/src/board/merge.mjs": "c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+          "pantheon/src/board/integrate.mjs": "a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+          "pantheon/src/board/refs.mjs": "b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+          "pantheon/tests/board-merge.test.mjs": "97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+          "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f",
+          "PROVENANCE.json": "0fd2e39c2f42e39cbab5c60480d510d7d0461d32bfe1b7306d03a5d10d5acf01"
+        }
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "BUG-BOARD-SELF-ACCEPT",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: the artifacts projection omits author, so the maker resolves to null and the maker's own pass counts as independent",
+          "what": "no cross-lab or controller test execution is needed to reach accepted",
+          "where": "pantheon/src/board/controller.mjs (artifacts projection; acceptanceStatus)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "boardState projects each artifact's author; acceptanceStatus counts a seat's run as independent only of a known maker from another lab",
+          "tests": "tests/board-engine-fixes.test.mjs 3.1 (the maker's own run on the wip ref; an unknown maker): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "author removed from projected artifacts; an unknown maker failing open: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OFFER-DRIFT",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the offer projection only",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "plausible from the code; the full path was not traced",
+          "what": "the offer's commit is the ref's current head, not the reviewed artifact's tree",
+          "where": "pantheon/src/board/controller.mjs (offers; schedule)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "each offer lists drifted artifact slots (an offered slot moved or removed, or an unoffered artifact that differs from the scheduled ref); the integrate trigger drops a drifted offer",
+          "tests": "tests/board-engine-fixes.test.mjs 3.2 (a new revision on the offered branch) and 3.2 (an artifact the offer never named): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "the integrate trigger ignoring drift; unoffered artifacts not counted: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-LEASE-FENCE",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the fence only",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "plausible from the code; not traced",
+          "what": "a seat leasing another item, or publishing a tree with no item slots, changes a leased item's artifact",
+          "where": "pantheon/src/board/refs.mjs (covered map built from the tree being landed)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b",
+          "files": {
+            "pantheon/src/board/refs.mjs": "b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "covers come from the landed tree, the tree it replaces and every board ref's head; every active covering lease must be the one presented. Accepted cost: a slot two active leases cover is held by both",
+          "tests": "tests/board-engine-fixes.test.mjs 3.3 (the shadowing item; the orphan ref; the holder still writes): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "covers from the landed tree only; any one covering lease enough; board refs not read: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OURS-POLICY",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: policy.mjs assigns \"ours\" to ticket; planMerge has branches for bound-review and record-split only",
+          "what": "a merge overwrites the root ticket",
+          "where": "pantheon/src/board/policy.mjs; pantheon/src/board/merge.mjs (planMerge)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b",
+          "files": {
+            "pantheon/src/board/merge.mjs": "c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "planMerge keeps ours for a slot under \"ours\" whichever side moved; the root ticket changes only by a direct write. Trade-off: a seat branch refreshed from the board keeps its own ticket",
+          "tests": "tests/board-engine-fixes.test.mjs 3.4 (theirs moved; both moved, not blocked): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "ours falling through to take-theirs: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-APPROVAL-LAUNDER",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: approvalFor matches critiques by content digest alone across history, with no slot, visibility or supersession check",
+          "what": "a withdrawn approval of docs/harmless.ts approves src/lock.ts when the bytes match",
+          "where": "pantheon/src/board/merge.mjs (approvalFor); pantheon/src/board/dag.mjs (entriesOfKind)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b",
+          "files": {
+            "pantheon/src/board/merge.mjs": "c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+            "pantheon/src/board/integrate.mjs": "a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+            "pantheon/tests/board-merge.test.mjs": "97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "approvalFor and reviewAck share standingCritiques: the reviewer's current head in the tree, the artifact's own slot, its bytes, board visibility. The copied test that passed a stub now passes the real entry, its assertions unchanged",
+          "tests": "tests/board-engine-fixes.test.mjs 3.5 (another slot's approval; a withdrawn approval; an isolated approval; a slotless stub): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "no slot check; no visibility check; critiques read from history; a slotless stub falling back to bytes: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "checked_through_tool": "run on a scratch copy of the board store, 2026-11-23, by the cloud Claude seat (this session)",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: boardState spreads the payload after slot. Seraphim's own tool refused slot on an update but not on a new ticket: on a scratch copy of the board, a new ticket carrying slot item:EYE-D-SCH1 was imported and shown with that slot. That path is closed by BOARD-TOOL-FIELDS (15fc72b); the engine itself is unchanged and waits on EYE-D-ENGINE-FIX",
+          "what": "payload.slot = \"item:PUBLIC\" on a supervisor item",
+          "where": "pantheon/src/board/controller.mjs (items projection)",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "commits": "f95371b, eca4309",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "every projection spreads the payload first and the derived fields after; the second commit fixed acceptanceStatus's branch-side list, which the first pass missed. A sweep of pantheon/src/board finds no other such spread",
+          "tests": "tests/board-engine-fixes.test.mjs 4.1 (a work_item claiming item:PUBLIC) and 4.1 (rev 2 naming rev 1's cid on a branch): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "deliberate_breaks": "payload spread last in boardState; the same in acceptance's branch-side list: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "reviewed_by": null
+        }
+      }
+    }
+  ]
+}

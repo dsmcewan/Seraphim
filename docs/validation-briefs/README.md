@@ -16,6 +16,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-RESEARCH-OPT.md](VAL-RESEARCH-OPT.md) | VAL-RESEARCH-OPT | `b3005ea` | The research optimization module |
 | [VAL-SEAT-AB.md](VAL-SEAT-AB.md) | VAL-SEAT-AB | `b3005ea` | The seat A/B module |
 | [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `b3005ea` | The claim checker (RO3) |
+| [VAL-ENGINE-FIX.md](VAL-ENGINE-FIX.md) | VAL-ENGINE-FIX | `eca4309` | The six board-engine fixes, each a recorded divergence (EYE-D-ENGINE-FIX) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
@@ -30,3 +31,5 @@ VAL-GATE and VAL-SCH-V11 were re-pinned to `e9b7ae2` after the day-cost experime
 VAL-SCH-V11 was re-pinned to `c9d81fd`, then to `42f1f83`, on 2026-11-23: the glob escapes' tests, then S2 A's two explicit rules. After The Eye's Final Decisions on the outside-lab legal-authority audit (EYE-D-LEGAL), it leaves SCH-4 out. SCH-4's restructure has its own brief, VAL-SCH4-SPLIT, pinned to `f3d1b7f`.
 
 On 2026-11-23 every ready validation ticket was checked for a brief. Six had none (VAL-ROSTER-XAI, VAL-COACH, VAL-REFLECT, VAL-RESEARCH-OPT, VAL-SEAT-AB, VAL-RESEARCH-CHECKER); each now has one, pinned to `b3005ea`. VAL-KG was re-pinned from `60ea6ad`, which predated the ledger fix, the depth fix and the frozen records; VAL-CONES was re-pinned because the ownership README gained the shared-cone variants. VAL-GATE, VAL-ALLOWLIST and VAL-SCH4-SPLIT were unchanged since their pins; VAL-SCH-V11's later changes concern only SCH-4, which it leaves out.
+
+VAL-ENGINE-FIX was added on 2026-11-23, pinned to `eca4309`, after The Eye's decision EYE-D-ENGINE-FIX. It changes five copied files, which are recorded in `PROVENANCE.json` `diverged`. VAL-KG stays pinned to `b3005ea`: every digest in its table holds at that commit. The engine's divergences are this brief's to validate, not VAL-KG's.
