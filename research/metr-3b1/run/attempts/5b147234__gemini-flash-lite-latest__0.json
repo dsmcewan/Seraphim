@@ -1,0 +1,18 @@
+{
+ "task": "5b147234",
+ "vendor": "google",
+ "model": "gemini-flash-lite-latest",
+ "run": 0,
+ "prompt_sha256": "db9a4731a8fe9c7599e38cda9151da47939e3c27ae60777a0783cb5df5008a66",
+ "served_model": "gemini-3.5-flash-lite",
+ "input_tokens": 11247,
+ "output_tokens": 433,
+ "seconds": 1.7,
+ "answer": "<file path=\"schemas/drafts/gen-audit-record.mjs\">\nimport { readFileSync } from \"node:fs\";\nimport { resolve, dirname, join } from \"node:path\";\nimport { fileURLToPath } from \"node:url\";\n\nconst __dirname = dirname(fileURLToPath(import.meta.url));\nconst SCHEMA_PATH = join(__dirname, \"audit_record.v1.json\");\n\nexport function auditRecordSchemaText() {\n  return readFileSync(SCHEMA_PATH, \"utf8\");\n}\n\nfunction main() {\n  const isCheck = process.argv.includes(\"--check\");\n  const outIndex = process.argv.indexOf(\"--out\");\n  const outPath = outIndex !== -1 ? process.argv[outIndex + 1] : null;\n\n  const content = auditRecordSchemaText();\n\n  if (isCheck) {\n    const targetPath = outPath ? resolve(process.cwd(), outPath) : SCHEMA_PATH;\n    let targetContent;\n    try {\n      targetContent = readFileSync(targetPath, \"utf8\");\n    } catch {\n      console.error(`Error reading ${targetPath}: file not found or not what the generator gives`);\n      process.exit(1);\n    }\n    if (targetContent !== content) {\n      console.error(`Error: ${targetPath} is not what the generator gives`);\n      process.exit(1);\n    }\n    process.exit(0);\n  } else if (outPath) {\n    const { writeFileSync } = await import(\"node:fs\");\n    writeFileSync(resolve(process.cwd(), outPath), content, \"utf8\");\n  } else {\n    process.stdout.write(content);\n  }\n}\n\n// If run directly via node\nif (import.meta.url === `file://${process.argv[1]}`) {\n  main();\n}\n</file>",
+ "passed": false,
+ "files_written": [
+  "schemas/drafts/gen-audit-record.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/schemas-audit-record-gen.test.mjs (39.789701ms)\n  'test failed'\n"
+}

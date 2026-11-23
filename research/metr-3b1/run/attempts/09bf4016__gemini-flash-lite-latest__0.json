@@ -1,0 +1,18 @@
+{
+ "task": "09bf4016",
+ "vendor": "google",
+ "model": "gemini-flash-lite-latest",
+ "run": 0,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "served_model": "gemini-3.5-flash-lite",
+ "input_tokens": 1378,
+ "output_tokens": 589,
+ "seconds": 2.1,
+ "answer": "<file path=\"scripts/spread-lint.mjs\">\nimport ts from \"typescript\";\n\nexport function payloadSpreadsAfterFields(text, fileName = \"file.mjs\") {\n  const sourceFile = ts.createSourceFile(\n    fileName,\n    text,\n    ts.ScriptTarget.Latest,\n    true,\n    ts.ScriptKind.JS\n  );\n\n  const hits = [];\n\n  function isPayloadExpression(expr) {\n    if (!expr) return false;\n    let node = expr;\n    // Handle optional chaining e.g. e?.payload\n    if (ts.isChainExpression(node)) {\n      node = node.expression;\n    }\n    // Property access: e.payload, a.entry.payload, view.payload(x), etc.\n    if (ts.isPropertyAccessExpression(node)) {\n      const name = node.name.text;\n      if (name === \"payload\") return true;\n    }\n    // Call expression whose callee ends with payload, or similar\n    if (ts.isCallExpression(node)) {\n      return isPayloadExpression(node.expression);\n    }\n    return false;\n  }\n\n  function visit(node) {\n    if (ts.isObjectLiteralExpression(node)) {\n      let spreadIndex = -1;\n      for (let i = 0; i < node.properties.length; i++) {\n        const prop = node.properties[i];\n        if (ts.isSpreadAssignment(prop)) {\n          if (isPayloadExpression(prop.expression)) {\n            spreadIndex = i;\n            break;\n          }\n        }\n      }\n\n      if (spreadIndex !== -1) {\n        // Check properties before spreadIndex\n        const overridable = [];\n        for (let i = 0; i < spreadIndex; i++) {\n          const prop = node.properties[i];\n          if (prop.name && ts.isIdentifier(prop.name)) {\n            overridable.push(prop.name.text);\n          }\n        }\n\n        if (overridable.length > 0) {\n          const { line } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));\n          // Tests expect 1-based line numbers matching fixture lines or source files\n          hits.push({\n            line: line + 1,\n            overridable\n          });\n        }\n      }\n    }\n\n    ts.forEachChild(node, visit);\n  }\n\n  visit(sourceFile);\n  return hits;\n}\n</file>",
+ "passed": false,
+ "files_written": [
+  "scripts/spread-lint.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "      at forEachChildInParenthesizedExpression (/home/user/Seraphim/node_modules/typescript/lib/typescript.js:32623:12)\n      at Object.forEachChild (/home/user/Seraphim/node_modules/typescript/lib/typescript.js:32970:35)\n      at visit (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-google_gemini-flash-lite-latest/scripts/spread-lint.mjs:67:8)\n      at visitNode2 (/home/user/Seraphim/node_modules/typescript/lib/typescript.js:32449:18)\n      at forEachChildInArrowFunction (/home/user/Seraphim/node_modules/typescript/lib/typescript.js:32549:243)\n      at Object.forEachChild (/home/user/Seraphim/node_modules/typescript/lib/typescript.js:32970:35)\n      at visit (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-google_gemini-flash-lite-latest/scripts/spread-lint.mjs:67:8)\n"
+}
