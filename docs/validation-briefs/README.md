@@ -17,6 +17,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-SEAT-AB.md](VAL-SEAT-AB.md) | VAL-SEAT-AB | `b3005ea` | The seat A/B module |
 | [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `8fe96b4` | The claim checker (RO3) |
 | [VAL-ENGINE-FIX.md](VAL-ENGINE-FIX.md) | VAL-ENGINE-FIX | `eca4309` | The six board-engine fixes, each a recorded divergence (EYE-D-ENGINE-FIX) |
+| [VAL-REFLECT-2.md](VAL-REFLECT-2.md) | VAL-REFLECT-2 | `2d942b1` | The committed schema generator and the three kept experiments of reflection cycle 2 (EYE-D-REFLECT-2) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
