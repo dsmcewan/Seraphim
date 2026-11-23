@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "message": "VAL-SCH-V11 round 1 by Codex: FAIL on items 6, 11, 12, 13 and 17; two Final Decisions, a fix ticket for Google, and the follow-on requirements recorded",
+  "tickets": [
+    {
+      "key": "EYE-D-M4-STRICT",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: must a child mandate be strictly narrower than its parent, or may it carry the same authority?",
+      "detail": "Found by Codex in VAL-SCH-V11 round 1, item 13: a child that copies its parent's authority with a new mandate id and token passes shape validation, and narrows(child, parent) returns no violation, while roadmap v1.1 section 4 says a child is a strict subset. Options: (A) strictly narrower in at least one of the six dimensions, so narrows() refuses an equal child; (B) equal authority allowed, and roadmap section 4 amended to say 'subset or equal'. Claude recommends A: it is what the roadmap says, and a re-delegation that changes nothing adds a hop without narrowing.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "found_by": "VAL-SCH-V11 round 1 (Codex), item 13"
+    },
+    {
+      "key": "EYE-D-M3-PATHS",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: what a path pattern in a mandate means for hidden files and symbolic links",
+      "detail": "Found by Codex in VAL-SCH-V11 round 1, item 12: covers('src/**', 'src/.private') is true while a shell's globstar skips dotfiles, and a schema-valid src/linked/** can reach outside the repository through a symbolic link. The pattern checks containment as text, not on the filesystem. Options: (A) patterns stay textual prefixes and are never shell globs; the README says ** includes hidden files; the builds that enforce paths (W1-C3 leases, W1-L1 mandates) resolve real paths and refuse any symbolic link that leaves the repository; (B) as A, but the pattern also refuses any dot segment, so hidden paths need an exact entry. Claude recommends A: it keeps the pattern simple and puts the filesystem check where the filesystem is.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "found_by": "VAL-SCH-V11 round 1 (Codex), item 12"
+    },
+    {
+      "key": "SCH-FIX-V11",
+      "roadmap": "frozen-schemas",
+      "seat": "Google (implementer)",
+      "depends": [
+        "EYE-D-M4-STRICT",
+        "EYE-D-M3-PATHS"
+      ],
+      "reason": "waits on The Eye's two decisions (EYE-D-M4-STRICT, EYE-D-M3-PATHS), which set what items 12 and 13 must say",
+      "title": "Fix the five schema drafts for Codex's VAL-SCH-V11 round 1 findings (items 6, 11, 12, 13, 17)",
+      "detail": "Items 6 and 17: the README's S2 row gains the safe-integer bound on the wire token, applied before parsing, so 9007199254740993 is refused rather than rounded by JavaScript. Item 11: the README records every cap and rule the schemas enforce: maxItems 256 and uniqueItems on both SCH-2 glob arrays, maxItems 4096 on SCH-3 artifact_cas_digests, identifier first-character rules, and the UUID version and variant restrictions. Item 13: narrows() and the README as EYE-D-M4-STRICT decides. Item 12: the README's glob semantics as EYE-D-M3-PATHS decides. Each fix comes with a test that fails before it; the VAL-SCH-V11 brief is then re-pinned to the fix commit for round 2.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "found_by": "VAL-SCH-V11 round 1 (Codex)"
+    }
+  ],
+  "updates": [
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "state": "blocked",
+        "depends_on": [
+          "SCH-FIX-V11"
+        ],
+        "depends_on_before": [],
+        "block": {
+          "reason": "Codex's round 1 FAILED items 6, 11, 12, 13 and 17; round 2 runs after SCH-FIX-V11, with the brief re-pinned. The four early Wave 1 builds stay blocked until the schemas pass (EYE-D-LAUNCH)."
+        },
+        "results": [
+          {
+            "round": 1,
+            "result": "FAIL",
+            "run_on": "2026-11-23",
+            "tested_commit": "42f1f83bedc1a62782ad06fca0bf4ff99db77489",
+            "verdicts": {
+              "1": "PASS",
+              "2": "PASS",
+              "3": "PASS",
+              "4": "PASS",
+              "5": "PASS",
+              "6": "FAIL",
+              "7": "PASS",
+              "8": "PASS",
+              "9": "PASS",
+              "10": "PASS",
+              "11": "FAIL",
+              "12": "FAIL",
+              "13": "FAIL",
+              "14": "PASS",
+              "15": "PASS",
+              "16": "NOT_ESTABLISHED (SCH-4 out of scope)",
+              "17": "FAIL"
+            },
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI 0.170.0 in this cloud session, on the owner's ChatGPT sign-in (forced_login_method chatgpt, no API key), sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-SCH-V11-round-1/report.md",
+                "sha256": "cde0773b903c09168dc539b9e8734bb8832f638d2a7c88641341d0b17cdb23f5"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-SCH-V11-round-1/raw.log",
+                "sha256": "2e005dde9d043e82371095829b1dd4401e093cdf3f9d0733cb91a775a4d97532"
+              },
+              "event_log": {
+                "sha256": "4cd668224d951090fcc683401310f034c5e4f06aad0d5bafb0d104a2f8baf38f",
+                "kept": "not committed: it contains the held-out tests the brief keeps private"
+              },
+              "prompt": {
+                "sha256": "830ff03d3c813aa6ddf4f0c288183c3dd86b0ad7190a069965855fe38b499774",
+                "shape": "a one-paragraph harness note (where the checkout is, no network, write only under .codex-validation/), then the brief verbatim"
+              }
+            },
+            "acceptor_checks": [
+              "no tracked file changed in the checkout",
+              "the raw log's SHA-256 matches the report",
+              "the report's digest for tests/cross/jcs_bytes.py is two characters short; the file on disk and Codex's raw log both match the brief, so it is a transcription slip, not a mismatch"
+            ],
+            "caveat": "Node's pipe-based child processes returned EPERM in the sandbox, so Codex ran scratch copies of the runners, file-backed I/O for the Python checkers and Node's in-process test mode: the 43/43 is from adapted runners, not npm test as-is"
+          }
+        ]
+      }
+    },
+    {
+      "key": "STRICT-JSON",
+      "merge": {
+        "added_requirement": {
+          "from": "VAL-SCH-V11 round 1 (Codex), items 6 and 17",
+          "rule": "refuse an integer token whose value lies outside -(2^53-1) to 2^53-1, checked on the exact wire token before parsing, so JavaScript and Python cannot read the same bytes as different numbers",
+          "acceptance": "9007199254740993 as ts_epoch is refused by the reader; 9007199254740991 is read exactly"
+        }
+      }
+    },
+    {
+      "key": "W1-C3",
+      "merge": {
+        "pending_requirement": {
+          "from": "VAL-SCH-V11 round 1 (Codex), item 12",
+          "decided_by": "EYE-D-M3-PATHS",
+          "requirement_if_option_A": "resolve every path to its real location before enforcing a mandate or lease, and refuse any symbolic link that leaves the repository"
+        }
+      }
+    },
+    {
+      "key": "W1-L1",
+      "merge": {
+        "pending_requirement": {
+          "from": "VAL-SCH-V11 round 1 (Codex), item 12",
+          "decided_by": "EYE-D-M3-PATHS",
+          "requirement_if_option_A": "resolve every path to its real location before enforcing a mandate or lease, and refuse any symbolic link that leaves the repository"
+        }
+      }
+    }
+  ]
+}

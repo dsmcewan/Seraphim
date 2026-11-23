@@ -1,0 +1,446 @@
+42f1f83bedc1a62782ad06fca0bf4ff99db77489
+050f3c5b4422d260fb217b06795adaa1f353437d024a54b86b1cef4568c3458b  schemas/drafts/agent_identity_chain.v1.json
+6d54dfaec501cb198392b48ef7ca6dcd3d6bad02f6c0ef5a474b85e515b7355f  schemas/drafts/model_route_policy.v1.json
+de016359b8f1ae5e11a7f471a7f3d5389d53e039b88ad92ffe114e7ed768888a  schemas/drafts/mandate_envelope.v1.json
+9e5ad73f5acad7ed0fb8a405dacc7b69c771e4033bad37861f62b892348d5229  schemas/drafts/ledger_line.v1.json
+e420b6b3cbe5249a8a070265d72f430395f0a8f27cc595e686f7413014f5216b  schemas/drafts/ab1405_report.v1.json
+81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5  schemas/drafts/signed-bytes.mjs
+c1603c87b4d426e4abfcba3a04b61c8c292574c148a26f42d0aede581543fd7b  schemas/drafts/merkle.mjs
+4186d1f1f3a39ab8bc5a20a8d44c9ccce6d60261f3079223ed1219cb8a8b4bae  schemas/drafts/README.md
+4f2372b805d1e2feead86f5a7eb68cc5e7981f0eb786f99dfcf9a0b86957644a  tests/schemas.test.mjs
+0eaf771686bea899f7e46f5f387101250519621744f13a0a75e4dc7b96aa50f8  tests/schemas-2-5.test.mjs
+f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b  tests/signed-bytes.test.mjs
+9f0294cd88bcb4238e544452fc2145556e93c3ccd7dfaf5a405f133863782025  tests/merkle.test.mjs
+5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4  tests/schemas-ajv.test.mjs
+5e154febde83b50bfc9d850ec9a770f688aa566d7d29461c1e6e91905a2acac1  tests/fuzz/schema-fuzz.mjs
+7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c  tests/lib/mini-schema.mjs
+80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413  tests/cross/jsonschema_check.py
+98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3  tests/cross/jcs_bytes.py
+61f751dd2e2be7ed91e78790394e9e871bcee8de955e4b998788e04d8087f5fc  tests/cross/merkle_check.py
+v22.23.4
+8.17.1
+jsonschema 4.26.0
+TAP version 13
+# Subtest: the empty tree's root is SHA-256 of the empty string, and a leaf is hashed with a 0x00 prefix (RFC 6962 section 2.1)
+ok 1 - the empty tree's root is SHA-256 of the empty string, and a leaf is hashed with a 0x00 prefix (RFC 6962 section 2.1)
+  ---
+  duration_ms: 2.967598
+  type: 'test'
+  ...
+# Subtest: the Certificate Transparency reference vectors: every prefix of 1 to 8 leaves
+ok 2 - the Certificate Transparency reference vectors: every prefix of 1 to 8 leaves
+  ---
+  duration_ms: 0.893558
+  type: 'test'
+  ...
+# Subtest: a second implementation in Python agrees on 0 to 70 leaves
+ok 3 - a second implementation in Python agrees on 0 to 70 leaves
+  ---
+  duration_ms: 69.452586
+  type: 'test'
+  ...
+# Subtest: a ledger line commits to the full canonical bytes of every earlier line, signature included, and never to itself
+ok 4 - a ledger line commits to the full canonical bytes of every earlier line, signature included, and never to itself
+  ---
+  duration_ms: 1.740951
+  type: 'test'
+  ...
+# Subtest: text is hashed exactly as written: NFC and NFD forms of the same word give different canonical bytes and roots
+ok 5 - text is hashed exactly as written: NFC and NFD forms of the same word give different canonical bytes and roots
+  ---
+  duration_ms: 0.471206
+  type: 'test'
+  ...
+# Subtest: the five v1.1 drafts are present and anchored at both ends at every depth
+ok 6 - the five v1.1 drafts are present and anchored at both ends at every depth
+  ---
+  duration_ms: 3.622597
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 7 - model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 1.845207
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: each missing field and an unknown field are refused
+ok 8 - model_route_policy.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 3.959347
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 9 - model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 18.510116
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 10 - mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 1.362008
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: each missing field and an unknown field are refused
+ok 11 - mandate_envelope.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.718998
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 12 - mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 9.672747
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 13 - ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.84149
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: each missing field and an unknown field are refused
+ok 14 - ledger_line.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 2.512284
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 15 - ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 15.698497
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+ok 16 - DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+  ---
+  duration_ms: 9.890551
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+ok 17 - DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+  ---
+  duration_ms: 2.764718
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+ok 18 - DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+  ---
+  duration_ms: 1.855441
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: field rules, route policy id included
+ok 19 - SignedMandateEnvelope: field rules, route policy id included
+  ---
+  duration_ms: 3.173562
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+ok 20 - SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+  ---
+  duration_ms: 7.080222
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+ok 21 - SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+  ---
+  duration_ms: 209.10578
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+ok 22 - SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+  ---
+  duration_ms: 1.71348
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+ok 23 - LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+  ---
+  duration_ms: 2.99054
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+ok 24 - LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+  ---
+  duration_ms: 1.318277
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+ok 25 - LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+  ---
+  duration_ms: 1.954191
+  type: 'test'
+  ...
+# Subtest: SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+ok 26 - SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+  ---
+  duration_ms: 481.113698
+  type: 'test'
+  ...
+# Subtest: every schema compiles under Ajv in strict mode
+ok 27 - every schema compiles under Ajv in strict mode
+  ---
+  duration_ms: 248.612646
+  type: 'test'
+  ...
+# Subtest: Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+ok 28 - Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+  ---
+  duration_ms: 51.892751
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+ok 29 - AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.253512
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+ok 30 - AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+  ---
+  duration_ms: 1.464529
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each malformed field is refused by name
+ok 31 - AgentIdentityChain: each malformed field is refused by name
+  ---
+  duration_ms: 3.012082
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+ok 32 - AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+  ---
+  duration_ms: 0.701642
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a key lives at most 24 hours, and the router checks model_id against the allowlist (EYE-D-SCH1 D6 B, D3 A)
+ok 33 - AgentIdentityChain: a key lives at most 24 hours, and the router checks model_id against the allowlist (EYE-D-SCH1 D6 B, D3 A)
+  ---
+  duration_ms: 0.194605
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+ok 34 - AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+  ---
+  duration_ms: 0.143396
+  type: 'test'
+  ...
+# Subtest: every draft pattern is anchored at both ends the same way in every validator
+ok 35 - every draft pattern is anchored at both ends the same way in every validator
+  ---
+  duration_ms: 0.989687
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+ok 36 - AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+  ---
+  duration_ms: 2.456355
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+ok 37 - AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+  ---
+  duration_ms: 155.756352
+  type: 'test'
+  ...
+# Subtest: mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+ok 38 - mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+  ---
+  duration_ms: 0.453989
+  type: 'test'
+  ...
+# Subtest: each signed draft names its signature field; the identity chain carries none
+ok 39 - each signed draft names its signature field; the identity chain carries none
+  ---
+  duration_ms: 0.49237
+  type: 'test'
+  ...
+# Subtest: the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+ok 40 - the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+  ---
+  duration_ms: 0.401363
+  type: 'test'
+  ...
+# Subtest: only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+ok 41 - only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+  ---
+  duration_ms: 0.418376
+  type: 'test'
+  ...
+# Subtest: a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+ok 42 - a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+  ---
+  duration_ms: 2.789142
+  type: 'test'
+  ...
+# Subtest: a second, Python construction of the bytes agrees on every case
+ok 43 - a second, Python construction of the bytes agrees on every case
+  ---
+  duration_ms: 30.808522
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1813.360451
+schemas/drafts/agent_identity_chain.v1.json: 10000 cases, 1074 valid, 8926 invalid, 0 disagreement(s)
+schemas/drafts/model_route_policy.v1.json: 10000 cases, 981 valid, 9019 invalid, 0 disagreement(s)
+schemas/drafts/mandate_envelope.v1.json: 10000 cases, 2025 valid, 7975 invalid, 0 disagreement(s)
+schemas/drafts/ledger_line.v1.json: 10000 cases, 997 valid, 9003 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1211 valid, 8789 invalid, 0 disagreement(s)
+total disagreements: 0
+schemas/drafts/agent_identity_chain.v1.json 170 independent verdicts 168 line-ending cases
+schemas/drafts/model_route_policy.v1.json 439 independent verdicts 180 line-ending cases
+schemas/drafts/mandate_envelope.v1.json 253 independent verdicts 192 line-ending cases
+schemas/drafts/ledger_line.v1.json 1461 independent verdicts 1404 line-ending cases
+RFC 6962: 74 roots, 2701 inclusion proofs, 2628 consistency proofs
+Wire probes: NFC/NFD distinct; equivalent JSON escapes identical; unsafe timestamp schema-valid and refused by JCS; standalone canonicalizer emits a lone surrogate escape
+M4: identical authorization accepted; dropped forbidden prefix refused; lexical predicate covers dotfile
+L1/L8: verifier accepts correct genesis and rejects both null-pair mismatches and both genesis predecessor mismatches. Schema leaves empty root to recomputation
+S2: JavaScript integer 1 versus Python float; Python preserves unsafe integer; decoded duplicate key; invalid UTF-8 replacement; default TextDecoder strips initial BOM
+S1: UTF-16 key order verified with supplementary-plane and numeric-looking keys
+TAP version 13
+# Subtest: the five v1.1 drafts are present and anchored at both ends at every depth
+ok 1 - the five v1.1 drafts are present and anchored at both ends at every depth
+  ---
+  duration_ms: 2.544513
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 2 - model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.954518
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: each missing field and an unknown field are refused
+ok 3 - model_route_policy.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 3.403037
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 4 - model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 9.83692
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 5 - mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.401622
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: each missing field and an unknown field are refused
+ok 6 - mandate_envelope.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.093494
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 7 - mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 6.157239
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 8 - ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.363881
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: each missing field and an unknown field are refused
+ok 9 - ledger_line.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 2.01492
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 10 - ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 10.990217
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+ok 11 - DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+  ---
+  duration_ms: 8.348109
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+ok 12 - DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+  ---
+  duration_ms: 2.10427
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+ok 13 - DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+  ---
+  duration_ms: 1.324775
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: field rules, route policy id included
+ok 14 - SignedMandateEnvelope: field rules, route policy id included
+  ---
+  duration_ms: 1.958361
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+ok 15 - SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+  ---
+  duration_ms: 5.612723
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+ok 16 - SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+  ---
+  duration_ms: 135.732832
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+ok 17 - SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+  ---
+  duration_ms: 1.206203
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+ok 18 - LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+  ---
+  duration_ms: 1.608655
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+ok 19 - LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+  ---
+  duration_ms: 0.957896
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+ok 20 - LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+  ---
+  duration_ms: 1.081369
+  type: 'test'
+  ...
+# Subtest: SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+ok 21 - SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+  ---
+  duration_ms: 490.423023
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 878.310705
+Shell expansion with default dot handling: src/
+Shell expansion with default dot handling: src/linked
+src/linked/ resolves to ../sibling
+src/linked/fixture resolves to ../sibling/fixture
