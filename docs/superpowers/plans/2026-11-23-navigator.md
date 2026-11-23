@@ -18,7 +18,7 @@
 - New files only under `navigator/`, `tests/nav-*.test.mjs`, the repository-root `nav`, and `docs/superpowers/`. Tests are named `tests/nav-*.test.mjs` so `npm test` runs them.
 - A ticket's `detail` never enters the graph. Nothing the links source adds is a sentence from a ticket (6.8).
 - Output: plain text, at most 100 columns, no colour, stable order. Every verb takes `--json`. Every answer starts with `repo <sha7>  board <commit:8 hex>`. Exit 0 with an answer, 1 when the subject is not found or a check fails, 2 on a usage error (6.10).
-- Seat ids and names come from 6.5. No model identifiers and no secrets in any file.
+- Seat ids and names come from 6.5. No secrets in any file; name a model only where configuration or a record needs it, never in a commit message (start-file rule 8).
 - Every task ends green on `env -u NODE_PATH SERAPHIM_NO_DASHBOARD=1 npm test`, and `git status` clean apart from the task's own files.
 
 ## Review Focus

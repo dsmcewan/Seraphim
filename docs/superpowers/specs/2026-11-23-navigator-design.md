@@ -103,7 +103,7 @@ Each of these would make the navigator a failure even if it works.
 | A file pinned by an open validation brief is not edited. That includes `graph/seraphim-board.mjs`, `graph/seraphim-graph.mjs`, `graph/cli.mjs`, `scripts/build-dashboard.mjs`, `scripts/board.mjs`, `reflect/reflect.mjs`, `package.json` and `package-lock.json`. The tables in `docs/validation-briefs/*.md` are the full list. | The briefs |
 | A ticket's `detail` never enters the graph. The existing board source does carry each ticket's title, exit check and block reason, and it is not changed. Nothing this work adds to the graph may be a sentence from a ticket. | `tests/graph-seraphim-board.test.mjs`, `graph/seraphim-board.mjs` |
 | No new dependencies: Node 22 built-ins and Git. | `package.json` is pinned |
-| No model identifiers and no secrets in files. | The owner's standing rule |
+| No secrets in files. A model is named only where configuration or a record needs it (the roster, seat settings, evidence of which model ran), and never in a commit message. | The owner's standing rule, as The Eye revised it for the start file (rule 8) |
 | The graph's keys are made for each run. Keeping a graph ledger between runs is the owner's decision. | `docs/knowledge-graph/architecture.md`, section 16 |
 | New tests are named `tests/nav-*.test.mjs`, so `npm test` runs them without a change to `package.json`. | `package.json` |
 | The implementing seat runs in a jail with only its workspace and its output directory writable. Its tools are file reading, search and a shell. | `pantheon/bin/agy-seat.mjs`, `pantheon/scripts/agy-seat.py` |
@@ -346,7 +346,7 @@ It also prints warnings that do not fail: board seat names in no entry, cited co
 | Claude-built work stays unaccepted until Codex validates and The Eye decides | EYE-D-CLAUDE-WORK |
 | The dashboard is built from the knowledge graph, for efficiency, speed and completeness | The owner, 2026-11-23 |
 | The handoff pipeline comes later | HANDOFF-PIPELINE, deferred |
-| No model identifiers in files | The owner's standing rule |
+| No secrets in files; a model named only where configuration or a record needs it, and never in a commit message | The owner's standing rule, as revised in the start file's rule 8 |
 
 ### The planner's calls, for the owner to check
 

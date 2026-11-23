@@ -36,7 +36,7 @@ Your seat follows from your lab. If a seat dispatched you, its brief names your 
    records are never changed. (EYE-D-KG-RECORDS)
 7. Editing a file that an open validation brief pins means the brief must be pinned again. Each brief in
    `docs/validation-briefs/` lists the files it pins.
-8. No secrets and no model identifiers in any file. (The owner's standing rule)
+8. No secrets in any file. Name a model only where configuration or a record needs it, such as the roster, seat settings, or evidence of which model ran. Never put a model identifier in a commit message. (The owner's standing rule)
 9. Run the tests before you offer work: `env -u NODE_PATH npm test`.
 10. If you dispatch another seat, begin its brief by pointing it at this page.
 
