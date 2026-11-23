@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "message": "STRICT-JSON re-seated under EYE-D-SEATS: Google implements, Codex dispatches and validates (owner's go-ahead)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "STRICT-JSON",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "title": "Build the strict wire-profile reader (EYE-D-SCH1 S2 A): before parsing, refuse a number with a fraction or exponent, -0, a duplicated key, a lone surrogate and a byte-order mark",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The ticket predates EYE-D-SEATS and asked Codex to build and validate; under the seat rule Google builds and Codex validates. Re-seated at the owner's go-ahead."
+        }
+      }
+    }
+  ]
+}
