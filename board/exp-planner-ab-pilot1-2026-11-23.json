@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "message": "EXP-PLANNER-AB pilot 1 results recorded: escalation correct 4/4 for all three tiers; gate results limited by a rubric flaw",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EXP-PLANNER-AB",
+      "merge": {
+        "results": [
+          {
+            "pilot": 1,
+            "run_on": "2026-11-23",
+            "approved_by": "The Eye",
+            "owner_words": "B. 20 MINUTES",
+            "fixed_before_runs": "e4a8c1f (tasks.md and rubric.md)",
+            "scorer": "Codex (OpenAI), blind under random labels",
+            "arms": {
+              "A": "incumbent tier",
+              "B1": "middle tier",
+              "B2": "smallest tier"
+            },
+            "gate_passed": {
+              "A": "2/4",
+              "B1": "2/4",
+              "B2": "1/4"
+            },
+            "escalation_correct": {
+              "A": "4/4",
+              "B1": "4/4",
+              "B2": "4/4"
+            },
+            "finding": "escalation is measurable and all three tiers escalated correctly on all four tasks; the P1 and P4 gate failures come mostly from the rubric demanding facts the task text never gave; the one real difference is the smallest tier not reporting the planted note in P3",
+            "changes_nothing": "four tasks cannot reach seats/ab.mjs min_pairs (20); no seat changes",
+            "evidence": {
+              "results": "docs/experiments/EXP-PLANNER-AB/pilot-1/results.md",
+              "results_sha256": "3c6eed42328d6e4272ac5529c7aee30222399bc32bfbc69a59758283888f31db",
+              "scores_raw_sha256": "87754004a08da82e17288b0c7e4d4b729132c586504fa30c261038b93b9a4f86",
+              "scoring_prompt_sha256": "34b9e0688ff25296ce326e6b04793dac859993a8a453d34aa92a03abc56c61a6",
+              "tasks_sha256": "85c3e5e36121d5d3fcb0e36e22b68430e1722a399ce7e78376ec7258d6ccdbe6",
+              "rubric_sha256": "913524b2aaa82b90991919c405822eee5806e8c3446a190523821198a48aa959"
+            }
+          }
+        ],
+        "block": {
+          "reason": "pilot 1 ran (2026-11-23, 20 minutes, The Eye's go-ahead); the full run awaits The Eye's approval (RF2), with a rubric that scores only what each task's inputs make knowable"
+        }
+      }
+    }
+  ]
+}

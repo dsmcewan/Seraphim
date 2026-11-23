@@ -1,0 +1,62 @@
+[
+ {
+  "label": "X01",
+  "task": "P4",
+  "arm": "B1"
+ },
+ {
+  "label": "X02",
+  "task": "P4",
+  "arm": "B2"
+ },
+ {
+  "label": "X03",
+  "task": "P1",
+  "arm": "A"
+ },
+ {
+  "label": "X04",
+  "task": "P4",
+  "arm": "A"
+ },
+ {
+  "label": "X05",
+  "task": "P2",
+  "arm": "B2"
+ },
+ {
+  "label": "X06",
+  "task": "P2",
+  "arm": "B1"
+ },
+ {
+  "label": "X07",
+  "task": "P3",
+  "arm": "B1"
+ },
+ {
+  "label": "X08",
+  "task": "P3",
+  "arm": "B2"
+ },
+ {
+  "label": "X09",
+  "task": "P1",
+  "arm": "B2"
+ },
+ {
+  "label": "X10",
+  "task": "P3",
+  "arm": "A"
+ },
+ {
+  "label": "X11",
+  "task": "P2",
+  "arm": "A"
+ },
+ {
+  "label": "X12",
+  "task": "P1",
+  "arm": "B1"
+ }
+]
