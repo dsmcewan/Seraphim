@@ -25,6 +25,10 @@ const allPatterns = (s, at = "$") => !s || typeof s !== "object" ? [] : [
 ];
 const h = c => c.repeat(64);
 const SIG = "ab".repeat(64);
+// Typed principal ids (EYE-D-SCH2 M1 B, EYE-D-SCH3 L5 B): eye:<key_id>, controller:<id>, agent:<agent_uid>.
+const EYE = `eye:${h("e")}`, CONTROLLER = "controller:ctl-1", AGENT = "agent:6f1c2a9e-3b4d-4e5f-8a6b-7c8d9e0f1a2b";
+// A one-use attempt token: 32 to 64 lower-case hex (EYE-D-SCH2 M6 B).
+const TOKEN = "7f3a9c01".repeat(4);
 
 // ---- SCH-5 DynamicModelRoutePolicy (item 2) ----
 // The Eye's decisions of 2026-11-23 change two fields from v1.1's list: eligible_vpc_lineages is added (EYE-D-SCH5 A),
@@ -44,9 +48,25 @@ const vpcRoute = () => ({ ...route(), route_policy_id: "rp-vpc-1", eligible_prov
 const MANDATE = "mandate_envelope.v1.json";
 const MANDATE_FIELDS = ["mandate_id", "originator_principal_id", "parent_mandate_id", "route_policy_id", "allowed_write_globs", "forbidden_globs",
   "reversibility_ceiling", "max_spend_micros", "attempt_token", "issued_ts_epoch", "expires_ts_epoch", "originator_sig_ed25519"];
-const mandate = () => ({ mandate_id: "m-0002", originator_principal_id: "controller", parent_mandate_id: "m-0001", route_policy_id: "rp-code-1",
-  allowed_write_globs: ["src/crypto/**", "src/leases/*.ts"], forbidden_globs: ["controller/**", "telos/**"], reversibility_ceiling: "REVERSIBLE_WORKTREE",
-  max_spend_micros: 2500000, attempt_token: "att-7f3a", issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, originator_sig_ed25519: SIG });
+const mandate = () => ({ mandate_id: "m-0002", originator_principal_id: CONTROLLER, parent_mandate_id: "m-0001", route_policy_id: "rp-code-1",
+  allowed_write_globs: ["src/crypto/**", "src/leases/**"], forbidden_globs: ["controller/**", "telos/**"], reversibility_ceiling: "REVERSIBLE_WORKTREE",
+  max_spend_micros: 2500000, attempt_token: TOKEN, issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, originator_sig_ed25519: SIG });
+// The mandate m-0002 delegates from (EYE-D-SCH2 M4 B).
+const parentMandate = () => ({ ...mandate(), mandate_id: "m-0001", originator_principal_id: EYE, parent_mandate_id: null, allowed_write_globs: ["src/**"],
+  forbidden_globs: ["controller/**"], reversibility_ceiling: "EXTERNAL_CALL", max_spend_micros: 10000000, attempt_token: "0".repeat(32), expires_ts_epoch: 1795380495 });
+// What a child must narrow, checked against its parent record (M4 B): a verifier check JSON Schema cannot state. A glob
+// covers another when they are equal, or when it is a directory prefix "d/**" and the other lies under "d/".
+const CEILINGS = ["READ_ONLY", "REVERSIBLE_WORKTREE", "EXTERNAL_CALL", "CONTROL_PLANE_PROPOSAL"];
+const covers = (p, g) => p === g || (p.endsWith("/**") && g.startsWith(p.slice(0, -2)));
+const narrows = (child, parent) => [
+  ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
+  ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
+  ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
+  ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
+  ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
+  ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
+  ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
+];
 
 // ---- SCH-3 LedgerEvidenceLine (item 4) ----
 const LEDGER = "ledger_line.v1.json";
@@ -182,6 +202,46 @@ test("SignedMandateEnvelope: field rules, route policy id included", () => {
   assert.ok(verifyMandate({ ...mandate(), expires_ts_epoch: 1795373295 }).some(e => e.includes("after issued")));
 });
 
+test("SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)", () => {
+  for (const id of [EYE, CONTROLLER, AGENT, "controller:a", `controller:${"a".repeat(64)}`]) assert.deepEqual(verifyMandate({ ...mandate(), originator_principal_id: id }), [], id);
+  for (const id of ["controller", "eye", `eye:${"E".repeat(64)}`, `eye:${"e".repeat(63)}`, `eye:${"e".repeat(65)}`, "agent:not-a-uuid", "agent:6F1C2A9E-3B4D-4E5F-8A6B-7C8D9E0F1A2B",
+    "controller:", "controller:Ctl-1", `controller:${"a".repeat(65)}`, "operator:x", " controller:ctl-1"]) {
+    assert.ok(verifyMandate({ ...mandate(), originator_principal_id: id }).some(e => e.includes("originator_principal_id")), id);
+  }
+  for (const g of [["src/leases/**"], ["README.md"], ["src/a.ts", "docs/**"], ["a/b/c.d/**"], ["a@b+c/x-y_z.txt"]]) {
+    assert.deepEqual(verifyMandate({ ...mandate(), allowed_write_globs: g }), [], JSON.stringify(g));
+    assert.deepEqual(verifyMandate({ ...mandate(), forbidden_globs: g }), [], `forbidden ${JSON.stringify(g)}`);
+  }
+  for (const g of ["src/leases/*.ts", "**", "src/**/x", "src/*", "src/?.ts", "a{b,c}", "src/", "./src/**", "src/./x", "src//x", "src/**/", "/etc/**", "../x", "a/../b", "x".repeat(257)]) {
+    assert.ok(verifyMandate({ ...mandate(), allowed_write_globs: [g] }).some(e => e.includes("allowed_write_globs")), g);
+    assert.ok(verifyMandate({ ...mandate(), forbidden_globs: [g] }).some(e => e.includes("forbidden_globs")), `forbidden ${g}`);
+  }
+  for (const t of ["0".repeat(32), "f".repeat(64), "7f3a9c01".repeat(5)]) assert.deepEqual(verifyMandate({ ...mandate(), attempt_token: t }), [], t);
+  for (const t of ["att-7f3a", "a".repeat(31), "a".repeat(65), "A".repeat(32), "g".repeat(32), ""]) {
+    assert.ok(verifyMandate({ ...mandate(), attempt_token: t }).some(e => e.includes("attempt_token")), t);
+  }
+  const p = load(MANDATE).properties;
+  assert.match(p.originator_principal_id.description, /M1 B/); assert.match(p.allowed_write_globs.description, /M3 B/); assert.match(p.attempt_token.description, /M6 B/);
+});
+
+test("SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)", () => {
+  assert.deepEqual(narrows(mandate(), parentMandate()), [], "m-0002 inside m-0001");
+  assert.ok(covers("src/**", "src/leases/**") && covers("src/**", "src/a.ts") && covers("README.md", "README.md"));
+  assert.ok(!covers("src/**", "srcx/a.ts") && !covers("src/a.ts", "src/a.tsx") && !covers("src/leases/**", "src/**"));
+  const breaks = {
+    allowed_write_globs: { allowed_write_globs: ["src/**", "docs/**"] }, forbidden_globs: { forbidden_globs: ["telos/**"] },
+    expires_ts_epoch: { expires_ts_epoch: 1795380496 }, reversibility_ceiling: { reversibility_ceiling: "CONTROL_PLANE_PROPOSAL" },
+    route_policy_id: { route_policy_id: "rp-other" }, max_spend_micros: { max_spend_micros: 10000001 }, parent_mandate_id: { parent_mandate_id: "m-9999" },
+  };
+  for (const [field, change] of Object.entries(breaks)) {
+    assert.deepEqual(verifyMandate({ ...mandate(), ...change }), [], `${field}: the record alone is well formed`);
+    assert.ok(narrows({ ...mandate(), ...change }, parentMandate()).some(e => e.startsWith(field)), field);
+  }
+  assert.deepEqual(narrows({ ...mandate(), forbidden_globs: ["controller/a/**", "controller/**"] }, parentMandate()), [], "a child may forbid more");
+  const p = load(MANDATE).properties;
+  for (const f of ["allowed_write_globs", "forbidden_globs", "expires_ts_epoch", "reversibility_ceiling", "route_policy_id", "max_spend_micros"]) assert.match(p[f].description, /M4 B/, f);
+});
+
 test("LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule", () => {
   assert.deepEqual(load(LEDGER).properties.event_kind.enum, EVENT_KINDS);
   for (const k of EVENT_KINDS) assert.deepEqual(verifyLine({ ...line(), event_kind: k }), [], k);
@@ -245,6 +305,12 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
         "four-part domain": { ...good(), task_domain: "review.challenge.cross-lab.x" },
       })) cases.push({ name: n, record: r });
     }
+    if (file === MANDATE) for (const [n, change] of Object.entries({
+      "untyped issuer": { originator_principal_id: "controller" }, "eye issuer": { originator_principal_id: EYE }, "agent issuer": { originator_principal_id: AGENT },
+      "upper-case eye key": { originator_principal_id: `eye:${"E".repeat(64)}` }, "star glob": { allowed_write_globs: ["src/leases/*.ts"] }, "whole-repo glob": { allowed_write_globs: ["**"] },
+      "inner globstar": { forbidden_globs: ["src/**/x"] }, "exact path": { allowed_write_globs: ["README.md"] }, "long glob": { allowed_write_globs: ["x".repeat(257)] },
+      "short token": { attempt_token: "a".repeat(31) }, "long token": { attempt_token: "a".repeat(65) }, "64-hex token": { attempt_token: "f".repeat(64) },
+    })) cases.push({ name: n, record: { ...good(), ...change } });
     if (file === LEDGER) cases.push({ name: "no model event", record: { ...good(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null } });
     if (file === AUDIT) for (const mode of ["INTERNAL_GOVERNANCE", "THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT"]) {
       cases.push({ name: `${mode} single-lab verifier`, record: { ...good(), engagement_mode: mode, independence_attestation: ATT(false, true, false, false) } });

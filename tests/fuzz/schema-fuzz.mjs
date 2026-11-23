@@ -31,8 +31,10 @@ export const TARGETS = [
     { ...route, eligible_provider_labs: ["LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a", "example-base-b"], vpc_local_only: true, fallback_order: ["LOCAL_VPC"], fallback_vpc_lineages: ["example-base-a"] },
     { ...route, eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["LOCAL_VPC", "OPENAI"], fallback_vpc_lineages: ["example-base-a"], eye_approval_sig_ed25519: SIG }] },
   { file: "schemas/drafts/mandate_envelope.v1.json", seeds: [
-    { mandate_id: "m-0002", originator_principal_id: "controller", parent_mandate_id: "m-0001", route_policy_id: "rp-code-1", allowed_write_globs: ["src/crypto/**", "src/leases/*.ts"], forbidden_globs: ["controller/**", "telos/**"],
-      reversibility_ceiling: "REVERSIBLE_WORKTREE", max_spend_micros: 2500000, attempt_token: "att-7f3a", issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, originator_sig_ed25519: SIG }] },
+    { mandate_id: "m-0002", originator_principal_id: "controller:ctl-1", parent_mandate_id: "m-0001", route_policy_id: "rp-code-1", allowed_write_globs: ["src/crypto/**", "src/leases/**"], forbidden_globs: ["controller/**", "telos/**"],
+      reversibility_ceiling: "REVERSIBLE_WORKTREE", max_spend_micros: 2500000, attempt_token: "7f3a9c01".repeat(4), issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, originator_sig_ed25519: SIG },
+    { mandate_id: "m-0001", originator_principal_id: `eye:${h("e")}`, parent_mandate_id: null, route_policy_id: "rp-code-1", allowed_write_globs: ["src/**", "README.md"], forbidden_globs: [],
+      reversibility_ceiling: "EXTERNAL_CALL", max_spend_micros: 10000000, attempt_token: "f".repeat(64), issued_ts_epoch: 1795373295, expires_ts_epoch: 1795380495, originator_sig_ed25519: SIG }] },
   { file: "schemas/drafts/ledger_line.v1.json", seeds: [
     { seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "att-7f3a", actor_uid: "controller", provider_lab: "OPENAI", model_id: "example-code-model",
       event_kind: "MODEL_DISPATCHED", claim_status: "ESTABLISHED", artifact_cas_digests: [h("4"), h("5")], ts_epoch: 1795373300, controller_sig_ed25519: SIG },

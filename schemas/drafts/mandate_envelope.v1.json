@@ -31,9 +31,9 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "originator_principal_id": {
-      "description": "The principal that issued and signed it (M1).",
+      "description": "The principal that issued and signed it, as a typed id: eye:<key_id> (64 lower-case hex, the hash of The Eye's key), controller:<id> or agent:<agent_uid>. The type says whose key checks originator_sig_ed25519 (M1 B).",
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+      "pattern": "^(?:eye:[0-9a-f]{64}|controller:[a-z0-9][a-z0-9._-]{0,63}|agent:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?![\\s\\S])"
     },
     "parent_mandate_id": {
       "description": "The delegating mandate; null only for a root mandate (M2).",
@@ -44,32 +44,32 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "route_policy_id": {
-      "description": "The DynamicModelRoutePolicy this mandate runs under (M9).",
+      "description": "The DynamicModelRoutePolicy this mandate runs under, one The Eye approved (M9 A, a verifier check); a child's is its parent's (M4 B, a verifier check against the parent record).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "allowed_write_globs": {
-      "description": "Repository-relative globs it may write; a subset of the parent's (verifier check, M3, M4).",
+      "description": "Repository-relative paths it may write: exact paths, or directory prefixes ending in /**, and no other wildcard (M3 B). Each lies inside one of the parent mandate's, so the check is a prefix test (M4 B, a verifier check against the parent record).",
       "type": "array",
       "uniqueItems": true,
       "maxItems": 256,
       "items": {
         "type": "string",
-        "pattern": "^(?!/)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|(?![\\s\\S])))[A-Za-z0-9._/*?{},@+-]{1,256}(?![\\s\\S])"
+        "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)(?![\\s\\S]*(?:^|/)\\.\\.?(?:/|(?![\\s\\S])))[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?:/\\*\\*)?(?![\\s\\S])"
       }
     },
     "forbidden_globs": {
-      "description": "Repository-relative globs it may never write (M3).",
+      "description": "Repository-relative paths it may never write, in the same form (M3 B). They keep every path the parent forbids (M4 B, a verifier check against the parent record).",
       "type": "array",
       "uniqueItems": true,
       "maxItems": 256,
       "items": {
         "type": "string",
-        "pattern": "^(?!/)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|(?![\\s\\S])))[A-Za-z0-9._/*?{},@+-]{1,256}(?![\\s\\S])"
+        "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)(?![\\s\\S]*(?:^|/)\\.\\.?(?:/|(?![\\s\\S])))[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?:/\\*\\*)?(?![\\s\\S])"
       }
     },
     "reversibility_ceiling": {
-      "description": "The most consequential action permitted.",
+      "description": "The most consequential action permitted, in this list's order; not above the parent mandate's (M4 B, a verifier check against the parent record).",
       "type": "string",
       "enum": [
         "READ_ONLY",
@@ -79,15 +79,15 @@
       ]
     },
     "max_spend_micros": {
-      "description": "Spend cap in millionths of a US dollar; a child's at most the parent's remaining (M5, settled by EYE-D-SCH5 R3 A).",
+      "description": "Spend cap in millionths of a US dollar (M5, settled by EYE-D-SCH5 R3 A); not above the parent's cap (M4 B, a verifier check against the parent record). What remains of the parent's spend depends on the ledger, so the controller enforces it at run time.",
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
     },
     "attempt_token": {
-      "description": "The attempt this mandate authorizes (M6).",
+      "description": "The attempt this mandate authorizes: 32 to 64 lower-case hex characters, 128 to 256 random bits, used once (the controller checks it against the ledger) (M6 B).",
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+      "pattern": "^[0-9a-f]{32,64}(?![\\s\\S])"
     },
     "issued_ts_epoch": {
       "description": "Issue time, integer Unix-epoch seconds.",
@@ -95,7 +95,7 @@
       "minimum": 0
     },
     "expires_ts_epoch": {
-      "description": "Expiry, after issued_ts_epoch (verifier check, M8).",
+      "description": "Expiry, after issued_ts_epoch (M8 A) and not after the parent mandate's (M4 B); both verifier checks.",
       "type": "integer",
       "minimum": 1
     },
