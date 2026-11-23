@@ -1,0 +1,15 @@
+{
+ "task": "739c1070",
+ "vendor": "none",
+ "model": "codex-gpt-6.2-sol",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "827e63238e1b2c509290375f6cdd1d56273ab937b8a80665a27a4128143f8c80",
+ "passed": true,
+ "files_written": [
+  "scripts/board-replay.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "...\n",
+ "answer_sha256": "edea06ff0bf532716f15b74ebbe56f82f47414995bae345caa4d877e0343aa87"
+}

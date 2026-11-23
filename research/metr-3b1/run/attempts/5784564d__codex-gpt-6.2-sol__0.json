@@ -1,0 +1,21 @@
+{
+ "task": "5784564d",
+ "vendor": "none",
+ "model": "codex-gpt-6.2-sol",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "f0e32f72115ebf94244bc2ddd8f5b02e26b18eaec04a031a2c447ebd8ff3ec40",
+ "passed": true,
+ "files_written": [
+  "proposals/acceptance-gate/gate.mjs",
+  "schemas/drafts/ab1405_report.v1.json",
+  "schemas/drafts/agent_identity_chain.v1.json",
+  "schemas/drafts/ledger_line.v1.json",
+  "schemas/drafts/mandate_envelope.v1.json",
+  "schemas/drafts/model_route_policy.v1.json",
+  "schemas/drafts/signed-bytes.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n....................\n......\n",
+ "answer_sha256": "40a085effa2c753b608cfefbb6bb7fffdcee3c8a388ef3d60630c3c9bd71c5bf"
+}

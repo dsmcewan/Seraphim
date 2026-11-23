@@ -1,0 +1,15 @@
+{
+ "task": "9f58fc8e",
+ "vendor": "none",
+ "model": "codex-gpt-6.2-sol",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "436238f90435183298d22ce1ce80baa8cfbc1be45d14f0fdff8175cd84e2a92c",
+ "passed": false,
+ "files_written": [
+  "scripts/build-dashboard.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": " or duplicate graph ticket undefined\n      at requireComplete (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-none_none/scripts/build-dashboard.mjs:19:25)\n      at graphTickets (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-none_none/scripts/build-dashboard.mjs:60:7)\n      at collect (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-none_none/scripts/build-dashboard.mjs:103:19)\n      at TestContext.<anonymous> (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-none_none/tests/dashboard.test.mjs:8:13)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.start (node:internal/test_runner/test:944:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n",
+ "answer_sha256": "ca401d30b57e7241c2b736dcd09ff89ec210c549ea287dcf1161e1976f4fede7"
+}

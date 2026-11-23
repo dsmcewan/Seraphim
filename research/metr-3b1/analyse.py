@@ -7,17 +7,19 @@ Inputs: <run>/tasks.json, <run>/lifecycle.json, and attempts as <run>/attempts/<
   - cost relative to length = cost / cost predicted from a log-log fit on time (all tasks);
   - slope of excess success on log2(relative cost), and R2;
   - split at the median relative cost; horizons on each half, per model.
-Usage: python3 -I analyse.py <run_dir>"""
+Usage: python3 -I analyse.py <run_dir> [--exclude-tasks a,b] [--exclude-models m,n]"""
 import json, glob, sys, math, collections
 import numpy as np
 
 RUN = sys.argv[1]
-tasks = {t["id"]: t for t in json.load(open(f"{RUN}/tasks.json")) if t["usable"]}
+def opt(name): return set(sys.argv[sys.argv.index(name) + 1].split(",")) if name in sys.argv else set()
+XT, XM = opt("--exclude-tasks"), opt("--exclude-models")
+tasks = {t["id"]: t for t in json.load(open(f"{RUN}/tasks.json")) if t["usable"] and t["id"] not in XT}
 life = {r["id"]: r for r in json.load(open(f"{RUN}/lifecycle.json"))}
 att = collections.defaultdict(list)
 for f in glob.glob(f"{RUN}/attempts/*.json"):
     a = json.load(open(f))
-    if "passed" in a: att[(a["task"], a["model"])].append(1.0 if a["passed"] else 0.0)
+    if "passed" in a and a["task"] in tasks and a["model"] not in XM: att[(a["task"], a["model"])].append(1.0 if a["passed"] else 0.0)
 models = sorted({m for _, m in att})
 ids = sorted(tasks)
 S = {(i, m): np.mean(att[(i, m)]) for i in ids for m in models if att[(i, m)]}
@@ -35,6 +37,7 @@ def horizon(w): return 2 ** (-w[0] / w[1]) if w[1] < 0 else float("inf")
 def ols(x, y):
     b, a = np.polyfit(x, y, 1); r2 = 1 - np.sum((y - a - b * x) ** 2) / np.sum((y - np.mean(y)) ** 2); return a, b, r2
 
+if XT or XM: print("excluded tasks:", sorted(XT) or "none", "| excluded models:", sorted(XM) or "none")
 print(f"attempts: {sum(len(v) for v in att.values())} over {len(ids)} tasks x {len(models)} models\n")
 print(f"{'task':9} {'min':>4} {'cost$':>6}  " + " ".join(f"{m[:7]:>7}" for m in models))
 for i in sorted(ids, key=lambda i: T[i]):

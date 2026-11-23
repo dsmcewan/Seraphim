@@ -1,0 +1,16 @@
+{
+ "task": "8fe96b42",
+ "vendor": "none",
+ "model": "codex-gpt-6.2-sol",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "e254cc85759108efa59b65ac5f464fe023bab25831ad3016b3f4766df032920c",
+ "passed": false,
+ "files_written": [
+  "research/fixtures/claim-check-answers.json",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "ext.<anonymous> (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-none_none/tests/research-claim-checker.test.mjs:50:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '16e39b8f00cc9bc12e761bf5db286c2babb1b81e75e5f0a0c00c297543e28e19',\n    expected: '201975415ea9612d43808b9415c691629692dbdc49e48c65914a3c5dd1573ee2',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+ "answer_sha256": "2c681b6a0a445fcb77bc076914eb9f0df88224c90a1b680f9eb01f1954233649"
+}

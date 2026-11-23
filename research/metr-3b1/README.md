@@ -6,7 +6,7 @@ activation_authority: NONE
 
 The owner asked, on 2026-11-23, for the measurements in section 3.B.1 of [METR's Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#3b1-on-our-dataset-models-perform-worse-on-tasks-that-we-estimate-are-costlier-to-turn-into-rl-training-environments-even-after-controlling-for-task-length) to be taken again. That section asks whether models do worse on tasks that would cost more to turn into an RL training environment, once task length is held level. METR's proxy for that cost is **Lifecycle Cost**: the cost to build a task and then run and score it 100 times, estimated by an Opus 5.5 judge.
 
-**Status:** METR's numbers are reproduced, and the task-side measurements are taken on Seraphim. Claude models attempted the tasks and passed almost all of them, so the success side gives no finding (section 3). OpenAI, Google and xAI attempts have not run: no key is saved on this environment. Nothing calls this code.
+**Status:** METR's numbers are reproduced (section 1), and the measurement is taken on Seraphim with 10 models (sections 2 to 4). **On Seraphim's tasks it finds no effect either way:** the tasks barely differ in cost for their length, and models pass almost all of them or almost none. Nothing calls this code.
 
 ## 1. METR's numbers, recomputed from METR's data
 
@@ -69,13 +69,38 @@ No provider key could be saved, so Claude subagents made the attempts: Haiku, So
 - 10d6a911 is excluded: its tests check a record of xAI web pages fetched live, which an offline attempt cannot have. Haiku and Opus declined it; Sonnet guessed and failed.
 - Several Haiku agents made tool calls the brief did not ask for (create, archive and interrupt a session; send a message; list sessions), mostly with placeholder IDs. The permission checks blocked those that were shown; one `send_message` and one `list_sessions` call were reported without their outcome. The brief was then limited to file reads and writes.
 
-## 4. Other providers' attempts (not yet run)
+## 4. xAI, Google and OpenAI (Codex) attempts (run): no effect found
 
-`attempt.py` sends each task to each model as one call, applies the returned files in a worktree at the commit, and runs the tests. It reads no key: the environment's network proxy adds each host's saved credential, so a placeholder goes in the header. Defaults: `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gemini-3.6-flash`, `gemini-4-carbon`, `grok-4.3`, `grok-4.7`, 3 runs per task, 420 calls. It skips attempts already recorded and stops at the first refused credential.
+One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. xAI and Google were single API calls with the owner's keys, read from a file by `--keys-file` and never printed or recorded. OpenAI's API account had no credits, so OpenAI ran instead through the Codex CLI on the owner's Codex subscription: `codex exec` with the same prompt, in an empty read-only folder, nothing kept between runs. That model is `gpt-6.2-sol`, and it is an agent run, not a single call: it is reported beside the others, not as the same condition.
 
-To run: save a network secret for `api.openai.com`, `generativelanguage.googleapis.com` and `api.x.ai`, rebuild the task data with `build_tasks.py` (it writes `run/task_data/`, ignored), then `python3 -I attempt.py <repo> research/metr-3b1/run`.
+| Model | Passed | Not scored |
+|---|---|---|
+| codex-gpt-6.2-sol (agent) | 17 of 19 | |
+| gemini-4-carbon | 7 of 9 | 10: 8 connections dropped, then the Gemini key was refused |
+| gemini-3.6-flash | 13 of 19 | |
+| grok-4.3 | 2 of 19 | |
+| gemini-flash-lite-latest | 2 of 19 | |
+| grok-4.20-0309-non-reasoning | 1 of 19 | |
+| grok-4.7 | excluded | it answers as an agent ("I'll inspect…") and stops, so 13 of its answers hold no file; 4 more calls dropped twice |
 
-Not yet written: the analysis that fits success against Lifecycle Cost for a given length (METR's Figs 6 and 7) from `run/attempts/`.
+With these and the Claude attempts (`run/analysis.txt`, `analyse.py --exclude-tasks 10d6a911 --exclude-models grok-4.7`):
+
+| Measure | Seraphim (19 tasks, 10 models) | METR |
+|---|---|---|
+| Excess success per doubling of cost for its length | +4.5 points, R² 0.008, permutation p 0.72 | −13.8 points, R² 0.138 |
+| Cost of the costlier half, for its length | 1.23× the cheaper half | 2.9× |
+| Horizon gap between the halves | not estimable | 2.9× |
+
+**No effect either way.** Two things stop this set from showing one:
+
+- **Little spread in cost for a given length.** The costlier half costs only 1.23 times the cheaper one, a third of a doubling; METR's halves are 2.9 times apart. Every task here is a repository change scored by its own tests, so the cost factors METR lists (manual scoring, GPUs, long runs, monitoring, the real world) barely vary.
+- **Models pass almost all or almost none.** Six of ten models pass at least 68%, three pass at most 11%, and the weak ones fail even 15-minute tasks. A logistic horizon needs successes and failures at several lengths; only gemini-3.6-flash and gemini-4-carbon come near, and their per-half fits do not converge.
+
+The failures are real test failures (one or two answers per model in another format, or with files missing), and the passes are not copies of the reference fixes (section 3).
+
+## 5. Running it again
+
+`python3 -I attempt.py <repo> research/metr-3b1/run --keys-file <keys.json> --models vendor:model,…` with a JSON `{"env": {"OPENAI_API_KEY", "GEMINI_API_KEY", "XAI_API_KEY"}}`; without `--keys-file` the environment's network proxy must add each key (Google's in `x-goog-api-key`). It skips attempts already recorded, stops at the first refused key, counts a hung test as a fail, and keeps the answer if scoring breaks.
 
 ## Limits
 

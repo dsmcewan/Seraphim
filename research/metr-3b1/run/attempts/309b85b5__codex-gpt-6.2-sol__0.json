@@ -1,0 +1,16 @@
+{
+ "task": "309b85b5",
+ "vendor": "none",
+ "model": "codex-gpt-6.2-sol",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "passed": true,
+ "files_written": [
+  "research/claim-checker.mjs",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "..........\n",
+ "answer_sha256": "7d1c0b6fd7d118af18bb8862a2844be32edcd53ea3db7ce5367d82e5c759c392"
+}
