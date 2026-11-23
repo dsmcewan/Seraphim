@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "message": "Record The Eye's EYE-D-COACH C1: rotate (Agy coaches what Codex validates); the coach module enforces it",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-COACH",
+      "merge": {
+        "decision": {
+          "C1": {
+            "option": "rotate",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "content": "The seat or lab that coached a piece of work never validates it; Agy coaches what Codex validates."
+          }
+        },
+        "next": "C2 to C5 remain open (coach/README.md)."
+      }
+    },
+    {
+      "key": "COACH",
+      "merge": {
+        "evidence": {
+          "commit": "353494933530e95425be4458ad68e0228add858a",
+          "activation_authority": "NONE",
+          "files": {
+            "coach/coach.mjs": "980162ad3f0d13c8387aea6e1c9c1f9742b86ca10775f5090a34dd18a214de2b",
+            "coach/README.md": "cdbaad021226074d1356590aeaf7b2e3193ad726ae1ad5db20df2061e279d0b2",
+            "tests/coach.test.mjs": "26ec00c810edccee7efd7ee47f08179bf87be66a83b7923712587864c022f2fe"
+          },
+          "tests": "7/7; npm test 192/192",
+          "mutations": "14 of 14 deliberate breaks turned the tests red",
+          "enforces": "EYE-D-COACH C1 rotation (validatorRefusal)",
+          "open": "C2-C5"
+        }
+      }
+    },
+    {
+      "key": "VAL-COACH",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "353494933530e95425be4458ad68e0228add858a"
+        }
+      }
+    }
+  ]
+}
