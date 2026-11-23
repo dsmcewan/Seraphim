@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "message": "Record the local builder's bug report of 2026-11-23 as tickets, with what was checked in this repository",
+  "tickets": [
+    {
+      "key": "EYE-D-ENGINE-FIX",
+      "title": "Decide whether Seraphim's copy of the board engine may be fixed here (six reported flaws, latent until several seats write the board), each fix recorded in PROVENANCE.json as a divergence",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "evidence": {
+        "why_now": "Seraphim writes the board through one tool today, so leases, merges, offers and acceptance are not exercised; Wave 1 exercises them",
+        "alternative": "leave the copy identical and fix in the engine's successor"
+      }
+    },
+    {
+      "key": "BUG-SCH2-GLOB",
+      "title": "Mandate schema: the glob pattern admitted path traversal through braces and ? (reported finding 1)",
+      "roadmap": "frozen-schemas",
+      "seat": "Claude",
+      "state": "offered_review",
+      "offer_ref": "claude/kg-core-import",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "reproduced on the 8106de8 draft, in the Node checker and Python; refused by the M3 B pattern on PR #3 (44e7ca2), with the six strings pinned as tests in c9d81fd",
+        "checked": "ran it",
+        "where": "schemas/drafts/mandate_envelope.v1.json",
+        "what": "\"{,/etc/passwd}\", \"{..,..}/controller/gate.ts\", \"src/{..}/controller/gate.ts\", \"src/.?/controller/gate.ts\", \"src/?./x\" and \"{a,../b}\" were accepted in allowed_write_globs and forbidden_globs"
+      }
+    },
+    {
+      "key": "BUG-BOARD-SELF-ACCEPT",
+      "title": "Board engine: a worker's own passing repro can mark work accepted, because the artifact's author is dropped (reported finding 3.1)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code: the artifacts projection omits author, so the maker resolves to null and the maker's own pass counts as independent",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "pantheon/src/board/controller.mjs (artifacts projection; acceptanceStatus)",
+        "what": "no cross-lab or controller test execution is needed to reach accepted"
+      }
+    },
+    {
+      "key": "BUG-BOARD-OFFER-DRIFT",
+      "title": "Board engine: an unreviewed second revision can be scheduled for integration, because an offer follows a mutable ref (reported finding 3.2)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "plausible from the code; the full path was not traced",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the offer projection only",
+        "where": "pantheon/src/board/controller.mjs (offers; schedule)",
+        "what": "the offer's commit is the ref's current head, not the reviewed artifact's tree"
+      }
+    },
+    {
+      "key": "BUG-BOARD-LEASE-FENCE",
+      "title": "Board engine: the LEASE_REQUIRED fence can be bypassed (reported finding 3.3)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "plausible from the code; not traced",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the fence only",
+        "where": "pantheon/src/board/refs.mjs (covered map built from the tree being landed)",
+        "what": "a seat leasing another item, or publishing a tree with no item slots, changes a leased item's artifact"
+      }
+    },
+    {
+      "key": "BUG-BOARD-OURS-POLICY",
+      "title": "Board engine: the \"ours\" merge policy for the root ticket is not implemented and falls through to take-theirs (reported finding 3.4)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code: policy.mjs assigns \"ours\" to ticket; planMerge has branches for bound-review and record-split only",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "pantheon/src/board/policy.mjs; pantheon/src/board/merge.mjs (planMerge)",
+        "what": "a merge overwrites the root ticket"
+      }
+    },
+    {
+      "key": "BUG-BOARD-APPROVAL-LAUNDER",
+      "title": "Board engine: an approval on another slot, or one its reviewer later replaced, still satisfies bound-review (reported finding 3.5)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code: approvalFor matches critiques by content digest alone across history, with no slot, visibility or supersession check",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "pantheon/src/board/merge.mjs (approvalFor); pantheon/src/board/dag.mjs (entriesOfKind)",
+        "what": "a withdrawn approval of docs/harmless.ts approves src/lock.ts when the bytes match"
+      }
+    },
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "title": "Board engine: a ticket's payload can overwrite its slot name, leaking supervisor-only items past a slot filter (reported finding 4.1)",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "depends": [
+        "EYE-D-ENGINE-FIX"
+      ],
+      "reason": "the board engine is a byte-identical copy of archived OPHANIM; changing it is a recorded divergence The Eye decides (EYE-D-ENGINE-FIX)",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code: boardState spreads the payload after slot. Seraphim's own tool refuses to merge slot, but the engine does not",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "pantheon/src/board/controller.mjs (items projection)",
+        "what": "payload.slot = \"item:PUBLIC\" on a supervisor item"
+      }
+    },
+    {
+      "key": "BUG-UNIT-DRIFT",
+      "title": "unit.mjs: a unit frozen with --candidate-commit has no drift check, so evidence from another commit can certify it (reported finding 2)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "blocked",
+      "reason": "the file is on the owner's machine, not in this repository",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not in this repository",
+        "checked": "not checked",
+        "where": "OPHANIM-shared/Seraphim/unit.mjs",
+        "what": "drift() checks only the manifest's files, which is empty for a commit-frozen unit; rev-parse without --no-replace-objects"
+      }
+    },
+    {
+      "key": "BUG-UNIT-SYMLINK",
+      "title": "unit.mjs: manifestOf follows symlinks out of scope and freezes host files into the board store (reported finding 2)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "blocked",
+      "reason": "the file is on the owner's machine, not in this repository",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not in this repository",
+        "checked": "not checked",
+        "where": "OPHANIM-shared/Seraphim/unit.mjs",
+        "what": "lexical path.resolve and readFileSync with no lstat or realpath"
+      }
+    },
+    {
+      "key": "BUG-UNIT-HELDOUT",
+      "title": "unit.mjs: the builder process can read and write the state directory holding Codex's private held-out tests (reported finding 2)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "blocked",
+      "reason": "the file is on the owner's machine, not in this repository",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not in this repository",
+        "checked": "not checked",
+        "where": "OPHANIM-shared/Seraphim/unit.mjs",
+        "what": "an unsandboxed host process with Read, Glob, Grep, Edit and Write, and the state path in its environment; the MCP tool pattern is anchored at the start of the argument only"
+      }
+    },
+    {
+      "key": "BUG-MCP-AUTH-SPLIT",
+      "title": "Seraphim MCP server: with two Authorization headers the gate checks one and the tool runs as the other (reported finding 4.2)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "blocked",
+      "reason": "the file is on the owner's machine, not in this repository",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not in this repository",
+        "checked": "not checked",
+        "where": "OPHANIM-shared/Seraphim/mcp/seraphim_mcp/server.py",
+        "what": "also reported: an import of mcp.server.fastmcp that mcp 2.x removed, and sync-seraphim-roadmap.mjs calling refs.swap without ship: true"
+      }
+    },
+    {
+      "key": "BUG-MCP-REQUEST-ID",
+      "title": "Seraphim MCP server: a request id with a trailing newline is admitted, and distinct lone surrogates collide to one id (reported finding 4.3)",
+      "roadmap": "coordination",
+      "seat": "local builder (LEXI)",
+      "state": "blocked",
+      "reason": "the file is on the owner's machine, not in this repository",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not in this repository",
+        "checked": "not checked",
+        "where": "OPHANIM-shared/Seraphim/mcp/seraphim_mcp/providers.py; bridge.py; bridge.mjs",
+        "what": "the same Python $ anchor flaw Codex found in SCH-1 at 8d69c55"
+      }
+    },
+    {
+      "key": "BUG-TELOS-RESPEC",
+      "title": "TELOS: a worker's mid-build respec rewrites the plan with no re-authorization (reported finding 5.1)",
+      "roadmap": "coordination",
+      "seat": "TELOS maintainer",
+      "state": "blocked",
+      "reason": "TELOS is its own repository; Seraphim pins it at 0c9b539 and cannot push to it",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code at the pinned commit 0c9b539: authorization is checked before round 0; a halt with respec calls mutateNode and writePlan",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "TELOS/merkle-dag/orchestrate.mjs",
+        "what": "an expanded file cone and a trivial test are then certified ready"
+      }
+    },
+    {
+      "key": "BUG-TELOS-POST-TEST",
+      "title": "TELOS: the tree is hashed before tests run and not after (reported finding 5.2)",
+      "roadmap": "coordination",
+      "seat": "TELOS maintainer",
+      "state": "blocked",
+      "reason": "TELOS is its own repository; Seraphim pins it at 0c9b539 and cannot push to it",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "not checked",
+        "checked": "not checked",
+        "where": "TELOS/merkle-dag/ledger-gate.mjs",
+        "what": "a test that overwrites another node's file still yields merge_status ready"
+      }
+    },
+    {
+      "key": "BUG-TELOS-LEDGER",
+      "title": "TELOS: a superseded plan's old decision still reads as authorized; the event hash covers the signature; a torn line destroys the next record (reported finding 5.3)",
+      "roadmap": "coordination",
+      "seat": "TELOS maintainer",
+      "state": "blocked",
+      "reason": "TELOS is its own repository; Seraphim pins it at 0c9b539 and cannot push to it",
+      "evidence": {
+        "reported_by": "local builder (LEXI)",
+        "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+        "status_here": "consistent with the code at 0c9b539 for the decision lookup and the append; the signature malleability was not checked",
+        "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+        "where": "TELOS/merkle-dag/proposal-ledger.mjs; TELOS/merkle-dag/crypto.mjs",
+        "what": "latestDecisionForPlan matches one plan hash only; appendLedger does not check the file ends in a newline"
+      }
+    }
+  ],
+  "updates": []
+}
