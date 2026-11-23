@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "message": "Client and engagement register: six tickets revised from the research report, W4-L2 and SCH-4-FREEZE waiting on them, EYE-01 given the research finding",
+  "tickets": [
+    {
+      "key": "EYE-D-REGISTER",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: where the client register's private data lives, who may read it, and how long staff declarations are kept",
+      "detail": "The register holds opaque ids only; client names, contacts and staff declarations (prior employers, roles, financial interests) are private. To decide: (1) which CRM or private store holds names and contacts, and the stable external id per client; (2) who may read names, given the conflict engine must match names against corporate-tree data to find related entities; (3) when the ten-year retention clock starts (at the report, as AB 1405 reportedly says, or at the audit's end, as SEC Rule 2-06 does), and that it extends to the private store and evidence stores, with a legal hold; (4) how long raw staff holdings data is kept, since data-protection minimisation sits badly with indefinite retention: the research suggests keeping confirmations and exceptions longer than raw feeds.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    },
+    {
+      "key": "RES-CA-CHAPTERED",
+      "roadmap": "coordination",
+      "seat": "Google (research team)",
+      "state": "ready",
+      "title": "Read the chaptered texts of AB 1405 (Chapter 178) and SB 813 (Chapter 179), and Executive Order N-9-26, and quote what the register would encode",
+      "detail": "The research could not read them: this environment's proxy blocked leginfo, so every chaptered provision is unverified. Quote verbatim, with section numbers: the definition of a covered AI audit; the self-review verbs (designed, developed, implemented, operated); the 12-month staffing look-back; the job-seeking bar during an audit; whether the 2025 bar on joining the auditee after the audit was dropped; whether contingent fees are addressed; the ten-year retention and when it starts; CPA deemed compliance; SB 813's IVO conflict criteria and five-year retention; the executive order's deadlines. Counsel (COUNSEL-AB1405) interprets; this ticket only establishes the text.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google (research team)",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    },
+    {
+      "key": "SCH-4-ENGAGEMENT-REF",
+      "roadmap": "frozen-schemas",
+      "seat": "Google (implementer)",
+      "state": "ready",
+      "title": "Add an opaque engagement reference and the contracting legal entity to the audit record (audit_record.v1.json), before SCH-4 is frozen",
+      "detail": "The current audit record (SCH-REV-4) names an engagement type but no engagement, so no report can be traced to the register, and its independence conditions are self-attested booleans nothing checks. Add an opaque engagement_id and the contracting legal entity id, so a verifier can check each independence condition against the register. Through the committed generator (schemas/drafts/gen-audit-record.mjs), with the three implementations and the pattern-grammar test. It changes the schema VAL-SCH4-SPLIT validates, so that brief is re-pinned after it; best done before Codex runs VAL-SCH4-SPLIT.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    },
+    {
+      "key": "REGISTER-SCHEMA",
+      "roadmap": "wave-4",
+      "seat": "Google (implementer)",
+      "depends": [
+        "EYE-D-REGISTER",
+        "EYE-01"
+      ],
+      "reason": "waits on where the private data lives (EYE-D-REGISTER) and the entity and firewall decision (EYE-01), which sets the legal-entity and scheme fields",
+      "title": "The client and engagement register as schema drafts: entities, systems, engagements, staffing, declarations, interests, access and refusals",
+      "detail": "Records, with opaque ids only. Legal entity (the provider's contracting entity and the scheme it sits under). Client (CRM reference) and a related-entity graph (control and materiality edges, a named owner, re-checked when it changes). System, with links from governance and monitoring systems to the AI systems they govern, and from a vendor's product to each client deployment. Engagement: mode, regime, contracting entity, role from a taxonomy wide enough for every regime (designed, developed, implemented, configured, customized, hosted, operated, consulted, readiness or pre-audit, internal audit, distributed, used, audited), fee basis, owner, status, next action, due date, dates. Staffing (person, role, dates). Declarations (prior employers, roles, consulting; annual and event-driven). Financial interests of staff and the firm. Access grants (expiry) and an access log (reads and denied attempts). Every refusal and every safeguards decision. Rotation counts per client and lead role. Retention: clock start, legal hold, disposition procedure. No client name, contact or person name is ever committed to this repository: records carry opaque ids, and names live in the private store EYE-D-REGISTER chooses.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    },
+    {
+      "key": "REGISTER-ACCESS",
+      "roadmap": "wave-4",
+      "seat": "Google (implementer)",
+      "depends": [
+        "REGISTER-SCHEMA"
+      ],
+      "title": "Register access: deny by default, per-engagement grants that expire, a wall between build and audit staff, and logs of reads and denied attempts",
+      "detail": "Access granted to one engagement gives nothing on another, including another engagement for the same client; grants expire and are revoked when the engagement completes; build-and-operate staff are walled off from audit staff, including separate model context and retrieval scopes per engagement; every read and every denied attempt is logged. Acceptance: a grant on one engagement reads nothing on a second; an expired grant reads nothing; a denied read is logged.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    },
+    {
+      "key": "REGISTER-CONFLICT",
+      "roadmap": "wave-4",
+      "seat": "Google (implementer)",
+      "depends": [
+        "REGISTER-SCHEMA",
+        "EYE-01",
+        "RES-CA-CHAPTERED"
+      ],
+      "reason": "waits on the register schema, the entity and firewall decision (EYE-01), and the chaptered California texts (RES-CA-CHAPTERED), so no rule is hard-coded from an unverified rendering",
+      "title": "The conflict check: refuse, never warn, an engagement that a regime bars, re-run on every change, and record every refusal",
+      "detail": "Rules set per regime field, applied to every assurance engagement, not only AB 1405-covered ones. Refuses: self-review of a system the provider had any barred role in, including the governance systems linked to it and the vendor product behind a deployment; consultancy the regime bars for the whole legal entity; any related entity in the client's graph; staff whose ties fall inside the regime's window (12 months under AB 1405, the DSA and the SEC; 2 years under ISO for staff who consulted; permanent under NYC for involvement with the tool); a disqualifying financial interest at any point during the audit; contingent fees and staff paid commission on the client; new build, operate or advisory work that collides with an open or recent audit within the regime's window; rotation past its limit. Re-runs whenever staffing, the entity graph or scope changes. A threat no rule bars goes to a documented safeguards decision taken outside the engagement. Acceptance: the plan's cases (a covered audit of a system the build engagement built is refused; a reviewer who worked on that client's build 11 months ago is refused, at 13 months allowed under a 12-month regime), plus a subsidiary of a restricted client refused, a contingent fee refused, a build engagement within 12 months after an audit refused under the DSA, and every refusal recorded.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "research": {
+        "report": {
+          "path": "reports/AI audit engagement and independence.md",
+          "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+          "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+        },
+        "plan": {
+          "path": "docs/plans/2026-11-23-client-engagement-register.md",
+          "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+        }
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-01",
+      "merge": {
+        "research": {
+          "report": {
+            "path": "reports/AI audit engagement and independence.md",
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          },
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "254e4964a9666121e4d8d15350e841d31f2af052"
+          }
+        },
+        "research_finding": "The research found this decision shapes the register more than any schema choice: under AB 1405 and NYC Local Law 144, one company may build and audit if each engagement passes the conflict check; under ISO/IEC 42006, 17065 or 17029 accreditation, or EU notified-body status, the bars apply to the whole legal entity, so building and auditing need separate legal entities and non-overlapping client sets, and the register's job becomes proving that separation."
+      }
+    },
+    {
+      "key": "W4-L2",
+      "merge": {
+        "depends_on": [
+          "W3-GATE",
+          "SCH-4-FREEZE",
+          "REGISTER-CONFLICT"
+        ],
+        "depends_on_before": [
+          "W3-GATE",
+          "SCH-4-FREEZE"
+        ],
+        "block": {
+          "reason": "waits on W3-GATE, the SCH-4 freeze and the register's conflict check (REGISTER-CONFLICT), which supplies the facts the independence gate refuses on"
+        }
+      }
+    },
+    {
+      "key": "SCH-4-FREEZE",
+      "merge": {
+        "depends_on": [
+          "SCH-4",
+          "SCH-REV-4",
+          "VAL-SCH4-SPLIT",
+          "COUNSEL-AB1405",
+          "REVIEW-3LAB-SCH",
+          "EYE-D-SCH4",
+          "EYE-D-A5",
+          "EYE-D-LEGAL",
+          "SCH-4-ENGAGEMENT-REF"
+        ],
+        "depends_on_before": [
+          "SCH-4",
+          "SCH-REV-4",
+          "VAL-SCH4-SPLIT",
+          "COUNSEL-AB1405",
+          "REVIEW-3LAB-SCH",
+          "EYE-D-SCH4",
+          "EYE-D-A5",
+          "EYE-D-LEGAL"
+        ],
+        "block": {
+          "reason": "waits on the restructure (SCH-REV-4), its validation (VAL-SCH4-SPLIT), counsel (COUNSEL-AB1405) and the three-lab review, which must cover SCH-4 as restructured; and the engagement reference (SCH-4-ENGAGEMENT-REF)"
+        }
+      }
+    }
+  ]
+}
