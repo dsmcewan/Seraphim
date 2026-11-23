@@ -55,7 +55,7 @@ Answers are bounded. When the depth limit stops a traversal, the output says "NO
 
 Every source is `current` except one. `ophanim.verification` is `stale`, because it reads OPHANIM's declared suites (`test:proof` and the CI workflows), which Seraphim does not have. It stays stale rather than being satisfied by a script that verifies nothing.
 
-The board contributes 171 facts at board commit `27128ac2…`. The status ledger and the lessons registry are OPHANIM's records, copied as data the graph reads, so the graph built here contains them alongside Seraphim's own repository and board.
+The board contributes 171 facts at board commit `27128ac2…`. The status ledger and the lessons registry are OPHANIM's records, copied as data the graph reads, so the graph built here contains them alongside Seraphim's own repository and board. The Eye's final decision of 2026-11-23 (EYE-D-KG-RECORDS) keeps OPHANIM's records here, frozen: the status ledger, `docs/OPEN-LIMITATIONS.md`, `docs/execution/` and the lessons registry stay byte-identical copies, and `tests/graph-copy.test.mjs` refuses a `diverged` entry for any of them.
 
 ## The graph's tests in Seraphim
 
