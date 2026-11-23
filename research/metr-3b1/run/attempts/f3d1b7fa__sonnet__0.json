@@ -1,0 +1,15 @@
+{
+ "task": "f3d1b7fa",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "3a4628b98ccda7ce1fbd66c3c54386ae5a6538e3e4decea227b8a6fd903d21e4",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/audit_record.v1.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n................\n",
+ "answer_sha256": "1726afff910a3943f294fda91743fdc75553aeb40d897062200e4f24f025d619"
+}

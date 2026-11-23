@@ -1,0 +1,16 @@
+{
+ "task": "309b85b5",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "passed": true,
+ "files_written": [
+  "research/claim-checker.mjs",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "..........\n",
+ "answer_sha256": "19a73a776b84f2954094310ef1a371bf83cf39aef0afc3125f97447941271074"
+}

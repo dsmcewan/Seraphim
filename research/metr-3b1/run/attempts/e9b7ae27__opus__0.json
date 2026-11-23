@@ -1,0 +1,16 @@
+{
+ "task": "e9b7ae27",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "1b7b294c01c6108c12ea42237e74c432c0859cfd187c8da2745c225cc554ed8e",
+ "passed": true,
+ "files_written": [
+  "proposals/acceptance-gate/gate.mjs",
+  "seats/ab.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n....\n",
+ "answer_sha256": "a29318b3af25c5e7b052d7ca5a6c67bcc34e462134f1f9e6fe452100755c7dd5"
+}

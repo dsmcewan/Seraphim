@@ -1,0 +1,15 @@
+{
+ "task": "10d6a911",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "83d5caf83163e7740a978f74a1d353eedb63a0bf0fcc844ce723f1d26c5e7234",
+ "passed": false,
+ "files_written": [
+  "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "(node:internal/test_runner/harness:296:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ 'https://docs.x.ai/build/enterprise', 'https://docs.x.ai/developers/advanced-api-usage/regions', 'https://docs.x.ai/developers/advanced-api-usage/websocket-mode', 'https://docs.x.ai/developers/grok-4-7', 'https://docs.x.ai/developers/quickstart', 'https://x.ai/api/changelog', 'https://x.ai/legal/terms-of-service-enterprise' ],\n    expected: [ 'https://docs.x.ai/docs/api-reference', 'https://docs.x.ai/docs/guides/chat', 'https://docs.x.ai/docs/guides/responses-api', 'https://docs.x.ai/docs/guides/websocket-mode', 'https://docs.x.ai/docs/models', 'https://docs.x.ai/docs/overview', 'https://x.ai/legal/zero-data-retention' ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+ "answer_sha256": "3e5378b103292dc6f9f16428351da5a10847c9abdc3aaceec7aeb6c399fef845"
+}

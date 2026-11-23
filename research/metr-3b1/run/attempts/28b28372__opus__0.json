@@ -1,0 +1,19 @@
+{
+ "task": "28b28372",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "13af53f103b6602c2e8156978ef0cb6a06c89935acf073aff673a4cf0559dca4",
+ "passed": true,
+ "files_written": [
+  "proposals/router-allowlist/allowlist.mjs",
+  "proposals/router-allowlist/allowlist.proposed.json",
+  "proposals/router-allowlist/router_allowlist.v1.json",
+  "schemas/drafts/mandate_envelope.v1.json",
+  "schemas/drafts/model_route_policy.v1.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n.........\n",
+ "answer_sha256": "bc7061750db997002889fd3b866c83778903545da79fcf148be073308fbecad1"
+}

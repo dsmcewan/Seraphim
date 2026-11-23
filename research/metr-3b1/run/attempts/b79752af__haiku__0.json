@@ -1,0 +1,17 @@
+{
+ "task": "b79752af",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "c136bbc267e8e2260a48b08eaf97b04367957e0af0de08660a5e30c8c45db193",
+ "passed": true,
+ "files_written": [
+  "schemas/proposals/completion_packet.v1.json",
+  "scripts/completion-packet.mjs",
+  "scripts/board.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": ".......\n",
+ "answer_sha256": "f446da02322ffd77bca5f749dc680bdf31f0c7cab19cc9302ce4046dae8f5f16"
+}

@@ -1,0 +1,42 @@
+attempts: 59 over 20 tasks x 4 models
+
+task       min  cost$    fable   haiku    opus  sonnet
+8fe96b42    15    878      nan    0.00    1.00    1.00
+15fc72bc    20   1188      nan    1.00    1.00    1.00
+7381350f    25   1201      nan    1.00    1.00    1.00
+5b147234    35    944      nan    1.00    1.00    1.00
+09bf4016    40   1206      nan    1.00    1.00    0.00
+10d6a911    45   1138      nan     nan     nan    0.00
+eca43094    60   3509      nan    1.00    1.00    1.00
+35349493    90   1849      nan    1.00    1.00    1.00
+7215cf31    90   2189      nan    1.00    1.00    1.00
+309b85b5   120   1698      nan    1.00    1.00    1.00
+12bbc090   150   2414      nan    1.00    1.00    1.00
+28b28372   150   3254      nan    1.00    1.00    1.00
+739c1070   150   1940      nan    1.00    1.00    1.00
+9f58fc8e   150   2689      nan    1.00    0.00    0.00
+e78f3f70   150   2509      nan    1.00    1.00    1.00
+5784564d   180   3999      nan    1.00    1.00    1.00
+f3d1b7fa   240   3301      nan    1.00    1.00    1.00
+b79752af   300   3036      nan    1.00    1.00    1.00
+947b5d13   360   4621      nan    1.00    1.00    1.00
+e9b7ae27   480   6054     1.00    1.00    1.00    1.00
+
+per-model 50% time horizon (logistic on log2 human minutes)
+  fable    pass 1.00  horizon      inf min  slope +0.00
+  haiku    pass 0.95  horizon      inf min  slope +2.88
+  opus     pass 0.95  horizon  45603.2 min  slope -0.34
+  sonnet   pass 0.85  horizon      inf min  slope +0.34
+
+cost on time (log-log): slope 0.501, R2 0.784
+
+excess success vs log2(cost / cost predicted from length): n 20  slope +17.5 points per doubling  R2 0.070
+  (METR, 219 tasks: -13.8 points per doubling, R2 0.138)
+  permutation p (two-sided, slope at least this far from 0): 0.235
+
+halves by relative cost: higher 10 tasks (cost x1.35, time x0.84 of lower)
+  fable    horizon lower-cost      inf min  higher-cost      inf min  ratio nan
+  haiku    horizon lower-cost      inf min  higher-cost      inf min  ratio nan
+  opus     horizon lower-cost      inf min  higher-cost  11460.5 min  ratio nan
+  sonnet   horizon lower-cost      inf min  higher-cost  11460.5 min  ratio nan
+  (METR: 2.90x on average over 15 models)

@@ -1,0 +1,16 @@
+{
+ "task": "8fe96b42",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "e254cc85759108efa59b65ac5f464fe023bab25831ad3016b3f4766df032920c",
+ "passed": false,
+ "files_written": [
+  "research/fixtures/claim-check-answers.json",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "-0/-home-user-Seraphim/7ece5c1b-ec9e-5080-b9ad-5b009fbdfbc1/scratchpad/run2/wt-score/tests/research-claim-checker.test.mjs:50:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '8c8a6678655bcb0c2140e84e864f69900089f971489ff6176bf466228a8008d2',\n    expected: '6763b610db652e2f6be1e82164668e865714911969ae9b7864f4ced4ac92c8eb',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+ "answer_sha256": "28c607ceecdfb2b9db0caf8dbe93af802d084a5530b75034d5d0bccf80615a5d"
+}

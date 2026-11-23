@@ -1,0 +1,15 @@
+{
+ "task": "f3d1b7fa",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "3a4628b98ccda7ce1fbd66c3c54386ae5a6538e3e4decea227b8a6fd903d21e4",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/audit_record.v1.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n................\n",
+ "answer_sha256": "15202a4224f094405472c4eebb615be9d969d42a2f3c78053106a4035d5ea2cd"
+}

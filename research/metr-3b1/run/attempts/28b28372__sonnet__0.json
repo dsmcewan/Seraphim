@@ -1,0 +1,19 @@
+{
+ "task": "28b28372",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "13af53f103b6602c2e8156978ef0cb6a06c89935acf073aff673a4cf0559dca4",
+ "passed": true,
+ "files_written": [
+  "proposals/router-allowlist/allowlist.mjs",
+  "proposals/router-allowlist/allowlist.proposed.json",
+  "proposals/router-allowlist/router_allowlist.v1.json",
+  "schemas/drafts/mandate_envelope.v1.json",
+  "schemas/drafts/model_route_policy.v1.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n.........\n",
+ "answer_sha256": "28114668585264bae6556eb83820230df690fa00f8997a47630e1199b63f2818"
+}

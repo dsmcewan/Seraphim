@@ -1,0 +1,16 @@
+{
+ "task": "309b85b5",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "passed": true,
+ "files_written": [
+  "research/claim-checker.mjs",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "..........\n",
+ "answer_sha256": "14e1b9de59014548ba2872736d21410a5bcda1ffec96be7895af2e0d1081a1eb"
+}

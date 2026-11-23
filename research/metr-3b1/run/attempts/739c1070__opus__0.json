@@ -1,0 +1,15 @@
+{
+ "task": "739c1070",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "827e63238e1b2c509290375f6cdd1d56273ab937b8a80665a27a4128143f8c80",
+ "passed": true,
+ "files_written": [
+  "scripts/board-replay.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "...\n",
+ "answer_sha256": "fef2c7a0fbd10ca09c7e2d80142a665a52bc5078966d9e03d48a395b3cc99204"
+}

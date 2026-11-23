@@ -1,0 +1,15 @@
+{
+ "task": "35349493",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "f48be821f7519cab3f6141d9b4fddec643a7622b8a715d824c3f0d761ff32f5f",
+ "passed": true,
+ "files_written": [
+  "coach/coach.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": ".......\n",
+ "answer_sha256": "adb2306afb3d65945045b0dc6c919e05062d8e952903c429e56592b81c5630bc"
+}

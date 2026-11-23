@@ -1,0 +1,16 @@
+{
+ "task": "8fe96b42",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "e254cc85759108efa59b65ac5f464fe023bab25831ad3016b3f4766df032920c",
+ "passed": true,
+ "files_written": [
+  "research/fixtures/claim-check-answers.json",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "............\n",
+ "answer_sha256": "9b98592175768f8ae6f70ac1fc24b958f48499b16084dd8dbbaeec491f7d89ff"
+}

@@ -1,0 +1,15 @@
+{
+ "task": "5b147234",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "db9a4731a8fe9c7599e38cda9151da47939e3c27ae60777a0783cb5df5008a66",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/gen-audit-record.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "..\n",
+ "answer_sha256": "9a761507d5a63bd694b0255dc683d88cd89ad0fab4730df02f1de47c6e3534de"
+}

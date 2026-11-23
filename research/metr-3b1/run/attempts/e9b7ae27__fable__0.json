@@ -1,0 +1,16 @@
+{
+ "task": "e9b7ae27",
+ "vendor": "none",
+ "model": "fable",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "1b7b294c01c6108c12ea42237e74c432c0859cfd187c8da2745c225cc554ed8e",
+ "passed": true,
+ "files_written": [
+  "proposals/acceptance-gate/gate.mjs",
+  "seats/ab.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n....\n",
+ "answer_sha256": "7fe7bd91a2e8f899a8f1647ffcca1cc84160bb81c64788141b7374da704cb3b1"
+}

@@ -1,0 +1,15 @@
+{
+ "task": "9f58fc8e",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "436238f90435183298d22ce1ce80baa8cfbc1be45d14f0fdff8175cd84e2a92c",
+ "passed": false,
+ "files_written": [
+  "scripts/build-dashboard.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/dashboard.test.mjs (41.387026ms)\n  'test failed'\n",
+ "answer_sha256": "4f5825f8412f0fc93d4f989fc4c68dd9d3d7bdce98d17a9d41321a90b336ceab"
+}

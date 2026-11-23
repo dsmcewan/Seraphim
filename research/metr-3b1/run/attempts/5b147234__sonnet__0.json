@@ -1,0 +1,15 @@
+{
+ "task": "5b147234",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "db9a4731a8fe9c7599e38cda9151da47939e3c27ae60777a0783cb5df5008a66",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/gen-audit-record.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "..\n",
+ "answer_sha256": "7e2c745f0426d4d5a9cf60fb9e5579831e09987780baa6ec1f3b0ebed12ebff7"
+}

@@ -1,0 +1,15 @@
+{
+ "task": "9f58fc8e",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "436238f90435183298d22ce1ce80baa8cfbc1be45d14f0fdff8175cd84e2a92c",
+ "passed": false,
+ "files_written": [
+  "scripts/build-dashboard.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/dashboard.test.mjs (51.726858ms)\n  'test failed'\n",
+ "answer_sha256": "8074d364725fbaaa3478148415bb150e6ea26ef00475e85edf21bb9a49d7e5a6"
+}

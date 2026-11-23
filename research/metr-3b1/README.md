@@ -6,7 +6,7 @@ activation_authority: NONE
 
 The owner asked, on 2026-11-23, for the measurements in section 3.B.1 of [METR's Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#3b1-on-our-dataset-models-perform-worse-on-tasks-that-we-estimate-are-costlier-to-turn-into-rl-training-environments-even-after-controlling-for-task-length) to be taken again. That section asks whether models do worse on tasks that would cost more to turn into an RL training environment, once task length is held level. METR's proxy for that cost is **Lifecycle Cost**: the cost to build a task and then run and score it 100 times, estimated by an Opus 5.5 judge.
 
-**Status:** METR's numbers are reproduced, and the task-side measurements are taken on Seraphim. **Model attempts have not run**: no OpenAI, Google or xAI key is saved on this environment, and each provider refused the probe call. Nothing calls this code.
+**Status:** METR's numbers are reproduced, and the task-side measurements are taken on Seraphim. Claude models attempted the tasks and passed almost all of them, so the success side gives no finding (section 3). OpenAI, Google and xAI attempts have not run: no key is saved on this environment. Nothing calls this code.
 
 ## 1. METR's numbers, recomputed from METR's data
 
@@ -46,7 +46,30 @@ Tasks run from 15 to 480 estimated human minutes and about $900 to $6,100. Resul
 - Every task is scored programmatically, so the spread of cost for a given length is narrow next to METR's.
 - 20 tasks halves to about 10 each: only a large effect would show.
 
-## 3. Model attempts (not yet run)
+## 3. Claude attempts (run): at the ceiling, so no finding
+
+No provider key could be saved, so Claude subagents made the attempts: Haiku, Sonnet and Opus on every task, Fable on one. Each agent got one task's prompt, exactly as `attempt.py` would send it (`run/attempt_brief.md`), wrote its files once, and ran nothing. `score_answers.py` scored them with `attempt.py`'s scorer. Records are in `run/attempts/`, and the analysis in `run/analysis.txt`.
+
+| Model | Passed (excluding 10d6a911) |
+|---|---|
+| Haiku | 18 of 19 |
+| Opus | 18 of 19 |
+| Sonnet | 17 of 19 |
+| Fable | 1 of 1 |
+
+**No finding.** With almost every task passed, success has nothing to vary with: the per-model logistic fits do not converge (50% horizons are infinite or far past the longest task), so the cost-for-length slope (+17.5 points per doubling, R² 0.07, permutation p 0.24) and the halves' horizons mean nothing. Fable's other 18 tasks were not run, as they could not change this.
+
+**The passes look real.** Answers are not copies of the reference fixes: the changed lines of most answers are 5% to 40% similar to the reference's. The close ones (7381350f, 28b28372) are tasks whose tests fix exact values.
+
+**What it says about the tasks:** a one-shot answer from the smallest model passes a task the judge put at 8 hours. Either the human-time estimates are far too high for engineers with the prompt in hand, or the tests accept much more than the ticket asked. Either way this task set cannot separate these models. Measuring METR's effect here would need harder tasks (multi-commit work, tests that check behaviour the ticket names but does not spell out), weaker or older models, or both.
+
+**Process notes:**
+
+- A first, batched round (five tasks per agent) was discarded. Prompts lacked files the tests read, `PROVENANCE.json` was a file to write, and one task's prompt carried another's finished solution. The fixes are in the commit "tasks v2".
+- 10d6a911 is excluded: its tests check a record of xAI web pages fetched live, which an offline attempt cannot have. Haiku and Opus declined it; Sonnet guessed and failed.
+- Several Haiku agents made tool calls the brief did not ask for (create, archive and interrupt a session; send a message; list sessions), mostly with placeholder IDs. The permission checks blocked those that were shown; one `send_message` and one `list_sessions` call were reported without their outcome. The brief was then limited to file reads and writes.
+
+## 4. Other providers' attempts (not yet run)
 
 `attempt.py` sends each task to each model as one call, applies the returned files in a worktree at the commit, and runs the tests. It reads no key: the environment's network proxy adds each host's saved credential, so a placeholder goes in the header. Defaults: `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gemini-3.6-flash`, `gemini-4-carbon`, `grok-4.3`, `grok-4.7`, 3 runs per task, 420 calls. It skips attempts already recorded and stops at the first refused credential.
 

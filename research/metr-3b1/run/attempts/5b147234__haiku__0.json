@@ -1,0 +1,15 @@
+{
+ "task": "5b147234",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "db9a4731a8fe9c7599e38cda9151da47939e3c27ae60777a0783cb5df5008a66",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/gen-audit-record.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "..\n",
+ "answer_sha256": "da4e3acc7873bb68a6360d994e168a7e8368057623e1a80896ea8b63baae4933"
+}

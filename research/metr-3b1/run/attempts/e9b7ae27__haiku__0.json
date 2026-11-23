@@ -1,0 +1,16 @@
+{
+ "task": "e9b7ae27",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "1b7b294c01c6108c12ea42237e74c432c0859cfd187c8da2745c225cc554ed8e",
+ "passed": true,
+ "files_written": [
+  "proposals/acceptance-gate/gate.mjs",
+  "seats/ab.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n....\n",
+ "answer_sha256": "801ff267f457328b1380430347d1efc690f051fbb9259d78cb1fd27bdb872ec5"
+}

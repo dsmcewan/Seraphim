@@ -1,0 +1,15 @@
+{
+ "task": "f3d1b7fa",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "3a4628b98ccda7ce1fbd66c3c54386ae5a6538e3e4decea227b8a6fd903d21e4",
+ "passed": true,
+ "files_written": [
+  "schemas/drafts/audit_record.v1.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n................\n",
+ "answer_sha256": "dd4465ae709a56c093e8dcb3de998ad188f4949e2632690802d82efc6683a6a5"
+}

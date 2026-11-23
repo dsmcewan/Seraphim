@@ -1,0 +1,15 @@
+{
+ "task": "09bf4016",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "passed": true,
+ "files_written": [
+  "scripts/spread-lint.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "...\n",
+ "answer_sha256": "e113b700821cbc3a7e61a869d39871757d651c445e4dd22efe4aea397907113b"
+}

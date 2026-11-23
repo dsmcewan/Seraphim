@@ -1,0 +1,15 @@
+{
+ "task": "09bf4016",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "passed": true,
+ "files_written": [
+  "scripts/spread-lint.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "...\n",
+ "answer_sha256": "e3ccc4f8a850a4abfd38494af27ac793f59260ba9e54c56dacc8afbf71f32058"
+}

@@ -1,0 +1,21 @@
+{
+ "task": "5784564d",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "f0e32f72115ebf94244bc2ddd8f5b02e26b18eaec04a031a2c447ebd8ff3ec40",
+ "passed": true,
+ "files_written": [
+  "proposals/acceptance-gate/gate.mjs",
+  "schemas/drafts/ab1405_report.v1.json",
+  "schemas/drafts/agent_identity_chain.v1.json",
+  "schemas/drafts/ledger_line.v1.json",
+  "schemas/drafts/mandate_envelope.v1.json",
+  "schemas/drafts/model_route_policy.v1.json",
+  "schemas/drafts/signed-bytes.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "....................\n....................\n......\n",
+ "answer_sha256": "ed8b60e2dc2126833d49d78c21b165da2a42112e0d59dcf931df72e14bdfc727"
+}

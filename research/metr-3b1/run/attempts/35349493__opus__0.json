@@ -1,0 +1,15 @@
+{
+ "task": "35349493",
+ "vendor": "none",
+ "model": "opus",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "f48be821f7519cab3f6141d9b4fddec643a7622b8a715d824c3f0d761ff32f5f",
+ "passed": true,
+ "files_written": [
+  "coach/coach.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": ".......\n",
+ "answer_sha256": "c8aa0180decae0436bad54b4301ec79ea4eec2b85e3cab86599153b605740888"
+}

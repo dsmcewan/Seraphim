@@ -1,0 +1,16 @@
+{
+ "task": "309b85b5",
+ "vendor": "none",
+ "model": "sonnet",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "passed": true,
+ "files_written": [
+  "research/claim-checker.mjs",
+  "research/fixtures/claim-check-eval.json"
+ ],
+ "files_ignored": [],
+ "log_tail": "..........\n",
+ "answer_sha256": "89216b195ce69308b0cd809115b5855e61b7ed9685e00ea37e191205b7e44c62"
+}

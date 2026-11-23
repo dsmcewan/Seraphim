@@ -1,0 +1,15 @@
+{
+ "task": "12bbc090",
+ "vendor": "none",
+ "model": "haiku",
+ "run": 0,
+ "served_model": null,
+ "prompt_sha256": "1a9a873721093828d99e31d700304c32ba649d441ab7b35b11ffd2dab228b063",
+ "passed": true,
+ "files_written": [
+  "packages/ledger/chain.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": ".........\n",
+ "answer_sha256": "536f7e641d8e49584e9be13850be425fd2f3649f3633999e7b0b6a82a74ab86d"
+}
