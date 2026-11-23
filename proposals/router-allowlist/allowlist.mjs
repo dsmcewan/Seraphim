@@ -65,6 +65,7 @@ export function blockersToSign(doc) {
     ];
     out.push(`${l.provider_lab}: PENDING_ATTESTATION${missing.length ? `, needs ${missing.join(" and ")}` : ""}; The Eye sets APPROVED`);
   }
+  if (Array.isArray(doc.task_domains) && doc.task_domains.length === 0) out.push("task_domains: none listed, so no route policy can name a domain; The Eye lists the domains in use");
   const n = approvedUnits(doc).length, min = doc.quorum?.min_distinct_labs_build_review ?? 2;
   if (n < min) out.push(`quorum: ${n} distinct approved labs or lineages, ${min} needed`);
   return out;

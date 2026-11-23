@@ -16,6 +16,7 @@
     "supersedes_sha256",
     "issued_ts_epoch",
     "quorum",
+    "task_domains",
     "labs",
     "eye_sig_ed25519"
   ],
@@ -69,6 +70,18 @@
           "description": "Always true: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A).",
           "const": true
         }
+      }
+    },
+    "task_domains": {
+      "description": "The task domains in use, which route policies may name; kept here by The Eye so a new domain is a signed amendment, not a schema change (EYE-D-SCH5 R1 C). A route policy whose task_domain is not listed is refused (a cross-record check for the router, AL8).",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 256,
+      "items": {
+        "description": "A task domain, in SCH-5's grammar.",
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*){1,3}(?![\\s\\S])"
       }
     },
     "labs": {

@@ -28,16 +28,17 @@ const SIG = "ab".repeat(64);
 
 // ---- SCH-5 DynamicModelRoutePolicy (item 2) ----
 // The Eye's decisions of 2026-11-23 change two fields from v1.1's list: eligible_vpc_lineages is added (EYE-D-SCH5 A),
-// and circuit_breaker_fail_rate becomes the integer circuit_breaker_fail_rate_ppm (EYE-D-SIGBYTES B).
+// and circuit_breaker_fail_rate becomes the integer circuit_breaker_fail_rate_ppm (EYE-D-SIGBYTES B). Part 2 of EYE-D-SCH5
+// (R1 C, R3 A, R4 C, R6 A, R7 A) gives task_domain a grammar and adds fallback_vpc_lineages after fallback_order.
 const ROUTE = "model_route_policy.v1.json";
 const ROUTE_FIELDS = ["route_policy_id", "task_domain", "eligible_provider_labs", "eligible_vpc_lineages", "require_distinct_challenger_lab", "vpc_local_only",
-  "max_cost_per_step_micros", "fallback_order", "circuit_breaker_fail_rate_ppm", "eye_approval_sig_ed25519"];
+  "max_cost_per_step_micros", "fallback_order", "fallback_vpc_lineages", "circuit_breaker_fail_rate_ppm", "eye_approval_sig_ed25519"];
 const route = () => ({ route_policy_id: "rp-code-1", task_domain: "code.build", eligible_provider_labs: ["OPENAI", "ANTHROPIC", "GOOGLE"], eligible_vpc_lineages: [],
   require_distinct_challenger_lab: true, vpc_local_only: false, max_cost_per_step_micros: 250000, fallback_order: ["ANTHROPIC", "OPENAI"],
-  circuit_breaker_fail_rate_ppm: 250000, eye_approval_sig_ed25519: null });
+  fallback_vpc_lineages: [], circuit_breaker_fail_rate_ppm: 250000, eye_approval_sig_ed25519: null });
 // A VPC-only policy: one lab, two base-weight lineages.
 const vpcRoute = () => ({ ...route(), route_policy_id: "rp-vpc-1", eligible_provider_labs: ["LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a", "example-base-b"],
-  vpc_local_only: true, fallback_order: ["LOCAL_VPC"] });
+  vpc_local_only: true, fallback_order: ["LOCAL_VPC"], fallback_vpc_lineages: ["example-base-a"] });
 
 // ---- SCH-2 SignedMandateEnvelope (item 3) ----
 const MANDATE = "mandate_envelope.v1.json";
@@ -71,7 +72,8 @@ const audit = () => ({ engagement_id: "eng-2027-001", engagement_mode: "THIRD_PA
 
 // What JSON Schema cannot say; the verifier adds it.
 const verifyRoute = r => [...check(load(ROUTE), r),
-  ...(Array.isArray(r.fallback_order) && Array.isArray(r.eligible_provider_labs) && r.fallback_order.some(l => !r.eligible_provider_labs.includes(l)) ? ["$: fallback_order names a lab that is not eligible"] : [])];
+  ...(Array.isArray(r.fallback_order) && Array.isArray(r.eligible_provider_labs) && r.fallback_order.some(l => !r.eligible_provider_labs.includes(l)) ? ["$: fallback_order names a lab that is not eligible"] : []),
+  ...(Array.isArray(r.fallback_vpc_lineages) && Array.isArray(r.eligible_vpc_lineages) && r.fallback_vpc_lineages.some(g => !r.eligible_vpc_lineages.includes(g)) ? ["$: fallback_vpc_lineages names a lineage that is not eligible"] : [])];
 const verifyMandate = r => [...check(load(MANDATE), r),
   ...(Number.isInteger(r.issued_ts_epoch) && Number.isInteger(r.expires_ts_epoch) && r.expires_ts_epoch <= r.issued_ts_epoch ? ["$: expires_ts_epoch must be after issued_ts_epoch"] : [])];
 const verifyLine = r => [...check(load(LEDGER), r),
@@ -125,19 +127,20 @@ test("DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule f
     eligible_provider_labs: [["OPENAI"], ["OPENAI", "OPENAI"], ["OPENAI", "META"], [], ["LOCAL_VPC"]],
     require_distinct_challenger_lab: [false, "true", null], vpc_local_only: ["no", null],
     max_cost_per_step_micros: [-1, 1.5, 9007199254740992], fallback_order: [[], ["OPENAI", "OPENAI"], ["META"]],
-    circuit_breaker_fail_rate_ppm: [-1, 1000001, 0.25, 250000.5, "250000", null], eye_approval_sig_ed25519: ["", "ab".repeat(63)], task_domain: ["", " x"],
+    circuit_breaker_fail_rate_ppm: [-1, 1000001, 0.25, 250000.5, "250000", null], eye_approval_sig_ed25519: ["", "ab".repeat(63)], task_domain: ["", " x", "code", "Code.Build", "code..build", "code.build.", ".code.build", "-code.build", "code-.build", "a.b.c.d.e", "code_build.x", `a.${"b".repeat(127)}`],
   };
   for (const [f, vs] of Object.entries(bad)) for (const v of vs) assert.ok(verifyRoute({ ...route(), [f]: v }).some(e => e.includes(f)), `${f}=${JSON.stringify(v)}`);
   for (const rate of [0, 1000000, 500000]) assert.deepEqual(verifyRoute({ ...route(), circuit_breaker_fail_rate_ppm: rate }), [], `rate ${rate}`);
   assert.ok(verifyRoute({ ...route(), circuit_breaker_fail_rate: 0.25 }).some(e => e.includes("unexpected field circuit_breaker_fail_rate")), "the fractional field is gone");
   assert.deepEqual(verifyRoute({ ...route(), eye_approval_sig_ed25519: SIG }), [], "approved");
   assert.ok(verifyRoute({ ...route(), fallback_order: ["XAI"] }).some(e => e.includes("not eligible")));
-  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: LABS, eligible_vpc_lineages: ["example-base-a"], fallback_order: [...LABS].reverse() }), []);
+  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: LABS, eligible_vpc_lineages: ["example-base-a"], fallback_order: [...LABS].reverse(), fallback_vpc_lineages: ["example-base-a"] }), []);
+  for (const d of ["code.build", "policy.compile", "review.challenge.cross-lab", "a.b.c.d", "w1.c1"]) assert.deepEqual(verifyRoute({ ...route(), task_domain: d }), [], d);
 });
 
 test("DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)", () => {
   assert.deepEqual(verifyRoute(vpcRoute()), [], "VPC-only with two lineages");
-  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["LOCAL_VPC", "OPENAI"] }), [], "a frontier lab and one local lineage");
+  assert.deepEqual(verifyRoute({ ...route(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["LOCAL_VPC", "OPENAI"], fallback_vpc_lineages: ["example-base-a"] }), [], "a frontier lab and one local lineage");
   const refused = {
     "VPC-only with one lineage": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a"] }, "eligible_vpc_lineages"],
     "VPC-only with no lineage": [{ ...vpcRoute(), eligible_vpc_lineages: [] }, "eligible_vpc_lineages"],
@@ -150,6 +153,21 @@ test("DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage c
     "a lineage id with a line ending": [{ ...vpcRoute(), eligible_vpc_lineages: ["example-base-a", "example-base-b\n"] }, "eligible_vpc_lineages"],
   };
   for (const [n, [r, field]] of Object.entries(refused)) assert.ok(verifyRoute(r).some(e => e.includes(field)), n);
+});
+
+test("DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)", () => {
+  assert.deepEqual(verifyRoute({ ...route(), fallback_order: ["OPENAI"] }), [], "GOOGLE and ANTHROPIC eligible but held for review");
+  assert.deepEqual(verifyRoute({ ...vpcRoute(), fallback_vpc_lineages: ["example-base-b", "example-base-a"] }), [], "both lineages, either order");
+  const refused = {
+    "LOCAL_VPC in fallback with no lineage order": [{ ...vpcRoute(), fallback_vpc_lineages: [] }, "fallback_vpc_lineages"],
+    "a lineage order without LOCAL_VPC in fallback": [{ ...route(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["OPENAI"], fallback_vpc_lineages: ["example-base-a"] }, "fallback_order"],
+    "a fallback lineage that is not eligible": [{ ...vpcRoute(), fallback_vpc_lineages: ["example-base-c"] }, "not eligible"],
+    "a repeated fallback lineage": [{ ...vpcRoute(), fallback_vpc_lineages: ["example-base-a", "example-base-a"] }, "fallback_vpc_lineages"],
+    "an upper-case fallback lineage": [{ ...vpcRoute(), fallback_vpc_lineages: ["Example-base-a"] }, "fallback_vpc_lineages"],
+  };
+  for (const [n, [r, frag]] of Object.entries(refused)) assert.ok(verifyRoute(r).some(e => e.includes(frag)), n);
+  assert.match(load(ROUTE).properties.max_cost_per_step_micros.description, /US dollar/);
+  assert.match(load(MANDATE).properties.max_spend_micros.description, /US dollar/);
 });
 
 test("SignedMandateEnvelope: field rules, route policy id included", () => {
@@ -220,6 +238,11 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
         "mixed with one lineage": { ...good(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"] },
         "lineage without LOCAL_VPC": { ...good(), eligible_vpc_lineages: ["example-base-a"] },
         "VPC-only, vpc_local_only missing": (({ vpc_local_only, ...r }) => r)(vpc),
+        "VPC fallback without lineage order": { ...vpc, fallback_vpc_lineages: [] },
+        "lineage order without VPC fallback": { ...good(), eligible_provider_labs: ["OPENAI", "LOCAL_VPC"], eligible_vpc_lineages: ["example-base-a"], fallback_order: ["OPENAI"], fallback_vpc_lineages: ["example-base-a"] },
+        "upper-case domain": { ...good(), task_domain: "Code.Build" }, "one-part domain": { ...good(), task_domain: "code" },
+        "five-part domain": { ...good(), task_domain: "a.b.c.d.e" }, "empty domain part": { ...good(), task_domain: "code..build" },
+        "four-part domain": { ...good(), task_domain: "review.challenge.cross-lab.x" },
       })) cases.push({ name: n, record: r });
     }
     if (file === LEDGER) cases.push({ name: "no model event", record: { ...good(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null } });

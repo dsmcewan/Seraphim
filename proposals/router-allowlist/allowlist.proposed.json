@@ -8,6 +8,7 @@
     "require_distinct_challenger_lab": true,
     "lineage_distinct_inside_vpc": true
   },
+  "task_domains": [],
   "labs": [
     {
       "provider_lab": "OPENAI",

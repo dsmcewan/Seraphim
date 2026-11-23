@@ -42,7 +42,9 @@ node proposals/router-allowlist/allowlist.mjs check FILE --pubkey EYE_PUBLIC_KEY
   - the **approved model ids** on each endpoint.
 - **Before signing:** The Eye sets each lab to `APPROVED` and sets `issued_ts_epoch` to the time of issue. Until then the router dispatches to nothing.
 
-Today `check` gives four blockers: one per lab, plus the quorum (0 of 2 approved).
+- **Task domains:** `task_domains` lists the domains route policies may name (EYE-D-SCH5 R1 C). The proposal leaves it empty, because which domains are in use is The Eye's to say.
+
+Today `check` gives five blockers: one per lab, the empty domain list, and the quorum (0 of 2 approved).
 
 ## The rules
 
@@ -53,6 +55,7 @@ Today `check` gives four blockers: one per lab, plus the quorum (0 of 2 approved
 | `APPROVED` needs a zero-retention agreement reference. A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema |
 | Zero retention is always required, and always attested by `THE_EYE`. | Schema |
 | The quorum is at least 2, and the challenger and lineage rules are fixed `true`. | Schema |
+| `task_domains` uses SCH-5's domain grammar (lower case, 2 to 4 dot-separated parts), with each domain listed once. | Schema |
 | Each lab appears once. Endpoint ids, checkpoint ids and weight digests are each unique across the roster. | Verifier |
 | `supersedes_sha256` is `null` exactly on version 1. | Verifier |
 | A **signed** roster meets its quorum. Each approved frontier lab counts once, and each distinct lineage of an approved VPC checkpoint counts once. Pending and suspended labs don't count. | Verifier |
@@ -71,7 +74,8 @@ Today `check` gives four blockers: one per lab, plus the quorum (0 of 2 approved
 | AL4 | What `weights_sha256` hashes | Not defined: one file, or a manifest of shards. It has to be fixed before the first VPC checkpoint is pinned. |
 | AL5 | What establishes a lineage | Free text (`lineage_evidence`), declared by The Eye. Nothing checks it. |
 | AL6 | **Google's endpoint** | Proposed as Vertex AI (`aiplatform.googleapis.com`) rather than the Gemini API (`generativelanguage.googleapis.com`). **This is an assumption.** The endpoint must be the one the zero-retention agreement covers, and only The Eye knows which service the agreement is for. The same goes for OpenAI's and Anthropic's endpoints. |
-| AL7 | Spend and budget | Not in this file. Per-step caps are in the route policy (SCH-5), and the budget is in COORD-LIVE-ROUTING. |
+| AL7 | Spend and budget | Not in this file. Per-step caps are in the route policy (SCH-5), in millionths of a US dollar (EYE-D-SCH5 R3 A), and the budget is in COORD-LIVE-ROUTING. |
+| AL8 | Checking a policy's domain against this list | That is a check across two records, which the router makes when it loads a policy (W1-C1). This verifier checks only the list itself: the SCH-5 grammar, with each domain listed once. |
 
 ## What this does not do
 

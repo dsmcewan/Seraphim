@@ -79,7 +79,7 @@
       ]
     },
     "max_spend_micros": {
-      "description": "Spend cap in millionths of the currency unit; a child's at most the parent's remaining (M5).",
+      "description": "Spend cap in millionths of a US dollar; a child's at most the parent's remaining (M5, settled by EYE-D-SCH5 R3 A).",
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991

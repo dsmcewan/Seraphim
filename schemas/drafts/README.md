@@ -32,7 +32,8 @@ The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B ([packets](../..
 - **AgentIdentityChain** gains `base_weight_lineage`, after `provider_lab` (D7).
 - **DynamicModelRoutePolicy:**
   - gains `eligible_vpc_lineages`, after `eligible_provider_labs` (R2);
-  - `circuit_breaker_fail_rate` becomes the integer `circuit_breaker_fail_rate_ppm` (R5).
+  - `circuit_breaker_fail_rate` becomes the integer `circuit_breaker_fail_rate_ppm` (R5);
+  - after part 2 of EYE-D-SCH5 (R1 C, R3 A, R4 C, R6 A, R7 A; ticket SCH-REV-2), `task_domain` has a grammar, micros are US dollars, `fallback_order` is the build order, and `fallback_vpc_lineages` is added after it.
 - **AB1405AuditBundle:** `compliance_statement_sig` becomes `compliance_statement_sig_ed25519` (A6).
 - **Every signed draft** names its signature field and signed bytes in an `x-seraphim-signature` annotation (S1). [`signed-bytes.mjs`](signed-bytes.mjs) builds the bytes.
 - **LedgerEvidenceLine:** `prev_line_sha256` is defined to cover the previous line's signature (L1).
@@ -61,13 +62,13 @@ The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B ([packets](../..
 
 | # | Open in the roadmap | Draft choice |
 |---|---|---|
-| R1 | The form of `task_domain` | An opaque id, such as `code.build`. No taxonomy is defined. |
+| R1 | The form of `task_domain` | **Decided (EYE-D-SCH5 R1 C).** Lower case, with 2 to 4 dot-separated parts of `a-z 0-9` and inner hyphens, at most 128 characters (e.g. `code.build`). The Eye keeps the list of domains in use in `router/allowlist.json` (`task_domains`), so a new domain is a signed amendment, not a schema change. |
 | R2 | `vpc_local_only` against two distinct labs | **Decided (EYE-D-SCH5 A).** Inside `LOCAL_VPC`, a distinct base-weight lineage counts as distinct, enforced by four rules in `allOf`:<br>(1) with `vpc_local_only` true, `eligible_provider_labs` is exactly `["LOCAL_VPC"]` and there are at least 2 lineages;<br>(2) with it false, at least 2 labs;<br>(3) `LOCAL_VPC` eligible requires at least 1 lineage;<br>(4) a lineage requires `LOCAL_VPC`.<br>Lineages are unique, 0 to 16. |
-| R3 | The cost unit | Millionths of the currency unit, an integer up to 2^53−1. The currency is not stated. |
-| R4 | `fallback_order` | 1 to 5 unique labs. Each must be eligible, which the verifier checks. |
+| R3 | The cost unit | **Decided (EYE-D-SCH5 R3 A).** Millionths of a US dollar, an integer up to 2^53−1. The router converts at the labs' published price lists. |
+| R4 | `fallback_order` | **Decided (EYE-D-SCH5 R4 C).** It is the order labs are tried for build dispatch: 1 to 5 unique labs, each eligible (a verifier check). An eligible lab not listed serves review and challenge only. A failover never moves a review onto the builder's lab; that is enforced at run time (Wave 1's SoD check), not here. |
 | R5 | The failure rate | **Decided (EYE-D-SIGBYTES B): integers only.** `circuit_breaker_fail_rate_ppm`, an integer from 0 to 1,000,000. |
-| R6 | `eye_approval_sig_ed25519` before approval | `null` while the policy is a draft. A router must refuse an unapproved policy. |
-| R7 | Fallback inside `LOCAL_VPC` | `fallback_order` lists labs, not lineages, so it can't order lineages inside a VPC-only policy. Open, with R1, R3, R4 and R6 (EYE-D-SCH5). |
+| R6 | `eye_approval_sig_ed25519` | **Decided (EYE-D-SCH5 R6 A).** The approval stays in the record, and is `null` while the policy is a draft. A router refuses an unapproved policy. A policy is withdrawn only by a signed policy that replaces it, recorded as an `EYE_DECISION` ledger line. |
+| R7 | Fallback inside `LOCAL_VPC` | **Decided (EYE-D-SCH5 R7 A).** `fallback_vpc_lineages` orders lineages for build dispatch, each in `eligible_vpc_lineages` (a verifier check). It is non-empty exactly when `LOCAL_VPC` is in `fallback_order` (two more `allOf` rules). An eligible lineage not listed serves review and challenge only. |
 
 ## mandate_envelope.v1.json (SCH-2)
 
@@ -77,7 +78,7 @@ The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B ([packets](../..
 | M2 | `parent_mandate_id` | Required. It is `null` only for a root mandate. |
 | M3 | Glob syntax | Repository-relative only, with no leading `/` and no `..` segment. The allowed characters are `A-Z a-z 0-9 . _ / * ? { } , @ + -`. The glob matcher must be pinned. |
 | M4 | Attenuation | Child against parent, for globs and spend. A verifier check that needs the parent record. |
-| M5 | Spend | An integer number of micros, 0 to 2^53−1. The currency is not stated. |
+| M5 | Spend | **Decided (with EYE-D-SCH5 R3 A).** An integer number of millionths of a US dollar, 0 to 2^53−1. |
 | M6 | `attempt_token` | An opaque id. No entropy requirement is set. |
 | M8 | Expiry after issue | A verifier check. |
 | M9 | `route_policy_id` | Must name an approved policy (SCH-5). Resolving it is a verifier check. |

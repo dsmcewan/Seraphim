@@ -24,6 +24,7 @@ const clone = v => JSON.parse(JSON.stringify(v));
 // A completed roster, as The Eye might fill the proposal in. Agreement names and model ids are placeholders.
 const approved = () => {
   const d = clone(PROPOSED);
+  d.task_domains = ["code.build", "policy.build", "review.challenge"];
   for (const l of d.labs) {
     l.status = "APPROVED";
     l.zero_retention.agreement_ref = `example zero-retention agreement for ${l.provider_lab}, 2026-11-23`;
@@ -67,9 +68,11 @@ test("the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quoru
     assert.equal(l.zero_retention.agreement_ref, null, `${l.provider_lab}: no seat attests a contract`);
     assert.deepEqual(l.vpc_checkpoints, []); assert.deepEqual(l.endpoints[0].model_ids, [], `${l.provider_lab}: models are The Eye's to name`);
   }
+  assert.deepEqual(PROPOSED.task_domains, [], "the domains in use are The Eye's to list (EYE-D-SCH5 R1 C)");
   assert.deepEqual(approvedUnits(PROPOSED), []);
   const b = blockersToSign(PROPOSED);
-  assert.equal(b.length, 4);
+  assert.equal(b.length, 5);
+  assert.ok(b.some(e => e.startsWith("task_domains: none listed")));
   assert.ok(b.at(-1).startsWith("quorum: 0"));
 });
 
@@ -123,6 +126,10 @@ test("everything that could widen dispatch is refused", () => {
     "one weights digest pinned twice": d => { const v = vpcLab(); v.vpc_checkpoints[1].weights_sha256 = v.vpc_checkpoints[0].weights_sha256; d.labs.push(v); },
     "empty lineage evidence": d => { const v = vpcLab(); v.vpc_checkpoints[0].lineage_evidence = ""; d.labs.push(v); },
     "a fractional quorum": d => d.quorum.min_distinct_labs_build_review = 2.5,
+    "an upper-case task domain": d => d.task_domains.push("Code.Review"),
+    "a one-part task domain": d => d.task_domains.push("code"),
+    "a repeated task domain": d => d.task_domains.push(d.task_domains[0]),
+    "task_domains missing": d => delete d.task_domains,
   };
   for (const [n, f] of Object.entries(cases)) { const d = approved(); f(d); assert.ok(verifyAllowlist(d).length > 0, n); }
 });
@@ -158,13 +165,13 @@ test("an amendment chains to the exact signed version it replaces", () => {
 });
 
 const PATCHED = {
-  allowlist_id: (d, v) => d.allowlist_id = v, endpoint_id: (d, v) => d.labs[0].endpoints[0].endpoint_id = v, base_url: (d, v) => d.labs[0].endpoints[0].base_url = v,
+  allowlist_id: (d, v) => d.allowlist_id = v, task_domain: (d, v) => d.task_domains = [v], endpoint_id: (d, v) => d.labs[0].endpoints[0].endpoint_id = v, base_url: (d, v) => d.labs[0].endpoints[0].base_url = v,
   model_id: (d, v) => d.labs[0].endpoints[0].model_ids = [v], checkpoint_id: (d, v) => d.labs.push({ ...vpcLab(), vpc_checkpoints: [{ ...vpcLab().vpc_checkpoints[0], checkpoint_id: v }, vpcLab().vpc_checkpoints[1]] }),
   base_weight_lineage: (d, v) => d.labs.push({ ...vpcLab(), vpc_checkpoints: [{ ...vpcLab().vpc_checkpoints[0], base_weight_lineage: v }, vpcLab().vpc_checkpoints[1]] }),
   weights_sha256: (d, v) => d.labs.push({ ...vpcLab(), vpc_checkpoints: [{ ...vpcLab().vpc_checkpoints[0], weights_sha256: v }, vpcLab().vpc_checkpoints[1]] }),
   supersedes_sha256: (d, v) => { d.version = 2; d.supersedes_sha256 = v; }, eye_sig_ed25519: (d, v) => d.eye_sig_ed25519 = v,
 };
-const SAMPLES = { allowlist_id: "roster", endpoint_id: "openai-api", base_url: "https://api.openai.com/v1", model_id: "example-model", checkpoint_id: "ckpt-0", base_weight_lineage: "example-base-a", weights_sha256: "1".repeat(64), supersedes_sha256: "a".repeat(64), eye_sig_ed25519: "ab".repeat(64) };
+const SAMPLES = { allowlist_id: "roster", task_domain: "code.build", endpoint_id: "openai-api", base_url: "https://api.openai.com/v1", model_id: "example-model", checkpoint_id: "ckpt-0", base_weight_lineage: "example-base-a", weights_sha256: "1".repeat(64), supersedes_sha256: "a".repeat(64), eye_sig_ed25519: "ab".repeat(64) };
 
 test("a leading or trailing line ending on any patterned value is refused, at every depth", () => {
   for (const [f, patch] of Object.entries(PATCHED)) {
@@ -194,6 +201,8 @@ test("Python jsonschema and the Node checker agree on every schema case", { skip
   mut("dot-prefixed segment", d => d.labs[0].endpoints[0].base_url = "https://api.openai.com/.well-known");
   mut("quorum 1", d => d.quorum.min_distinct_labs_build_review = 1);
   mut("extra field", d => d.labs[0].note = "x");
+  mut("upper-case domain", d => d.task_domains = ["Code.Build"]);
+  mut("five-part domain", d => d.task_domains = ["a.b.c.d.e"]);
   for (const [f, patch] of Object.entries(PATCHED)) for (const [n, e] of Object.entries(LINE_ENDINGS)) mut(`${f} + ${n}`, d => patch(d, SAMPLES[f] + e));
   const file = join(mkdtempSync(join(tmpdir(), "allowlist-")), "schema.json");
   writeFileSync(file, JSON.stringify(SCHEMA));
@@ -208,7 +217,7 @@ test("the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for
   const r = cli("check", join(DIR, "allowlist.proposed.json"));
   assert.equal(r.status, 0, r.stdout);
   const out = JSON.parse(r.stdout);
-  assert.equal(out.valid, true); assert.equal(out.signed, false); assert.equal(out.sha256, digest(PROPOSED)); assert.equal(out.blockers_to_sign.length, 4);
+  assert.equal(out.valid, true); assert.equal(out.signed, false); assert.equal(out.sha256, digest(PROPOSED)); assert.equal(out.blockers_to_sign.length, 5);
   const w = mkdtempSync(join(tmpdir(), "allowlist-")), k = keys(), d = signed(approved(), k);
   writeFileSync(join(w, "v1.json"), JSON.stringify(d));
   assert.equal(cli("check", join(w, "v1.json"), "--pubkey", k.hex).status, 0);
