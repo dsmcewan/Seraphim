@@ -15,13 +15,33 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { seraphimGraph } from "../graph/seraphim-graph.mjs";
 import { ticketId, SERAPHIM_BOARD_SOURCE } from "../graph/seraphim-board.mjs";
-import { closure } from "../packages/graph/traverse.mjs";
+import { closure, CEILINGS } from "../packages/graph/traverse.mjs";
 import { openBoard } from "../pantheon/src/board/index.mjs";
 import { boardState } from "../pantheon/src/board/controller.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATE = join(ROOT, "docs/dashboard/template.html");
 export const DEFAULT_OUT = join(ROOT, "docs/dashboard/seraphim-horizon.html");
+
+/** Every node downstream of `id` along depends-on, however deep. One closure stops at `depth` (at most the graph's
+ *  ceiling, 16) and reports it as coverage.limit "depth"; the walk then continues from the nodes it stopped at, until
+ *  nothing is cut off. A node or edge limit is not continued here: it throws, so the page never shows a short count. */
+export function downstream(view, id, depth = CEILINGS.depth) {
+  const found = new Set(), expanded = new Set();
+  let seeds = [id];
+  while (seeds.length) {
+    for (const s of seeds) expanded.add(s);
+    const r = closure(view, seeds, { direction: "reverse", depth, types: ["depends-on"], maxNodes: CEILINGS.maxNodes, maxEdges: CEILINGS.maxEdges });
+    if (r.coverage.limit === "nodes" || r.coverage.limit === "edges") throw Error(`DOWNSTREAM: ${id}: the graph stopped at its ${r.coverage.limit} limit`);
+    const frontier = [];
+    for (const n of r.nodes) {
+      if (n.id !== id) found.add(n.id);
+      if (n.depth < depth) expanded.add(n.id); else if (!expanded.has(n.id)) frontier.push(n.id);
+    }
+    seeds = r.coverage.limit === "depth" ? [...new Set(frontier)].sort() : [];
+  }
+  return found;
+}
 
 /** The dashboard's data, from one graph. Throws COMPLETENESS when the graph and the board disagree. */
 export function collect({ boardItems }) {
@@ -49,10 +69,9 @@ export function collect({ boardItems }) {
     const rev = new Map(); for (const t of tickets) for (const d of t.d) rev.set(d, [...(rev.get(d) ?? []), t.k]);
     const pageCount = k => { const s = new Set(), q = [k]; while (q.length) for (const n of rev.get(q.pop()) ?? []) if (!s.has(n)) { s.add(n); q.push(n); } return s.size; };
     for (const t of tickets) {
-      const r = closure(view, ticketId(t.k), { direction: "reverse", depth: 16, types: ["depends-on"] });
-      const graphCount = r.nodes.filter(n => n.id !== ticketId(t.k)).length;
-      if (r.coverage?.complete === false) problems.push(`${t.k}: the graph's closure is bounded, so its downstream count is not complete`);
-      else if (graphCount !== pageCount(t.k)) problems.push(`${t.k}: the page would show ${pageCount(t.k)} downstream, the graph says ${graphCount}`);
+      let graphCount;
+      try { graphCount = downstream(view, ticketId(t.k)).size; } catch (e) { problems.push(`${t.k}: ${e.message}`); continue; }
+      if (graphCount !== pageCount(t.k)) problems.push(`${t.k}: the page would show ${pageCount(t.k)} downstream, the graph says ${graphCount}`);
     }
     if (problems.length) throw Object.assign(Error(`COMPLETENESS: ${problems.length} problem(s)\n  ${problems.slice(0, 20).join("\n  ")}`), { problems });
     const version = g.observed?.[SERAPHIM_BOARD_SOURCE]?.version ?? null;
