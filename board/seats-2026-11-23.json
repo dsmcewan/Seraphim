@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's decisions EYE-D-SEATS (Codex dispatches and validates, Google implements and researches, xAI reviews adversarially, Claude plans and accepts) and EYE-D-CLAUDE-WORK (A)",
+  "tickets": [
+    {
+      "key": "EYE-D-SEATS",
+      "roadmap": "eye-decisions",
+      "state": "done",
+      "seat": "The Eye",
+      "title": "Which seat plans, dispatches, implements, validates, reviews adversarially and researches",
+      "decision": {
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-23",
+        "recorded_by": "Claude",
+        "packet": null,
+        "owner_words": "Codex Dispatches, Google, implements and Codex validates. Xai Is the forth lab for adversarial review. GOOGLE is the Research team",
+        "put_as": "the owner's correction that Claude had been implementing, then Claude's question which seats implement and validate",
+        "content": "Claude plans, and accepts or rejects after the validator; Claude does not implement. Codex dispatches and validates. Google implements and is the research team. xAI is the fourth lab, for adversarial review.",
+        "seats": {
+          "planner_and_acceptor": "Claude (Anthropic)",
+          "dispatcher_and_validator": "Codex (OpenAI)",
+          "implementer": "Google",
+          "research_team": "Google",
+          "adversarial_review": "xAI (the fourth lab)"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-CLAUDE-WORK",
+      "roadmap": "eye-decisions",
+      "state": "done",
+      "seat": "The Eye",
+      "title": "What happens to the work Claude implemented before EYE-D-SEATS",
+      "decision": {
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-23",
+        "recorded_by": "Claude",
+        "packet": null,
+        "owner_words": "A",
+        "option": "A",
+        "options_offered": [
+          "(A) keep it as unaccepted candidates: the validators check it, and The Eye, not Claude, accepts or rejects each",
+          "(B) withdraw it and re-dispatch each ticket to an implementer seat",
+          "(C) some mix, ticket by ticket"
+        ],
+        "put_as": "a Final Decision question; Claude recommended A",
+        "content": "The 34 tickets Claude implemented and offered for review stay as unaccepted candidates. Codex validates them; The Eye accepts or rejects each. Claude does not accept its own work."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "GATE-PREFIX",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "ALLOWLIST-DRAFT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BOARD-TOOL-FIELDS",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-APPROVAL-LAUNDER",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-LEASE-FENCE",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OFFER-DRIFT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OURS-POLICY",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SELF-ACCEPT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "COACH",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "DASH-HORIZON",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXP-PACKET-ON-OFFER",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXP-PATTERN-GRAMMAR",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXP-PYTHON-GRAMMAR",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXP-REPLAY-TEST",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXP-SPREAD-LINT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXPERIMENTS-DAY",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "EXPERIMENTS-HOURS",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "IMP-AUDIT-GEN",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "IMP-EVAL-ANSWERS",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "IMP-XAI-TERMS",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "REFLECT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "RESEARCH-CHECKER",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "RESEARCH-OPT",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "ROADMAP-V12",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SCH-DATE-REAL",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SEAT-AB",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "BUG-SCH2-GLOB",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-1",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-2",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-3",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-4",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "KG-HARDEN",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "KG-LEDGER-RACE",
+      "merge": {
+        "acceptance": {
+          "by": "The Eye",
+          "after": "Codex's validation",
+          "why": "implemented by Claude, which does not accept its own work",
+          "decision": "EYE-D-CLAUDE-WORK A"
+        }
+      }
+    },
+    {
+      "key": "ACCEPT-GATE",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude (proposal; controller cone)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "POWERS-CONES",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude (proposal; The Eye's cone)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W1-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W1-L2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "COACH-GRAPH",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "COACH-LEDGER",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "SCH-1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "SCH-5",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "KG-SERAPHIM",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W3-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W3-L2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W2-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W2-L2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W4-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W4-L2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W4-L3",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W5-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    },
+    {
+      "key": "W6-L1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Claude",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        }
+      }
+    }
+  ]
+}
