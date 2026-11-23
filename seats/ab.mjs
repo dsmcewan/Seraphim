@@ -98,3 +98,31 @@ export function decide({ seat, incumbent, challenger, trials, min_pairs = DEFAUL
     arms: { A: armStats(pairs.map(p => p.A)), B: armStats(pairs.map(p => p.B)) }, unmatched, excluded,
     note: "A verdict is advice to The Eye. Changing a seat's model is a signed roster or route-policy change." };
 }
+
+// A SEQUENTIAL TEST (the reflection experiment seats/sequential-test, kept 2026-11-23). Looking at a running test and
+// stopping at the first win inflates false promotions: in simulation, a look after every 10 pairs promoted an equal
+// challenger 5.8% of the time, against 1.9% for one look at the end. So the looks are fixed BEFORE the test starts,
+// and the allowed error is split across them: at each planned look the challenger is promoted only if the exact test
+// gives p <= alpha / (number of looks). That held false promotions under 1%, and a large lead still ended the test at
+// about half the tasks. The price is power: a small lead is detected less often than by one look at the end.
+export const SEQUENTIAL_DEFAULTS = Object.freeze({ looks: Object.freeze([20, 40, 60, 80, 100]), alpha: 0.05 });
+
+/** Decide a pre-registered sequential test. `tasks` is the task order fixed before the test; `looks` are the pair
+ *  counts at which the result may be read, ascending. Returns decide()'s result for the look reached, plus `status`:
+ *  "promote" (stop: the lead is established), "continue" (the next look's tasks are not all in) or "finished"
+ *  (every look was read and none promoted: the incumbent is kept). */
+export function decideSequential({ seat, incumbent, challenger, trials, tasks, looks = SEQUENTIAL_DEFAULTS.looks, alpha = SEQUENTIAL_DEFAULTS.alpha }) {
+  if (!Array.isArray(tasks) || !tasks.every(t => str(t)) || new Set(tasks).size !== tasks.length) throw Error("AB_INPUT: tasks is the pre-registered list of distinct task ids, in order");
+  if (!Array.isArray(looks) || !looks.length || !looks.every((l, i) => Number.isInteger(l) && l >= 1 && (i === 0 || l > looks[i - 1]))) throw Error("AB_INPUT: looks are ascending whole numbers of pairs");
+  if (looks.at(-1) > tasks.length) throw Error(`AB_INPUT: the last look needs ${looks.at(-1)} tasks; ${tasks.length} were registered`);
+  const per_look_alpha = alpha / looks.length;
+  let last = null;
+  for (let i = 0; i < looks.length; i++) {
+    const L = looks[i], first = new Set(tasks.slice(0, L));
+    const r = decide({ seat, incumbent, challenger, trials: trials.filter(t => first.has(t?.task_id)), min_pairs: L, alpha: per_look_alpha });
+    if (r.pairs < L) return { ...(last ?? r), status: "continue", look: i, looks, per_look_alpha, verdict: "keep_incumbent", reason: `LOOK_NOT_READY: look ${i + 1} needs all of the first ${L} registered tasks as matched live pairs; ${r.pairs} are in` };
+    last = r;
+    if (r.verdict === "promote_challenger") return { ...r, status: "promote", look: i + 1, looks, per_look_alpha };
+  }
+  return { ...last, status: "finished", look: looks.length, looks, per_look_alpha, verdict: "keep_incumbent", reason: `NOT_ESTABLISHED_AT_ANY_LOOK: read at ${looks.join(", ")} pairs with p <= ${round(per_look_alpha)} required each time; last look: ${last.reason}` };
+}

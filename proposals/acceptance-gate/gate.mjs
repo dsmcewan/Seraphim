@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 export const DECISION_SCHEMA = "seraphim.acceptance.decision/v1";
 export const LOG_SCHEMA = "seraphim.acceptance.log/v1";
 export const KEY_SCHEMA = "seraphim.trusted-key/v1";
+export const CHECKPOINT_SCHEMA = "seraphim.acceptance.checkpoint/v1";
 const HEX64 = /^[0-9a-f]{64}(?![\s\S])/;
 const HEX128 = /^[0-9a-f]{128}(?![\s\S])/;
 const SUBJECT = /^[A-Za-z0-9][A-Za-z0-9._:/@-]{0,127}(?![\s\S])/;
@@ -150,11 +151,13 @@ const LINE_KEYS = ["accepted_ts_epoch", "decision", "prev_sha256", "schema", "se
  * pinned key and says ACCEPT, and records a re-derived tree hash equal to the decision's. With resolveTree, each
  * accepted tree is re-derived again from its archived copy; a tree that cannot be found is a failure, not a pass.
  */
-export function verifyLog(logPath, trusted, { resolveTree = null } = {}) {
-  if (!existsSync(logPath)) return { ok: true, lines: 0, head: null, entries: [] };
+export function verifyLog(logPath, trusted, { resolveTree = null, checkpoint = null } = {}) {
+  if (checkpoint) verifyCheckpoint(checkpoint, trusted);
+  if (!existsSync(logPath)) { if (checkpoint) refuse("LOG_BEHIND_CHECKPOINT", `there is no log; the checkpoint records ${checkpoint.lines} line(s)`); return { ok: true, lines: 0, head: null, entries: [] }; }
   const buf = readFileSync(logPath);
   if (buf.length && buf[buf.length - 1] !== 0x0a) refuse("TORN_TAIL", "the log ends in an incomplete line (an interrupted append); nothing after the last complete line counts. Run `recover` to drop it.");
   const lines = buf.length ? buf.toString("utf8").slice(0, -1).split("\n") : [];
+  if (checkpoint && lines.length < checkpoint.lines) refuse("LOG_BEHIND_CHECKPOINT", `the log has ${lines.length} line(s); the checkpoint records ${checkpoint.lines}: lines were removed from the end`);
   let prev = null;
   const entries = [];
   lines.forEach((text, i) => {
@@ -174,9 +177,39 @@ export function verifyLog(logPath, trusted, { resolveTree = null } = {}) {
       if (again !== e.decision.tree_sha256) refuse("TREE_MISMATCH", `line ${i}: the archived tree re-derives to ${again}`, { line: i });
     }
     prev = sha256hex(Buffer.from(text, "utf8"));
+    if (checkpoint && i === checkpoint.lines - 1 && prev !== checkpoint.head_sha256) refuse("CHECKPOINT_MISMATCH", `line ${i} is not the line the checkpoint recorded: the log was replaced or rewritten before that point`, { line: i });
     entries.push(e);
   });
-  return { ok: true, lines: lines.length, head: prev, entries };
+  return { ok: true, lines: lines.length, head: prev, entries, checkpointed: checkpoint ? checkpoint.lines : null };
+}
+
+// ---------------------------------------------------------------- checkpoints
+//
+// The chain shows an edit, a deletion in the middle or a reordering. It cannot show lines cut off the END: a shorter
+// log is still a valid chain. A checkpoint is The Eye's signed statement "the log had `lines` lines and its last line
+// hashed to `head_sha256`", kept somewhere the log's writer cannot rewrite. A log that is shorter than a checkpoint, or
+// whose line at that position is another line, is refused. (The reflection experiment gate/anchored-log, 2026-11-23.)
+const CHECKPOINT_KEYS = ["head_sha256", "issued_ts_epoch", "key_id", "lines", "schema", "sig_ed25519"];
+
+/** The bytes a checkpoint's signature covers: the same domain rule as a decision, under the checkpoint schema. */
+export function checkpointSignedBytes(cp) {
+  const { sig_ed25519, ...rest } = cp;
+  return Buffer.from(`${SIG_DOMAIN}\n${CHECKPOINT_SCHEMA}\n${canonical(rest)}`, "utf8");
+}
+
+/** The unsigned checkpoint of a verified log, for The Eye to sign. An empty log has none. */
+export function checkpointOf(log, { key_id, now = () => Math.floor(Date.now() / 1000) }) {
+  if (!log.lines) refuse("CHECKPOINT_EMPTY", "an empty log has nothing to checkpoint");
+  return { schema: CHECKPOINT_SCHEMA, lines: log.lines, head_sha256: log.head, issued_ts_epoch: now(), key_id };
+}
+
+/** Check a checkpoint's shape and signature with the pinned key. */
+export function verifyCheckpoint(cp, trusted) {
+  if (!cp || typeof cp !== "object" || Array.isArray(cp) || Object.keys(cp).sort().join(",") !== CHECKPOINT_KEYS.join(",") || cp.schema !== CHECKPOINT_SCHEMA) refuse("CHECKPOINT_MALFORMED", `a checkpoint has exactly ${CHECKPOINT_KEYS.join(", ")}`);
+  if (!Number.isSafeInteger(cp.lines) || cp.lines < 1 || !HEX64.test(cp.head_sha256 ?? "") || !Number.isSafeInteger(cp.issued_ts_epoch) || cp.issued_ts_epoch < 0 || !/^[0-9a-f]{128}$/.test(cp.sig_ed25519 ?? "")) refuse("CHECKPOINT_MALFORMED", "lines, head_sha256, issued_ts_epoch or sig_ed25519 is malformed");
+  if (cp.key_id !== trusted.keyId) refuse("UNTRUSTED_KEY", "the checkpoint names a key that is not the pinned key");
+  if (!edVerify(null, checkpointSignedBytes(cp), trusted.publicKey, Buffer.from(cp.sig_ed25519, "hex"))) refuse("BAD_SIGNATURE", "the checkpoint's signature does not verify with the pinned key");
+  return cp;
 }
 
 /** Drop an incomplete final line left by an interrupted append. Complete lines are never touched. */
@@ -242,10 +275,13 @@ function main(argv) {
     if (cmd === "replay") {
       const trusted = loadTrustedKey(a.key, a.pin);
       const archive = a.archive;
-      const r = verifyLog(a.log, trusted, archive ? { resolveTree: h => existsSync(join(archive, h)) ? join(archive, h) : null } : {});
-      out({ ok: true, lines: r.lines, head: r.head, trees_rederived: Boolean(archive) });
+      let checkpoint = null;
+      if (a.checkpoint) { try { checkpoint = JSON.parse(readFileSync(a.checkpoint, "utf8")); } catch (e) { refuse("CHECKPOINT_MALFORMED", `cannot read the checkpoint ${a.checkpoint}: ${e.message}`); } }
+      const r = verifyLog(a.log, trusted, { ...(archive ? { resolveTree: h => existsSync(join(archive, h)) ? join(archive, h) : null } : {}), checkpoint });
+      out({ ok: true, lines: r.lines, head: r.head, trees_rederived: Boolean(archive), ...(checkpoint ? { checkpointed: r.checkpointed } : {}) });
       return 0;
     }
+    if (cmd === "checkpoint") { out(checkpointOf(verifyLog(a.log, loadTrustedKey(a.key, a.pin)), { key_id: a.pin })); return 0; }
     if (cmd === "recover") { out(recover(a.log)); return 0; }
   } catch (e) {
     if (e instanceof Refusal) { out({ ok: false, code: e.code, why: e.why }); return 1; }
@@ -253,7 +289,8 @@ function main(argv) {
   }
   process.stderr.write(`usage: gate.mjs tree DIR
        gate.mjs accept --candidate DIR --decision FILE --key KEYFILE --pin KEY_ID --log LOG
-       gate.mjs replay --log LOG --key KEYFILE --pin KEY_ID [--archive DIR]   (DIR/<tree_sha256>/ per accepted tree)
+       gate.mjs replay --log LOG --key KEYFILE --pin KEY_ID [--archive DIR] [--checkpoint FILE]   (DIR/<tree_sha256>/ per accepted tree)
+       gate.mjs checkpoint --log LOG --key KEYFILE --pin KEY_ID   (prints the unsigned checkpoint for The Eye to sign)
        gate.mjs recover --log LOG
 exit 0: done / accepted; exit 1: refused (typed code on stdout); exit 2: usage\n`);
   return 2;

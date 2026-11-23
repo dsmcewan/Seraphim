@@ -93,6 +93,7 @@ The Eye decided EYE-D-SCH5 option A and EYE-D-SIGBYTES option B ([packets](../..
 | L4 | Whether every event has a mandate and an attempt | Required and non-null, as listed. |
 | L5 | The form of `actor_uid` | An opaque id, so the controller and The Eye can act. |
 | L6 | `artifact_cas_digests` | Bare lower-case SHA-256 hex, unique. The list may be empty. |
+| L9 | Cost on the ledger | **Open, found 2026-11-23.** No ledger line carries a cost; spend appears only as a cap on the mandate and the route policy. So the roadmap's "cost per verified merge" and an A/B test's cost figures have no source of record. Adding a spend field to the line is a schema change for The Eye (EYE-D-SCH3). |
 | L8 | `provider_lab` and `model_id` on an event with no model, such as `EYE_DECISION` | Both are `null` together, which the verifier checks. |
 
 ## ab1405_report.v1.json (SCH-4)
@@ -117,6 +118,8 @@ Every `pattern` starts with `^` and ends with `(?![\s\S])`, never `$`. In ECMA-2
 Codex found this while validating SCH-1 at `8d69c55`: Python jsonschema 4.26.0 accepted five fields with a trailing `\n`. `tests/schemas.test.mjs` and `tests/schemas-2-5.test.mjs` hold every draft to the anchor rule, and run the same cases through Python jsonschema when it is installed.
 
 ## Tests
+
+Two further checks came from the builder team's reflection experiments (2026-11-23). `tests/schemas-ajv.test.mjs` compiles every schema under Ajv, a third implementation. `tests/fuzz/schema-fuzz.mjs` mutates valid records at random and compares the three implementations: 180,000 cases over three seeds gave no disagreement, and with the original trailing-newline bug planted it finds it 59 times in 10,000.
 
 | File | What it checks |
 |---|---|

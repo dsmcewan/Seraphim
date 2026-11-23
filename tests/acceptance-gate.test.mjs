@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync, execFileSync } from "node:child_process";
-import { treeHash, accept, verifyLog, recover, canonical, signedBytes, keyIdOf, DECISION_SCHEMA, Refusal }
+import { treeHash, accept, verifyLog, recover, canonical, signedBytes, keyIdOf, DECISION_SCHEMA, Refusal, loadTrustedKey, checkpointOf, checkpointSignedBytes, verifyCheckpoint, CHECKPOINT_SCHEMA }
   from "../proposals/acceptance-gate/gate.mjs";
 
 const GATE = resolve(dirname(fileURLToPath(import.meta.url)), "../proposals/acceptance-gate/gate.mjs");
@@ -292,4 +292,51 @@ test("canonical form: sorted keys, no whitespace, only safe integers", () => {
   assert.equal(canonical({ b: 1, a: [true, null, "x\n"] }), '{"a":[true,null,"x\\n"],"b":1}');
   refused(() => canonical({ a: 1.5 }), "NOT_CANONICAL");
   refused(() => canonical({ a: 2 ** 53 }), "NOT_CANONICAL");
+});
+
+test("checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint", () => {
+  const W = world();
+  accept(W.args);
+  const d2 = sampleTree(join(W.w, "candidate2")); writeFileSync(join(d2, "v2"), "2");
+  const dp2 = join(W.w, "decision2.json"); writeFileSync(dp2, JSON.stringify(signDecision(W.eye, { tree_sha256: treeHash(d2), subject: "SCH-2" })));
+  accept({ ...W.args, candidateDir: d2, decisionPath: dp2 });
+  const trusted = loadTrustedKey(W.keyPath, W.eye.id), full = readFileSync(W.logPath, "utf8"), [l0] = full.trimEnd().split("\n");
+  const signCp = (cp, k = W.eye) => ({ ...cp, sig_ed25519: sign(null, checkpointSignedBytes(cp), k.privateKey).toString("hex") });
+  const unsigned = checkpointOf(verifyLog(W.logPath, trusted), { key_id: W.eye.id, now: () => 1795373500 });
+  assert.deepEqual(Object.keys(unsigned).sort(), ["head_sha256", "issued_ts_epoch", "key_id", "lines", "schema"]); assert.equal(unsigned.lines, 2); assert.equal(unsigned.schema, CHECKPOINT_SCHEMA);
+  const cp = signCp(unsigned);
+  assert.equal(verifyLog(W.logPath, trusted, { checkpoint: cp }).checkpointed, 2);
+  // The truncated log is a valid chain: without the checkpoint, replay accepts it.
+  writeFileSync(W.logPath, l0 + "\n");
+  assert.equal(verifyLog(W.logPath, trusted).lines, 1, "the stated limit: the chain alone does not show a cut tail");
+  refused(() => verifyLog(W.logPath, trusted, { checkpoint: cp }), "LOG_BEHIND_CHECKPOINT");
+  writeFileSync(W.logPath, ""); refused(() => verifyLog(W.logPath, trusted, { checkpoint: cp }), "LOG_BEHIND_CHECKPOINT");
+  refused(() => verifyLog(join(W.w, "no-such-log.jsonl"), trusted, { checkpoint: cp }), "LOG_BEHIND_CHECKPOINT");
+  // A log that grew past the checkpoint still verifies; one whose checkpointed line is another line does not.
+  writeFileSync(W.logPath, full);
+  const d3 = sampleTree(join(W.w, "candidate3")); writeFileSync(join(d3, "v3"), "3");
+  const dp3 = join(W.w, "decision3.json"); writeFileSync(dp3, JSON.stringify(signDecision(W.eye, { tree_sha256: treeHash(d3), subject: "SCH-3" })));
+  accept({ ...W.args, candidateDir: d3, decisionPath: dp3 });
+  assert.equal(verifyLog(W.logPath, trusted, { checkpoint: cp }).lines, 3);
+  refused(() => verifyLog(W.logPath, trusted, { checkpoint: signCp({ ...unsigned, head_sha256: "c".repeat(64) }) }), "CHECKPOINT_MISMATCH");
+  // Only The Eye's checkpoint counts.
+  const other = keys();
+  refused(() => verifyLog(W.logPath, trusted, { checkpoint: signCp(unsigned, other) }), "BAD_SIGNATURE");
+  refused(() => verifyLog(W.logPath, trusted, { checkpoint: { ...cp, lines: 1 } }), "BAD_SIGNATURE");
+  refused(() => verifyCheckpoint(signCp({ ...unsigned, key_id: other.id }, other), trusted), "UNTRUSTED_KEY");
+  refused(() => verifyCheckpoint(signCp(unsigned, other), trusted), "BAD_SIGNATURE");
+  refused(() => verifyCheckpoint({ ...cp, lines: 1 }, trusted), "BAD_SIGNATURE");
+  refused(() => verifyCheckpoint({ ...cp, note: "x" }, trusted), "CHECKPOINT_MALFORMED");
+  refused(() => verifyCheckpoint({ ...unsigned, sig_ed25519: sign(null, Buffer.from(canonical(unsigned)), W.eye.privateKey).toString("hex") }, trusted), "BAD_SIGNATURE");
+  refused(() => verifyCheckpoint(signCp({ ...unsigned, lines: 0 }), trusted), "CHECKPOINT_MALFORMED");
+  refused(() => checkpointOf({ lines: 0, head: null }, { key_id: W.eye.id }), "CHECKPOINT_EMPTY");
+  // The CLI.
+  const cpPath = join(W.w, "checkpoint.json"); writeFileSync(cpPath, JSON.stringify(cp));
+  const cli = (...a) => spawnSync(process.execPath, [GATE, ...a, "--key", W.keyPath, "--pin", W.eye.id], { encoding: "utf8" });
+  assert.equal(JSON.parse(cli("replay", "--log", W.logPath, "--checkpoint", cpPath).stdout).checkpointed, 2);
+  assert.equal(JSON.parse(cli("checkpoint", "--log", W.logPath).stdout).lines, 3);
+  writeFileSync(W.logPath, l0 + "\n");
+  const cut = cli("replay", "--log", W.logPath, "--checkpoint", cpPath);
+  assert.equal(cut.status, 1); assert.equal(JSON.parse(cut.stdout).code, "LOG_BEHIND_CHECKPOINT");
+  assert.equal(cli("replay", "--log", W.logPath).status, 0);
 });

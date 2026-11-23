@@ -2,7 +2,7 @@
 // shown on matched live runs, judged by another lab, with a confidence interval that excludes zero.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decide, trialRefusal, signTest, firstArm, DEFAULTS } from "../seats/ab.mjs";
+import { decide, decideSequential, SEQUENTIAL_DEFAULTS, trialRefusal, signTest, firstArm, DEFAULTS } from "../seats/ab.mjs";
 
 const A = { lab: "ANTHROPIC", model: "incumbent-model" }, B = { lab: "OPENAI", model: "challenger-model" };
 const trial = (task, arm, gate, more = {}) => ({ task_id: task, arm, seat: "BUILDER_POLICY", ...(arm === "A" ? A : B), served_model: (arm === "A" ? A : B).model, live: true, validator_lab: "GOOGLE", gate, cost_micros: arm === "A" ? 900000 : 400000, requests: 6, ...more });
@@ -91,4 +91,48 @@ test("inputs and run order", () => {
   const firstA = order.filter(x => x === "A").length;
   assert.ok(firstA > 70 && firstA < 130, `neither arm always goes first (${firstA} of 200)`);
   assert.notDeepEqual(order, Array.from({ length: 200 }, (_, i) => firstArm(`task-${i}`, "seed-2")));
+});
+
+// Tasks t0..t(n-1) in registered order; `a` and `b` say, per index, whether each arm passes.
+const seqTrials = (n, a, b) => Array.from({ length: n }, (_, i) => [trial(`t${i}`, "A", a(i) ? "passed" : "failed"), trial(`t${i}`, "B", b(i) ? "passed" : "failed")]).flat();
+const seq = (trials, more = {}) => decideSequential({ seat: "BUILDER_POLICY", incumbent: A, challenger: B, trials, tasks: Array.from({ length: 100 }, (_, i) => `t${i}`), ...more });
+
+test("a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead", () => {
+  assert.deepEqual([...SEQUENTIAL_DEFAULTS.looks], [20, 40, 60, 80, 100]);
+  const early = seq(seqTrials(40, () => false, () => true));
+  assert.equal(early.status, "promote"); assert.equal(early.look, 1); assert.equal(early.pairs, 20, "decided on the first 20, not on all 40 that were in"); assert.equal(early.per_look_alpha, 0.01);
+  const wait = seq(seqTrials(19, () => false, () => true));
+  assert.equal(wait.status, "continue"); assert.equal(wait.verdict, "keep_incumbent"); assert.match(wait.reason, /^LOOK_NOT_READY: look 1 .* 19 are in/);
+  // Between looks nothing is read: 39 pairs with a lead that was not there at 20.
+  const between = seq(seqTrials(39, () => false, i => i >= 20));
+  assert.equal(between.status, "continue"); assert.equal(between.look, 1); assert.equal(between.pairs, 20);
+  assert.equal(seq(seqTrials(40, () => false, i => i >= 20)).look, 2, "the same lead is read at the second look");
+  // 5 against 13 in 20 pairs would not pass even one look at 0.05; 2 against 12 passes 0.05 (p = 0.013) but not the split 0.01.
+  const strict = i => ({ a: i < 2, b: i >= 2 && i < 14 });
+  const t20 = seqTrials(20, i => strict(i).a, i => strict(i).b);
+  assert.equal(decide({ seat: "BUILDER_POLICY", incumbent: A, challenger: B, trials: t20 }).verdict, "promote_challenger", "a single unplanned look would promote");
+  assert.equal(seq(t20).status, "continue", "the planned first look does not");
+  const flat = seq(seqTrials(100, i => i % 2 === 0, i => i % 2 === 1));
+  assert.equal(flat.status, "finished"); assert.equal(flat.verdict, "keep_incumbent"); assert.match(flat.reason, /^NOT_ESTABLISHED_AT_ANY_LOOK/); assert.equal(flat.look, 5);
+  // A trial for an unregistered task, or a task out of the first L, never enters a look.
+  const stray = seq([...seqTrials(20, () => true, () => true), ...Array.from({ length: 30 }, (_, i) => [trial(`x${i}`, "A", "failed"), trial(`x${i}`, "B", "passed")]).flat()]);
+  assert.equal(stray.status, "continue"); assert.equal(stray.challenger_only, 0);
+  for (const bad of [{ tasks: ["a", "a"] }, { looks: [] }, { looks: [40, 20] }, { looks: [20, 200] }, { looks: [0, 20] }, { tasks: "all" }]) assert.throws(() => seq([], bad), /AB_INPUT/, JSON.stringify(bad));
+});
+
+test("in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early", () => {
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const sim = ({ pA, pB, looks, per, runs = 6000 }) => { const r = rng(11); let promoted = 0, used = 0;
+    for (let i = 0; i < runs; i++) { let b = 0, c = 0, n = 0, stop = false;
+      for (const L of looks) { while (n < L) { const a = r() < pA, x = r() < pB; if (a && !x) b++; if (!a && x) c++; n++; } if (c > b && signTest(b, c) <= per) { promoted++; stop = true; break; } }
+      used += n; void stop; }
+    return { rate: promoted / runs, pairs: used / runs }; };
+  const planned = [...SEQUENTIAL_DEFAULTS.looks], every10 = Array.from({ length: 10 }, (_, i) => (i + 1) * 10);
+  const equalPlanned = sim({ pA: 0.6, pB: 0.6, looks: planned, per: 0.05 / planned.length }), equalPeek = sim({ pA: 0.6, pB: 0.6, looks: every10, per: 0.05 });
+  assert.ok(equalPlanned.rate < 0.02, `planned looks promoted an equal challenger ${equalPlanned.rate}`);
+  assert.ok(equalPeek.rate > 0.045 && equalPeek.rate > 3 * equalPlanned.rate, `peeking promoted an equal challenger ${equalPeek.rate}`);
+  const big = sim({ pA: 0.5, pB: 0.8, looks: planned, per: 0.05 / planned.length });
+  assert.ok(big.rate > 0.95 && big.pairs < 65, `a large lead: promoted ${big.rate} using ${big.pairs} pairs on average`);
+  const small = sim({ pA: 0.6, pB: 0.7, looks: planned, per: 0.05 / planned.length });
+  assert.ok(small.rate < 0.25, `a small lead is detected only ${small.rate} of the time in 100 pairs: the stated price`);
 });
