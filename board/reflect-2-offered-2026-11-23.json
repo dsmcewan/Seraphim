@@ -1,0 +1,1418 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-REFLECT-2's delivery offered for review with completion packets; packets for the 25 tickets already offered; VAL-REFLECT-2 and EYE-D-DATES",
+  "tickets": [
+    {
+      "key": "VAL-REFLECT-2",
+      "roadmap": "coordination",
+      "state": "ready",
+      "seat": "Codex",
+      "title": "Validate the committed schema generator and the three kept experiments of reflection cycle 2 at 2d942b1",
+      "detail": "Codex validates IMP-AUDIT-GEN, EXP-SPREAD-LINT, EXP-PACKET-ON-OFFER and EXP-PATTERN-GRAMMAR against the brief. Claude built them and does not validate them.",
+      "evidence": {
+        "brief": "docs/validation-briefs/VAL-REFLECT-2.md",
+        "candidate_commit": "2d942b10f54150ea18a68cad613cc6d3bfab6464"
+      }
+    },
+    {
+      "key": "EYE-D-DATES",
+      "roadmap": "eye-decisions",
+      "state": "ready",
+      "seat": "The Eye",
+      "title": "Final Decision: must a date in the schema drafts be a real calendar date?",
+      "detail": "Found by EXP-PATTERN-GRAMMAR: the date pattern (4 uses) admits 2027-02-30 and 2026-04-31, and no verifier checks the calendar, while schemas/drafts/README.md says 'Dates are real YYYY-MM-DD dates'. Options: (A) the pattern encodes the calendar, leap years included, checked by the three implementations and the grammar test; (B) a verifier checks the calendar and the pattern stays a shape; (C) the README says shape only. Claude recommends (A): a schema that says what it means needs no second check, and the grammar test can hold it. Any change re-pins VAL-SCH4-SPLIT and VAL-SCH-V11.",
+      "evidence": {
+        "found_by": "EXP-PATTERN-GRAMMAR (e6ef8df)",
+        "pinned_in": "tests/schemas-pattern-grammar.test.mjs, the FINDING test"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "IMP-AUDIT-GEN",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, schemas/generator-outside",
+          "candidate_commit": "5b1472344c25023af43b90783c1157168929c7fb",
+          "validation": "VAL-REFLECT-2",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "5b1472344c25023af43b90783c1157168929c7fb",
+            "tree_sha256": "bae3023ed803bdefb8ad4aa2c1d06ed67d4dc2c5a91accb60d0ac68f4b2e0fde",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "schemas/drafts/audit_record.v1.json": "sha256:cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2",
+              "schemas/drafts/gen-audit-record.mjs": "sha256:11ea7ebc1946ed60358d6dcd067ef84c050ef1605f11dac78ae918897ae966e5",
+              "tests/schemas-audit-record-gen.test.mjs": "sha256:3347b6b2908a166c2d2cc24b0af0e31d5f6e5ef2ce937744944dcb88bef48e49"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "IMP-AUDIT-GEN"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "IMP-EVAL-ANSWERS",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, research/answers-readable",
+          "candidate_commit": "8fe96b4201a1d40b27bbc3d6fea5eeda834b5112",
+          "validation": "VAL-RESEARCH-CHECKER",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "8fe96b4201a1d40b27bbc3d6fea5eeda834b5112",
+            "tree_sha256": "30b4861853925fac88e01dadf54a108d76f2b9de808f7ee4c6a429db99722647",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "research/fixtures/claim-check-answers.json": "sha256:0552d4aa8e6ddc2c996441f5a6503fbe07b000faaa77977122c0e7cfaa30d19e",
+              "research/fixtures/claim-check-eval.json": "sha256:5621e17d83570013ae3a4054d52cd99c104f91952ea4dafe5fc24cd20e198630",
+              "tests/research-claim-checker.test.mjs": "sha256:96ec3acabc1965cb75c16a3c94acebe830b6d5634400bcbb95ee76838df418fd"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "the answers kept from the checker",
+                "status": "QUARANTINED",
+                "why": "the answers are in the repository's history since b3005ea; EXP-CLAIM-CHECK-RUN's checker must have no repository access, which no code enforces"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "IMP-EVAL-ANSWERS"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "IMP-XAI-TERMS",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, ownership/terms-not-kept",
+          "candidate_commit": "10d6a911249508a701d39adf6b1497b98efa9c94",
+          "validation": "VAL-ROSTER-XAI",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "10d6a911249508a701d39adf6b1497b98efa9c94",
+            "tree_sha256": "4fe6eb31cf94755f5bdd76641c26b17bd0739ba51bb1fcbf554391f6b6c80004",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "proposals/router-allowlist/amendments/README.md": "sha256:fa2e83dd561200969228d51e656a4c264a23dde4fe180ac5e71217ce659673ac",
+              "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json": "sha256:667cfa1931004f7534280bd0d99ae5e386be09ac0cf24d393688e36ed2a54799",
+              "tests/router-allowlist-xai-sources.test.mjs": "sha256:df2f42593406bc3bb283eb5faf10e3cd51896cb4ec73de9eceab8f5f3a10eab4"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "xAI's enterprise terms and console changelog",
+                "status": "NOT_ESTABLISHED",
+                "why": "not kept: the proxy refused x.ai, then the session's permission check refused the retry; three zero-retention points rest on them"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "IMP-XAI-TERMS"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "EXP-SPREAD-LINT",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, graph/spread-lint",
+          "measure": "It flags both SLOT-CLOBBER sites on 43ce7ac's engine, none at eca4309, and a third site planted on purpose.",
+          "candidate_commit": "09bf401660fdeb1e5a40b30ba5a3f41c27445c12",
+          "outcome": "kept",
+          "results": "docs/reflections/2026-11-23-cycle-2-experiments.md",
+          "validation": "VAL-REFLECT-2",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "09bf401660fdeb1e5a40b30ba5a3f41c27445c12",
+            "tree_sha256": "b0a9927de2176c39552e9a7d45d2f299385a9496adf594a9b8839a5e1f7c45fa",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "scripts/spread-lint.mjs": "sha256:13ea45758935f64bd704fc158ab393a30c29d3cfb9d53befe64ea88ee1f623ef",
+              "tests/board-spread-lint.test.mjs": "sha256:0a06e6ea417b15bf3559c39529426c061bd6de48029094882a428ac8e9efab60",
+              "tests/fixtures/slot-clobber-43ce7ac.mjs": "sha256:de66d8312e4573a338641b93b7970db5492ec1e11802c89bcc6f5e12fc0527c7"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "pantheon/src/ledger/cycle-kinds.mjs:282",
+                "status": "QUARANTINED",
+                "why": "the same pattern outside the lint's scope; nothing reads the field it could override"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "EXP-SPREAD-LINT"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "EXP-PACKET-ON-OFFER",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, graph/packet-on-offer",
+          "measure": "The tool refuses an offer with no packet, or with a tree digest that does not re-derive; every ticket now offered for review can be given a valid packet.",
+          "candidate_commit": "b79752af7fe63e8ecd25e8ff350177130cb0b988",
+          "outcome": "kept",
+          "results": "docs/reflections/2026-11-23-cycle-2-experiments.md",
+          "validation": "VAL-REFLECT-2",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "b79752af7fe63e8ecd25e8ff350177130cb0b988",
+            "tree_sha256": "c9708a949233480c8af5272914780d7cc4b0c589ab79ba250b416a2326ef0da5",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "board/pre-packet-imports.json": "sha256:ee7696907beada08dcae72d57cb7074d2e030bde74738391aad8e20f217f9096",
+              "schemas/proposals/completion_packet.v1.json": "sha256:75342f4c942c3f0fcf968b799fdf73773483b7c4e39be261531f743d3d160a32",
+              "scripts/board.mjs": "sha256:5e28ce61309a72a5abb65d0b7bb58ce91093f238a116bba4163698571316137b",
+              "scripts/completion-packet.mjs": "sha256:c51a698098e79656650fe0714acbbc7af0656f6a3a848e338890ddd6bf70c0cb",
+              "tests/board-completion-packet.test.mjs": "sha256:86ec4748ba0a6d6ec6a8dff242945f634c0a8e0a1f8ae474bebba81042ff73f3",
+              "tests/board-offer-packet.test.mjs": "sha256:6ec31168fe4f43593fc4034944f6c9b90f665047db4d65e52f85a028401eac9b",
+              "tests/board-packet-repo.mjs": "sha256:d9d6b0baa8ba61fde9446ad7d0517f30d2bcd5fd18cf0ca7b55a706cab3b6b3a"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "the check-in's board replay",
+                "status": "NOT_ESTABLISHED",
+                "why": "36 of 47 committed imports do not replay from the seed, with or without the rule; the replay from the base's board ref is untested"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "EXP-PACKET-ON-OFFER"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "EXP-PATTERN-GRAMMAR",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-2.json, schemas/pattern-grammar",
+          "measure": "With M3 B's glob pattern reverted, it finds all six known escapes; on the current drafts it reports none.",
+          "candidate_commit": "e6ef8df32278646f52ff23e4b378618f3f65439b",
+          "outcome": "kept",
+          "results": "docs/reflections/2026-11-23-cycle-2-experiments.md",
+          "validation": "VAL-REFLECT-2",
+          "reflection": "docs/reflections/2026-11-23-cycle-3.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "e6ef8df32278646f52ff23e4b378618f3f65439b",
+            "tree_sha256": "0a99f9fc9b63e4a1ef2d4d6c31045b56dc6cda8afebfa9b7671217aec997e963",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "tests/schemas-pattern-grammar.test.mjs": "sha256:9b265aceabf99a17a79c021216a4a7c1e576006820d13694e99b7e83714c69ae"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "real calendar dates",
+                "status": "NOT_ESTABLISHED",
+                "why": "the date pattern admits 2027-02-30 while schemas/drafts/README.md says dates are real; The Eye's decision (EYE-D-DATES)"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "EXP-PATTERN-GRAMMAR"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "GATE-PREFIX",
+      "merge": {
+        "evidence": {
+          "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "files": {
+            "proposals/acceptance-gate/README.md": "cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0",
+            "proposals/acceptance-gate/gate.mjs": "87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162",
+            "tests/acceptance-gate.test.mjs": "3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b"
+          },
+          "mutations": "dropping the prefix turned the tests red",
+          "tests": "13/13",
+          "completion_packet": {
+            "commit_sha": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+            "tree_sha256": "47854ee97b1790224a8fe2f68d04648b1368c12be7ba4da8ccbbb425f46584e6",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "proposals/acceptance-gate/README.md": "sha256:cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0",
+              "proposals/acceptance-gate/gate.mjs": "sha256:87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162",
+              "tests/acceptance-gate.test.mjs": "sha256:3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "GATE-PREFIX"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "ALLOWLIST-DRAFT",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "blockers_to_sign": "each of OPENAI, ANTHROPIC, GOOGLE needs The Eye's zero-retention agreement reference and model ids; task_domains empty; quorum 0 of 2 approved",
+          "commit": "947b5d139ecca9e1c4a7c289735be4118542a9dc",
+          "files": {
+            "proposals/router-allowlist/README.md": "42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c",
+            "proposals/router-allowlist/allowlist.mjs": "04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51",
+            "proposals/router-allowlist/allowlist.proposed.json": "5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054",
+            "proposals/router-allowlist/router_allowlist.v1.json": "fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb",
+            "tests/router-allowlist.test.mjs": "afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff"
+          },
+          "found": "the base_url pattern first admitted a .. path segment; fixed and tested",
+          "mutations": "16 of 16 deliberate breaks turned the tests red",
+          "open": "AL1-AL9",
+          "tests": "10/10; npm test 215/215; graph runner 335/335",
+          "completion_packet": {
+            "commit_sha": "947b5d139ecca9e1c4a7c289735be4118542a9dc",
+            "tree_sha256": "ed6049de1f603f407d532992b0c01b444e3d6c8da57eb7f0bc2525c41de08f9a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "proposals/router-allowlist/README.md": "sha256:42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c",
+              "proposals/router-allowlist/allowlist.mjs": "sha256:04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51",
+              "proposals/router-allowlist/allowlist.proposed.json": "sha256:5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054",
+              "proposals/router-allowlist/router_allowlist.v1.json": "sha256:fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb",
+              "tests/router-allowlist.test.mjs": "sha256:afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "ALLOWLIST-DRAFT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BOARD-TOOL-FIELDS",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "15fc72bcf791ebffe076b8ca547ba777dc4e624f",
+          "files": {
+            "scripts/board.mjs": "changed",
+            "tests/board-roadmap.test.mjs": "a test added"
+          },
+          "replay": "no board/*.json file sets any of the six fields on a new ticket",
+          "reviewed_by": null,
+          "tests": "tests/board-roadmap.test.mjs 12/12 on Node 24.22.1 and 22.23.4; dropping slot or depends_on from the check turns the new test red; npm test 258/258, graph runner 337/337",
+          "completion_packet": {
+            "commit_sha": "15fc72bcf791ebffe076b8ca547ba777dc4e624f",
+            "tree_sha256": "1d52a411bef78b9114cfd00de27bfeb92999d5fb31faf4662fef2b8ed27f96a9",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "scripts/board.mjs": "sha256:e31e219480991ae970b272cf7639ca37d77d8641476d28b85b431061dfe3d19b",
+              "tests/board-roadmap.test.mjs": "sha256:7e7a000dbff9fdd185206d1078e58b7ff1e1f06b8730e43c644245a531c8b988"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BOARD-TOOL-FIELDS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-APPROVAL-LAUNDER",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "commits": "f95371b",
+          "deliberate_breaks": "no slot check; no visibility check; critiques read from history; a slotless stub falling back to bytes: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/integrate.mjs": "a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+            "pantheon/src/board/merge.mjs": "c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+            "pantheon/tests/board-merge.test.mjs": "97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "approvalFor and reviewAck share standingCritiques: the reviewer's current head in the tree, the artifact's own slot, its bytes, board visibility. The copied test that passed a stub now passes the real entry, its assertions unchanged",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: approvalFor matches critiques by content digest alone across history, with no slot, visibility or supersession check",
+          "tests": "tests/board-engine-fixes.test.mjs 3.5 (another slot's approval; a withdrawn approval; an isolated approval; a slotless stub): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "a withdrawn approval of docs/harmless.ts approves src/lock.ts when the bytes match",
+          "where": "pantheon/src/board/merge.mjs (approvalFor); pantheon/src/board/dag.mjs (entriesOfKind)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/integrate.mjs": "sha256:a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+              "pantheon/src/board/merge.mjs": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+              "pantheon/tests/board-merge.test.mjs": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-APPROVAL-LAUNDER"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-LEASE-FENCE",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the fence only",
+          "commits": "f95371b",
+          "deliberate_breaks": "covers from the landed tree only; any one covering lease enough; board refs not read: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/refs.mjs": "b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "covers come from the landed tree, the tree it replaces and every board ref's head; every active covering lease must be the one presented. Accepted cost: a slot two active leases cover is held by both",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "plausible from the code; not traced",
+          "tests": "tests/board-engine-fixes.test.mjs 3.3 (the shadowing item; the orphan ref; the holder still writes): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "a seat leasing another item, or publishing a tree with no item slots, changes a leased item's artifact",
+          "where": "pantheon/src/board/refs.mjs (covered map built from the tree being landed)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/refs.mjs": "sha256:b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-LEASE-FENCE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OFFER-DRIFT",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the offer projection only",
+          "commits": "f95371b",
+          "deliberate_breaks": "the integrate trigger ignoring drift; unoffered artifacts not counted: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "each offer lists drifted artifact slots (an offered slot moved or removed, or an unoffered artifact that differs from the scheduled ref); the integrate trigger drops a drifted offer",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "plausible from the code; the full path was not traced",
+          "tests": "tests/board-engine-fixes.test.mjs 3.2 (a new revision on the offered branch) and 3.2 (an artifact the offer never named): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "the offer's commit is the ref's current head, not the reviewed artifact's tree",
+          "where": "pantheon/src/board/controller.mjs (offers; schedule)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/controller.mjs": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-OFFER-DRIFT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-OURS-POLICY",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "commits": "f95371b",
+          "deliberate_breaks": "ours falling through to take-theirs: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/merge.mjs": "c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "planMerge keeps ours for a slot under \"ours\" whichever side moved; the root ticket changes only by a direct write. Trade-off: a seat branch refreshed from the board keeps its own ticket",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: policy.mjs assigns \"ours\" to ticket; planMerge has branches for bound-review and record-split only",
+          "tests": "tests/board-engine-fixes.test.mjs 3.4 (theirs moved; both moved, not blocked): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "a merge overwrites the root ticket",
+          "where": "pantheon/src/board/policy.mjs; pantheon/src/board/merge.mjs (planMerge)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/merge.mjs": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-OURS-POLICY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SELF-ACCEPT",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "commits": "f95371b",
+          "deliberate_breaks": "author removed from projected artifacts; an unknown maker failing open: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "boardState projects each artifact's author; acceptanceStatus counts a seat's run as independent only of a known maker from another lab",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: the artifacts projection omits author, so the maker resolves to null and the maker's own pass counts as independent",
+          "tests": "tests/board-engine-fixes.test.mjs 3.1 (the maker's own run on the wip ref; an unknown maker): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "no cross-lab or controller test execution is needed to reach accepted",
+          "where": "pantheon/src/board/controller.mjs (artifacts projection; acceptanceStatus)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/controller.mjs": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-SELF-ACCEPT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+          "checked": "Checked in this repository by the cloud Claude seat on 2026-11-23: read the code, not run",
+          "checked_through_tool": "run on a scratch copy of the board store, 2026-11-23, by the cloud Claude seat (this session)",
+          "commits": "f95371b, eca4309",
+          "deliberate_breaks": "payload spread last in boardState; the same in acceptance's branch-side list: each turned this ticket's reproduction red and no other test (14 breaks in all)",
+          "files": {
+            "pantheon/src/board/controller.mjs": "bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+            "tests/board-engine-fixes.test.mjs": "e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+          },
+          "fix": "every projection spreads the payload first and the derived fields after; the second commit fixed acceptanceStatus's branch-side list, which the first pass missed. A sweep of pantheon/src/board finds no other such spread",
+          "fixed_by": "Claude (cloud seat), under The Eye's decision EYE-D-ENGINE-FIX",
+          "provenance": "recorded in PROVENANCE.json diverged with sha256, why and ticket EYE-D-ENGINE-FIX",
+          "reported_by": "local builder (LEXI)",
+          "reviewed_by": null,
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "consistent with the code: boardState spreads the payload after slot. Seraphim's own tool refused slot on an update but not on a new ticket: on a scratch copy of the board, a new ticket carrying slot item:EYE-D-SCH1 was imported and shown with that slot. That path is closed by BOARD-TOOL-FIELDS (15fc72b); the engine itself is unchanged and waits on EYE-D-ENGINE-FIX",
+          "tests": "tests/board-engine-fixes.test.mjs 4.1 (a work_item claiming item:PUBLIC) and 4.1 (rev 2 naming rev 1's cid on a branch): red on 43ce7ac's engine, green at eca4309 (all 8 reproductions: 0/8 before, 8/8 after). Engine's copied tests 84/84; npm test 266/266, graph runner 337/337, on Node 24.22.1 and 22.23.4",
+          "validation": "VAL-ENGINE-FIX (docs/validation-briefs/VAL-ENGINE-FIX.md)",
+          "what": "payload.slot = \"item:PUBLIC\" on a supervisor item",
+          "where": "pantheon/src/board/controller.mjs (items projection)",
+          "completion_packet": {
+            "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "pantheon/src/board/controller.mjs": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+              "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-BOARD-SLOT-CLOBBER"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "COACH",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "353494933530e95425be4458ad68e0228add858a",
+          "enforces": "EYE-D-COACH C1 rotation (validatorRefusal)",
+          "files": {
+            "coach/README.md": "cdbaad021226074d1356590aeaf7b2e3193ad726ae1ad5db20df2061e279d0b2",
+            "coach/coach.mjs": "980162ad3f0d13c8387aea6e1c9c1f9742b86ca10775f5090a34dd18a214de2b",
+            "tests/coach.test.mjs": "26ec00c810edccee7efd7ee47f08179bf87be66a83b7923712587864c022f2fe"
+          },
+          "mutations": "14 of 14 deliberate breaks turned the tests red",
+          "open": "C2-C5",
+          "tests": "7/7; npm test 192/192",
+          "completion_packet": {
+            "commit_sha": "353494933530e95425be4458ad68e0228add858a",
+            "tree_sha256": "d82b0ecee321696f415a1b91fa86dc6fe08beb0615805e159491226adff77822",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "coach/README.md": "sha256:cdbaad021226074d1356590aeaf7b2e3193ad726ae1ad5db20df2061e279d0b2",
+              "coach/coach.mjs": "sha256:980162ad3f0d13c8387aea6e1c9c1f9742b86ca10775f5090a34dd18a214de2b",
+              "tests/coach.test.mjs": "sha256:26ec00c810edccee7efd7ee47f08179bf87be66a83b7923712587864c022f2fe"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "COACH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "DASH-HORIZON",
+      "merge": {
+        "evidence": {
+          "built_from": "the knowledge graph, with a completeness check against the board; npm run dashboard",
+          "commit": "9f58fc8",
+          "files": {
+            "docs/dashboard/template.html": "27d98f9f217e1dc7b75ab54a8487977c33e9ce647fb4a6cb70d096bb4a05014a",
+            "scripts/build-dashboard.mjs": "e1e2d0fcdab07d2523d8a310e9bbab1df2f7183a73ffbdda6238682f34727c63",
+            "tests/dashboard.test.mjs": "abc5d9220b99b2bd0ba0f7bede0226ee5ba8ff3df33999710e8d48231504cf14"
+          },
+          "fix_after_offer": "a85aa76c69efee0b003127d57a3eba9c439e6c32: the board's dependency chains outgrew the graph closure's depth ceiling (16); a85aa76 continues past it, and replaces a guard that tested coverage.complete, a field closure() never sets. scripts/build-dashboard.mjs gains downstream(); tests/dashboard.test.mjs checks it against an uncapped walk of the board store at caps 1, 2, 5 and 16.",
+          "forecast": "shows blocking now, will block next, next in line, and waiting on something outside the board",
+          "limit": "shows the board as of its last build",
+          "published": "https://claude.ai/artifact/4fnDhzHVjvE29F8BAESSdP",
+          "rebuilt_on_write": true,
+          "tests": "1/1 with 4 deliberate breaks; full suite 211/211 at e78f3f7",
+          "completion_packet": {
+            "commit_sha": "9f58fc8ee50bb8ec8bcddfbd9dae3f4d6a4934a9",
+            "tree_sha256": "1142cfdf094c2f99a95535dbe2fb87ee9f4b6531e3ff99fdff7d41189a1a2c4f",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "docs/dashboard/template.html": "sha256:27d98f9f217e1dc7b75ab54a8487977c33e9ce647fb4a6cb70d096bb4a05014a",
+              "scripts/build-dashboard.mjs": "sha256:e1e2d0fcdab07d2523d8a310e9bbab1df2f7183a73ffbdda6238682f34727c63",
+              "tests/dashboard.test.mjs": "sha256:abc5d9220b99b2bd0ba0f7bede0226ee5ba8ff3df33999710e8d48231504cf14"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "DASH-HORIZON"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "EXPERIMENTS-DAY",
+      "merge": {
+        "evidence": {
+          "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "discarded": [
+            "graph/live-page: a published page can fetch only its own files"
+          ],
+          "files": {
+            "tests/fuzz/schema-fuzz.mjs": "613557247065b555990c065e74024a605c0c85e58bb6bb5dbba1ced46bee452e",
+            "tests/schema-fuzz.test.mjs": "c58be1b8905cefb9857711f345570bd9f20a0c72743ff5cfe024db0aac333954",
+            "tests/schemas-ajv.test.mjs": "5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4"
+          },
+          "found": "the ledger line records no cost and no confabulation event (L9); peeking at an A/B test triples false promotions; the fuzzer had a shared-object bug, fixed",
+          "investigated_by_builder": [
+            "seats/more-measures",
+            "graph/live-page"
+          ],
+          "kept": [
+            "seats/sequential-test",
+            "gate/anchored-log",
+            "schemas/differential-fuzz"
+          ],
+          "results": "docs/reflections/2026-11-23-experiments.md",
+          "results_sha256": "13870a5f944d9e833f66c049ed3951f61f8ebd988c2d622fe2eb25a91fd8ad8f",
+          "completion_packet": {
+            "commit_sha": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+            "tree_sha256": "b4f43083dae0e6d2a59b2623cac398e0b41a67255159eb5acb976f9f70519064",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "tests/fuzz/schema-fuzz.mjs": "sha256:613557247065b555990c065e74024a605c0c85e58bb6bb5dbba1ced46bee452e",
+              "tests/schema-fuzz.test.mjs": "sha256:c58be1b8905cefb9857711f345570bd9f20a0c72743ff5cfe024db0aac333954",
+              "tests/schemas-ajv.test.mjs": "sha256:5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "EXPERIMENTS-DAY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "EXPERIMENTS-HOURS",
+      "merge": {
+        "evidence": {
+          "discarded": [
+            "ownership/shared-cone as proposed: refused by the verifier's own rule"
+          ],
+          "found": "the URL pattern admitted hosts that parse as another address; only 8 of 886 tracked paths are owned",
+          "kept": [
+            "schemas/ajv as a third check",
+            "ownership/parsed-url",
+            "graph/rebuild-on-write"
+          ],
+          "results": "docs/reflections/2026-11-23-experiments.md",
+          "results_sha256": "9ce290463917b0c36e8594a09df202622ceaa318b1a7fef7458c34dac7b4e2b7",
+          "completion_packet": {
+            "commit_sha": "947b5d139ecca9e1c4a7c289735be4118542a9dc",
+            "tree_sha256": "ed6049de1f603f407d532992b0c01b444e3d6c8da57eb7f0bc2525c41de08f9a",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "board/experiments-2026-11-23.json": "sha256:99ca2f4d55184b31cf9f4a4f91dc4743eefa52e80c1b39e68ddeb0c3cf459d33",
+              "board/store/objects/commit/0e/28eb620cb1dc0b26afaa796d527af5be3b2e8b8f6023be48580be1af7da618": "sha256:5405fb3776858ff25181bff3ac001ae8176ffa1fd56de753d389e1ce5f8888f6",
+              "board/store/objects/entry/0a/0118d174553b669d7d9a28a1cb94fe2b7853fae7970c47123456fbc7c1e9a9": "sha256:6c610a3a9d1e77de9416b47fef560866612aa5a6736767b28d5924f97a7c314e",
+              "board/store/objects/entry/37/cdbf53a7dbcd33113423f5c2dc0fba9620283f21b0de4a910837eaea2e9aba": "sha256:8d48648bd8e7b12dbc8496205b5cbff650ab94b1742b60f710c1408e7243f824",
+              "board/store/objects/entry/4e/7f3286fce3d801f32cfa6f4ae2bef0041baad4714af7fbf03920bb12e9ddb5": "sha256:9bf18523b9610dd99988c97817c7681c945b603ba5cc8beb6b6f1069c9701fd1",
+              "board/store/objects/entry/69/5621c1839df867d1201a63e896290820faadd44aed837c3bd325241b3e38b0": "sha256:a90febc4ac3fd5cd43aca5d4cb4dc6180531b499267dc1cc7e190b7744ee5234",
+              "board/store/objects/entry/b8/f88a8ad6c4e21d42542e953d7a57e88062c88afddbb9ef6644ae6e1dbf65a6": "sha256:41af45800de6681ead5d1e7bc9fa3dfec4a6ee8eb905a7e0fd5142bc5e2765d9",
+              "board/store/objects/tree/ea/2a8b37ea8e191ccac1579b7753478e43a1891ef25cdbbda6f5eb2916822f3f": "sha256:d4bc121735608df5c91afde94397cffd44f7bbf82c0a94d3a190c4d76db407e4",
+              "board/store/refs/board/seraphim": "sha256:1331f67281dfc97eb6422baa706dd531ccc5c5ddfdfdf805461bfdb55a27927c",
+              "docs/dashboard/seraphim-horizon.html": "sha256:e4103ff9b2532222f8048d3397ee138728867ce8006fc702d15e3d0ef55653a1",
+              "docs/dashboard/template.html": "sha256:d980a88c8a0e581b829c3d9033671cc414008861da16cf555c5fbd6a76a5b063",
+              "docs/reflections/2026-11-23-experiments.md": "sha256:9ce290463917b0c36e8594a09df202622ceaa318b1a7fef7458c34dac7b4e2b7",
+              "package-lock.json": "sha256:3f8c2a611d799af53c4ae24e37b96b188c1c9ae1524079e7ebd64aad0f8c7ceb",
+              "package.json": "sha256:7636b38899424f8b49cf5328159478a31828bbfc101fe5d51cfbe51398a0a002",
+              "proposals/ownership/README.md": "sha256:1e82c5447de2432509fb58e499627beffc451e59bd1c18543682df4e4ce27e70",
+              "proposals/router-allowlist/README.md": "sha256:42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c",
+              "proposals/router-allowlist/allowlist.mjs": "sha256:04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51",
+              "scripts/board.mjs": "sha256:9f0daff6a68f4c625a30d5cd4db47148160cdc4bd503b63fbcbc00cd4339c5f3",
+              "scripts/build-dashboard.mjs": "sha256:1ef0afbecd4e8b606cf43a33249a9c2353fb275879b54e2183f73521ccfc3730",
+              "tests/dashboard.test.mjs": "sha256:8725dbb474df443e67ae67a46c781fe727424a902cc6f800480a459f4fc283a2",
+              "tests/router-allowlist.test.mjs": "sha256:afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff",
+              "tests/schemas-ajv.test.mjs": "sha256:5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "EXPERIMENTS-HOURS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "REFLECT",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "e78f3f70f2bc622d20bdc7a554ce19027858f7b8",
+          "files": {
+            "docs/reflections/2026-11-23.json": "7cccb9dd3b3148d99c28fe83390bbfdb49dfc35043edd3114d43088c344427a8",
+            "reflect/README.md": "14f7225d345bacb4c9a2fd081a11532def3adc38768faf166236cce2f2a7c043",
+            "reflect/reflect.mjs": "707013e728d539fc35f75ccea81dcf95b1f569547efbffbe09d0bc3a0a69d116",
+            "tests/reflect.test.mjs": "3e450e124205bd3b401b3f998be72a6575fbc09467a2f27963f8101bfa52a976"
+          },
+          "first_reflections": "6 teams, 11 improvements, 11 experiment proposals, 1 control-plane proposal (ownership/shared-cone)",
+          "mutations": "15 of 15 deliberate breaks turned the tests red",
+          "open": "RF1-RF5; every team is the same builder seat today",
+          "tests": "5/5; npm test 211/211; graph runner 335/335",
+          "completion_packet": {
+            "commit_sha": "e78f3f70f2bc622d20bdc7a554ce19027858f7b8",
+            "tree_sha256": "9ffcabcfd34e18b8ccb573fc3562b07237cf3b11fb14e2456f55027fb8cc9df9",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "docs/reflections/2026-11-23.json": "sha256:7cccb9dd3b3148d99c28fe83390bbfdb49dfc35043edd3114d43088c344427a8",
+              "reflect/README.md": "sha256:14f7225d345bacb4c9a2fd081a11532def3adc38768faf166236cce2f2a7c043",
+              "reflect/reflect.mjs": "sha256:707013e728d539fc35f75ccea81dcf95b1f569547efbffbe09d0bc3a0a69d116",
+              "tests/reflect.test.mjs": "sha256:3e450e124205bd3b401b3f998be72a6575fbc09467a2f27963f8101bfa52a976"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "REFLECT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "RESEARCH-CHECKER",
+      "merge": {
+        "evidence": {
+          "built": "research/claim-checker.mjs: admitChecker (cross-lab rule), checkClaims (one request per cited source; uncited not sent; unreadable sources free; verbatim-quote rule; failures never support), claimVerdict (contradiction wins), plantedRecall (the measure)",
+          "candidate_commit": "309b85b5239eb91b973f3be69420924bb3495fbe",
+          "files": {
+            "research/README.md": "4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026",
+            "research/claim-checker.mjs": "34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5",
+            "research/fixtures/claim-check-eval.json": "6321bb503dfd2196de634719fae296b313c7eb108fb6a82f086feb7ff8fab165",
+            "tests/research-claim-checker.test.mjs": "aae56cdd1faaac2e69369c3ae101fdf012ddeb194a647af09e80baa8e2468a92"
+          },
+          "limits": "the measure has not been run against a model (EXP-CLAIM-CHECK-RUN)",
+          "reviewed_by": null,
+          "tests": "tests/research-claim-checker.test.mjs 10/10 with scripted checkers; a lazy checker with real quotes misses all 5 planted claims, so only the measure catches it; eleven deliberate breaks each turned the tests red (two survived the first run; two added tests catch them); npm test 257/257, graph runner 337/337 on Node 24.22.1; research tests 17/17 on Node 22.23.4",
+          "completion_packet": {
+            "commit_sha": "309b85b5239eb91b973f3be69420924bb3495fbe",
+            "tree_sha256": "1534783dcb3e2156dd5845c4ce338642c96d5390b3df3c0cfb4363f41d76c385",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "research/README.md": "sha256:4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026",
+              "research/claim-checker.mjs": "sha256:34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5",
+              "research/fixtures/claim-check-eval.json": "sha256:6321bb503dfd2196de634719fae296b313c7eb108fb6a82f086feb7ff8fab165",
+              "tests/research-claim-checker.test.mjs": "sha256:aae56cdd1faaac2e69369c3ae101fdf012ddeb194a647af09e80baa8e2468a92"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "RESEARCH-CHECKER"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "RESEARCH-OPT",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "7215cf316d3e2ea6257de9da5fd20884cf333081",
+          "files": {
+            "docs/research/research-on-research.md": "855243e7d0c58f27a2fcf21960e0ff69ce4337015449826217aa3f1e8493c1d5",
+            "research/README.md": "8060f7686f079e14221115528f3e57b6ebec2be7a58efd1f814874911375b327",
+            "research/optimize.mjs": "10d474c7911c435d6120459bdc8ed0c985605710a2e26e1774b8a9b73ddf465b",
+            "tests/research-optimize.test.mjs": "e26258518d8f5cb1373f016655f25dc0d3e68a5ebd6728b77a3e21328366c3b6"
+          },
+          "mutations": "27 of 27 deliberate breaks turned the tests red",
+          "open": "RO1-RO5; no threshold is measured; the claim checker (RESEARCH-CHECKER) and a blind evaluation set are not built",
+          "sources": "7 of 7 read in full on 2026-11-23; formulas and figures were not readable from the text",
+          "tests": "7/7, one through the real team code; npm test 199/199",
+          "completion_packet": {
+            "commit_sha": "7215cf316d3e2ea6257de9da5fd20884cf333081",
+            "tree_sha256": "647c150bbc72030ba40b08a8aa7abee5d6f09d16c0baf3844d2914c30fc885b9",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "docs/research/research-on-research.md": "sha256:855243e7d0c58f27a2fcf21960e0ff69ce4337015449826217aa3f1e8493c1d5",
+              "research/README.md": "sha256:8060f7686f079e14221115528f3e57b6ebec2be7a58efd1f814874911375b327",
+              "research/optimize.mjs": "sha256:10d474c7911c435d6120459bdc8ed0c985605710a2e26e1774b8a9b73ddf465b",
+              "tests/research-optimize.test.mjs": "sha256:e26258518d8f5cb1373f016655f25dc0d3e68a5ebd6728b77a3e21328366c3b6"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "RESEARCH-OPT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "ROADMAP-V12",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "ba5d76a3ef069bae8f44bd74efee7b6f2ea19d76",
+          "covers": "LA-1 to LA-4, LA-6 to LA-8, LA-14 to LA-18 of docs/legal-audits/2026-11-23-authority-audit.md: eight authority kinds and a separate applicability; the crosswalk corrected row by row; line-by-line corrections for lines 18 to 206; primary sources instead of the third-party guide and the law firm's newsletter; a regulatory authority and applicability section; counsel's five acceptance checks",
+          "limits": "every statement about a law is the outside-lab audit's reading, marked [counsel]; the statute text could not be read in this environment (HTTP 403); roadmap v1.1 is unchanged until The Eye adopts v1.2",
+          "proposal": "proposals/roadmap-v1.2/CROSSWALK.md",
+          "reviewed_by": null,
+          "sha256": "d0dd2a29db212befeafbbb86611a2585194f8ffd11ca2e4bfa5fa828c1b9640e",
+          "completion_packet": {
+            "commit_sha": "ba5d76a3ef069bae8f44bd74efee7b6f2ea19d76",
+            "tree_sha256": "c3d00d4c55e04262e14e0f1c182b7d279e0016a7f4497ca4f84ef067cf6b3417",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "proposals/roadmap-v1.2/CROSSWALK.md": "sha256:d0dd2a29db212befeafbbb86611a2585194f8ffd11ca2e4bfa5fa828c1b9640e"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "ROADMAP-V12"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "SEAT-AB",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "files": {
+            "seats/README.md": "d00436992148ba9a0979a385ca7208ead8340eec1490642cdf7ab6c7f0ae8c74",
+            "seats/ab.mjs": "6b7259d188a6bc6e49feba1c077c47cc0a49c538f50b8de4fc13eb09233577d6",
+            "tests/seats-ab.test.mjs": "893f0dab9a3dc173b6b03182f5b49c900b3cb52e15a3afd0c71bd79fe711443c"
+          },
+          "mutations": "22 of 22 deliberate breaks turned the tests red",
+          "open": "AB1-AB5",
+          "sequential": "decideSequential: looks fixed in advance, error split across them",
+          "tests": "8/8, one a seeded simulation",
+          "completion_packet": {
+            "commit_sha": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+            "tree_sha256": "b4f43083dae0e6d2a59b2623cac398e0b41a67255159eb5acb976f9f70519064",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "seats/README.md": "sha256:d00436992148ba9a0979a385ca7208ead8340eec1490642cdf7ab6c7f0ae8c74",
+              "seats/ab.mjs": "sha256:6b7259d188a6bc6e49feba1c077c47cc0a49c538f50b8de4fc13eb09233577d6",
+              "tests/seats-ab.test.mjs": "sha256:893f0dab9a3dc173b6b03182f5b49c900b3cb52e15a3afd0c71bd79fe711443c"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "SEAT-AB"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "BUG-SCH2-GLOB",
+      "merge": {
+        "evidence": {
+          "checked": "ran it",
+          "reported_by": "local builder (LEXI)",
+          "source": "Local builder's report of 2026-11-23, forwarded by the owner (16 findings; its reproductions are in OPHANIM-shared/interaction-map-20261123/live-seams-repro.test.mjs on the owner's machine).",
+          "status_here": "reproduced on the 8106de8 draft, in the Node checker and Python; refused by the M3 B pattern on PR #3 (44e7ca2), with the six strings pinned as tests in c9d81fd",
+          "what": "\"{,/etc/passwd}\", \"{..,..}/controller/gate.ts\", \"src/{..}/controller/gate.ts\", \"src/.?/controller/gate.ts\", \"src/?./x\" and \"{a,../b}\" were accepted in allowed_write_globs and forbidden_globs",
+          "where": "schemas/drafts/mandate_envelope.v1.json",
+          "completion_packet": {
+            "commit_sha": "c9d81fda9a13c423d05db6c0c3aa694f731d0d83",
+            "tree_sha256": "1874c53d41ee0d870b393cfdf03534ddae6fef57eed7099b1d828d1f29469f9c",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "schemas/drafts/README.md": "sha256:14cceb5b15f8e03be0482dee39c6d28ba7295fe18f68ffa7a5e64de4a2230be1",
+              "tests/schemas-2-5.test.mjs": "sha256:0eaf771686bea899f7e46f5f387101250519621744f13a0a75e4dc7b96aa50f8"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "BUG-SCH2-GLOB"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-1",
+      "merge": {
+        "evidence": {
+          "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "files": {
+            "schemas/drafts/README.md": "a17fd8529edee7d5c11e1145e515f4c1bff3f970d74576e963e4da3683629b8e",
+            "schemas/drafts/ab1405_report.v1.json": "65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60",
+            "schemas/drafts/agent_identity_chain.v1.json": "7f30a46b465ddd88437cf1fa98e99ba96507d954963ab007caff9c79b52b2d20",
+            "schemas/drafts/ledger_line.v1.json": "8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d",
+            "schemas/drafts/mandate_envelope.v1.json": "f6f0945bdc299458e7e0d8dfb10ea75127493441aa5e9668937f159f61c03730",
+            "schemas/drafts/model_route_policy.v1.json": "4e4f02e52033755bb43f5b7027378d7e5df58a57c2195ede3b27709809906a44",
+            "schemas/drafts/signed-bytes.mjs": "81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5",
+            "tests/cross/jcs_bytes.py": "98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3",
+            "tests/lib/mini-schema.mjs": "7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c",
+            "tests/schemas-2-5.test.mjs": "e0ad5316deb2e9c2b3906986b3c735c36f3671a804ace978658f5394d59739cd",
+            "tests/schemas.test.mjs": "4048a3872364675c29707a36588a72a507742b847135ac0d5218d74ff2efd5fc",
+            "tests/signed-bytes.test.mjs": "f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b"
+          },
+          "found": "S2: a number written 1.0 is the integer 1 in JavaScript but a float in Python; recorded as open in the drafts README",
+          "mutations": "13 of 13 deliberate breaks of the new rules turned the tests red",
+          "tests": "33/33 schema and signed-bytes tests; npm test 175/175; graph runner 335/335, 346/346 with TELOS 0c9b539",
+          "completion_packet": {
+            "commit_sha": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+            "tree_sha256": "47854ee97b1790224a8fe2f68d04648b1368c12be7ba4da8ccbbb425f46584e6",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "schemas/drafts/README.md": "sha256:a17fd8529edee7d5c11e1145e515f4c1bff3f970d74576e963e4da3683629b8e",
+              "schemas/drafts/ab1405_report.v1.json": "sha256:65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60",
+              "schemas/drafts/agent_identity_chain.v1.json": "sha256:7f30a46b465ddd88437cf1fa98e99ba96507d954963ab007caff9c79b52b2d20",
+              "schemas/drafts/ledger_line.v1.json": "sha256:8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d",
+              "schemas/drafts/mandate_envelope.v1.json": "sha256:f6f0945bdc299458e7e0d8dfb10ea75127493441aa5e9668937f159f61c03730",
+              "schemas/drafts/model_route_policy.v1.json": "sha256:4e4f02e52033755bb43f5b7027378d7e5df58a57c2195ede3b27709809906a44",
+              "schemas/drafts/signed-bytes.mjs": "sha256:81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5",
+              "tests/cross/jcs_bytes.py": "sha256:98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3",
+              "tests/lib/mini-schema.mjs": "sha256:7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c",
+              "tests/schemas-2-5.test.mjs": "sha256:e0ad5316deb2e9c2b3906986b3c735c36f3671a804ace978658f5394d59739cd",
+              "tests/schemas.test.mjs": "sha256:4048a3872364675c29707a36588a72a507742b847135ac0d5218d74ff2efd5fc",
+              "tests/signed-bytes.test.mjs": "sha256:f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "SCH-REV-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-2",
+      "merge": {
+        "evidence": {
+          "commit": "28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c",
+          "files": {
+            "proposals/router-allowlist/README.md": "fa1c4adebb7529644fe912682835e6b613d7b79fe0618da50eb6da52967b2b7a",
+            "proposals/router-allowlist/allowlist.mjs": "d971326d24ce56faf437ee4975f487ea12dbc326a58e7c1c3b6700c1071a07b9",
+            "proposals/router-allowlist/allowlist.proposed.json": "5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054",
+            "proposals/router-allowlist/router_allowlist.v1.json": "fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb",
+            "schemas/drafts/README.md": "8c7fd45d28d215a449ef6e73b962f034c232d4770b0171210c2cb5a9fbf80cf3",
+            "schemas/drafts/mandate_envelope.v1.json": "dcc096868c9b081b64d16986bcdde48a2867404ca07e3522faf8ba34ac20ab7b",
+            "schemas/drafts/model_route_policy.v1.json": "6d54dfaec501cb198392b48ef7ca6dcd3d6bad02f6c0ef5a474b85e515b7355f",
+            "tests/router-allowlist.test.mjs": "3d937b383b86bf007ee506dce753ba694d8777cebce8cfa479187eb075edb5fd",
+            "tests/schemas-2-5.test.mjs": "a06ac48e9f11ab304ea7b72debb5824e918dd94b34afa93db234499e35dfc392"
+          },
+          "mutations": "10 of 10 deliberate breaks of the new rules turned the tests red",
+          "tests": "34/34 schema tests; 9/9 allowlist; npm test 185/185; graph runner 335/335, 346/346 with TELOS",
+          "completion_packet": {
+            "commit_sha": "28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c",
+            "tree_sha256": "cc146ea89810a2f52e2074b3b2e6793794cb5401763166eb53dfd055e0193f20",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "proposals/router-allowlist/README.md": "sha256:fa1c4adebb7529644fe912682835e6b613d7b79fe0618da50eb6da52967b2b7a",
+              "proposals/router-allowlist/allowlist.mjs": "sha256:d971326d24ce56faf437ee4975f487ea12dbc326a58e7c1c3b6700c1071a07b9",
+              "proposals/router-allowlist/allowlist.proposed.json": "sha256:5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054",
+              "proposals/router-allowlist/router_allowlist.v1.json": "sha256:fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb",
+              "schemas/drafts/README.md": "sha256:8c7fd45d28d215a449ef6e73b962f034c232d4770b0171210c2cb5a9fbf80cf3",
+              "schemas/drafts/mandate_envelope.v1.json": "sha256:dcc096868c9b081b64d16986bcdde48a2867404ca07e3522faf8ba34ac20ab7b",
+              "schemas/drafts/model_route_policy.v1.json": "sha256:6d54dfaec501cb198392b48ef7ca6dcd3d6bad02f6c0ef5a474b85e515b7355f",
+              "tests/router-allowlist.test.mjs": "sha256:3d937b383b86bf007ee506dce753ba694d8777cebce8cfa479187eb075edb5fd",
+              "tests/schemas-2-5.test.mjs": "sha256:a06ac48e9f11ab304ea7b72debb5824e918dd94b34afa93db234499e35dfc392"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "SCH-REV-2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-3",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md, re-pinned in 89ece86",
+          "candidate_commit": "42f1f83bedc1a62782ad06fca0bf4ff99db77489",
+          "commits": [
+            "6fc160f SCH-1 (D6 B, D3 A)",
+            "44e7ca2 SCH-2 (M1 B, M3 B, M4 B, M6 B)",
+            "2e281f4 SCH-3 (L4 B, L5 B, REPORT_ISSUED, L2 A text)",
+            "4768d5e merkle.mjs (L2 A)",
+            "2a3f9b8 SCH-4 (A5, A3 B)",
+            "39116e7 README",
+            "c9d81fd SCH-2 tests: the six glob escapes found at 8106de8, and a test of what the pattern means",
+            "42f1f83 S2 A: duplicated keys refused by every verifier; text never normalized (README, and a test in tests/merkle.test.mjs)"
+          ],
+          "cross_implementation": "Python jsonschema 4.26.0 and Ajv agree with the hand-written checker on every new case; node tests/fuzz/schema-fuzz.mjs --cases 10000: 60,000 cases, 0 disagreements",
+          "deliberate_breaks": "22, each caught (listed at the end of schemas/drafts/README.md)",
+          "glob_escapes": "The local builder found that the pattern at 8106de8 admitted {,/etc/passwd}, {..,..}/controller/gate.ts, src/{..}/controller/gate.ts, {a,../b}, src/.?/controller/gate.ts and src/?./x. M3 B refuses all six in both glob fields; with the old pattern put back, the new tests fail.",
+          "merkle": "Certificate Transparency's reference vectors (every prefix of 8 leaves) and an independent Python implementation on 0 to 70 leaves",
+          "no_normalization": "the NFC and NFD forms of the same word give different canonical bytes and roots; breaking canonical() to normalize to NFC or to NFD turns the test red",
+          "reviewed_by": null,
+          "tests": "npm ci && npm test, NODE_PATH unset, SERAPHIM_NO_DASHBOARD=1, Node 24.22.1: 232/232, graph runner 337/337; the schema, signed-bytes, Merkle and Ajv files 48/48 on Node 24.22.1 and 22.23.4; node tests/fuzz/schema-fuzz.mjs --cases 10000 at 42f1f83: 60,000 cases, 0 disagreements",
+          "completion_packet": {
+            "commit_sha": "42f1f83bedc1a62782ad06fca0bf4ff99db77489",
+            "tree_sha256": "317ae1699687b4d52adf249b1d1b315339aee606cb67f3219b6e496c421fc873",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "schemas/drafts/README.md": "sha256:4186d1f1f3a39ab8bc5a20a8d44c9ccce6d60261f3079223ed1219cb8a8b4bae",
+              "tests/merkle.test.mjs": "sha256:9f0294cd88bcb4238e544452fc2145556e93c3ccd7dfaf5a405f133863782025"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "SCH-REV-3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-4",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH4-SPLIT.md (b777740)",
+          "candidate_commit": "f3d1b7fafea2f06e51de4f871a50c5e6e907aea8",
+          "covers": "LA-5, LA-6, LA-7, LA-9, LA-10, LA-12, LA-13, LA-14, LA-18, LA-19: a shared envelope; authority records (kind, applicability and basis, dates, exceptions checked, verification status, who established it); findings keeping a control's result, applicability and a met obligation apart; exactly one engagement block (covered audit, SB 813 IVO assessment, internal review); retention classes; A5 as kept by T1",
+          "draft": "schemas/drafts/audit_record.v1.json (SCH-4 restructured); ab1405_report.v1.json stays, marked superseded, until SCH-4-FREEZE",
+          "files": {
+            "schemas/drafts/README.md": "02a13f0559f05d9dfac1ed0a6afd8f8e3b6512319d6dc747de448f12cdfcd7be",
+            "schemas/drafts/audit_record.v1.json": "cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2",
+            "tests/schemas-audit-record.test.mjs": "27fc5d34e29210f9d6854c3b9c8b98556be596f57c2800edecd403bfaaccc5bf"
+          },
+          "fuzz": "node tests/fuzz/schema-fuzz.mjs --cases 10000 at 1b63ceb: audit_record 10,000 cases, 0 disagreements (70,000 over all seven schemas, 0); seeds 1, 2 and 3 on audit_record alone, 30,000 cases, 0; with \"$\" anchors planted in a copy, 26 disagreements found (Python accepting what Node and Ajv refuse). A standing target since 1b63ceb.",
+          "limits": "every statutory element is the outside-lab audit's reading, NOT_ESTABLISHED until counsel confirms it; the statute text could not be read in this environment",
+          "reviewed_by": null,
+          "tests": "tests/schemas-audit-record.test.mjs 8/8, with a reference verifier and Python jsonschema and Ajv agreeing with the hand-written checker on 300-odd cases; ten deliberate breaks of the schema each turned it red; npm test 247/247, graph runner 337/337 on Node 24.22.1; schema files 56/56 on Node 22.23.4",
+          "completion_packet": {
+            "commit_sha": "f3d1b7fafea2f06e51de4f871a50c5e6e907aea8",
+            "tree_sha256": "eccef2151d4a84744e896b07908c4c2b466ca5ed699c535b0b9e8841bf9dfef2",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "schemas/drafts/README.md": "sha256:02a13f0559f05d9dfac1ed0a6afd8f8e3b6512319d6dc747de448f12cdfcd7be",
+              "schemas/drafts/audit_record.v1.json": "sha256:cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2",
+              "tests/schemas-audit-record.test.mjs": "sha256:27fc5d34e29210f9d6854c3b9c8b98556be596f57c2800edecd403bfaaccc5bf"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "SCH-REV-4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "KG-HARDEN",
+      "merge": {
+        "evidence": {
+          "before": "main at 848d446 with NODE_PATH unset: graph runner 238 pass, 53 fail; with this container's NODE_PATH: 288 pass, 3 fail (Node 24.22.1)",
+          "divergence": "in a scratch clone: an edit in place fails naming the file; the same edit with its digest rewritten in files fails the pin; the same edit recorded in diverged passes",
+          "reclassified": "the three check.test.mjs tests pass in the OPHANIM checkout at 4e5cdd2 on Node 24.22.1",
+          "reviewed_by": null,
+          "tests": {
+            "at_commit": "27c7beca4e5c98195810a650f75d65bd10d66f5e",
+            "command": "npm ci && npm test (NODE_PATH unset)",
+            "node": "v24.22.1",
+            "typescript": "5.9.3",
+            "with_telos": "OPHANIM_TELOS_ROOT at 0c9b539: 163/163, then the graph runner 346/346 (46 left out)",
+            "without_telos": "163/163, then the graph runner 335/335 (58 listed tests left out by stated reason)"
+          },
+          "completion_packet": {
+            "commit_sha": "27c7beca4e5c98195810a650f75d65bd10d66f5e",
+            "tree_sha256": "99532a4cee4452e483bdd14124afee9275702874fefc5594ab541a3f8f1c5814",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "README.md": "sha256:15771ac96f8e85063edb155aaadf022d15eb78ba2f07e9b87f5b342708fd1c6d",
+              "docs/BOARD.md": "sha256:d8c2f7f6432b8e45e7f6f3af01494edd02ead776621bda83c3b50a1677d65ee1",
+              "graph/README.md": "sha256:7d99da02a9e2bf58d19f16397e67c3ca8e34a05c5b45c8f103dfb6840f1ecea1"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "KG-HARDEN"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "KG-LEDGER-RACE",
+      "merge": {
+        "evidence": {
+          "added_test": "an append refuses a torn tail at once, without waiting for the lock timeout (lockTimeoutMs 30 s; must refuse within 2 s)",
+          "candidate_commit": "12bbc09036f41a1d37a85e704a95312288765d2c",
+          "files": {
+            "packages/ledger/chain.mjs": "feaa5a796da633d9e3c89b4779a7b00a8109d36ec7dd3b0ff4e0b59d9519e4d6",
+            "packages/ledger/tests/append.test.mjs": "ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+            "packages/ledger/tests/fixtures/partial-append.mjs": "1ad9946eb306d577fc5c8c1ae914203bcc3235ac148e92f588cc14d0b2946b83"
+          },
+          "mutations": "3 deliberate breaks: a single writeSync (red), refusing while another writer holds the lock (red), the writer never marking its own lock (survived d58ca4b's tests, waiting out the 10 s timeout; red once the added test was in, at 30,003 ms)",
+          "ported_from": "OPHANIM d58ca4b, 'Ledger: distinguish an active append from a persisted torn tail' (PR #91, branch ophanim/pr90-cloud-handoff at 12319fb); applied unchanged to chain.mjs and append.test.mjs, which were byte-identical to its parent (4e5cdd2's blobs 8be028d and 19e805f)",
+          "provenance": "chain.mjs and append.test.mjs recorded in PROVENANCE.json diverged with this ticket; the fixture is listed in seraphim_own; files and its pinned digest unchanged",
+          "red": "before the chain.mjs change, d58ca4b's reader test failed with 'ledger ends mid-line (torn append)' (Node 22.23.4)",
+          "reviewed_by": null,
+          "ruling": "The block named KG-HARDEN for the ledger's own tests and the divergence rule; both are on the default branch since PR #2 (54b9fd5). KG-HARDEN's own independent review is still outstanding, so the dependency is kept and this is offered for review, not accepted.",
+          "tests": "npm ci && npm test, NODE_PATH unset, SERAPHIM_NO_DASHBOARD=1, Node 24.22.1: 231/231, graph runner 337/337; graph runner 337/337 on Node 22.23.4; packages/ledger/tests/append.test.mjs 9/9 on both; packages/graph/tests/concurrency.test.mjs 20 of 20 runs on Node 22.23.4",
+          "what": "read() reads again while another writer holds an unexpired lock, until the line is complete or lockTimeoutMs passes; a tail with no writer, a stale lock, or an append's own torn tail is still refused, and nothing is repaired or discarded. append() loops until every byte is written, so a short write cannot leave half a line.",
+          "completion_packet": {
+            "commit_sha": "12bbc09036f41a1d37a85e704a95312288765d2c",
+            "tree_sha256": "8eb8e593ea53f1d79071ef2ece25ac70bd527ef6bff8875cea378e890b6c320e",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "packages/ledger/chain.mjs": "sha256:feaa5a796da633d9e3c89b4779a7b00a8109d36ec7dd3b0ff4e0b59d9519e4d6",
+              "packages/ledger/tests/append.test.mjs": "sha256:ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+              "packages/ledger/tests/fixtures/partial-append.mjs": "sha256:1ad9946eb306d577fc5c8c1ae914203bcc3235ac148e92f588cc14d0b2946b83"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              }
+            ],
+            "tickets": [
+              "KG-LEDGER-RACE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "VAL-RESEARCH-CHECKER",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-RESEARCH-CHECKER.md (f0c912f)",
+          "candidate_commit": "8fe96b4201a1d40b27bbc3d6fea5eeda834b5112",
+          "repinned": "re-pinned 2026-11-23 from b3005ea after IMP-EVAL-ANSWERS (8ac9367)"
+        }
+      }
+    },
+    {
+      "key": "VAL-ROSTER-XAI",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-ROSTER-XAI.md (f0c912f)",
+          "candidate_commit": "10d6a911249508a701d39adf6b1497b98efa9c94",
+          "repinned": "re-pinned 2026-11-23 from b3005ea after IMP-XAI-TERMS (e6a34da)"
+        }
+      }
+    },
+    {
+      "key": "EXP-CLAIM-CHECK-RUN",
+      "merge": {
+        "evidence": {
+          "run_condition": "The checker's turn gets only checkClaim's arguments and no access to the repository: the answers (research/fixtures/claim-check-answers.json) are in its history since b3005ea (IMP-EVAL-ANSWERS)."
+        }
+      }
+    }
+  ]
+}
