@@ -1,0 +1,46 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": { "id": "EXP-REPLAY-TEST: the board rebuilt from the base's ref", "commit": "739c107" },
+    "went_well": [
+      "The rebuilt board equals the committed board field for field, and each of the 23 writes matched exactly one import file.",
+      "Running the check showed that the old replay instruction would have applied 16 files twice, before any check-in had to rely on it."
+    ],
+    "improvements": [
+      {
+        "id": "instruction-unrun",
+        "observation": "For hours, the check-in carried a replay instruction that would have applied 16 files twice. It was written from intent and never run.",
+        "evidence": "739c107's commit message: 39 files in the old list, 16 of them already in the base's board.",
+        "change": "Run every procedure a check-in carries once, on a copy, before it goes into the check-in."
+      },
+      {
+        "id": "test-hook",
+        "observation": "The test's first draft faked a write with no import file through a hook in the tool, which would have put test-only code into it.",
+        "evidence": "tests/board-replay.test.mjs before 739c107: the hook was replaced by a real CLI update on a copy of the store.",
+        "change": "Exercise a refusal with a real write on a copy, never a hook in the code under test."
+      },
+      {
+        "id": "green-first",
+        "observation": "All three tests passed on their first run against the new tool, so only the deliberate breaks show they test anything.",
+        "evidence": "739c107: five breaks, each caught by its own test, all run after the first green run.",
+        "change": "When a test is green on its first run, run its breaks before committing, and say so in the commit."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "adopt-rebuild",
+        "kind": "approach",
+        "approach": "After merging a moved base, adopt the rebuilt store as the new board, instead of re-running imports by hand in the check-in.",
+        "why": "The tool already builds the board from the base's ref and the branch's files; adopting its result removes a manual step that can be misordered.",
+        "test": "With a base move simulated with new board writes on the base, the adopted store holds both sides' tickets, and rebuilding again changes nothing.",
+        "cost": "a day",
+        "paths": ["scripts/board-replay.mjs", "tests/board-replay.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The base has not moved since 0676e71, so the rebuild is shown only for a base with nothing new on its side.",
+      "No other lab has reviewed the tool."
+    ]
+  }
+]
