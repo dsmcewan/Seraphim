@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "message": "Dispatch order for Codex recorded: VAL-SCH-V11 first, after EYE-D-LAUNCH (a recommendation; the order is the dispatcher's call)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "dispatch_order": {
+          "rank": 1,
+          "of": 5,
+          "behind": 39,
+          "why": "The only validation whose passing starts work the same day: W1-C2, W1-L2, W1-C3 and W1-L1 (EYE-D-LAUNCH). It is also on the freeze path.",
+          "recorded": "2026-11-23",
+          "recommended_by": "Claude (planner), from CRITICAL-PATH",
+          "authority": "a recommendation: the order is the dispatcher's call (EYE-D-SEATS)"
+        }
+      }
+    },
+    {
+      "key": "VAL-ALLOWLIST",
+      "merge": {
+        "dispatch_order": {
+          "rank": 2,
+          "of": 5,
+          "behind": 40,
+          "why": "On the freeze path. Its one dependent, EYE-02-SIGN, also needs the key (EYE-03); done early, the roster signing is not held when the key exists.",
+          "recorded": "2026-11-23",
+          "recommended_by": "Claude (planner), from CRITICAL-PATH",
+          "authority": "a recommendation: the order is the dispatcher's call (EYE-D-SEATS)"
+        }
+      }
+    },
+    {
+      "key": "VAL-ROSTER-XAI",
+      "merge": {
+        "dispatch_order": {
+          "rank": 3,
+          "of": 5,
+          "behind": 38,
+          "why": "On the freeze path. Its one dependent, ROSTER-XAI, also needs EYE-02-SIGN.",
+          "recorded": "2026-11-23",
+          "recommended_by": "Claude (planner), from CRITICAL-PATH",
+          "authority": "a recommendation: the order is the dispatcher's call (EYE-D-SEATS)"
+        }
+      }
+    },
+    {
+      "key": "VAL-GATE",
+      "merge": {
+        "dispatch_order": {
+          "rank": 4,
+          "of": 5,
+          "behind": 32,
+          "why": "Wave 1's certification waits on the gate. Its one dependent, EYE-D-GATE, also needs ACCEPT-GATE and the key (EYE-03).",
+          "recorded": "2026-11-23",
+          "recommended_by": "Claude (planner), from CRITICAL-PATH",
+          "authority": "a recommendation: the order is the dispatcher's call (EYE-D-SEATS)"
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH4-SPLIT",
+      "merge": {
+        "dispatch_order": {
+          "rank": 5,
+          "of": 5,
+          "behind": 16,
+          "why": "Wave 4's audit schema waits on it. Its one dependent, SCH-4-FREEZE, also needs SCH-4, SCH-REV-4, COUNSEL-AB1405 and the three-lab review.",
+          "recorded": "2026-11-23",
+          "recommended_by": "Claude (planner), from CRITICAL-PATH",
+          "authority": "a recommendation: the order is the dispatcher's call (EYE-D-SEATS)"
+        }
+      }
+    },
+    {
+      "key": "CRITICAL-PATH",
+      "merge": {
+        "dispatch_order": {
+          "recorded": "2026-11-23",
+          "board": "167b545",
+          "order": [
+            "VAL-SCH-V11",
+            "VAL-ALLOWLIST",
+            "VAL-ROSTER-XAI",
+            "VAL-GATE",
+            "VAL-SCH4-SPLIT"
+          ],
+          "then": [
+            "VAL-CONES",
+            "VAL-BOARD-TOOL-FIELDS",
+            "VAL-COACH",
+            "VAL-ENGINE-FIX",
+            "VAL-REFLECT",
+            "VAL-REFLECT-2",
+            "VAL-RESEARCH-CHECKER",
+            "VAL-RESEARCH-OPT",
+            "VAL-SEAT-AB",
+            "VAL-KG"
+          ],
+          "then_why": "each unblocks one ticket or none",
+          "authority": "a recommendation recorded at the owner's go-ahead; the order is the dispatcher's call (EYE-D-SEATS)",
+          "changed_because": "EYE-D-LAUNCH made VAL-SCH-V11 the only validation that starts work on the day it passes; the others now also wait on the key"
+        },
+        "plan_revisions": [
+          {
+            "commit": "b8849a697ccd6cb1fe94c30c72620bf7131f9d6c",
+            "sha256": "653b86b10a3050a6c6ef23a597be5af416e499a1ae33460404d23aa926884060",
+            "board_read": "167b545",
+            "note": "says the decision saves time, not steps, and puts VAL-SCH-V11 first in its summary; its section 'What the dispatcher should send Codex first' still has the order and counts from 622fd1d, so the board's dispatch_order is the one to follow"
+          }
+        ]
+      }
+    }
+  ]
+}
