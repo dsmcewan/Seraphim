@@ -1,0 +1,143 @@
+{
+  "description": "The xAI documentation proposals/router-allowlist/amendments/README.md relies on, as read on 2026-11-23 (IMP-XAI-TERMS). For each page: when it was read, the SHA-256 and length of the bytes served, and the passages relied on, quoted verbatim from the page's text. The pages themselves are not committed; a page served later may differ, which its digest shows. A page that could not be kept says why, and what rests on it is NOT_ESTABLISHED in the README.",
+  "sources": [
+    {
+      "url": "https://docs.x.ai/developers/quickstart",
+      "retrieved": "2026-11-23T15:18:11Z",
+      "kept": true,
+      "http_status": 200,
+      "bytes": 449440,
+      "sha256": "e6db2b482d770619cdcaf1de9546c90401facfceb929f7904c3608d21535694c",
+      "passages": [
+        {
+          "quote": "base_url=\"https://api.x.ai/v1\",",
+          "supports": "The OpenAI SDK examples point at https://api.x.ai/v1 (the endpoint in xai.lab.json)."
+        },
+        {
+          "quote": "we'll walk you through the basics of using the SpaceXSI API",
+          "supports": "The documentation names the company SpaceXSI."
+        }
+      ],
+      "relied_on_for": [],
+      "why_not_kept": null
+    },
+    {
+      "url": "https://docs.x.ai/developers/advanced-api-usage/regions",
+      "retrieved": "2026-11-23T15:18:12Z",
+      "kept": true,
+      "http_status": 200,
+      "bytes": 409537,
+      "sha256": "00ac1fe597779586bd61b0241b3954b084bef5f0839f414524e50e0948dbc62c",
+      "passages": [
+        {
+          "quote": "If you need API request handling and model inference to happen in the United States, use the US regional endpoint, https://us.api.x.ai/v1",
+          "supports": "The US regional endpoint."
+        },
+        {
+          "quote": "Token usage on the US endpoint costs 10% more than on the global endpoint.",
+          "supports": "The 10% premium on the US endpoint."
+        },
+        {
+          "quote": "It does not cover Files, Collections, server-side tools, or the network path from your systems to SpaceXSI.",
+          "supports": "What the regional guarantee does not cover."
+        },
+        {
+          "quote": "Zero Data Retention is a team-level setting, so it applies to every request your team makes regardless of the endpoint.",
+          "supports": "ZDR is a team-level setting."
+        },
+        {
+          "quote": "A regional endpoint is not, by itself, a comprehensive data-residency guarantee.",
+          "supports": "The regional endpoint is not a data-residency guarantee on its own."
+        }
+      ],
+      "relied_on_for": [],
+      "why_not_kept": null
+    },
+    {
+      "url": "https://docs.x.ai/developers/grok-4-7",
+      "retrieved": "2026-11-23T15:18:12Z",
+      "kept": true,
+      "http_status": 200,
+      "bytes": 393761,
+      "sha256": "1431ed55e5ffa239b5bfeda617c6c06c98ba6ce0e7a42f9506edb94ca604dd1b",
+      "passages": [
+        {
+          "quote": "which keeps inference in the United States, with token usage priced at a 10% premium",
+          "supports": "The 10% premium, as the Grok 4.7 guide states it."
+        }
+      ],
+      "relied_on_for": [],
+      "why_not_kept": null
+    },
+    {
+      "url": "https://docs.x.ai/build/enterprise",
+      "retrieved": "2026-11-23T15:18:12Z",
+      "kept": true,
+      "http_status": 200,
+      "bytes": 323034,
+      "sha256": "94a950668871d23660dd247cea8d9679d3e03957a634c1042c87b1914fc9627b",
+      "passages": [
+        {
+          "quote": "ZDR is enforced at the team level.",
+          "supports": "ZDR is enforced per team. This page is about Grok Build, not the API."
+        },
+        {
+          "quote": "When enabled for a team or enterprise, zero data retention occurs when using Grok Build.",
+          "supports": "The page's ZDR statement concerns Grok Build."
+        }
+      ],
+      "relied_on_for": [],
+      "why_not_kept": null
+    },
+    {
+      "url": "https://docs.x.ai/developers/advanced-api-usage/websocket-mode",
+      "retrieved": "2026-11-23T15:18:13Z",
+      "kept": true,
+      "http_status": 200,
+      "bytes": 437291,
+      "sha256": "9c17948b326925924ffeb6360409fc9b91d557bef055bf75934efa7246ace6a7",
+      "passages": [
+        {
+          "quote": "prior state in memory on the open socket.",
+          "supports": "Chaining reads the prior response from the open connection's memory."
+        },
+        {
+          "quote": "This works with both Zero Data Retention (ZDR) and store=false",
+          "supports": "Chaining on an open connection works under ZDR."
+        },
+        {
+          "quote": "or under ZDR, there is no fallback storage to read from, and the turn fails",
+          "supports": "A response no longer in memory cannot be read back under ZDR; the turn fails (previous_response_not_found)."
+        }
+      ],
+      "relied_on_for": [],
+      "why_not_kept": null
+    },
+    {
+      "url": "https://x.ai/legal/terms-of-service-enterprise",
+      "retrieved": "2026-11-23T15:18:11Z",
+      "kept": false,
+      "http_status": null,
+      "bytes": null,
+      "sha256": null,
+      "passages": [],
+      "relied_on_for": [
+        "a team admin enables in the Console",
+        "xAI says it retains no user content after processing",
+        "the terms put the burden on the customer"
+      ],
+      "why_not_kept": "The environment's network proxy refused x.ai (HTTP 403 on CONNECT); after x.ai was added to the allowed hosts, the retry was refused by the session's permission check. Not kept."
+    },
+    {
+      "url": "https://x.ai/api/changelog",
+      "retrieved": "2026-11-23T15:18:11Z",
+      "kept": false,
+      "http_status": null,
+      "bytes": null,
+      "sha256": null,
+      "passages": [],
+      "relied_on_for": [],
+      "why_not_kept": "The environment's network proxy refused x.ai (HTTP 403 on CONNECT); after x.ai was added to the allowed hosts, the retry was refused by the session's permission check. Not kept."
+    }
+  ]
+}
