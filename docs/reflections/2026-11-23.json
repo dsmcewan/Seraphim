@@ -1,0 +1,304 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "schemas",
+    "work": {
+      "id": "SCH-REV-1 and SCH-REV-2",
+      "commit": "28b2837"
+    },
+    "went_well": [
+      "Every new rule was broken on purpose and the tests caught each break.",
+      "A second, Python construction of the signed bytes agrees with the Node one."
+    ],
+    "improvements": [
+      {
+        "id": "re-pinning",
+        "observation": "Codex's schema brief was re-pinned twice in one evening, because the drafts were revised after each batch of The Eye's decisions.",
+        "evidence": "The VAL-SCH-V11 brief pinned 60ea6ad, then 5784564, then 28b2837.",
+        "change": "Collect all open decisions for a schema into one packet and revise once per packet, so a validation is requested once per revision."
+      },
+      {
+        "id": "s2-by-accident",
+        "observation": "The 1.0 problem (JavaScript reads it as the integer 1, Python as a float) was found by accident while building the signed bytes, not by a planned check.",
+        "evidence": "schemas/drafts/README.md, open choice S2.",
+        "change": "Add a wire-level test that feeds the same raw JSON text to both implementations, so differences in parsing are found on purpose."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "ajv",
+        "kind": "approach",
+        "approach": "Use Ajv as the Node checker in place of the hand-written mini-schema.",
+        "why": "It is a maintained, complete Draft 2020-12 implementation; the hand-written checker gains keywords only when a draft needs them.",
+        "test": "Identical verdicts to mini-schema and Python jsonschema on every existing case, with no keyword silently ignored.",
+        "cost": "hours",
+        "paths": [
+          "tests/lib/mini-schema.mjs",
+          "package.json"
+        ]
+      },
+      {
+        "id": "differential-fuzz",
+        "kind": "research",
+        "approach": "Generate random records and compare the Node and Python verdicts, instead of hand-written input matrices.",
+        "why": "Codex found the trailing-newline flaw with a matrix; a generator may find the next one sooner.",
+        "test": "Disagreements found per 10,000 generated records, against the number the hand-written matrix finds.",
+        "cost": "a day",
+        "paths": [
+          "tests/"
+        ]
+      }
+    ],
+    "unverified": [
+      "No seat other than the builder has validated the revised drafts (VAL-SCH-V11).",
+      "Formulas were not checked against the RFC 8785 text itself, only against a second implementation of the same reading."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "gate",
+    "work": {
+      "id": "GATE-PREFIX",
+      "commit": "5784564"
+    },
+    "went_well": [
+      "Dropping the signing prefix fails the tests; a signature made the old way is refused."
+    ],
+    "improvements": [
+      {
+        "id": "stale-ticket-name",
+        "observation": "The gate's README named the wrong ticket for the key ceremony for a day after the tickets were renumbered.",
+        "evidence": "Fixed in 5784564: EYE-02 corrected to EYE-03.",
+        "change": "Add a test that every ticket key named in a README exists on the board."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "anchored-log",
+        "kind": "approach",
+        "approach": "Sign a checkpoint of the log's head with The Eye's key at intervals.",
+        "why": "The chain detects edits, but cutting lines off the end is undetectable without an outside anchor (a stated limit).",
+        "test": "A log with its last lines removed passes replay today and is refused with a checkpoint.",
+        "cost": "a day",
+        "paths": [
+          "proposals/acceptance-gate/gate.mjs"
+        ]
+      }
+    ],
+    "unverified": [
+      "Not validated by Codex (VAL-GATE).",
+      "No real key exists, so every signature in the tests is from a test key."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "ownership",
+    "work": {
+      "id": "POWERS-CONES and ALLOWLIST-DRAFT",
+      "commit": "28b2837"
+    },
+    "went_well": [
+      "Writing the allowlist tests found a real gap before anyone relied on it."
+    ],
+    "improvements": [
+      {
+        "id": "readme-drift",
+        "observation": "The ownership proposal's JSON and its README disagree on the open questions, and the README's test count is stale.",
+        "evidence": "Recorded as known issues in docs/validation-briefs/VAL-CONES.md.",
+        "change": "Generate the README's open-questions table from the JSON, or test that the two lists match."
+      },
+      {
+        "id": "pattern-only-url",
+        "observation": "The allowlist's URL pattern admitted a .. path segment until a test caught it.",
+        "evidence": "Fixed in 7f82fe8.",
+        "change": "Check a URL by parsing it as well as by pattern, so the two must agree."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "parsed-url",
+        "kind": "approach",
+        "approach": "Have the allowlist verifier parse each base_url with the platform's URL parser and compare the normalized form with the text.",
+        "why": "A pattern is one reading of what a URL is; the parser is the one the proxy will use.",
+        "test": "Every URL the pattern refuses is still refused, and any URL whose parsed form differs from its text is refused.",
+        "cost": "hours",
+        "paths": [
+          "proposals/router-allowlist/allowlist.mjs"
+        ]
+      },
+      {
+        "id": "shared-cone",
+        "kind": "approach",
+        "approach": "Add an explicit shared cone for tests/, scripts/ and board/ to the ownership file (open question O1).",
+        "why": "Default deny refuses 176 of 182 paths today, including the board tool's own writes.",
+        "test": "Every repository path is owned by a seat or The Eye, and no model seat can write the control plane.",
+        "cost": "hours",
+        "paths": [
+          "OWNERSHIP.json"
+        ]
+      }
+    ],
+    "unverified": [
+      "Not validated by Codex (VAL-CONES, VAL-ALLOWLIST).",
+      "The 176 of 182 figure was measured before roadmap v1.1 and the knowledge graph landed."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "DASH-HORIZON",
+      "commit": "9f58fc8"
+    },
+    "went_well": [
+      "The rebuilt dashboard proves itself complete against the board before it is written."
+    ],
+    "improvements": [
+      {
+        "id": "hand-made-snapshot",
+        "observation": "The first dashboard was assembled by hand and was three tickets out of date within the hour.",
+        "evidence": "It showed 94 of 97 tickets; replaced in 9f58fc8.",
+        "change": "Produce any generated output from a build command with a completeness check from the start."
+      },
+      {
+        "id": "unfinished-suite",
+        "observation": "A full test run was stopped and the change was committed on its own test alone.",
+        "evidence": "The commit message of 9f58fc8 says so.",
+        "change": "Run the full suite in the background with its result written to a file, so a stopped session does not lose it."
+      },
+      {
+        "id": "global-parser",
+        "observation": "An earlier result of 288 of 288 relied on a globally installed parser.",
+        "evidence": "Corrected on board ticket KG-SERAPHIM; fixed by PR #2.",
+        "change": "Always run tests with NODE_PATH unset after a clean install."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "rebuild-on-write",
+        "kind": "approach",
+        "approach": "Rebuild the dashboard whenever the board tool writes.",
+        "why": "The page is stale after every board change until someone rebuilds it.",
+        "test": "After any board import, build-dashboard --check reports current.",
+        "cost": "hours",
+        "paths": [
+          "scripts/board.mjs",
+          "scripts/build-dashboard.mjs"
+        ]
+      },
+      {
+        "id": "live-page",
+        "kind": "research",
+        "approach": "Have the page read the board when it is opened, instead of embedding a copy.",
+        "why": "A copy is always a snapshot; a live page needs no rebuild or republish.",
+        "test": "The page shows a ticket added after it was published.",
+        "cost": "a day",
+        "paths": [
+          "docs/dashboard/"
+        ]
+      }
+    ],
+    "unverified": [
+      "The full test suite was not re-run after 9f58fc8.",
+      "Not validated by Codex (VAL-KG)."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": {
+      "id": "RESEARCH-OPT",
+      "commit": "7215cf3"
+    },
+    "went_well": [
+      "One test runs the rules through the real team code, which caught what unit tests did not."
+    ],
+    "improvements": [
+      {
+        "id": "lab-questions-refused",
+        "observation": "The first overlap rule refused per-lab questions as duplicates, which would have blocked the comparison the owner asked for.",
+        "evidence": "The failing test before 1a1d77f; the subject rule fixed it.",
+        "change": "Write the test through the real team code first, then the unit tests."
+      },
+      {
+        "id": "unmeasured-thresholds",
+        "observation": "Every threshold is a starting value with no run behind it.",
+        "evidence": "research/README.md, open choice RO2.",
+        "change": "Build a blind evaluation set of about 20 questions before changing any threshold."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "claim-checker",
+        "kind": "research",
+        "approach": "Design the second seat that checks each key finding against its cited source (RESEARCH-CHECKER).",
+        "why": "The sources make unsupported claims the largest gap; the team proves only that a source was read.",
+        "test": "Citation integrity on 20 findings with 5 planted unsupported claims: the checker lists all 5.",
+        "cost": "days",
+        "paths": [
+          "research/"
+        ]
+      },
+      {
+        "id": "specialist-model",
+        "kind": "model",
+        "approach": "Try another model as the research specialist.",
+        "why": "The specialist does most of the reading, so its cost and accuracy dominate a run.",
+        "test": "A seat A/B test on matched research questions, judged by another lab.",
+        "cost": "days",
+        "paths": []
+      }
+    ],
+    "unverified": [
+      "The Carbon team has not run: there is no Gemini key.",
+      "The sources' figures are other systems' results, read from text with formulas and figures missing."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": {
+      "id": "COACH and SEAT-AB",
+      "commit": "feb006b"
+    },
+    "went_well": [
+      "A deliberate break showed a rule that never changed a verdict, and the rule was removed."
+    ],
+    "improvements": [
+      {
+        "id": "surviving-breaks",
+        "observation": "Four deliberate breaks survived on the first run across the coach, research and A/B modules, each needing a new test case or a design change.",
+        "evidence": "The seat check in 3534949, the subject rule and marginal stop in 7215cf3, the interval condition in feb006b.",
+        "change": "Run the deliberate breaks before writing the README, and treat a survivor as a design question first."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "sequential-test",
+        "kind": "approach",
+        "approach": "Use a sequential test with a stopping rule fixed in advance, so an A/B test can end early without inflating false promotions.",
+        "why": "Today a test must run its full task count (open choice AB3), which costs live runs.",
+        "test": "With equal arms and a look after every 10 pairs, a simulation promotes the challenger in at most 5% of runs.",
+        "cost": "a day",
+        "paths": [
+          "seats/ab.mjs"
+        ]
+      },
+      {
+        "id": "more-measures",
+        "kind": "research",
+        "approach": "Find which further measures should decide an A/B test besides first-pass gate survival.",
+        "why": "The roadmap's scorecards list boundary attempts, confabulation and drift (open choice AB1).",
+        "test": "Each proposed measure is shown to be recordable from the ledger line as drafted.",
+        "cost": "a day",
+        "paths": [
+          "seats/"
+        ]
+      }
+    ],
+    "unverified": [
+      "No live trial exists, so every A/B verdict today is INSUFFICIENT_PAIRS.",
+      "Not validated by Codex (VAL-COACH, VAL-SEAT-AB)."
+    ]
+  }
+]
