@@ -1,0 +1,17 @@
+{
+  "provider_lab": "XAI",
+  "status": "PENDING_ATTESTATION",
+  "endpoints": [
+    {
+      "endpoint_id": "xai-api",
+      "base_url": "https://api.x.ai/v1",
+      "model_ids": []
+    }
+  ],
+  "vpc_checkpoints": [],
+  "zero_retention": {
+    "required": true,
+    "agreement_ref": null,
+    "attested_by": "THE_EYE"
+  }
+}
