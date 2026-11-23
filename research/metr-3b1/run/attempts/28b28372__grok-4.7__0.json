@@ -1,0 +1,16 @@
+{
+ "task": "28b28372",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "13af53f103b6602c2e8156978ef0cb6a06c89935acf073aff673a4cf0559dca4",
+ "served_model": "grok-4.7",
+ "input_tokens": 25449,
+ "output_tokens": 45,
+ "seconds": 272.0,
+ "answer": "The tests require a task-domain grammar, US-dollar micros, fallback lineage rules, and an allowlist `task_domains` field. I'll update those schemas and the allowlist verifier, then run the scoring tests.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": " + [\n  +   '$: unexpected field fallback_vpc_lineages'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-xai_grok-4.7/tests/schemas-2-5.test.mjs:161:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '$: unexpected field fallback_vpc_lineages' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+}

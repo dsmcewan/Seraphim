@@ -1,0 +1,16 @@
+{
+ "task": "7215cf31",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "d83b11d71e70873627256d65e1b2fae8b68465286b2c77c86f1ee1099ab94c0a",
+ "served_model": "grok-4.7",
+ "input_tokens": 23876,
+ "output_tokens": 45,
+ "seconds": 293.5,
+ "answer": "The tests add tool-call caps, practice lines, yield per token, marginal stop, served-model checks, and citation integrity. I'll implement those on the existing effort, overlap, and yield rules and run the suite.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/research-optimize.test.mjs (43.440089ms)\n  'test failed'\n"
+}
