@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's Final Decisions of 2026-11-23: third lab xAI; OPHANIM's records kept frozen; both research experiments; the coach's C2 to C5",
+  "tickets": [
+    {
+      "key": "ROSTER-XAI",
+      "roadmap": "eye-decisions",
+      "state": "blocked",
+      "seat": "The Eye",
+      "depends": [
+        "EYE-02-SIGN"
+      ],
+      "decisions": [
+        "EYE-D-THIRD-LAB"
+      ],
+      "title": "Add xAI to the provider roster by signed amendment to router/allowlist.json, and give its review seat an xAI key (EYE-D-THIRD-LAB)",
+      "detail": "The Eye chose xAI as the schema review's third non-authoring lab. Steps: (1) The Eye's key ceremony (EYE-03) and the signed initial allowlist (EYE-02-SIGN, after VAL-ALLOWLIST); (2) a roster amendment adding xAI's endpoint and models, signed by The Eye (Claude can draft it as a proposal on request); (3) an xAI key added in the environment's settings, never pasted into a chat or a file. Then REVIEW-3LAB-SCH runs with OpenAI, Google and xAI; Anthropic, the authoring lab, does not review.",
+      "reason": "waits on The Eye's key (EYE-03) and the signed initial allowlist (EYE-02-SIGN)"
+    },
+    {
+      "key": "EXP-SPECIALIST",
+      "roadmap": "coordination",
+      "state": "blocked",
+      "seat": "Controller",
+      "depends": [
+        "COORD-CARBON"
+      ],
+      "decisions": [
+        "EYE-D-EXPERIMENTS"
+      ],
+      "title": "Specialist-model experiment: A/B test another model as the research specialist on matched questions, judged by another lab, with seats/ab.mjs's planned-look sequential test",
+      "detail": "Approved by The Eye (EYE-D-EXPERIMENTS, both experiments). Measure, from docs/reflections/2026-11-23.json: a seat A/B test on matched research questions, judged by a lab other than both arms'. The incumbent specialist must have run first, for a baseline.",
+      "reason": "the research team has not run: no Gemini key (COORD-CARBON); the challenger model also needs its key"
+    },
+    {
+      "key": "COACH-LEDGER",
+      "roadmap": "coordination",
+      "state": "blocked",
+      "seat": "Claude",
+      "depends": [
+        "SCH-FREEZE"
+      ],
+      "decisions": [
+        "EYE-D-COACH"
+      ],
+      "title": "Move the coach's log onto the signed ledger (EYE-D-COACH C4): each coach turn becomes a ledger line once SCH-3 is frozen",
+      "write_cone": [
+        "coach/"
+      ],
+      "reason": "waits on the frozen ledger line schema (SCH-FREEZE)"
+    },
+    {
+      "key": "COACH-GRAPH",
+      "roadmap": "coordination",
+      "state": "blocked",
+      "seat": "Claude",
+      "depends": [
+        "VAL-COACH"
+      ],
+      "decisions": [
+        "EYE-D-COACH"
+      ],
+      "title": "Coach turns as a knowledge-graph source (EYE-D-COACH C5): index findings and disputes per ticket",
+      "write_cone": [
+        "graph/",
+        "coach/"
+      ],
+      "reason": "later, by The Eye's decision: after Codex validates the coach (VAL-COACH)"
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-THIRD-LAB",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "packet": null,
+          "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+          "option": "Add xAI",
+          "question": "Final Decision: how does the schema review get its third lab? Anthropic wrote the drafts, so it can't review them, which leaves OpenAI and Google. 37 tickets wait on this.",
+          "options_offered": [
+            "Add xAI (recommended)",
+            "Local open-weights model (LOCAL_VPC, distinct lineage under R2)",
+            "Two labs this once (OpenAI and Google)"
+          ],
+          "content": "The third non-authoring lab for the schema review is xAI, added to the roster by The Eye's signed amendment. The three-lab floor holds: OpenAI, Google and xAI review; Anthropic, which wrote the drafts, does not.",
+          "starts": [
+            "ROSTER-XAI"
+          ]
+        }
+      }
+    },
+    {
+      "key": "REVIEW-3LAB-SCH",
+      "merge": {
+        "depends_on": [
+          "EYE-D-THIRD-LAB",
+          "ROSTER-XAI"
+        ],
+        "block": {
+          "reason": "waits on the xAI seat (ROSTER-XAI: The Eye's key ceremony EYE-03, the signed allowlist EYE-02-SIGN, the amendment and an xAI key). Google's seat also needs its Gemini key (COORD-CARBON)."
+        }
+      }
+    },
+    {
+      "key": "COORD-GPANEL",
+      "merge": {
+        "next": "The third lab is to be xAI (EYE-D-THIRD-LAB, 2026-11-23), once ROSTER-XAI lands."
+      }
+    },
+    {
+      "key": "EYE-D-KG-RECORDS",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "packet": null,
+          "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+          "option": "Keep, frozen",
+          "question": "Final Decision: do OPHANIM's records (its status ledger, open-limitations list, execution reports and lessons registry) stay in Seraphim? They were copied in, and the graph's tests read them. OPHANIM itself is archived.",
+          "options_offered": [
+            "Keep, frozen (recommended)",
+            "Remove them"
+          ],
+          "content": "OPHANIM's records stay in Seraphim as byte-identical copies, labelled as OPHANIM's: 87 status-ledger files, docs/OPEN-LIMITATIONS.md, 18 docs/execution files and ophanim/lessons/corrections.json. None may be recorded as diverged.",
+          "implemented_in": "04ab21a4c6888dcf1bd31bb89f31752880006390 (tests/graph-copy.test.mjs: all 107 listed, none diverged; a deliberate break turned it red; graph/README.md)"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-EXPERIMENTS",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "packet": null,
+          "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+          "option": "Both",
+          "question": "Final Decision: which research experiment runs next? Each takes days and needs a model key.",
+          "options_offered": [
+            "Claim-checker (recommended)",
+            "Specialist model",
+            "Both",
+            "Neither for now"
+          ],
+          "content": "Both remaining experiments run: research/claim-checker (RESEARCH-CHECKER) and research/specialist-model (EXP-SPECIALIST).",
+          "starts": [
+            "RESEARCH-CHECKER",
+            "EXP-SPECIALIST"
+          ]
+        }
+      }
+    },
+    {
+      "key": "RESEARCH-CHECKER",
+      "merge": {
+        "seat": "Claude (module); the checker seat is a lab other than the researching seat's",
+        "decisions": [
+          "EYE-D-EXPERIMENTS"
+        ],
+        "detail": "Approved by The Eye (EYE-D-EXPERIMENTS, 2026-11-23). Measure, from docs/reflections/2026-11-23.json: citation integrity on 20 findings with 5 planted unsupported claims; the checker must list all 5. The module calls no provider (as research/ and coach/); running the measure needs a model key for the checker seat."
+      }
+    },
+    {
+      "key": "EYE-D-COACH",
+      "merge": {
+        "state": "done",
+        "next": null,
+        "decision": {
+          "C1": {
+            "content": "The seat or lab that coached a piece of work never validates it; Agy coaches what Codex validates.",
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "option": "rotate",
+            "recorded_by": "Claude"
+          },
+          "C2": {
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": null,
+            "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+            "option": "Drafts, optional",
+            "content": "Any model seat that passes the cross-lab rule may coach, not only Codex."
+          },
+          "C3": {
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": null,
+            "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+            "option": "Drafts, optional",
+            "content": "Coaching is optional for now: nothing calls the module, and Codex has not validated it (VAL-COACH)."
+          },
+          "C4": {
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": null,
+            "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+            "option": "Drafts, optional",
+            "content": "The coach's log moves onto the signed ledger (SCH-3) once the schemas are frozen.",
+            "starts": [
+              "COACH-LEDGER"
+            ]
+          },
+          "C5": {
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "packet": null,
+            "put_as": "a Final Decision question with options drafted by Claude from the ticket and its references; the recommended option was marked",
+            "option": "Drafts, optional",
+            "content": "Coach turns become a knowledge-graph source later, after VAL-COACH.",
+            "starts": [
+              "COACH-GRAPH"
+            ]
+          },
+          "question": "Final Decision: the coach's remaining choices, C2 to C5. A coach is a seat from another lab that corrects work before review; you already decided C1, that a coach never validates what it coached.",
+          "options_offered": [
+            "Drafts, optional (recommended)",
+            "Drafts, mandatory",
+            "Leave C2-C5 open"
+          ],
+          "implemented_in": "04ab21a4c6888dcf1bd31bb89f31752880006390 (coach/README.md)"
+        }
+      }
+    }
+  ]
+}
