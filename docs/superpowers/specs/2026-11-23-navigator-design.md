@@ -11,7 +11,7 @@ activation_authority: NONE
 | **Written by** | The planning seat (Claude), under EYE-D-SEATS |
 | **Built by** | The implementing seat (Google), under EYE-D-SEATS |
 | **Validated by** | Codex. The planning seat then accepts or rejects, and The Eye decides. |
-| **Measured at** | Repository commit `0eaa718`, board commit `4bfb38e7`, 163 tickets |
+| **Measured at** | Repository commit `0eaa718`, board commit `4bfb38e7`, 163 tickets. Updated on 2026-11-23 for the board's writer's later board at `ec24721e` (178 tickets, on the unmerged `claude/kg-core-import`): see 6.5 and open point 4. |
 
 ## 1. What was asked
 
@@ -237,11 +237,12 @@ Every decision carries a label: who recorded it, when, and its signature. Today 
 | `google` | Google | implements; runs the research team | "Google (implementer)", "Google (research team)", "Google (research team, Carbon)" |
 | `xai` | xAI | reviews adversarially | none yet |
 | not a model seat | | | "Controller", "Controller + TELOS", "TELOS maintainer", "assigned elsewhere" |
-| **not settled** | | | "Agy" (the six W*-AGY tickets), "local builder (LEXI)" (eight tickets) |
+| `xai` (settled on the later board) | | | the six W*-AGY tickets, now seated as "xAI (adversarial review)" |
+| `google` (settled on the later board) | | | the eight local-builder tickets, now seated as "Google (implementer)" |
 
 - A board name in no entry is shown as its own group, under its own name, in `seats` and in every count. It is never folded into another seat and never left out.
 - A new board name does not fail the tests. `check` reports it as a warning with its ticket count.
-- "Agy" and "local builder (LEXI)" are left unmapped on purpose. Which seat each is belongs to The Eye (open point 4).
+- **"Agy" and "local builder (LEXI)" are resolved on the board's later branch:** the first six tickets went to xAI and the eight to Google. The map keeps both old names, so the navigator reads the board on either side of that merge, and shows any name in no entry as its own group.
 
 `./nav seats` prints this table with live counts by state.
 
@@ -356,7 +357,7 @@ It also prints warnings that do not fail: board seat names in no entry, cited co
 5. Approach D: the board directly for tickets, the graph for files, and a check that they agree.
 6. The start file is treated as a rule, pinned to a digest The Eye approves.
 7. Decisions are labelled "recorded, not signed" until the key ceremony.
-8. Seat names follow the table in 6.5, with "Agy" and "local builder (LEXI)" left unmapped.
+8. Seat names follow the table in 6.5, including the old names "Agy" and "local builder (LEXI)", which the later board has already re-seated.
 9. The links source is built last and validated on its own.
 10. The names: `./nav`, `navigator/`, `AGENTS.md`.
 11. The start file is written by the planning seat and committed by the board's writer with the record of The Eye's approval. The builder writes only its test.
@@ -417,7 +418,7 @@ The start file itself is not an item for the builder. The board's writer commits
 
    The planner recommends A: it costs no build and ends the state where nothing loads at the start.
 3. **When it gets built.** Under EYE-D-SEATS the Google seat builds it. EYE-D-SEATS records that no Google seat can run from this environment yet, for lack of a Gemini key (COORD-CARBON). The navigator waits as a ticket until one can.
-4. **"Agy" and "local builder (LEXI)".** Which seat is each? This can wait: until it is answered, each is shown as its own group.
+4. **"Agy" and "local builder (LEXI)".** Answered on the later board (xAI and Google). Nothing for you to do; it takes effect when that branch merges.
 
 Things this design found that belong to other work, passed to the board's writer and not part of this build:
 
