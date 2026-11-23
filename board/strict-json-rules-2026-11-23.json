@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "message": "STRICT-JSON: two rules made explicit (duplicated keys refused by every verifier; text never normalized); SCH-REV-3 and VAL-SCH-V11 re-pinned to 42f1f83",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "STRICT-JSON",
+      "merge": {
+        "detail": "Two rules made explicit on 2026-11-23 (The Eye's direction), because a Merkle root (EYE-D-SCH3 L2 A) is repeatable only if every verifier hashes the same bytes. (1) Duplicated keys: refused before parsing by every reader that writes, signs, verifies a signature or recomputes a Merkle root, not only by writers, whichever value comes first; a lenient parser keeps the first or the last value, and two verifiers would then hash different canonical bytes. (2) Text is kept exactly as written: no reader, writer, canonicalizer or verifier applies Unicode normalization (NFC, NFD, NFKC, NFKD) or any other rewriting of strings, and invalid UTF-8 is refused, never replaced with U+FFFD (Node's default decoder maps different bytes to the same string). The NFC and NFD forms of the same word are different bytes, so different signatures and roots, by design. Acceptance cases: a line with a duplicated key is refused with either value first; NFC and NFD forms both read and round-trip byte-identical with different canonical bytes; a line with an invalid UTF-8 byte is refused.",
+        "reference": "schemas/drafts/README.md, row S2 (at 42f1f83); tests/merkle.test.mjs pins the no-normalization rule for the reference code"
+      }
+    },
+    {
+      "key": "SCH-REV-3",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md, re-pinned in 89ece86",
+          "candidate_commit": "42f1f83bedc1a62782ad06fca0bf4ff99db77489",
+          "commits": [
+            "6fc160f SCH-1 (D6 B, D3 A)",
+            "44e7ca2 SCH-2 (M1 B, M3 B, M4 B, M6 B)",
+            "2e281f4 SCH-3 (L4 B, L5 B, REPORT_ISSUED, L2 A text)",
+            "4768d5e merkle.mjs (L2 A)",
+            "2a3f9b8 SCH-4 (A5, A3 B)",
+            "39116e7 README",
+            "c9d81fd SCH-2 tests: the six glob escapes found at 8106de8, and a test of what the pattern means",
+            "42f1f83 S2 A: duplicated keys refused by every verifier; text never normalized (README, and a test in tests/merkle.test.mjs)"
+          ],
+          "cross_implementation": "Python jsonschema 4.26.0 and Ajv agree with the hand-written checker on every new case; node tests/fuzz/schema-fuzz.mjs --cases 10000: 60,000 cases, 0 disagreements",
+          "deliberate_breaks": "22, each caught (listed at the end of schemas/drafts/README.md)",
+          "glob_escapes": "The local builder found that the pattern at 8106de8 admitted {,/etc/passwd}, {..,..}/controller/gate.ts, src/{..}/controller/gate.ts, {a,../b}, src/.?/controller/gate.ts and src/?./x. M3 B refuses all six in both glob fields; with the old pattern put back, the new tests fail.",
+          "merkle": "Certificate Transparency's reference vectors (every prefix of 8 leaves) and an independent Python implementation on 0 to 70 leaves",
+          "reviewed_by": null,
+          "tests": "npm ci && npm test, NODE_PATH unset, SERAPHIM_NO_DASHBOARD=1, Node 24.22.1: 232/232, graph runner 337/337; the schema, signed-bytes, Merkle and Ajv files 48/48 on Node 24.22.1 and 22.23.4; node tests/fuzz/schema-fuzz.mjs --cases 10000 at 42f1f83: 60,000 cases, 0 disagreements",
+          "no_normalization": "the NFC and NFD forms of the same word give different canonical bytes and roots; breaking canonical() to normalize to NFC or to NFD turns the test red"
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md",
+          "candidate_commit": "42f1f83bedc1a62782ad06fca0bf4ff99db77489",
+          "carries_over_from": "e9b7ae2 for SCH-5, signed-bytes.mjs and its test, tests/lib/mini-schema.mjs, the Python JSON Schema and JCS checkers and the Ajv test (byte-identical)",
+          "note": "Schema files and modules byte-identical to 39116e7. Since then tests/schemas-2-5.test.mjs (the six glob escapes and a test of what the pattern means), tests/merkle.test.mjs (text hashed exactly as written) and the README (the glob finding; S2 A's two rules made explicit) changed. Item 17 is new. Since e9b7ae2: SCH-1 changed only in two descriptions; SCH-2 to SCH-4, the README and the tests changed; merkle.mjs, tests/merkle.test.mjs and tests/cross/merkle_check.py are new."
+        }
+      }
+    },
+    {
+      "key": "SCH-1",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at 42f1f83), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at 42f1f83), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at 42f1f83), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at 42f1f83), then the freeze."
+      }
+    },
+    {
+      "key": "SCH-5",
+      "merge": {
+        "next": "Codex validation of the revised drafts (VAL-SCH-V11 at 42f1f83), then the freeze."
+      }
+    }
+  ]
+}
