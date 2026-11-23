@@ -18,26 +18,31 @@ def show(c, f):
     return r.stdout if r.returncode == 0 else None
 
 IMPORT = re.compile(r"""(?:import|from)\s*(?:[^'"]*from\s*)?['"](\.{1,2}/[^'"]+)['"]""")
+PATHREF = re.compile(r"""["'`]([A-Za-z0-9_.\-]+/[A-Za-z0-9_./\-]+\.(?:json|mjs|js|py|md))["'`]""")
+CAP_FILE, CAP_TOTAL = 60000, 250000
 def context_files(t):
-    """Tests at the commit, the implementation files as they stood at the parent, and one level of
-    relative imports those files make (at the parent), capped."""
+    """What the task gives: the commit's tests and test helpers; the implementation files as they stood at
+    the parent; and, read-only at the parent, files the tests, helpers or code name by relative import or
+    by repo path (including the reference implementation's imports, as an engineer would find them)."""
     c, p = t["commit"], t["commit"] + "^"
-    files = {f: show(c, f) for f in t["tests"]}
+    tests = {f: show(c, f) for f in t["tests"] + t.get("test_helpers", [])}
     starting = {f: show(p, f) for f in t["impl"]}
-    extra = {}
-    for f, src in list(files.items()) + [(k, v) for k, v in starting.items() if v]:
-        for rel in IMPORT.findall(src or ""):
-            q = os.path.normpath(os.path.join(os.path.dirname(f), rel))
-            if q in files or q in starting or q in extra: continue
+    sources = list(tests.items()) + [(f, show(c, f)) for f in t["impl"]] + [(f, s) for f, s in starting.items() if s]
+    extra, total = {}, 0
+    for f, src in sources:
+        cands = [os.path.normpath(os.path.join(os.path.dirname(f), r)) for r in IMPORT.findall(src or "")] + PATHREF.findall(src or "")
+        for q in cands:
+            if q in tests or q in starting or q in extra or q == "PROVENANCE.json": continue
             s = show(p, q)
-            if s is not None and len(s) < 60000: extra[q] = s
-    return files, starting, extra
+            if s is None or len(s) > CAP_FILE or total + len(s) > CAP_TOTAL: continue
+            extra[q] = s; total += len(s)
+    return tests, starting, extra
 
 def prompt(t):
     tests, starting, extra = context_files(t)
     out = ["You are implementing a change in a Node.js (ES modules) repository. Make the tests pass.",
            "\n## The ticket(s)\n" + json.dumps(t["brief"], indent=1),
-           "\n## Tests that score you (run with `node --test`; you pass only if every test passes)"]
+           "\n## Tests that score you, and their helpers (run with `node --test` on " + ", ".join(t["tests"]) + "; you pass only if every test passes)"]
     out += [f'<file path="{f}">\n{s}\n</file>' for f, s in tests.items()]
     out.append("\n## Files you must write, as they stand now (EMPTY means the file does not exist yet)")
     out += [f'<file path="{f}">\n{s if s is not None else "EMPTY"}\n</file>' for f, s in starting.items()]

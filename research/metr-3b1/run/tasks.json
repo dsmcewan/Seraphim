@@ -34,6 +34,9 @@
    "tests/schema-fuzz.test.mjs",
    "tests/seats-ab.test.mjs"
   ],
+  "test_helpers": [
+   "tests/fuzz/schema-fuzz.mjs"
+  ],
   "impl": [
    "proposals/acceptance-gate/gate.mjs",
    "seats/ab.mjs"
@@ -69,6 +72,10 @@
    "tests/schemas-2-5.test.mjs",
    "tests/schemas.test.mjs",
    "tests/signed-bytes.test.mjs"
+  ],
+  "test_helpers": [
+   "tests/cross/jcs_bytes.py",
+   "tests/lib/mini-schema.mjs"
   ],
   "impl": [
    "proposals/acceptance-gate/gate.mjs",
@@ -111,6 +118,7 @@
    "tests/router-allowlist.test.mjs",
    "tests/schemas-ajv.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "proposals/router-allowlist/allowlist.mjs",
    "scripts/board.mjs",
@@ -145,6 +153,7 @@
   "tests": [
    "tests/router-allowlist-xai-sources.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json"
   ],
@@ -179,6 +188,7 @@
   "tests": [
    "tests/board-roadmap.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "scripts/board.mjs"
   ],
@@ -235,12 +245,12 @@
   "tests": [
    "tests/board-engine-fixes.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
-   "PROVENANCE.json",
    "pantheon/src/board/controller.mjs"
   ],
   "impl_new": [],
-  "lines_changed": 8,
+  "lines_changed": 4,
   "reference_passes": true,
   "baseline_fails": true,
   "usable": true
@@ -261,6 +271,7 @@
   "tests": [
    "tests/coach.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "coach/coach.mjs"
   ],
@@ -286,6 +297,7 @@
   "tests": [
    "tests/dashboard.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "scripts/build-dashboard.mjs"
   ],
@@ -314,6 +326,9 @@
   "tests": [
    "tests/board-completion-packet.test.mjs",
    "tests/board-offer-packet.test.mjs"
+  ],
+  "test_helpers": [
+   "tests/board-packet-repo.mjs"
   ],
   "impl": [
    "schemas/proposals/completion_packet.v1.json",
@@ -346,6 +361,7 @@
   "tests": [
    "tests/board-replay.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "scripts/board-replay.mjs"
   ],
@@ -373,6 +389,9 @@
   "message": "EXP-SPREAD-LINT: refuse a payload spread after fields the literal sets (kept)\n\nExperiment graph/spread-lint from reflection cycle 2 (EYE-D-REFLECT-2).\nscripts/spread-lint.mjs parses with the pinned TypeScript parser and\nreports every object literal that spreads a payload (e.payload,\ne?.payload, a.entry.payload, view.payload(h)) after a property it sets.\n\nThe measure, met:\n- all six SLOT-CLOBBER sites of the engine before EYE-D-ENGINE-FIX are\n  found (tests/fixtures/slot-clobber-43ce7ac.mjs holds them, so the\n  test needs no clone history), with what each could override;\n- none in pantheon/src/board now;\n- five planted spellings found; a payload spread first is allowed.\n\nRun over all of pantheon/src it finds one more site, outside the board\nengine: ledger/cycle-kinds.mjs:282, the latent spread already noted\n(nothing reads the field it could override). Left unchanged.\n\ntests/board-spread-lint.test.mjs, 3 tests. Not following a called\npayload, refusing a payload spread first, and putting the engine bug\nback each turn it red.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01Kw7DEeotDa4xr3UWu8bqoP",
   "tests": [
    "tests/board-spread-lint.test.mjs"
+  ],
+  "test_helpers": [
+   "tests/fixtures/slot-clobber-43ce7ac.mjs"
   ],
   "impl": [
    "scripts/spread-lint.mjs"
@@ -402,6 +421,7 @@
   "tests": [
    "tests/schemas-audit-record-gen.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "schemas/drafts/gen-audit-record.mjs"
   ],
@@ -436,6 +456,7 @@
   "tests": [
    "tests/research-claim-checker.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "research/fixtures/claim-check-answers.json",
    "research/fixtures/claim-check-eval.json"
@@ -464,6 +485,7 @@
   "tests": [
    "tests/reflect.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "reflect/reflect.mjs"
   ],
@@ -492,6 +514,7 @@
   "tests": [
    "tests/research-claim-checker.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "research/claim-checker.mjs",
    "research/fixtures/claim-check-eval.json"
@@ -521,6 +544,7 @@
   "tests": [
    "tests/research-optimize.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "research/optimize.mjs"
   ],
@@ -552,6 +576,7 @@
   "tests": [
    "tests/schemas-pattern-grammar.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "schemas/drafts/audit_record.v1.json",
    "schemas/drafts/gen-audit-record.mjs"
@@ -580,6 +605,7 @@
    "tests/router-allowlist.test.mjs",
    "tests/schemas-2-5.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "proposals/router-allowlist/allowlist.mjs",
    "proposals/router-allowlist/allowlist.proposed.json",
@@ -612,6 +638,7 @@
    "tests/schemas-ajv.test.mjs",
    "tests/schemas-audit-record.test.mjs"
   ],
+  "test_helpers": [],
   "impl": [
    "schemas/drafts/audit_record.v1.json"
   ],
@@ -641,12 +668,14 @@
   "tests": [
    "packages/ledger/tests/append.test.mjs"
   ],
+  "test_helpers": [
+   "packages/ledger/tests/fixtures/partial-append.mjs"
+  ],
   "impl": [
-   "PROVENANCE.json",
    "packages/ledger/chain.mjs"
   ],
   "impl_new": [],
-  "lines_changed": 57,
+  "lines_changed": 40,
   "reference_passes": true,
   "baseline_fails": true,
   "usable": true

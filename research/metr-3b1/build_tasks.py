@@ -28,7 +28,7 @@ for i in items:
 def is_test_runner(f): return f.endswith(".test.mjs") or (f.startswith("tests/") and f.endswith(".py") and "/cross/" not in f)
 def is_impl(f, tests):
     return (f not in tests and not f.startswith(("board/", "tests/", "docs/")) and "/tests/" not in f
-            and f.endswith((".mjs", ".js", ".json", ".py")) and f not in ("package-lock.json", "package.json"))
+            and f.endswith((".mjs", ".js", ".json", ".py")) and f not in ("package-lock.json", "package.json", "PROVENANCE.json"))
 
 def run_tests(files, cwd):
     node = [f for f in files if f.endswith(".mjs")]
@@ -54,11 +54,12 @@ for commit, tix in by_commit.items():
         if parent[f] is None: os.remove(p)
         else: open(p, "w").write(parent[f])
     base_ok, base_log = run_tests(runners, WT)
+    helpers = [f for f in changed if f not in runners and ("/tests/" in "/" + f) and f.endswith((".mjs", ".js", ".json", ".py"))]
     t = {
         "id": commit[:8], "commit": commit, "tickets": [x["key"] for x in tix],
         "brief": [{k: x.get(k) for k in ("key", "title", "detail", "next", "exit_check", "standards") if x.get(k)} for x in tix],
         "message": git("log", "-1", "--format=%B", commit).strip(),
-        "tests": runners, "impl": impl, "impl_new": [f for f in impl if parent[f] is None],
+        "tests": runners, "test_helpers": helpers, "impl": impl, "impl_new": [f for f in impl if parent[f] is None],
         "lines_changed": sum(int(a) + int(b) for a, b, *_ in (l.split("\t") for l in git("diff", "--numstat", commit + "^", commit, "--", *impl).splitlines()) if a != "-"),
         "reference_passes": ref_ok, "baseline_fails": not base_ok,
         "usable": ref_ok and not base_ok,
