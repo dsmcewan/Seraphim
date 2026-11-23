@@ -72,10 +72,14 @@ const narrows = (child, parent) => [
 const LEDGER = "ledger_line.v1.json";
 const LEDGER_FIELDS = ["seq_no", "prev_line_sha256", "merkle_root_sha256", "git_tree_sha256", "mandate_id", "attempt_token", "actor_uid",
   "provider_lab", "model_id", "event_kind", "claim_status", "artifact_cas_digests", "ts_epoch", "controller_sig_ed25519"];
-const EVENT_KINDS = ["LEASE_GRANTED", "MODEL_DISPATCHED", "PROVIDER_FAILOVER", "LEASE_REVOKED", "ACCESS_REFUSED", "CHECK_FAILED", "CHECK_PASSED", "SELF_REPAIR_QUARANTINED", "MERGE_READY", "EYE_DECISION"];
-const line = () => ({ seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "att-7f3a",
-  actor_uid: "controller", provider_lab: "OPENAI", model_id: "example-code-model", event_kind: "MODEL_DISPATCHED", claim_status: "ESTABLISHED",
+// REPORT_ISSUED records an AB 1405 bundle's issuance (EYE-D-A5, decided by The Eye 2026-11-23).
+const EVENT_KINDS = ["LEASE_GRANTED", "MODEL_DISPATCHED", "PROVIDER_FAILOVER", "LEASE_REVOKED", "ACCESS_REFUSED", "CHECK_FAILED", "CHECK_PASSED", "SELF_REPAIR_QUARANTINED", "MERGE_READY", "EYE_DECISION", "REPORT_ISSUED"];
+const line = () => ({ seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: TOKEN,
+  actor_uid: CONTROLLER, provider_lab: "OPENAI", model_id: "example-code-model", event_kind: "MODEL_DISPATCHED", claim_status: "ESTABLISHED",
   artifact_cas_digests: [h("4"), h("5")], ts_epoch: 1795373300, controller_sig_ed25519: SIG });
+
+// An Eye decision: no model, and no mandate or attempt, because The Eye acts on its own authority (EYE-D-SCH3 L4 B).
+const eyeLine = () => ({ ...line(), mandate_id: null, attempt_token: null, actor_uid: EYE, provider_lab: null, model_id: null, event_kind: "EYE_DECISION" });
 
 // ---- SCH-4 AB1405AuditBundle (item 5) ----
 // compliance_statement_sig is renamed compliance_statement_sig_ed25519 (EYE-D-SIGBYTES B).
@@ -244,8 +248,8 @@ test("SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, 
 
 test("LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule", () => {
   assert.deepEqual(load(LEDGER).properties.event_kind.enum, EVENT_KINDS);
-  for (const k of EVENT_KINDS) assert.deepEqual(verifyLine({ ...line(), event_kind: k }), [], k);
-  assert.deepEqual(verifyLine({ ...line(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null }), [], "an event with no model");
+  for (const k of EVENT_KINDS) if (k !== "EYE_DECISION") assert.deepEqual(verifyLine({ ...line(), event_kind: k }), [], k);
+  assert.deepEqual(verifyLine(eyeLine()), [], "an event with no model, mandate or attempt");
   assert.ok(verifyLine({ ...line(), provider_lab: null }).some(e => e.includes("null together")));
   assert.ok(verifyLine({ ...line(), model_id: null }).some(e => e.includes("null together")));
   for (const [f, v] of [["provider_lab", "META"], ["provider_lab", "openai"], ["model_id", ""], ["event_kind", "DISPATCHED"], ["claim_status", "PASSED"], ["git_tree_sha256", "1".repeat(40)]]) {
@@ -253,6 +257,32 @@ test("LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the
   }
   assert.deepEqual(verifyLine({ ...line(), seq_no: 0, prev_line_sha256: null }), [], "line 0");
   assert.ok(verifyLine({ ...line(), seq_no: 0 }).some(e => e.includes("seq_no is 0")));
+});
+
+test("LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)", () => {
+  const branches = load(LEDGER).allOf;
+  assert.deepEqual(branches[0].if.properties.event_kind, { const: "EYE_DECISION" });
+  assert.deepEqual([...branches[1].if.properties.event_kind.enum].sort(), EVENT_KINDS.filter(k => k !== "EYE_DECISION").sort(), "the two branches cover every event kind once");
+  const refused = {
+    "an Eye decision under a mandate": [{ ...eyeLine(), mandate_id: "m-0002" }, "mandate_id"],
+    "an Eye decision with an attempt": [{ ...eyeLine(), attempt_token: TOKEN }, "attempt_token"],
+    "a dispatch without a mandate": [{ ...line(), mandate_id: null }, "mandate_id"],
+    "a dispatch without an attempt": [{ ...line(), attempt_token: null }, "attempt_token"],
+    "a check with neither": [{ ...line(), event_kind: "CHECK_PASSED", mandate_id: null, attempt_token: null }, "mandate_id"],
+  };
+  for (const [n, [r, field]] of Object.entries(refused)) assert.ok(verifyLine(r).some(e => e.includes(field)), n);
+  assert.match(load(LEDGER).properties.mandate_id.description, /L4 B/);
+});
+
+test("LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)", () => {
+  for (const a of [EYE, CONTROLLER, AGENT]) assert.deepEqual(verifyLine({ ...line(), actor_uid: a }), [], a);
+  for (const a of ["controller", "eye", "agent:x", `eye:${"e".repeat(63)}`]) assert.ok(verifyLine({ ...line(), actor_uid: a }).some(e => e.includes("actor_uid")), a);
+  for (const t of ["att-7f3a", "a".repeat(31), "A".repeat(32)]) assert.ok(verifyLine({ ...line(), attempt_token: t }).some(e => e.includes("attempt_token")), t);
+  assert.deepEqual(load(LEDGER).properties.attempt_token.pattern, load(MANDATE).properties.attempt_token.pattern, "the token a line records is the mandate's");
+  assert.deepEqual(verifyLine({ ...line(), event_kind: "REPORT_ISSUED", provider_lab: null, model_id: null, artifact_cas_digests: [h("6")] }), [], "an issuance");
+  const p = load(LEDGER).properties;
+  assert.match(p.actor_uid.description, /L5 B/); assert.match(p.merkle_root_sha256.description, /RFC 6962/); assert.match(p.merkle_root_sha256.description, /L2 A/);
+  assert.match(p.event_kind.description, /REPORT_ISSUED/);
 });
 
 test("AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab", () => {
@@ -311,7 +341,12 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
       "inner globstar": { forbidden_globs: ["src/**/x"] }, "exact path": { allowed_write_globs: ["README.md"] }, "long glob": { allowed_write_globs: ["x".repeat(257)] },
       "short token": { attempt_token: "a".repeat(31) }, "long token": { attempt_token: "a".repeat(65) }, "64-hex token": { attempt_token: "f".repeat(64) },
     })) cases.push({ name: n, record: { ...good(), ...change } });
-    if (file === LEDGER) cases.push({ name: "no model event", record: { ...good(), event_kind: "EYE_DECISION", provider_lab: null, model_id: null } });
+    if (file === LEDGER) for (const [n, r] of Object.entries({
+      "eye decision": eyeLine(), "eye decision under a mandate": { ...eyeLine(), mandate_id: "m-0002" }, "eye decision with an attempt": { ...eyeLine(), attempt_token: TOKEN },
+      "dispatch without a mandate": { ...good(), mandate_id: null }, "dispatch without an attempt": { ...good(), attempt_token: null },
+      "untyped actor": { ...good(), actor_uid: "controller" }, "eye actor": { ...good(), actor_uid: EYE }, "report issued": { ...good(), event_kind: "REPORT_ISSUED" },
+      "old token form": { ...good(), attempt_token: "att-7f3a" },
+    })) cases.push({ name: n, record: r });
     if (file === AUDIT) for (const mode of ["INTERNAL_GOVERNANCE", "THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT"]) {
       cases.push({ name: `${mode} single-lab verifier`, record: { ...good(), engagement_mode: mode, independence_attestation: ATT(false, true, false, false) } });
     }

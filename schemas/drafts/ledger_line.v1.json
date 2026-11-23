@@ -42,7 +42,7 @@
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "merkle_root_sha256": {
-      "description": "Merkle root through this line (L2).",
+      "description": "The RFC 6962 (Certificate Transparency) Merkle Tree Hash over the full canonical bytes, signature included, of lines 0 to seq_no - 1: a line commits to everything before it, never to itself. Line 0 carries the empty tree's root, SHA-256 of the empty string. Reference implementation and test vectors: schemas/drafts/merkle.mjs (L2 A).",
       "type": "string",
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
@@ -52,19 +52,25 @@
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
     },
     "mandate_id": {
-      "description": "The mandate the event happened under (L4).",
-      "type": "string",
+      "description": "The mandate the event happened under; null exactly on an EYE_DECISION, together with attempt_token, because The Eye acts on its own authority (L4 B).",
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
     "attempt_token": {
-      "description": "The attempt the event belongs to (L4).",
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+      "description": "The attempt the event belongs to, in the mandate's form: 32 to 64 lower-case hex (M6 B). Null exactly on an EYE_DECISION, together with mandate_id (L4 B).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{32,64}(?![\\s\\S])"
     },
     "actor_uid": {
-      "description": "Who acted (L5).",
+      "description": "Who acted, as a typed id in the mandate's form: eye:<key_id>, controller:<id> or agent:<agent_uid> (L5 B).",
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+      "pattern": "^(?:eye:[0-9a-f]{64}|controller:[a-z0-9][a-z0-9._-]{0,63}|agent:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?![\\s\\S])"
     },
     "provider_lab": {
       "description": "The lab of the model involved; null for an event with no model, such as EYE_DECISION (L8).",
@@ -90,7 +96,7 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
     },
     "event_kind": {
-      "description": "What happened.",
+      "description": "What happened. REPORT_ISSUED records an AB 1405 bundle's issuance: artifact_cas_digests names the bundle's digest, and the earliest such line for a digest is the issuance that counts (EYE-D-A5).",
       "type": "string",
       "enum": [
         "LEASE_GRANTED",
@@ -102,7 +108,8 @@
         "CHECK_PASSED",
         "SELF_REPAIR_QUARANTINED",
         "MERGE_READY",
-        "EYE_DECISION"
+        "EYE_DECISION",
+        "REPORT_ISSUED"
       ]
     },
     "claim_status": {
@@ -135,5 +142,62 @@
       "type": "string",
       "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "event_kind"
+        ],
+        "properties": {
+          "event_kind": {
+            "const": "EYE_DECISION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mandate_id": {
+            "type": "null"
+          },
+          "attempt_token": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "event_kind"
+        ],
+        "properties": {
+          "event_kind": {
+            "enum": [
+              "LEASE_GRANTED",
+              "MODEL_DISPATCHED",
+              "PROVIDER_FAILOVER",
+              "LEASE_REVOKED",
+              "ACCESS_REFUSED",
+              "CHECK_FAILED",
+              "CHECK_PASSED",
+              "SELF_REPAIR_QUARANTINED",
+              "MERGE_READY",
+              "REPORT_ISSUED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mandate_id": {
+            "type": "string"
+          },
+          "attempt_token": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -36,9 +36,9 @@ export const TARGETS = [
     { mandate_id: "m-0001", originator_principal_id: `eye:${h("e")}`, parent_mandate_id: null, route_policy_id: "rp-code-1", allowed_write_globs: ["src/**", "README.md"], forbidden_globs: [],
       reversibility_ceiling: "EXTERNAL_CALL", max_spend_micros: 10000000, attempt_token: "f".repeat(64), issued_ts_epoch: 1795373295, expires_ts_epoch: 1795380495, originator_sig_ed25519: SIG }] },
   { file: "schemas/drafts/ledger_line.v1.json", seeds: [
-    { seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "att-7f3a", actor_uid: "controller", provider_lab: "OPENAI", model_id: "example-code-model",
+    { seq_no: 7, prev_line_sha256: h("1"), merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "7f3a9c01".repeat(4), actor_uid: "controller:ctl-1", provider_lab: "OPENAI", model_id: "example-code-model",
       event_kind: "MODEL_DISPATCHED", claim_status: "ESTABLISHED", artifact_cas_digests: [h("4"), h("5")], ts_epoch: 1795373300, controller_sig_ed25519: SIG },
-    { seq_no: 0, prev_line_sha256: null, merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: "m-0002", attempt_token: "att-7f3a", actor_uid: "eye", provider_lab: null, model_id: null,
+    { seq_no: 0, prev_line_sha256: null, merkle_root_sha256: h("2"), git_tree_sha256: h("3"), mandate_id: null, attempt_token: null, actor_uid: `eye:${h("e")}`, provider_lab: null, model_id: null,
       event_kind: "EYE_DECISION", claim_status: "ESTABLISHED", artifact_cas_digests: [], ts_epoch: 1795373300, controller_sig_ed25519: SIG }] },
   { file: "schemas/drafts/ab1405_report.v1.json", seeds: ["THIRD_PARTY_COVERED_AUDIT", "INTERNAL_GOVERNANCE"].map(mode => ({ engagement_id: "eng-2027-001", engagement_mode: mode,
       evaluated_models: [{ provider_lab: "GOOGLE", model_id: "example-evaluated-model", config_sha256: h("9") }],
