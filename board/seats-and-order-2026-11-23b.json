@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "message": "VAL-SCH4-SPLIT waits on SCH-4-ENGAGEMENT-REF, W4-GATE on REGISTER-ACCESS, the six Agy challenges move to xAI, the eight LEXI tickets to Google, and the register tickets cite the revised plan (owner's go-ahead)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-SCH4-SPLIT",
+      "merge": {
+        "state": "blocked",
+        "depends_on": [
+          "SCH-4-ENGAGEMENT-REF"
+        ],
+        "depends_on_before": [],
+        "block": {
+          "reason": "waits on SCH-4-ENGAGEMENT-REF, which changes the schema this validates; the brief is re-pinned after it, so the validation runs once (owner's go-ahead, 2026-11-23)"
+        }
+      }
+    },
+    {
+      "key": "W4-GATE",
+      "merge": {
+        "depends_on": [
+          "W4-C1",
+          "W4-C2",
+          "W4-L1",
+          "W4-L2",
+          "W4-L3",
+          "W4-AGY",
+          "REGISTER-ACCESS"
+        ],
+        "depends_on_before": [
+          "W4-C1",
+          "W4-C2",
+          "W4-L1",
+          "W4-L2",
+          "W4-L3",
+          "W4-AGY"
+        ],
+        "block": {
+          "reason": "waits on W4-C1, W4-C2, W4-L1, W4-L2, W4-L3, W4-AGY; and the register's access control (REGISTER-ACCESS), so Wave 4 cannot pass without per-engagement access, expiry and logging"
+        }
+      }
+    },
+    {
+      "key": "W1-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W2-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W3-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W4-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W5-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W6-AGY",
+      "merge": {
+        "seat": "xAI (adversarial review)",
+        "seat_before": "Agy",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "The Agy seat runs on Google's key (pantheon/bin/agy-seat.mjs reads GEMINI_API_KEY), and Google builds every wave under EYE-D-SEATS, so Agy would challenge its own lab's work. Roadmap v1.1 section 2 requires the challenger's lab to differ from the builder's, and EYE-D-SEATS names xAI for adversarial review. xAI runs once its roster amendment is signed (ROSTER-XAI), which every wave already waits on through the freeze. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "BUG-MCP-AUTH-SPLIT",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "BUG-MCP-REQUEST-ID",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "BUG-UNIT-DRIFT",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "BUG-UNIT-HELDOUT",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "BUG-UNIT-SYMLINK",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "COORD-102",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "COORD-134",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "COORD-METRICS",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "local builder (LEXI)",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "'Local builder (LEXI)' is no seat under EYE-D-SEATS. Google implements; Codex dispatches Google from the owner's machine, which reaches files that live only there. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "EYE-D-REGISTER",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "RES-CA-CHAPTERED",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "SCH-4-ENGAGEMENT-REF",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "REGISTER-SCHEMA",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "REGISTER-ACCESS",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "REGISTER-CONFLICT",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    },
+    {
+      "key": "EYE-01",
+      "merge": {
+        "research": {
+          "plan": {
+            "path": "docs/plans/2026-11-23-client-engagement-register.md",
+            "commit": "426e7fb320bad478d6365a62626be1258b2a38d2",
+            "sha256": "8bdd8c8cd89eb9c5dcf9ecc8c7ffdbe29f7b08e43a6276bfcce5b3fe5890ce39",
+            "first_version": "254e4964a9666121e4d8d15350e841d31f2af052",
+            "note": "revised by the planning session from the research report; its ticket table matches board/register-2026-11-23.json"
+          },
+          "report": {
+            "commit": "b4a4eb42bd0de97874a8f3f8f0a5072bebad7352",
+            "path": "reports/AI audit engagement and independence.md",
+            "sha256": "ae94f7ea079c510341a712bf40b67223fd6cf80c973159d27854dfc987b5a1ff"
+          }
+        }
+      }
+    }
+  ]
+}
