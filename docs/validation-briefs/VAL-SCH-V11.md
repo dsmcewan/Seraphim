@@ -1,12 +1,12 @@
 # Validation brief: VAL-SCH-V11 (the five v1.1 schema drafts, as revised for The Eye's decisions)
 
-**Board ticket:** VAL-SCH-V11. **Commit:** `39116e73fdfcd3df23e1023ce96e87543db86dfe`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23 (`docs/decision-packets/`, recorded on the board):
+**Board ticket:** VAL-SCH-V11. **Commit:** `c9d81fda9a13c423d05db6c0c3aa694f731d0d83`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23 (`docs/decision-packets/`, recorded on the board):
 - EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A);
 - EYE-D-SIGBYTES B;
 - EYE-D-SCH1 to EYE-D-SCH4, every item as its packet recommended;
 - EYE-D-A5: at least ten years from a signed issuance.
 
-There are five Draft 2020-12 JSON Schemas, plus two reference modules: `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers, and `schemas/drafts/merkle.mjs`, which builds a ledger line's Merkle root. **This brief replaces the one written for `e9b7ae2`.** SCH-REV-3 revised SCH-1 to SCH-4 for the second set of decisions.
+There are five Draft 2020-12 JSON Schemas, plus two reference modules: `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers, and `schemas/drafts/merkle.mjs`, which builds a ledger line's Merkle root. **This brief replaces the ones written for `e9b7ae2` and `39116e7`.** SCH-REV-3 revised SCH-1 to SCH-4 for the second set of decisions. Since `39116e7` the schema files and modules are byte-identical. Only two files changed. `tests/schemas-2-5.test.mjs` gained the six glob escapes the local builder found against the pattern at `8106de8`, as refused cases, and a test of what the glob pattern means. The README records the finding.
 
 These files are byte-identical to `e9b7ae2`, so your results on them carry over:
 - SCH-5 (`model_route_policy.v1.json`);
@@ -26,7 +26,7 @@ Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digest
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 39116e73fdfcd3df23e1023ce96e87543db86dfe
+git checkout --detach c9d81fda9a13c423d05db6c0c3aa694f731d0d83
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -41,9 +41,9 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | `schemas/drafts/ab1405_report.v1.json` (SCH-4) | `e420b6b3cbe5249a8a070265d72f430395f0a8f27cc595e686f7413014f5216b` | changed |
 | `schemas/drafts/signed-bytes.mjs` (S1) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` | unchanged |
 | `schemas/drafts/merkle.mjs` (L2 A) | `c1603c87b4d426e4abfcba3a04b61c8c292574c148a26f42d0aede581543fd7b` | new |
-| `schemas/drafts/README.md` (choices and decisions) | `ebfbbe2c40f90c73ce75869c92087a5b813e480c35d8f1a5a0530fdf84e269c7` | changed |
+| `schemas/drafts/README.md` (choices and decisions) | `14cceb5b15f8e03be0482dee39c6d28ba7295fe18f68ffa7a5e64de4a2230be1` | changed |
 | `tests/schemas.test.mjs` | `4f2372b805d1e2feead86f5a7eb68cc5e7981f0eb786f99dfcf9a0b86957644a` | changed |
-| `tests/schemas-2-5.test.mjs` | `b4788f57b7e2b061b3cf7b61750287ad0311818d10daf6221880d1c694265f64` | changed |
+| `tests/schemas-2-5.test.mjs` | `0eaf771686bea899f7e46f5f387101250519621744f13a0a75e4dc7b96aa50f8` | changed |
 | `tests/signed-bytes.test.mjs` | `f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b` | unchanged |
 | `tests/merkle.test.mjs` | `fe4e0921217cd66b7497152e0f9f0ec44e89839d888fc5a00c97e76ddf382edc` | new |
 | `tests/schemas-ajv.test.mjs` | `5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4` | unchanged |
@@ -53,7 +53,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | `tests/cross/jcs_bytes.py` | `98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3` | unchanged |
 | `tests/cross/merkle_check.py` | `61f751dd2e2be7ed91e78790394e9e871bcee8de955e4b998788e04d8087f5fc` | new |
 
-**Builder's own run here** (Node 24.22.1 and 22.23.4, Python jsonschema 4.26.0, NODE_PATH unset): the schema, signed-bytes, Merkle and Ajv test files give 46/46. `node tests/fuzz/schema-fuzz.mjs --cases 10000` found no disagreement in 60,000 cases. Twenty-two deliberate breaks of the new rules each turned the tests red; they are listed at the end of the README. The full `npm test` gives 230/230, then the graph runner 335/335. This is not a validation.
+**Builder's own run here** (Node 24.22.1 and 22.23.4, Python jsonschema 4.26.0, NODE_PATH unset): the schema, signed-bytes, Merkle and Ajv test files give 47/47. `node tests/fuzz/schema-fuzz.mjs --cases 10000` found no disagreement in 60,000 cases. Twenty-two deliberate breaks of the new rules each turned the tests red; they are listed at the end of the README. The full `npm test` gives 231/231, then the graph runner 335/335. This is not a validation.
 
 ## What The Eye decided, which the drafts must encode
 
@@ -114,7 +114,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
     - a `.` or `..` segment, an empty segment, or a path over 256 characters;
     - a token outside 32 to 64 lower-case hex.
 
-    Is "child inside parent" a sound prefix test on this glob form (`covers()` in `tests/schemas-2-5.test.mjs`)?
+    Is "child inside parent" a sound prefix test on this glob form (`covers()` in `tests/schemas-2-5.test.mjs`)? The pattern at `8106de8` admitted brace and `?` forms that leave the repository (`{,/etc/passwd}`, `src/.?/controller/gate.ts`). Try to find any string the current pattern admits that a glob matcher or a shell would expand or match outside the stated path. The three implementations agree on such a string, so the fuzzer cannot find one.
 13. **M4 as decided.** Check the reference `narrows()` against the descriptions and the README.
     - Is any narrowing The Eye decided missing, or any added?
     - Is the enum's order the right order for `reversibility_ceiling`?
