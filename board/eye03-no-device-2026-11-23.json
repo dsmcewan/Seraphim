@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "message": "EYE-03 waits on The Eye getting a dedicated device; EYE-SIGN-BYTES can be built now",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-03",
+      "merge": {
+        "state": "blocked",
+        "block": {
+          "reason": "The Eye has no dedicated device yet (2026-11-23). The ceremony needs one, isolated from every machine running an agent; see docs/decision-packets/EYE-03-key-ceremony.md, choice K1."
+        }
+      }
+    },
+    {
+      "key": "EYE-SIGN-BYTES",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "dispatch_note": "its tests use throwaway keys, so it can be built and validated before the ceremony"
+      }
+    }
+  ]
+}
