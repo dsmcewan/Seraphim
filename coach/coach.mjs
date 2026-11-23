@@ -18,8 +18,8 @@
 //   THE RECORD        Every admitted, refused and answered turn is one line of a hash-chained log, in the canonical
 //                     form the signed records use. verifyLog re-derives the chain.
 //   INDEPENDENCE      A coach has shaped the work, so it is a recorded contribution (`contributions`). OPHANIM's review
-//                     and validation are independent of every recorded contribution, so whoever coached a piece of
-//                     work is not an independent validator of that same work (open choice C1, README).
+//                     and validation are independent of every recorded contribution, so the seat or lab that coached a
+//                     piece of work never validates it (validatorRefusal; EYE-D-COACH C1, decided: rotate).
 //
 // Must never: let a coach approve; take `proceed` from a packet that was refused; drop a blocking finding the builder
 // did not answer; or record the model asked for as the model that answered.
@@ -126,6 +126,18 @@ export async function runCoach({ work, builder, coach, coachTurn, builderTurn, r
     workSha = a.work_sha256;
   }
   return done("unresolved", { round: rounds, open, disputed });
+}
+
+/** May `validator` ({seat, lab}) validate work with these recorded `contributions`? Decided by The Eye (EYE-D-COACH C1,
+ *  2026-11-23: rotate): the seat or lab that coached a piece of work never validates that same work. */
+export function validatorRefusal({ validator, contributions = [] }) {
+  if (!plain(validator) || !str(validator.seat, 64) || !str(validator.lab, 64)) return refusal("SEAT_MALFORMED", "the validator needs a seat and a stated lab");
+  for (const c of contributions.filter(c => c?.purpose === "coach")) {
+    if (c.seat === validator.seat) return refusal("COACH_VALIDATES", `${validator.seat} coached this work, so it does not validate it`);
+    if (!c.lab) return refusal("LAB_UNKNOWN", "a coach contribution states no lab; independence cannot be shown");
+    if (c.lab === validator.lab) return refusal("COACH_VALIDATES", `${validator.seat} is on ${validator.lab}, the lab that coached this work`);
+  }
+  return { ok: true, code: null, why: `${validator.seat} did not coach this work` };
 }
 
 /** Re-derive a coach log's chain. Returns {lines, head} or throws. */

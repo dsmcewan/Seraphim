@@ -25,6 +25,7 @@ implement ──► coach ⇄ builder (at most 3 rounds) ──► review ──
 | **Disputes are carried** | A dispute goes on to the reviewers and The Eye. Neither side overrules the other. |
 | **The loop is bounded** | At most 3 rounds. It ends on `proceed` or `escalate`. At the bound it ends as `unresolved`, never `proceed`. |
 | **Nothing from a refusal** | A refused coach, a malformed packet, an incomplete answer, or an answer from a model other than the one asked each end the loop as `refused` or `unresolved`. |
+| **Rotation** | The seat or lab that coached a piece of work never validates that work (C1). |
 | **The record** | Every turn is one line of a hash-chained log, in the canonical form the signed records use. `node coach/coach.mjs verify LOG` re-derives the chain. |
 
 The module calls no provider. The caller supplies `coachTurn` and `builderTurn`, the same way the research team is given `runNode`.
@@ -33,7 +34,7 @@ The module calls no provider. The caller supplies `coachTurn` and `builderTurn`,
 
 | # | Question | Draft choice |
 |---|---|---|
-| C1 | **Can the coach also validate the same work?** OPHANIM's review and validation are independent of every recorded contribution, and a coach has shaped the work. | The coach is recorded as a contribution (`contributions`). Nothing here enforces the consequence. If it is enforced, a seat that coached a piece of work can't be its independent validator. Today Codex does both, so this changes how you work. Two ways through: rotate (Agy coaches what Codex validates), or accept that the coach validates and rely on the three-lab review for independence. |
+| C1 | Can the coach also validate the same work? | **Decided (The Eye, 2026-11-23): rotate.** The seat or lab that coached a piece of work never validates it; Agy coaches what Codex validates. `validatorRefusal` enforces it from the recorded contributions (`COACH_VALIDATES`). |
 | C2 | Is the coach always Codex? | No. Any model seat that passes the cross-lab rule. |
 | C3 | Is coaching mandatory? | Not decided. Nothing calls this module yet. |
 | C4 | Log lines are unsigned | The chain detects edits. As with the gate's log, cutting lines off the end needs an external anchor. The ledger (SCH-3) is the intended home, once frozen. |
@@ -41,4 +42,4 @@ The module calls no provider. The caller supplies `coachTurn` and `builderTurn`,
 
 ## Tests
 
-`tests/coach.test.mjs` has 6 tests. Twelve deliberate breaks of the module each turned them red.
+`tests/coach.test.mjs` has 7 tests. Fourteen deliberate breaks of the module each turned them red.

@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { admitCoach, packetRefusal, answerRefusal, runCoach, verifyLog, appendTo, PACKET_SCHEMA, MAX_ROUNDS } from "../coach/coach.mjs";
+import { validatorRefusal, admitCoach, packetRefusal, answerRefusal, runCoach, verifyLog, appendTo, PACKET_SCHEMA, MAX_ROUNDS } from "../coach/coach.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CLAUDE = { seat: "CLAUDE", lab: "ANTHROPIC", model: "example-anthropic-model" };
@@ -108,4 +108,16 @@ test("nothing is taken from a refused coach, packet, model or answer", async () 
   const silent = await run({ coachTurn: script(packet("revise", [finding("b1"), finding("b2")]), packet("proceed")), builderTurn: async () => answer(["b1"]) });
   assert.equal(silent.outcome, "unresolved"); assert.deepEqual(silent.open.map(f => f.id), ["b1", "b2"]);
   await assert.rejects(run({ work: { id: "x", sha256: "nope" }, coachTurn: none, builderTurn: none }), /COACH_INPUT/);
+});
+
+test("rotation (EYE-D-COACH C1): the seat or lab that coached a piece of work never validates it", async () => {
+  const agyCoached = (await run({ coach: AGY, coachTurn: async () => ({ model: AGY.model, packet: packet("proceed") }), builderTurn: async () => {} })).contributions;
+  assert.equal(validatorRefusal({ validator: CODEX, contributions: agyCoached }).ok, true, "Agy coaches what Codex validates");
+  assert.equal(validatorRefusal({ validator: AGY, contributions: agyCoached }).code, "COACH_VALIDATES");
+  assert.equal(validatorRefusal({ validator: { seat: "AGY", lab: "XAI" }, contributions: agyCoached }).code, "COACH_VALIDATES", "the same seat, swapped to another lab");
+  assert.equal(validatorRefusal({ validator: { seat: "CODEX", lab: "GOOGLE" }, contributions: agyCoached }).code, "COACH_VALIDATES", "another seat on the coach's lab");
+  assert.equal(validatorRefusal({ validator: CODEX, contributions: [{ purpose: "coach", seat: "AGY", lab: null, model: "m" }] }).code, "LAB_UNKNOWN");
+  assert.equal(validatorRefusal({ validator: { seat: "CODEX" }, contributions: [] }).code, "SEAT_MALFORMED");
+  assert.equal(validatorRefusal({ validator: CODEX, contributions: [{ purpose: "implement", seat: "CODEX", lab: "OPENAI" }] }).ok, true, "this rule covers coaching only");
+  assert.equal(validatorRefusal({ validator: CODEX, contributions: [] }).ok, true);
 });
