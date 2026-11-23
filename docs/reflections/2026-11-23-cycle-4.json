@@ -1,0 +1,40 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "schemas",
+    "work": { "id": "SCH-DATE-REAL and EXP-PYTHON-GRAMMAR", "commit": "7381350" },
+    "went_well": [
+      "With its new boundary edit, the grammar test found the old date pattern's gap by generation alone, in JavaScript and in Python.",
+      "The full fuzz still gives 70,000 cases and 0 disagreements with the calendar pattern."
+    ],
+    "improvements": [
+      {
+        "id": "boundary-late",
+        "observation": "The grammar test missed the date gap until a one-digit boundary edit was added: its near misses swapped characters but never stepped a number across a boundary.",
+        "evidence": "7381350: against the old pattern, generation found nothing until the edit, then 8 disagreements on one seed.",
+        "change": "Give each grammar's near misses the boundary values of its language, not only random edits."
+      },
+      {
+        "id": "century-unseen",
+        "observation": "Generation never produced a century year that is not a leap year with February 29, so only the explicit calendar test caught a pattern treating every century as a leap year.",
+        "evidence": "The commit message of 7381350: that break was caught by the calendar test only.",
+        "change": "Keep the explicit calendar edges in tests/schemas-pattern-grammar.test.mjs, and bias the date generator toward century years."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "grammar-boundaries",
+        "kind": "approach",
+        "approach": "Describe each grammar's language declaratively (alphabets, lengths, numeric ranges) and generate its boundary cases from the description, instead of hand-written edits.",
+        "why": "Boundaries were found late twice, once for UUID versions and days and once for month ends; a description would list them all.",
+        "test": "Every deliberate break from reflection cycles 2 to 4 is caught by generation alone.",
+        "cost": "a day",
+        "paths": ["tests/schemas-pattern-grammar.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "No other lab has checked the calendar pattern; Codex does under VAL-SCH4-SPLIT item 10.",
+      "Whether a record's dates need more than the calendar, such as a range for an audit's period, is counsel's question (COUNSEL-AB1405)."
+    ]
+  }
+]

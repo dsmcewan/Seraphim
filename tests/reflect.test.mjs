@@ -116,3 +116,15 @@ test("the third cycle of 2026-11-23 (EYE-D-REFLECT-2's delivery, reflected befor
   const cli = spawnSync(process.execPath, [join(ROOT, "reflect/reflect.mjs"), "check", file], { encoding: "utf8" });
   assert.equal(cli.status, 0); assert.equal(JSON.parse(cli.stdout).length, 4);
 });
+
+test("the fourth cycle of 2026-11-23 (SCH-DATE-REAL and EXP-PYTHON-GRAMMAR, before review under RF1) is recorded and valid", () => {
+  const file = join(ROOT, "docs/reflections/2026-11-23-cycle-4.json"), doc = JSON.parse(readFileSync(file, "utf8"));
+  assert.deepEqual(doc.map(r => r.team), ["schemas"]);
+  for (const r of doc) {
+    assert.deepEqual(reflectionRefusal(r), [], r.team);
+    assert.ok(r.improvements.length >= 1 && r.alternatives.length >= 1 && r.unverified.length >= 1, r.team);
+    assert.ok(r.improvements.every(i => /[0-9a-f]{7}|\.(mjs|json|md)\b|line \d+|HTTP \d{3}/.test(i.evidence)), `${r.team}: each improvement cites a commit, a file or a line`);
+  }
+  const cli = spawnSync(process.execPath, [join(ROOT, "reflect/reflect.mjs"), "check", file], { encoding: "utf8" });
+  assert.equal(cli.status, 0); assert.equal(JSON.parse(cli.stdout).length, 1);
+});
