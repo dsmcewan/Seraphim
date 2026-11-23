@@ -15,7 +15,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-REFLECT.md](VAL-REFLECT.md) | VAL-REFLECT | `b3005ea` | The reflection module, the first reflections' evidence and the experiments' results |
 | [VAL-RESEARCH-OPT.md](VAL-RESEARCH-OPT.md) | VAL-RESEARCH-OPT | `b3005ea` | The research optimization module |
 | [VAL-SEAT-AB.md](VAL-SEAT-AB.md) | VAL-SEAT-AB | `b3005ea` | The seat A/B module |
-| [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `b3005ea` | The claim checker (RO3) |
+| [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `8fe96b4` | The claim checker (RO3) |
 | [VAL-ENGINE-FIX.md](VAL-ENGINE-FIX.md) | VAL-ENGINE-FIX | `eca4309` | The six board-engine fixes, each a recorded divergence (EYE-D-ENGINE-FIX) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
@@ -35,3 +35,5 @@ On 2026-11-23 every ready validation ticket was checked for a brief. Six had non
 VAL-ENGINE-FIX was added on 2026-11-23, pinned to `eca4309`, after The Eye's decision EYE-D-ENGINE-FIX. It changes five copied files, which are recorded in `PROVENANCE.json` `diverged`. VAL-KG stays pinned to `b3005ea`: every digest in its table holds at that commit. The engine's divergences are this brief's to validate, not VAL-KG's.
 
 VAL-REFLECT stays pinned to `b3005ea`. The second reflection cycle (2026-11-23) added a record, a test and a README section, but `reflect/reflect.mjs` is unchanged, and the new record is not in that validation's scope.
+
+VAL-RESEARCH-CHECKER was re-pinned to `8fe96b4` after IMP-EVAL-ANSWERS moved the evaluation set's answers into their own file. The checker module is unchanged.
