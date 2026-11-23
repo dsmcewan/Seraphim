@@ -93,9 +93,13 @@ def score(t, answer):
             if f in files: os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(files[f])
             elif s is None: os.remove(p)
             else: open(p, "w").write(s)
-        r = subprocess.run(["node", "--test", "--test-reporter=dot", *t["tests"]], cwd=wt, capture_output=True, text=True, timeout=600,
-                           env={**os.environ, "SERAPHIM_NO_DASHBOARD": "1"})
-        return {"passed": r.returncode == 0, "files_written": wrote, "files_ignored": [p for p in files if p not in t["impl"]], "log_tail": (r.stdout + r.stderr)[-800:]}
+        base = {"files_written": wrote, "files_ignored": [p for p in files if p not in t["impl"]]}
+        try:
+            r = subprocess.run(["node", "--test", "--test-reporter=dot", *t["tests"]], cwd=wt, capture_output=True, text=True, timeout=300,
+                               env={**os.environ, "SERAPHIM_NO_DASHBOARD": "1"})
+        except subprocess.TimeoutExpired:   # a hung test is a failed attempt, not an error
+            return {"passed": False, "timed_out": True, **base, "log_tail": "tests did not finish within 300 s"}
+        return {"passed": r.returncode == 0, **base, "log_tail": (r.stdout + r.stderr)[-800:]}
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=REPO, capture_output=True)
 
@@ -109,7 +113,9 @@ for spec in A.models.split(","):
             if A.dry: print(f"DRY {t['id']} {model} run {k}: prompt {len(text)} chars"); break
             rec = {"task": t["id"], "vendor": vendor, "model": model, "run": k, "prompt_sha256": hashlib.sha256(text.encode()).hexdigest()}
             try:
-                ans, meta = call(vendor, model, text); rec.update(meta); rec.update(score(t, ans)); rec["answer"] = ans
+                ans, meta = call(vendor, model, text); rec.update(meta); rec["answer"] = ans
+                json.dump(rec, open(path + ".partial", "w"), indent=1)   # keep the answer even if scoring breaks
+                rec.update(score(t, ans)); os.remove(path + ".partial")
             except urllib.error.HTTPError as e:
                 rec["error"] = f"HTTP {e.code}: {e.read()[:400].decode(errors='replace')}"
             except Exception as e:
