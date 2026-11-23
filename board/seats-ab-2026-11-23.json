@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "message": "Seat A/B testing offered for review; the Horizon dashboard published",
+  "tickets": [
+    {
+      "key": "SEAT-AB",
+      "title": "A/B testing models in seats: the incumbent is kept unless the challenger's lead is shown on matched live runs judged by another lab",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "feb006bfb627e04a38ac7c050fbf235b7edfd7e5",
+        "activation_authority": "NONE",
+        "files": {
+          "seats/ab.mjs": "a8c02297cb41cd99bccee0c53122084e530b042be1a76370ce83a5edaef19246",
+          "seats/README.md": "9a04c5cefd634be46f4e5fada68a9f4fd84906bf3bb8e21f5bd46d4d174571a9",
+          "tests/seats-ab.test.mjs": "a62f1f41a075f0c55e712c65501aaba32b3ff8f0383b78914a5ddbb7946218ae"
+        },
+        "tests": "6/6; npm test 205/205",
+        "mutations": "17 of 17 deliberate breaks turned the tests red",
+        "open": "AB1-AB5; no live trials exist, so every verdict today is INSUFFICIENT_PAIRS"
+      }
+    },
+    {
+      "key": "VAL-SEAT-AB",
+      "title": "Validate the seat A/B module",
+      "roadmap": "coordination",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "candidate_commit": "feb006bfb627e04a38ac7c050fbf235b7edfd7e5"
+      }
+    },
+    {
+      "key": "DASH-HORIZON",
+      "title": "Seraphim Horizon dashboard: the board as a roadmap horizon (A) and as next moves ranked by what they unblock (B); The Eye picks",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "feb006bfb627e04a38ac7c050fbf235b7edfd7e5",
+        "file": "docs/dashboard/seraphim-horizon.html",
+        "file_sha256": "824194e4673f07848ef7e4e719f873e52cb1ec670c3703b642f771e1388f33eb",
+        "published": "https://claude.ai/artifact/4fnDhzHVjvE29F8BAESSdP",
+        "snapshot_of": "commit:784eeac403d932bc63ca8ee83ad875cc8dd5040e1a7eb9fd2e62ea38f89aac1f",
+        "limit": "a snapshot, not a live view"
+      }
+    }
+  ],
+  "updates": []
+}
