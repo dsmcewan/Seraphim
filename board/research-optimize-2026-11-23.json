@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "Research optimization offered for review; CARBON-LABS gains the sources task",
+  "tickets": [
+    {
+      "key": "RESEARCH-OPT",
+      "title": "Research optimization for the Carbon team: effort rule, overlap refusal, yield per billed request",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "1a1d77fc04727dedc080a4efa3ec8807b8e29caa",
+        "activation_authority": "NONE",
+        "files": {
+          "research/optimize.mjs": "a0422de7f9f3fbce6d5cb27611c4a955fe013c9eee4d85f8036f96b12257d4bf",
+          "research/README.md": "f76e39126056c74cd599cbdc58b883a9183ef3a4d2c0d6630b4feec33cc3ca83",
+          "tests/research-optimize.test.mjs": "22ab4267837437f286673bf2816d6f84e10a391c110d352f0b979a6ae46b284e"
+        },
+        "tests": "4/4, one through the real team code; npm test 196/196",
+        "mutations": "12 of 12 deliberate breaks turned the tests red",
+        "open": "RO1-RO3; low-yield stopping and claim checking are not built"
+      }
+    },
+    {
+      "key": "VAL-RESEARCH-OPT",
+      "title": "Validate the research optimization module",
+      "roadmap": "coordination",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "candidate_commit": "1a1d77fc04727dedc080a4efa3ec8807b8e29caa"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "CARBON-LABS",
+      "merge": {
+        "title": "Three rounds of Carbon research with Hydrogen subagents: what the knowledge graph records about the four frontier labs' models and capabilities, against the labs' own documentation; then read in full the published sources behind the research optimization rules",
+        "evidence": {
+          "plan": "docs/research/carbon-frontier-labs.md",
+          "plan_sha256": "bd0bb7e603795e86eb96fa58dced2526940e4132d0d69b65426ed7fc9ed109ae",
+          "prepared": "google-antigravity 0.1.24 downloads here; generativelanguage.googleapis.com is reachable; Anthropic's docs host is not on the allowed list",
+          "sources_task": "7 sources; research sessions have no web tool, so the sources must be fetched into the repository first; www.anthropic.com, arxiv.org and dev.to are not on the allowed list",
+          "effort": "rounds 1 and 2: at most 4 specialists (one per lab); the sources task: at most 7"
+        }
+      }
+    }
+  ]
+}

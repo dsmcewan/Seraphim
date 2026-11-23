@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"depends_on":[],"evidence":{"candidate_commit":"1a1d77fc04727dedc080a4efa3ec8807b8e29caa"},"key":"VAL-RESEARCH-OPT","roadmap":"coordination","seat":"Codex","state":"ready","title":"Validate the research optimization module"},"type":"entry","visibility":"board"}
