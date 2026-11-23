@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "message": "RESEARCH-OPT revised from the seven sources, read in full; claim checker and blind evaluation recorded as open work",
+  "tickets": [
+    {
+      "key": "RESEARCH-CHECKER",
+      "title": "A second seat checks each key research finding against its cited source (the sources' largest gap: unsupported claims); citationIntegrity measures its verdicts",
+      "roadmap": "coordination",
+      "seat": "unassigned",
+      "state": "ready",
+      "reference": "research/README.md RO3"
+    }
+  ],
+  "updates": [
+    {
+      "key": "RESEARCH-OPT",
+      "merge": {
+        "evidence": {
+          "commit": "7215cf316d3e2ea6257de9da5fd20884cf333081",
+          "activation_authority": "NONE",
+          "files": {
+            "research/optimize.mjs": "10d474c7911c435d6120459bdc8ed0c985605710a2e26e1774b8a9b73ddf465b",
+            "research/README.md": "8060f7686f079e14221115528f3e57b6ebec2be7a58efd1f814874911375b327",
+            "tests/research-optimize.test.mjs": "e26258518d8f5cb1373f016655f25dc0d3e68a5ebd6728b77a3e21328366c3b6",
+            "docs/research/research-on-research.md": "855243e7d0c58f27a2fcf21960e0ff69ce4337015449826217aa3f1e8493c1d5"
+          },
+          "tests": "7/7, one through the real team code; npm test 199/199",
+          "mutations": "27 of 27 deliberate breaks turned the tests red",
+          "sources": "7 of 7 read in full on 2026-11-23; formulas and figures were not readable from the text",
+          "open": "RO1-RO5; no threshold is measured; the claim checker (RESEARCH-CHECKER) and a blind evaluation set are not built"
+        }
+      }
+    },
+    {
+      "key": "VAL-RESEARCH-OPT",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "7215cf316d3e2ea6257de9da5fd20884cf333081"
+        }
+      }
+    }
+  ]
+}
