@@ -56,6 +56,7 @@ Today `check` gives five blockers: one per lab, the empty domain list, and the q
 | Zero retention is always required, and always attested by `THE_EYE`. | Schema |
 | The quorum is at least 2, and the challenger and lineage rules are fixed `true`. | Schema |
 | `task_domains` uses SCH-5's domain grammar (lower case, 2 to 4 dot-separated parts), with each domain listed once. | Schema |
+| Each `base_url` agrees with the platform's URL parser: it parses, its parsed form is its own text, and its host is a DNS name, not an IP address. The pattern alone admits `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. | Verifier |
 | Each lab appears once. Endpoint ids, checkpoint ids and weight digests are each unique across the roster. | Verifier |
 | `supersedes_sha256` is `null` exactly on version 1. | Verifier |
 | A **signed** roster meets its quorum. Each approved frontier lab counts once, and each distinct lineage of an approved VPC checkpoint counts once. Pending and suspended labs don't count. | Verifier |
@@ -75,7 +76,10 @@ Today `check` gives five blockers: one per lab, the empty domain list, and the q
 | AL5 | What establishes a lineage | Free text (`lineage_evidence`), declared by The Eye. Nothing checks it. |
 | AL6 | **Google's endpoint** | Proposed as Vertex AI (`aiplatform.googleapis.com`) rather than the Gemini API (`generativelanguage.googleapis.com`). **This is an assumption.** The endpoint must be the one the zero-retention agreement covers, and only The Eye knows which service the agreement is for. The same goes for OpenAI's and Anthropic's endpoints. |
 | AL7 | Spend and budget | Not in this file. Per-step caps are in the route policy (SCH-5), in millionths of a US dollar (EYE-D-SCH5 R3 A), and the budget is in COORD-LIVE-ROUTING. |
+| AL9 | IP addresses as endpoints | Refused: a roster endpoint is a DNS name. A VPC appliance reached by private address would need this relaxed, by The Eye. |
 | AL8 | Checking a policy's domain against this list | That is a check across two records, which the router makes when it loads a policy (W1-C1). This verifier checks only the list itself: the SCH-5 grammar, with each domain listed once. |
+
+The parsed-URL rule came from the builder team's reflection experiment `ownership/parsed-url` (2026-11-23), kept because it found those gaps.
 
 ## What this does not do
 

@@ -12,7 +12,7 @@ import { spawnSync } from "node:child_process";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { check } from "./lib/mini-schema.mjs";
 import { signedBytes } from "../schemas/drafts/signed-bytes.mjs";
-import { SCHEMA, verifyAllowlist, blockersToSign, verifySignature, verifyAmendment, digest, approvedUnits } from "../proposals/router-allowlist/allowlist.mjs";
+import { urlRefusal, SCHEMA, verifyAllowlist, blockersToSign, verifySignature, verifyAmendment, digest, approvedUnits } from "../proposals/router-allowlist/allowlist.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = join(ROOT, "proposals/router-allowlist");
@@ -224,4 +224,19 @@ test("the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for
   assert.equal(cli("check", join(w, "v1.json"), "--pubkey", keys().hex).status, 1, "wrong key");
   assert.equal(cli("check", join(w, "v1.json")).status, 1, "signed but no key given");
   assert.equal(cli("nonsense").status, 2);
+});
+
+test("a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused", () => {
+  const url = u => { const d = approved(); d.labs[0].endpoints[0].base_url = u; return { schema: check(SCHEMA, d).length === 0, verifier: verifyAllowlist(d).length === 0 }; };
+  for (const u of ["https://api.openai.com/v1", "https://api.openai.com/v1/", "https://api.openai.com", "https://api.openai.com:8443/v1", "https://aiplatform.googleapis.com/v1", "https://a.b/v1/.well-known"]) {
+    assert.deepEqual(url(u), { schema: true, verifier: true }, u);
+  }
+  // Each of these passes the schema's pattern, and is caught only by parsing.
+  const caught = { "https://0x7f.0.0.1/v1": /parses as https:\/\/127\.0\.0\.1/, "https://127.1/v1": /127\.0\.0\.1/, "https://010.010.010.010/v1": /8\.8\.8\.8/, "https://api.openai.com:443/v1": /not as written/,
+    "https://a.b:00443/v1": /not as written/, "https://a.b:99999/v1": /does not parse/, "https://1.2.3.256/v1": /does not parse/, "https://1.2.3.4/v1": /IP address/, "https://a.1/v1": /does not parse/ };
+  for (const [u, why] of Object.entries(caught)) { assert.deepEqual(url(u), { schema: true, verifier: false }, u); assert.match(urlRefusal(u), why, u); }
+  for (const u of ["https://api.openai.com/v1", "https://xn--pple-43d.com/v1"]) assert.equal(urlRefusal(u), null, u);
+  assert.equal(urlRefusal(42), null, "a wrong type is the schema's to report");
+  // The parser never admits what the pattern refuses: the verifier needs both.
+  for (const u of ["http://api.openai.com/v1", "https://user:pw@api.openai.com/v1", "https://api.openai.com/v1?x=1", "https://API.openai.com/v1", "https://api.openai.com/../v1", "https://a-.b/v1"]) assert.equal(url(u).verifier, false, u);
 });

@@ -13,6 +13,7 @@
 import { readFileSync, mkdirSync, existsSync, realpathSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import { openBoard } from "../pantheon/src/board/index.mjs";
 import { publish } from "../pantheon/src/board/dag.mjs";
 import { boardState } from "../pantheon/src/board/controller.mjs";
@@ -81,7 +82,19 @@ function seed() {
 async function write(board, ref, head, args, entries, msg) {
   const r = await publish({ ...board, ref, expect: head, author: author(args), msg, entries });
   if (!r.ok) fail(`${r.code}: ${r.why}`, 1);
+  rebuildDashboard();
   return r;
+}
+
+// After a write to THIS repository's board, rebuild the dashboard from the knowledge graph, so the page is never
+// behind the board (the reflection experiment graph/rebuild-on-write, 2026-11-23). A board somewhere else (a test's
+// SERAPHIM_BOARD_ROOT) rebuilds nothing; SERAPHIM_NO_DASHBOARD=1 skips it. The board write has already happened and
+// stands whatever the build does: a failed build is reported on stderr and the page is left as it was.
+function rebuildDashboard() {
+  if (process.env.SERAPHIM_NO_DASHBOARD === "1" || ROOT !== resolve(join(REPO, "board", "store"))) return;
+  const r = spawnSync(process.execPath, [join(REPO, "scripts", "build-dashboard.mjs")], { encoding: "utf8" });
+  if (r.status === 0) { try { const o = JSON.parse(r.stdout); process.stderr.write(`dashboard rebuilt: ${o.tickets} tickets, complete, ${o.ms} ms\n`); } catch { process.stderr.write("dashboard rebuilt\n"); } }
+  else process.stderr.write(`dashboard NOT rebuilt (the board write stands): ${String(r.stderr || r.stdout).trim().split("\n")[0]}\n`);
 }
 
 const itemsOf = (board, ref) => boardState({ ...board, ref }).items;

@@ -8,6 +8,7 @@
 //   1. every ticket the board holds is in the graph, with the same state, and nothing else is;
 //   2. every dependency is a ticket or is listed as unresolved;
 //   3. for every ticket, the downstream count the page will show equals the graph's own transitive closure.
+// It also forecasts what WILL block (forecast, below), so the page shows the next blockers as well as today's.
 // A failed check writes nothing and exits 1. --check builds nothing new: it says whether FILE is current.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -55,8 +56,32 @@ export function collect({ boardItems }) {
     }
     if (problems.length) throw Object.assign(Error(`COMPLETENESS: ${problems.length} problem(s)\n  ${problems.slice(0, 20).join("\n  ")}`), { problems });
     const version = g.observed?.[SERAPHIM_BOARD_SOURCE]?.version ?? null;
-    return { data: { commit: `commit:${version}`, tickets, unresolved }, ms: Math.round(performance.now() - t0), checks: { tickets: tickets.length, dependencies: tickets.reduce((a, t) => a + t.d.length, 0), closures: tickets.length, unresolved: unresolved.length } };
+    const f = forecast(tickets, unresolved);
+    return { data: { commit: `commit:${version}`, tickets: f.tickets, unresolved, outside: f.outside, next: f.next }, ms: Math.round(performance.now() - t0), checks: { tickets: tickets.length, dependencies: tickets.reduce((a, t) => a + t.d.length, 0), closures: tickets.length, unresolved: unresolved.length, outside: f.outside.length, next_in_line: f.next.length } };
   } finally { g.close(); }
+}
+
+const ACTIONABLE = new Set(["ready", "active", "offered_review"]);
+/** WHAT WILL BLOCK, not only what does. For every ticket: `nw`, the unfinished tickets upstream of it that someone can
+ *  act on now, and `nx`, the ones upstream that are themselves blocked, so they become the blocker once today's are
+ *  cleared. A ticket is `outside` when it is blocked and nothing unfinished on the board stands before it: what it
+ *  waits for (a key, a third lab, a budget) is not a ticket, so no amount of board work clears it. It is `next` when
+ *  it is blocked only by tickets that can be acted on now: it is the next thing to land on someone. */
+export function forecast(tickets, unresolved = []) {
+  const by = new Map(tickets.map(t => [t.k, t])), open = t => t && t.s !== "done" && t.s !== "cancelled";
+  const unmet = t => t.d.filter(d => open(by.get(d)));
+  const missing = t => t.d.filter(d => !by.has(d) && unresolved.includes(d));
+  const rev = new Map(); for (const t of tickets) for (const d of t.d) rev.set(d, [...(rev.get(d) ?? []), t.k]);
+  const down = k => { const s = new Set(), q = [k]; while (q.length) for (const n of rev.get(q.pop()) ?? []) if (!s.has(n)) { s.add(n); q.push(n); } return s.size; };
+  const out = tickets.map(t => {
+    const up = new Set(), q = [t]; while (q.length) for (const d of unmet(q.pop())) if (!up.has(d)) { up.add(d); q.push(by.get(d)); }
+    const ks = [...up].sort((a, b) => down(b) - down(a) || (a < b ? -1 : 1));
+    const u = unmet(t), blocked = t.s === "blocked";
+    return { ...t, nw: ks.filter(k => ACTIONABLE.has(by.get(k).s)), nx: ks.filter(k => by.get(k).s === "blocked"),
+      o: blocked && u.length === 0 ? 1 : 0, n: blocked && u.length > 0 && u.every(k => ACTIONABLE.has(by.get(k).s)) && !missing(t).length ? 1 : 0, dn: down(t.k) };
+  });
+  const rank = xs => xs.sort((a, b) => b.dn - a.dn || (a.k < b.k ? -1 : 1)).map(t => t.k);
+  return { tickets: out, outside: rank(out.filter(t => t.o)), next: rank(out.filter(t => t.n)) };
 }
 
 export const render = (data, built) => readFileSync(TEMPLATE, "utf8").replace("__BOARD__", () => JSON.stringify({ ...data, built }).replace(/</g, "\\u003c"));

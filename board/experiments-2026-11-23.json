@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "message": "Results of the four hours-cost experiments; the dashboard forecasts what will block; the three-lab review named as the freeze's next blocker",
+  "tickets": [
+    {
+      "key": "EXPERIMENTS-HOURS",
+      "title": "The four hours-cost experiments from the first reflections: Ajv, parsed URL, shared cone, rebuild on write",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "results": "docs/reflections/2026-11-23-experiments.md",
+        "results_sha256": "9ce290463917b0c36e8594a09df202622ceaa318b1a7fef7458c34dac7b4e2b7",
+        "kept": [
+          "schemas/ajv as a third check",
+          "ownership/parsed-url",
+          "graph/rebuild-on-write"
+        ],
+        "discarded": [
+          "ownership/shared-cone as proposed: refused by the verifier's own rule"
+        ],
+        "found": "the URL pattern admitted hosts that parse as another address; only 8 of 886 tracked paths are owned"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-EXPERIMENTS",
+      "merge": {
+        "title": "Pick which of the 7 remaining experiment proposals from the first reflections run (the 4 costed at hours are done)",
+        "evidence": {
+          "done": "docs/reflections/2026-11-23-experiments.md"
+        }
+      }
+    },
+    {
+      "key": "ALLOWLIST-DRAFT",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "blockers_to_sign": "each of OPENAI, ANTHROPIC, GOOGLE needs The Eye's zero-retention agreement reference and model ids; task_domains empty; quorum 0 of 2 approved",
+          "commit": "28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c",
+          "files": {
+            "proposals/router-allowlist/router_allowlist.v1.json": "fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb",
+            "proposals/router-allowlist/allowlist.proposed.json": "5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054",
+            "proposals/router-allowlist/allowlist.mjs": "04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51",
+            "proposals/router-allowlist/README.md": "42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c",
+            "tests/router-allowlist.test.mjs": "afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff"
+          },
+          "found": "the base_url pattern first admitted a .. path segment; fixed and tested",
+          "mutations": "16 of 16 deliberate breaks turned the tests red",
+          "open": "AL1-AL9",
+          "tests": "9/9; npm test 184/184; graph runner 335/335",
+          "revised": "urlRefusal added (parsed-URL check); AL9 added; re-pin when committed"
+        }
+      }
+    },
+    {
+      "key": "REVIEW-3LAB-SCH",
+      "merge": {
+        "forecast": "The dashboard's forecast (2026-11-23) names this as what will block the schema freeze once today's 11 blockers are cleared: it needs a third eligible non-authoring lab, and no ticket on the board supplies one."
+      }
+    },
+    {
+      "key": "DASH-HORIZON",
+      "merge": {
+        "evidence": {
+          "built_from": "the knowledge graph, with a completeness check against the board; npm run dashboard",
+          "commit": "9f58fc8",
+          "files": {
+            "docs/dashboard/template.html": "27d98f9f217e1dc7b75ab54a8487977c33e9ce647fb4a6cb70d096bb4a05014a",
+            "scripts/build-dashboard.mjs": "e1e2d0fcdab07d2523d8a310e9bbab1df2f7183a73ffbdda6238682f34727c63",
+            "tests/dashboard.test.mjs": "abc5d9220b99b2bd0ba0f7bede0226ee5ba8ff3df33999710e8d48231504cf14"
+          },
+          "limit": "shows the board as of its last build",
+          "published": "https://claude.ai/artifact/4fnDhzHVjvE29F8BAESSdP",
+          "tests": "1/1 with 4 deliberate breaks; full suite 211/211 at e78f3f7",
+          "forecast": "shows blocking now, will block next, next in line, and waiting on something outside the board",
+          "rebuilt_on_write": true
+        }
+      }
+    }
+  ]
+}

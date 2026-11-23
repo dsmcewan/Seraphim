@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The router allowlist verifier (ALLOWLIST-DRAFT; EYE-02 option A). activation_authority: NONE.
 //
-// verifyAllowlist(doc)       the schema, then what JSON Schema cannot say: each lab once, endpoint and checkpoint ids
-//                            unique, version 1 exactly when nothing is superseded, and a signed roster meeting its quorum.
+// verifyAllowlist(doc)       the schema, then what JSON Schema cannot say: each lab once, each base_url agreeing with
+//                            the platform's URL parser, endpoint and checkpoint ids unique, version 1 exactly when nothing is superseded, and a signed roster meeting its quorum.
 // blockersToSign(doc)        what still stands between this document and The Eye's signature.
 // verifySignature(doc, hex)  the Ed25519 signature against a raw 32-byte public key (hex), over the EYE-D-SIGBYTES B bytes.
 // verifyAmendment(prev, next) next replaces prev: same roster id, version + 1, and supersedes_sha256 = digest(prev).
@@ -36,11 +36,26 @@ export function approvedUnits(doc) {
   return [...units].sort();
 }
 
+/** Why a base_url is refused beyond the schema's pattern, or null. The pattern is one reading of a URL; the platform's
+ *  parser is the one a proxy will use. They must agree: the URL must parse, and its parsed form must be its own text.
+ *  Kept from the reflection experiment ownership/parsed-url (2026-11-23), which found the pattern admits hosts such as
+ *  0x7f.0.0.1 and 127.1 (parsed as 127.0.0.1), 010.010.010.010 (parsed as 8.8.8.8) and ports that cannot exist. */
+export function urlRefusal(u) {
+  if (typeof u !== "string") return null;   // the schema reports a wrong type
+  let x; try { x = new URL(u); } catch { return "does not parse as a URL"; }
+  if (x.protocol !== "https:" || x.username || x.password || x.search || x.hash) return "is not a plain https URL";
+  const parsed = x.origin + (x.pathname === "/" && !u.endsWith("/") ? "" : x.pathname);
+  if (parsed !== u) return `parses as ${parsed}, not as written`;
+  if (/^[0-9]+$/.test(x.hostname.split(".").at(-1))) return "names an IP address, not a DNS name (AL9)";
+  return null;
+}
+
 export function verifyAllowlist(doc) {
   const errors = check(SCHEMA, doc);
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return errors;
   const labs = Array.isArray(doc.labs) ? doc.labs.filter(l => l && typeof l === "object") : [];
   for (const d of dupes(labs.map(l => l.provider_lab))) errors.push(`$.labs: ${d} is listed more than once`);
+  for (const l of labs) for (const e of Array.isArray(l.endpoints) ? l.endpoints : []) { const why = urlRefusal(e?.base_url); if (why) errors.push(`$.labs: base_url ${e.base_url} ${why}`); }
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.endpoints) ? l.endpoints : []).map(e => e?.endpoint_id)))) errors.push(`$.labs: endpoint_id ${d} is used more than once`);
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.checkpoint_id)))) errors.push(`$.labs: checkpoint_id ${d} is used more than once`);
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.weights_sha256)))) errors.push(`$.labs: weights_sha256 ${d} is pinned more than once`);

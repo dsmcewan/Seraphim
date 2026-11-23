@@ -68,6 +68,21 @@ I ran the verifier over the whole history of Seraphim (empty tree to `HEAD`), as
 
 None of these paths belongs to any seat in the roadmap. That is open question **O1**, and it has to be settled before this file is installed. Otherwise every seat, including the board tool itself, is refused for ordinary shared work.
 
+### Experiment on O1 (2026-11-23)
+
+The builder team's reflection proposed a shared cone for the unowned paths. A throwaway measurement tried five variants against every tracked path, without changing the proposal:
+
+| Variant | Result |
+|---|---|
+| Today | **8 of 886** tracked paths belong to a seat. (The 176 of 182 above was measured earlier, before the knowledge graph landed.) |
+| A. Both builder seats share the unowned paths | **Refused when loaded**: two model seats may not share a write-cone. A literally shared cone can't be expressed under this file's own rule. |
+| B. A new "shared" seat | **Refused when loaded**: the seats are exactly the roadmap's five. |
+| C. The Eye owns the rest | 886 of 886 owned; no model seat can write the control plane. Every test and script change then needs The Eye. |
+| D. One builder seat owns the rest | 886 of 886; no model seat on the control plane. One lab then writes every test, including tests of its own work. |
+| E. Split by specialty between the two builder seats | 886 of 886; no model seat on the control plane. Each path has one owner, as the rule requires. |
+
+So the shared cone as proposed is discarded. C, D and E all work mechanically; which one is The Eye's choice (O1).
+
 ## Open questions for The Eye
 
 These are also in `OWNERSHIP.proposed.json` under `open`.

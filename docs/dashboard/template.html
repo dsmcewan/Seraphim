@@ -47,6 +47,13 @@ h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
 .move .k{font:500 12px var(--mono)}.move .t{grid-column:1/-1;color:var(--muted);font-size:13px}
 .move .n{font-variant-numeric:tabular-nums;font-weight:600}.move .n small{font-weight:400;color:var(--muted)}
 .empty{color:var(--muted);padding:8px 0}
+.lane{display:flex;flex-direction:column;gap:6px}
+.lanehead{font:600 12px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.lanenote{color:var(--muted);font-size:12px}
+.lane .lanehead+.lanenote{margin-top:-4px}
+.ahead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.aheadlist{display:flex;flex-direction:column;gap:8px}
+.ahead h2{flex-wrap:wrap;gap:4px 12px}
 .detail{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .detail .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .detail h2{flex:1;min-width:0}
@@ -54,7 +61,7 @@ h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
 .detail dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
 .detail dt{color:var(--muted)}.detail dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .foot{color:var(--muted);font-size:12px}
-@media (max-width:760px){.row{grid-template-columns:1fr;gap:8px}.cols{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:8px}.cols,.ahead{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}}
 </style>
 <div class="wrap">
   <div class="head">
@@ -71,8 +78,14 @@ h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
   <div class="gate" id="gate"></div>
   <div class="detail" id="detail" hidden></div>
   <section id="view-horizon" class="rows"></section>
-  <section id="view-moves" hidden><div class="cols" id="cols"></div></section>
-  <p class="foot" id="foot">Built from the knowledge graph, which reads the board. It shows the board as it was when built; run <span class="mono">npm run dashboard</span> to rebuild. "Unblocks" counts every ticket downstream, however far.</p>
+  <section id="view-moves" hidden>
+    <div class="ahead">
+      <div class="col"><h2>Next in line <span>blocked only by work that can be done now; these land on someone next</span></h2><div id="next" class="aheadlist"></div></div>
+      <div class="col"><h2>Waiting on something outside the board <span>no ticket clears these: a key, a lab, a budget</span></h2><div id="outside" class="aheadlist"></div></div>
+    </div>
+    <div class="cols" id="cols"></div>
+  </section>
+  <p class="foot" id="foot">Built from the knowledge graph, which reads the board. It shows the board as it was when built; run <span class="mono">npm run dashboard</span> to rebuild. "Unblocks" counts every ticket downstream, however far. "Will block next" lists tickets that are blocked today and stand in the way once today's blockers are cleared.</p>
 </div>
 <script>
 const BOARD = __BOARD__;
@@ -96,7 +109,9 @@ if (freeze) {
   gate.append(el("h2", "", "The gate every wave waits on: the schema freeze"));
   gate.append(el("p", "", closed + " of " + freeze.d.length + " conditions are met. " + downstream("SCH-FREEZE").size + " tickets sit behind it."));
   const bar = el("div", "bar"); const i = el("i"); i.style.width = (100 * closed / freeze.d.length) + "%"; i.style.background = "var(--done)"; bar.append(i); gate.append(bar);
-  const chips = el("div", "chips"); for (const k of open) chips.append(chip(by[k])); gate.append(chips);
+  const row = (label, ks, note) => { const h = el("div", "lane"); h.append(el("span", "lanehead", label + " · " + ks.length)); if (note) h.append(el("span", "lanenote", note)); const c = el("div", "chips"); for (const k of ks) c.append(chip(by[k])); h.append(c); gate.append(h); };
+  row("Blocking now", freeze.nw, "someone can act on these today");
+  row("Will block next", freeze.nx, "blocked themselves; each becomes the blocker once today's are cleared");
 }
 
 function chip(t) { const b = el("button", "chip s-" + t.s, t.k); b.type = "button"; b.dataset.k = t.k; b.title = t.t; b.setAttribute("aria-pressed", String(selected === t.k)); b.onclick = () => show(t.k); return b; }
@@ -129,6 +144,13 @@ for (const [id, name, note] of COLS) {
   cols.append(col);
 }
 
+for (const [id, ks] of [["next", BOARD.next], ["outside", BOARD.outside]]) {
+  const box = document.getElementById(id); if (!ks.length) box.append(el("div", "empty", "None."));
+  for (const k of ks) { const t = by[k], b = el("button", "move"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", "false"); b.onclick = () => show(k);
+    const kk = el("span", "k"); kk.append(el("span", "pill s-" + t.s, t.k)); const num = el("span", "n", t.dn ? String(t.dn) : "–"); if (t.dn) num.append(el("small", "", " behind it"));
+    b.append(kk, num, el("span", "t", id === "outside" ? (t.why || t.t) : "after " + t.d.filter(d => by[d] && by[d].s !== "done" && by[d].s !== "cancelled").join(", ") + " · " + t.seat)); box.append(b); }
+}
+
 function show(k) {
   selected = selected === k ? null : k;
   for (const b of document.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", String(b.dataset.k === selected));
@@ -140,6 +162,9 @@ function show(k) {
   if (t.seat) add("Seat", document.createTextNode(t.seat));
   if (t.d.length) add("Waits on", list(t.d));
   if (t.why) add("Why blocked", document.createTextNode(t.why));
+  if (t.o) add("Outside", document.createTextNode("Nothing unfinished on the board stands before this. What it waits for is not a ticket, so board work alone will not clear it."));
+  if (t.nw.length) add("Blocking now", list(t.nw));
+  if (t.nx.length) add("Will block next", list(t.nx));
   const direct = rev[k] || [], all = downstream(k).size;
   if (direct.length) add("Unblocks", list(direct));
   if (all > direct.length) add("Downstream", document.createTextNode(all + " tickets in all"));
