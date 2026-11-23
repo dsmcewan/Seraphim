@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"decisions":["EYE-D-SIGBYTES"],"depends_on":[],"key":"GATE-PREFIX","roadmap":"wave-1","seat":"Claude (proposal; controller cone)","state":"active","title":"Acceptance gate: sign the decision record under the EYE-D-SIGBYTES B domain prefix"},"type":"entry","visibility":"board"}

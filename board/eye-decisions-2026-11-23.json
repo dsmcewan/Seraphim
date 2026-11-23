@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "message": "Record The Eye's decisions EYE-02: A, EYE-D-SCH5: A (R2), EYE-D-SIGBYTES: B, and the work they start",
+  "tickets": [
+    { "key": "SCH-REV-1", "title": "Revise the v1.1 drafts for EYE-D-SCH5 A and EYE-D-SIGBYTES B: base-weight lineage in SCH-1 and SCH-5, a signature domain prefix in every schema, circuit_breaker_fail_rate_ppm, compliance_statement_sig_ed25519", "roadmap": "frozen-schemas", "state": "active", "seat": "Claude", "write_cone": ["schemas/drafts/", "tests/"], "decisions": ["EYE-D-SCH5", "EYE-D-SIGBYTES"] },
+    { "key": "GATE-PREFIX", "title": "Acceptance gate: sign the decision record under the EYE-D-SIGBYTES B domain prefix", "roadmap": "wave-1", "state": "active", "seat": "Claude (proposal; controller cone)", "decisions": ["EYE-D-SIGBYTES"] },
+    { "key": "ALLOWLIST-DRAFT", "title": "Draft the router/allowlist.json schema and the proposed initial roster per EYE-02 A (OpenAI, Anthropic, Google; no VPC; zero retention attested by The Eye)", "roadmap": "eye-decisions", "state": "ready", "seat": "Claude (proposal; The Eye's cone)", "decisions": ["EYE-02"] },
+    { "key": "VAL-ALLOWLIST", "title": "Validate the allowlist schema and proposed roster", "roadmap": "eye-decisions", "seat": "Codex", "depends": ["ALLOWLIST-DRAFT"] },
+    { "key": "EYE-02-SIGN", "title": "Sign the initial router/allowlist.json with The Eye's key", "roadmap": "eye-decisions", "seat": "The Eye", "depends": ["EYE-03", "VAL-ALLOWLIST"], "reason": "waits on The Eye's key (EYE-03) and the validated roster (VAL-ALLOWLIST)" }
+  ],
+  "updates": [
+    { "key": "EYE-02", "merge": { "state": "done", "decision": {
+        "option": "A", "decided_by": "The Eye", "decided_ts": "2026-11-23", "recorded_by": "Claude",
+        "packet": "docs/decision-packets/EYE-02.md", "packet_sha256": "94e0ac7e055158a485d9e9964fddd56f0c1c001afda95c2a764ac4042f73677d",
+        "content": "Initial roster OPENAI, ANTHROPIC, GOOGLE. Build plus review needs 2 distinct labs; the challenger's lab differs from the builder's. xAI and VPC are added later, each by signed amendment. Zero data retention is required of every vendor, attested by The Eye as an agreement reference.",
+        "not_yet": "The roster's content is decided; its signature is EYE-02-SIGN, after EYE-03." } } },
+    { "key": "EYE-D-SCH5", "merge": { "decision": {
+        "R2": { "option": "A", "decided_by": "The Eye", "decided_ts": "2026-11-23", "recorded_by": "Claude",
+          "packet": "docs/decision-packets/EYE-D-SCH5.md", "packet_sha256": "2d9eb2d1baadbc3cefd8bbdddcc6fe42c2ebd023517388e0deac14be329dc591",
+          "content": "Distinct means a distinct lab, or, inside LOCAL_VPC, a distinct base-weight lineage. A VPC-only policy needs at least 2 local checkpoints of different base lineage; the challenger differs from the builder in lineage. Fine-tunes of one base are one lineage." },
+        "R5": "Settled by EYE-D-SIGBYTES B: circuit_breaker_fail_rate_ppm, an integer from 0 to 1,000,000." },
+        "next": "R1, R3, R4 and R6 remain open; a second packet follows the SCH-5 revision (SCH-REV-1)." } },
+    { "key": "EYE-D-SIGBYTES", "merge": { "state": "done", "decision": {
+        "option": "B", "decided_by": "The Eye", "decided_ts": "2026-11-23", "recorded_by": "Claude",
+        "packet": "docs/decision-packets/EYE-D-SIGBYTES.md", "packet_sha256": "404d08bee73739726dd20c33a6724543a87dd55a6b56c478dc9e9ad4a76f11ad",
+        "content": "Signed bytes are \"seraphim-sig-v1\\n\" + the schema $id + \"\\n\" + RFC 8785 JCS of the record without its own signature field. Numbers are integers only. Included in B: prev_line_sha256 hashes the previous line's full canonical bytes, signature included; compliance_statement_sig becomes compliance_statement_sig_ed25519, the human lead's signature over the whole bundle under the same rule." } } },
+    { "key": "W1-C1", "merge": { "block": { "reason": "waits on SCH-FREEZE (the roster's content is decided, EYE-02)" } } },
+    { "key": "COORD-LIVE-ROUTING", "merge": { "depends_on": ["EYE-02-SIGN"], "block": { "reason": "needs the signed roster (EYE-02-SIGN), provider keys held by the credential-brokering proxy, and a budget" } } },
+    { "key": "VAL-SCH-V11", "merge": { "state": "blocked", "depends_on": ["SCH-REV-1"], "block": { "reason": "the brief at 60ea6ad is superseded: all five drafts change under SCH-REV-1; a new brief follows" } } },
+    { "key": "VAL-GATE", "merge": { "state": "blocked", "depends_on": ["GATE-PREFIX"], "block": { "reason": "the gate changes under GATE-PREFIX (EYE-D-SIGBYTES B); a new brief follows" } } },
+    { "key": "ACCEPT-GATE", "merge": { "detail": "Owner-requested. Built by Claude as proposals/acceptance-gate/ with activation_authority NONE (controller cone); awaiting the signing-prefix change (GATE-PREFIX), Codex validation, then The Eye's activation and key (EYE-03)." } },
+    { "key": "SCH-1", "merge": { "next": "Revision for EYE-D-SCH5 A and EYE-D-SIGBYTES B (SCH-REV-1), then Codex validation (VAL-SCH-V11), then the freeze." } },
+    { "key": "SCH-5", "merge": { "next": "Revision for EYE-D-SCH5 A and EYE-D-SIGBYTES B (SCH-REV-1), then Codex validation (VAL-SCH-V11), then the freeze." } }
+  ]
+}

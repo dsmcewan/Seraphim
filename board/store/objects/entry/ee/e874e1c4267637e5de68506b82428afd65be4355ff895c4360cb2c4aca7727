@@ -1,0 +1,1 @@
+{"author":{"vendor":"human"},"kind":"work_item","level":3,"links":{},"payload":{"artifact_slots":[],"block":{"reason":"waits on ALLOWLIST-DRAFT"},"depends_on":["ALLOWLIST-DRAFT"],"key":"VAL-ALLOWLIST","roadmap":"eye-decisions","seat":"Codex","state":"blocked","title":"Validate the allowlist schema and proposed roster"},"type":"entry","visibility":"board"}
