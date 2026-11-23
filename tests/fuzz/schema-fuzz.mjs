@@ -45,7 +45,7 @@ export const TARGETS = [
       independence_attestation: { built_by_auditor: false, twelve_month_cooling_off_verified: true, fee_contingent_on_outcome: false, cross_lab_verifier_enforced: true },
       scope_and_objectives: "System digests, period bounds, statute assessed.", results_and_evidence_cids: [h("6")], deficiency_remediations: [{ owner: "auditee-ciso", action: "Rotate the leaked key.", due_ts_epoch: 1800000000 }],
       internal_framework_comparison: "Compared against the auditee's published safety framework.", explicit_limitations_and_not_established: ["Offline events before the period: not_established."],
-      retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig_ed25519: null })) },
+      issued_ts_epoch: 1795373295, retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig_ed25519: null })) },
   { file: "proposals/router-allowlist/router_allowlist.v1.json", seeds: [proposed, approved,
     { ...approved, labs: [...approved.labs, { provider_lab: "LOCAL_VPC", status: "APPROVED", endpoints: [], vpc_checkpoints: [{ checkpoint_id: "ckpt-0", base_weight_lineage: "example-base-a", weights_sha256: h("1"), lineage_evidence: "Model card." }],
       zero_retention: { required: true, agreement_ref: "No egress.", attested_by: "THE_EYE" } }] }] },

@@ -85,14 +85,15 @@ const eyeLine = () => ({ ...line(), mandate_id: null, attempt_token: null, actor
 // compliance_statement_sig is renamed compliance_statement_sig_ed25519 (EYE-D-SIGBYTES B).
 const AUDIT = "ab1405_report.v1.json";
 const AUDIT_FIELDS = ["engagement_id", "engagement_mode", "evaluated_models", "independence_attestation", "scope_and_objectives", "results_and_evidence_cids",
-  "deficiency_remediations", "internal_framework_comparison", "explicit_limitations_and_not_established", "retention_until_ts_epoch", "compliance_statement_sig_ed25519"];
+  "deficiency_remediations", "internal_framework_comparison", "explicit_limitations_and_not_established", "issued_ts_epoch", "retention_until_ts_epoch", "compliance_statement_sig_ed25519"];
 const ATT = (b, c, f, x) => ({ built_by_auditor: b, twelve_month_cooling_off_verified: c, fee_contingent_on_outcome: f, cross_lab_verifier_enforced: x });
 const audit = () => ({ engagement_id: "eng-2027-001", engagement_mode: "THIRD_PARTY_COVERED_AUDIT",
   evaluated_models: [{ provider_lab: "GOOGLE", model_id: "example-evaluated-model", config_sha256: h("9") }], independence_attestation: ATT(false, true, false, true),
   scope_and_objectives: "System digests, period bounds, statute assessed; THIRD_PARTY_COVERED_AUDIT.", results_and_evidence_cids: [h("6")],
   deficiency_remediations: [{ owner: "auditee-ciso", action: "Rotate the leaked key.", due_ts_epoch: 1800000000 }],
   internal_framework_comparison: "Compared against the auditee's published safety framework.",
-  explicit_limitations_and_not_established: ["Offline events before the period: not_established."], retention_until_ts_epoch: 1795373295 + 315576000, compliance_statement_sig_ed25519: null });
+  explicit_limitations_and_not_established: ["Offline events before the period: not_established."], issued_ts_epoch: 1795373295, retention_until_ts_epoch: 1795373295 + 315576000,
+  compliance_statement_sig_ed25519: null });
 
 // What JSON Schema cannot say; the verifier adds it.
 const verifyRoute = r => [...check(load(ROUTE), r),
@@ -103,7 +104,21 @@ const verifyMandate = r => [...check(load(MANDATE), r),
 const verifyLine = r => [...check(load(LEDGER), r),
   ...(Number.isInteger(r.seq_no) && "prev_line_sha256" in r && ((r.seq_no === 0) !== (r.prev_line_sha256 === null)) ? ["$: prev_line_sha256 is null exactly when seq_no is 0"] : []),
   ...("provider_lab" in r && "model_id" in r && ((r.provider_lab === null) !== (r.model_id === null)) ? ["$: provider_lab and model_id are null together"] : [])];
-const verifyAudit = r => check(load(AUDIT), r);
+// EYE-D-A5 (decided by The Eye 2026-11-23): retention lasts at least ten years from issue.
+const TEN_YEARS = 315576000;
+const verifyAudit = r => [...check(load(AUDIT), r),
+  ...(Number.isInteger(r.issued_ts_epoch) && Number.isInteger(r.retention_until_ts_epoch) && r.retention_until_ts_epoch - r.issued_ts_epoch < TEN_YEARS
+    ? [`$: retention_until_ts_epoch must be at least issued_ts_epoch + ${TEN_YEARS}`] : [])];
+// What the ledger establishes (EYE-D-A5): the issuance that counts is the earliest REPORT_ISSUED line naming the bundle's
+// digest; a bundle claiming a later issue fails; retention is measured from that line, and a margin inside the
+// controller clock's stated accuracy is NOT_ESTABLISHED, not a pass or a fail.
+const retention = (bundle, digest, lines, accuracy = 0) => {
+  const issued = lines.filter(l => l.event_kind === "REPORT_ISSUED" && l.artifact_cas_digests.includes(digest)).map(l => l.ts_epoch).sort((a, b) => a - b)[0];
+  if (issued === undefined) return "NOT_ESTABLISHED";
+  if (bundle.issued_ts_epoch > issued) return "FAILED";
+  const margin = bundle.retention_until_ts_epoch - (issued + TEN_YEARS);
+  return margin >= accuracy ? "ESTABLISHED" : margin < -accuracy ? "FAILED" : "NOT_ESTABLISHED";
+};
 
 const SCHEMAS = [
   { file: ROUTE, fields: ROUTE_FIELDS, good: route, verify: verifyRoute },
@@ -302,6 +317,30 @@ test("AB1405AuditBundle: evaluated models, and covered modes require all four in
   for (const [f, v] of [["explicit_limitations_and_not_established", []], ["results_and_evidence_cids", []], ["retention_until_ts_epoch", 315575999]]) {
     assert.ok(verifyAudit({ ...audit(), [f]: v }).some(e => e.includes(f)), f);
   }
+});
+
+test("AB1405AuditBundle: retention lasts at least ten years from a ledger-established issue; evidence is the ledger's digests (EYE-D-A5, A3 B)", () => {
+  // The board's analysis for EYE-D-A5: the same retention_until, three issue times.
+  for (const [issued, verdict] of [[1684424000, true], [1684424001, false], [1684423999, true]]) {
+    const errs = verifyAudit({ ...audit(), issued_ts_epoch: issued, retention_until_ts_epoch: 2000000000 });
+    assert.equal(errs.length === 0, verdict, `issued ${issued}: ${2000000000 - issued} s`);
+    if (!verdict) assert.ok(errs.some(e => e.includes("at least issued_ts_epoch")));
+  }
+  const digest = h("7"), issuedLine = ts => ({ ...line(), event_kind: "REPORT_ISSUED", provider_lab: null, model_id: null, artifact_cas_digests: [digest], ts_epoch: ts });
+  const bundle = { ...audit(), issued_ts_epoch: 1684424000, retention_until_ts_epoch: 2000000000 };
+  assert.equal(retention(bundle, digest, []), "NOT_ESTABLISHED", "no issuance on the ledger");
+  assert.equal(retention(bundle, digest, [issuedLine(1684424000)]), "ESTABLISHED", "exactly ten years");
+  assert.equal(retention(bundle, digest, [issuedLine(1684424001)]), "FAILED", "the ledger's issue is one second later");
+  assert.equal(retention(bundle, digest, [issuedLine(1684424005), issuedLine(1684424000)]), "ESTABLISHED", "the earliest line counts");
+  assert.equal(retention({ ...bundle, issued_ts_epoch: 1684424002 }, digest, [issuedLine(1684424001)]), "FAILED", "a bundle claiming a later issue");
+  assert.equal(retention(bundle, digest, [issuedLine(1684424001)], 2), "NOT_ESTABLISHED", "one second short, inside a 2 s clock accuracy");
+  assert.equal(retention(bundle, digest, [issuedLine(1684424000)], 2), "NOT_ESTABLISHED", "exactly on the line, inside the accuracy");
+  assert.equal(retention({ ...bundle, issued_ts_epoch: 1684423990 }, digest, [issuedLine(1684423990)], 2), "ESTABLISHED", "ten seconds over");
+  for (const v of [1.5, -1, "1795373295", null]) assert.ok(verifyAudit({ ...audit(), issued_ts_epoch: v }).some(e => e.includes("issued_ts_epoch")), `issued_ts_epoch=${JSON.stringify(v)}`);
+  const p = load(AUDIT).properties;
+  assert.match(p.issued_ts_epoch.description, /EYE-D-A5/);
+  assert.match(p.retention_until_ts_epoch.description, /at least/); assert.match(p.retention_until_ts_epoch.description, /REPORT_ISSUED/);
+  assert.match(p.results_and_evidence_cids.description, /artifact_cas_digests/); assert.match(p.results_and_evidence_cids.description, /A3 B/);
 });
 
 const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });

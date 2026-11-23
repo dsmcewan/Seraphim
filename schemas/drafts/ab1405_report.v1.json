@@ -20,6 +20,7 @@
     "deficiency_remediations",
     "internal_framework_comparison",
     "explicit_limitations_and_not_established",
+    "issued_ts_epoch",
     "retention_until_ts_epoch",
     "compliance_statement_sig_ed25519"
   ],
@@ -106,7 +107,7 @@
       "maxLength": 65536
     },
     "results_and_evidence_cids": {
-      "description": "Evidence digests the results rest on; at least one (A3).",
+      "description": "Evidence digests the results rest on, at least one: the same content-addressed digests the ledger records in artifact_cas_digests, so every item resolves to an artifact the ledger can show (A3 B).",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -162,8 +163,13 @@
         "maxLength": 8192
       }
     },
+    "issued_ts_epoch": {
+      "description": "When the bundle was issued, integer Unix-epoch seconds, as its issuer states it under compliance_statement_sig_ed25519. The ledger establishes it: the earliest REPORT_ISSUED line naming this bundle's digest is the issuance that counts, and a bundle claiming a later issue than that line fails (verifier checks, EYE-D-A5).",
+      "type": "integer",
+      "minimum": 0
+    },
     "retention_until_ts_epoch": {
-      "description": "Retain until; the roadmap's issued_ts_epoch + 315576000 cannot be checked without an issue time (A5, EYE-D-A5).",
+      "description": "Retain until, integer Unix-epoch seconds: at least ten years (315,576,000 s) after the issuance the ledger establishes (the earliest REPORT_ISSUED line naming this bundle's digest), so retaining longer passes. A margin inside the controller clock's stated accuracy is NOT_ESTABLISHED. Verifier checks (EYE-D-A5); the statutory reading is counsel's (COUNSEL-AB1405).",
       "type": "integer",
       "minimum": 315576000
     },
