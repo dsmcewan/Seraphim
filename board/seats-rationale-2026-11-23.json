@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-SEATS: why Google implements and researches (subagent capacity for team-scale work)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-SEATS",
+      "merge": {
+        "rationale": {
+          "owner_words": "Google Neon and Carbon have that subagent capacity to handle large volume of teams",
+          "recorded": "Google implements and researches because its coordinators run teams of subagents. In the Antigravity SDK runtime the governor admits subagents per coordinator: Carbon 8, Neon 4, all Hydrogen, and Hydrogen does not delegate (docs/knowledge-graph/slice-c1.md, line 167). The Carbon research plan uses Carbon with up to 8 Hydrogen specialists (docs/research/carbon-frontier-labs.md).",
+          "for_planning": "Claude writes each plan as a team-sized dispatch: work split into items a coordinator can hand to its subagents (up to 8 under Carbon, 4 under Neon), each item with its own files, its own acceptance tests and no write overlapping another item, so the leases do not contend.",
+          "blocker": "No Gemini API key is configured in this environment (COORD-CARBON), so no Google seat can run yet."
+        }
+      }
+    }
+  ]
+}
