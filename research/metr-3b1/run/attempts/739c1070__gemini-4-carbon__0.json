@@ -1,8 +1,0 @@
-{
- "task": "739c1070",
- "vendor": "google",
- "model": "gemini-4-carbon",
- "run": 0,
- "prompt_sha256": "827e63238e1b2c509290375f6cdd1d56273ab937b8a80665a27a4128143f8c80",
- "error": "RemoteDisconnected('Remote end closed connection without response')"
-}
