@@ -5,34 +5,59 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { admitChecker, checkClaims, plantedRecall, claimVerdict, MAX_QUOTE } from "../research/claim-checker.mjs";
 import { citationIntegrity, CLAIM_VERDICTS } from "../research/optimize.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const EVAL = JSON.parse(readFileSync(join(ROOT, "research/fixtures/claim-check-eval.json"), "utf8"));
+// What a checker is shown, and the answers, are two files (IMP-EVAL-ANSWERS, EYE-D-REFLECT-2). The shown file pins the
+// answers by SHA-256. The answers are in this repository's history since b3005ea, so the measured run's checker must
+// get only checkClaim's arguments and no access to the repository.
+const EVAL_TEXT = readFileSync(join(ROOT, "research/fixtures/claim-check-eval.json"), "utf8"), EVAL = JSON.parse(EVAL_TEXT);
+const ANSWERS_BYTES = readFileSync(join(ROOT, "research/fixtures", EVAL.answers?.file ?? "claim-check-answers.json"));
+const ANSWERS = JSON.parse(ANSWERS_BYTES.toString("utf8"));
 const RESEARCHER = { seat: "AGY", lab: "GOOGLE", model: "gemini-4-hydrogen" };
 const CHECKER = { seat: "CODEX", lab: "OPENAI", model: "example-checker-model" };
 const read = (ref) => EVAL.sources[ref] ?? null;
 // A checker that knows the answers: the evaluation set's own truth.
-const oracle = async ({ claimId }) => EVAL.truth[claimId];
+const oracle = async ({ claimId }) => ANSWERS.truth[claimId];
 const run = (more = {}) => checkClaims({ findings: EVAL.findings, readSource: read, checkClaim: oracle, researcher: RESEARCHER, checker: CHECKER, ...more });
 
 test("the evaluation set: 20 findings, 5 planted unsupported claims, every cited source present, every true quote verbatim in its source", () => {
   assert.equal(EVAL.findings.length, 20);
-  assert.equal(EVAL.planted.length, 5);
+  assert.equal(ANSWERS.planted.length, 5);
   assert.equal(new Set(EVAL.findings.map(f => f.id)).size, 20);
-  for (const id of EVAL.planted) assert.ok(EVAL.findings.some(f => f.id === id), id);
+  for (const id of ANSWERS.planted) assert.ok(EVAL.findings.some(f => f.id === id), id);
   for (const f of EVAL.findings) {
     assert.ok(f.sources.length >= 1, `${f.id} cites a source`);
     for (const s of f.sources) assert.equal(typeof EVAL.sources[s.ref], "string", `${f.id}: ${s.ref}`);
-    const t = EVAL.truth[f.id];
+    const t = ANSWERS.truth[f.id];
     assert.ok(CLAIM_VERDICTS.includes(t.verdict), f.id);
     if (["supported", "partially_supported", "contradicted"].includes(t.verdict)) assert.ok(EVAL.sources[f.sources[0].ref].includes(t.quote), `${f.id}: its quote is in ${f.sources[0].ref}`);
-    assert.equal(EVAL.planted.includes(f.id), !["supported", "partially_supported"].includes(t.verdict), `${f.id}: planted exactly when unsupported`);
+    assert.equal(ANSWERS.planted.includes(f.id), !["supported", "partially_supported"].includes(t.verdict), `${f.id}: planted exactly when unsupported`);
   }
   assert.equal("truth" in EVAL.findings[0], false, "what a checker is shown carries no answers");
+});
+
+test("what a checker is shown carries no answers: the answers are a separate file, pinned by digest", () => {
+  assert.deepEqual(Object.keys(EVAL).sort(), ["answers", "description", "findings", "sources"]);
+  assert.doesNotMatch(EVAL_TEXT, /"(truth|planted|verdict|quote)"/, "no answer field anywhere in the shown file");
+  for (const f of EVAL.findings) assert.deepEqual(Object.keys(f).sort(), ["claim", "id", "sources"], f.id);
+  assert.deepEqual(Object.keys(ANSWERS).sort(), ["description", "planted", "truth"]);
+  assert.equal(EVAL.answers.file, "claim-check-answers.json");
+  assert.equal(EVAL.answers.sha256, createHash("sha256").update(ANSWERS_BYTES).digest("hex"), "the shown file pins the answers it is scored against");
+});
+
+test("the checker's turn is given the claim and its source's text, and nothing else", async () => {
+  const seen = [];
+  await run({ checkClaim: async args => { seen.push(args); return { verdict: "neutral", quote: null }; } });
+  assert.equal(seen.length, 20);
+  for (const a of seen) {
+    assert.deepEqual(Object.keys(a).sort(), ["claim", "claimId", "ref", "text", "version"]);
+    assert.equal(a.text, EVAL.sources[a.ref]);
+  }
 });
 
 test("only a seat from another lab may check: never the researcher's lab or lineage, and an unstated lab is refused", () => {
@@ -54,7 +79,7 @@ test("with a checker that answers truly, all 5 planted claims are listed and not
   const r = await run();
   assert.equal(r.admitted, true);
   assert.equal(r.requests, 20);
-  const m = plantedRecall(r.records, EVAL.planted);
+  const m = plantedRecall(r.records, ANSWERS.planted);
   assert.deepEqual([m.pass, m.planted, m.flagged, m.missed, m.false_flags], [true, 5, 5, [], []]);
   const ci = citationIntegrity(r.records);
   assert.equal(ci.claims, 20); assert.equal(ci.claim_attribution, 1); assert.equal(ci.citation_faithfulness, 0.75);
@@ -65,7 +90,7 @@ test("the measure is not blind: a checker that calls everything supported, with 
   // Quotes from the right source, so the quote rule passes: only the measure can catch this checker.
   const lazy = async ({ ref }) => ({ verdict: "supported", quote: EVAL.sources[ref].split(".")[0], reason: "Looks right." });
   const r = await run({ checkClaim: lazy });
-  const m = plantedRecall(r.records, EVAL.planted);
+  const m = plantedRecall(r.records, ANSWERS.planted);
   assert.deepEqual([m.pass, m.flagged, m.missed.length], [false, 0, 5]);
   assert.equal(r.downgraded, 0, "every quote was real");
 });
