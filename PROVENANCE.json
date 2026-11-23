@@ -492,6 +492,19 @@
     "graph/README.md",
     "scripts/test-graph.mjs",
     "tests/graph-copy.test.mjs",
-    "tests/graph-seraphim-board.test.mjs"
-  ]
+    "tests/graph-seraphim-board.test.mjs",
+    "packages/ledger/tests/fixtures/partial-append.mjs"
+  ],
+  "diverged": {
+    "packages/ledger/chain.mjs": {
+      "sha256": "sha256:feaa5a796da633d9e3c89b4779a7b00a8109d36ec7dd3b0ff4e0b59d9519e4d6",
+      "why": "A reader that catches another process mid-append read the live tail as a torn append and refused (OPHANIM CI 2026-11-21, KD2-8). read() now reads again while a live writer holds the lock, until the line is complete or lockTimeoutMs passes; a tail with no writer, a stale lock, or a writer refusing its own torn tail is still refused, and nothing is repaired or discarded. append() now loops until every byte is written, so a short write cannot leave a half line. Ported from OPHANIM PR #91 commit d58ca4b, which never landed in OPHANIM.",
+      "ticket": "KG-LEDGER-RACE"
+    },
+    "packages/ledger/tests/append.test.mjs": {
+      "sha256": "sha256:ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+      "why": "Two tests for KG-LEDGER-RACE: d58ca4b's test that a reader sees a complete signed append while a worker writer has published only the first half (and that the same missing newline with no writer is refused), and a Seraphim test that an append refuses a torn tail at once rather than waiting out the lock timeout.",
+      "ticket": "KG-LEDGER-RACE"
+    }
+  }
 }
