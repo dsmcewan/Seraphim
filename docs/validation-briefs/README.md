@@ -18,6 +18,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `8fe96b4` | The claim checker (RO3) |
 | [VAL-ENGINE-FIX.md](VAL-ENGINE-FIX.md) | VAL-ENGINE-FIX | `eca4309` | The six board-engine fixes, each a recorded divergence (EYE-D-ENGINE-FIX) |
 | [VAL-REFLECT-2.md](VAL-REFLECT-2.md) | VAL-REFLECT-2 | `efbc886` | The committed schema generator and the three kept experiments of reflection cycle 2 (EYE-D-REFLECT-2) |
+| [VAL-BOARD-TOOL-FIELDS.md](VAL-BOARD-TOOL-FIELDS.md) | VAL-BOARD-TOOL-FIELDS | `15fc72b` | The board tool refuses reserved fields on a new ticket (BOARD-TOOL-FIELDS) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
@@ -44,3 +45,5 @@ VAL-ROSTER-XAI was re-pinned to `10d6a91` after IMP-XAI-TERMS kept the cited xAI
 VAL-SCH4-SPLIT and VAL-REFLECT-2 were re-pinned to `7381350` after SCH-DATE-REAL (EYE-D-DATES A) and EXP-PYTHON-GRAMMAR changed files both pin.
 
 VAL-REFLECT-2 was re-pinned to `efbc886` after EXP-REPLAY-TEST added the board-rebuild tool and its test.
+
+VAL-BOARD-TOOL-FIELDS was added on 2026-11-23, pinned to `15fc72b`, after EYE-D-CLAUDE-WORK A. BOARD-TOOL-FIELDS was the only Claude-built candidate that no brief covered.
