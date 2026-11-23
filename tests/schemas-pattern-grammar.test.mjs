@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const END = "(?![\\s\\S])";
@@ -70,15 +71,33 @@ function nearMisses(r, s, n) {
   }
   return out;
 }
-export function disagreements(pattern, lang, { seed = 1, n = 1500 } = {}) {
-  const re = new RegExp(pattern, "u"), r = rng(seed), out = [];
+/** The strings a grammar is tested on: generated strings and two near misses of each. */
+export function samples(lang, { seed = 1, n = 1500 } = {}) {
+  const r = rng(seed), out = [];
   for (let i = 0; i < n; i++) {
     const s = lang.gen(r);
     assert.ok(lang.admits(s), `the grammar's own generator made ${JSON.stringify(s)}`);
-    for (const c of [s, ...nearMisses(r, s, 2)]) if (re.test(c) !== lang.admits(c)) out.push({ string: c, pattern_admits: re.test(c) });
+    out.push(s, ...nearMisses(r, s, 2));
   }
   return out;
 }
+export function disagreements(pattern, lang, opts = {}) {
+  const re = new RegExp(pattern, "u");
+  return samples(lang, opts).filter(c => re.test(c) !== lang.admits(c)).map(c => ({ string: c, pattern_admits: re.test(c) }));
+}
+// EXP-PYTHON-GRAMMAR (EYE-D-REFLECT-3): the same strings through Python's re.search, as Python jsonschema applies a
+// pattern. JavaScript's $ never matches before a trailing newline and Python's does, so a pattern can be right in one
+// language and wrong in the other.
+export function pythonVerdicts(cases) {
+  const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/pattern_check.py")], { input: JSON.stringify(cases), encoding: "utf8", maxBuffer: 256 << 20 });
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout);
+}
+const pythonDisagreements = (pattern, lang, seeds) => {
+  const sets = seeds.map(seed => samples(lang, { seed }));
+  const verdicts = pythonVerdicts(sets.map(strings => ({ pattern, strings })));
+  return sets.flatMap((strings, i) => strings.filter((c, j) => verdicts[i][j] !== lang.admits(c)).map(c => ({ string: c, python_admits: !lang.admits(c) })));
+};
 
 const draftPatterns = () => {
   const found = new Map();
@@ -99,6 +118,20 @@ test("each pattern admits exactly its grammar's language, on generated strings a
     const d = disagreements(lang.pattern, lang, { seed });
     assert.deepEqual(d.slice(0, 3), [], `${name}, seed ${seed}: ${d.length} disagreement(s)`);
   }
+});
+
+test("Python's re agrees with each grammar on the same strings, over three seeds", () => {
+  for (const [name, lang] of Object.entries(LANGS)) {
+    const d = pythonDisagreements(lang.pattern, lang, [1, 2, 3]);
+    assert.deepEqual(d.slice(0, 3), [], `${name}: ${d.length} disagreement(s) in Python`);
+  }
+});
+
+test("the measure: a pattern ending in $ instead of the end lookahead passes in JavaScript and is caught in Python", () => {
+  const lang = LANGS["sha256 hex"], dollar = "^[0-9a-f]{64}$";
+  assert.deepEqual(disagreements(dollar, lang), [], "JavaScript's $ is the end of the string, so this leg cannot see it");
+  const d = pythonDisagreements(dollar, lang, [1]);
+  assert.ok(d.length > 0 && d.every(x => x.python_admits && x.string.endsWith("\n")), `${d.length} disagreement(s), each a string with a trailing newline that Python admits`);
 });
 
 test("the measure: with the glob pattern as it was at 8106de8, generation alone finds the escape classes, and all six known escapes disagree", () => {
