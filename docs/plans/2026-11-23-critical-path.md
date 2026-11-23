@@ -4,7 +4,7 @@
 
 ## After The Eye's decision (board at `167b545`, 163 tickets)
 
-The Eye decided EYE-D-LAUNCH: Wave 1 builds may start on validated schemas, and four later builds are pulled forward ([options](2026-11-23-launch-options.md)). The Eye also moved all 13 wave builds that Codex held to Google. I re-read the board afterwards. The sections below this one describe the board before those changes.
+The Eye decided EYE-D-LAUNCH: Wave 1 builds may start on validated schemas, and four later builds are pulled forward ([options](2026-11-23-launch-options.md)). The Eye also moved all 13 wave builds that Codex held to Google. I re-read the board afterwards. The dispatch order below is current. The freeze table and "the whole distance" were written at `622fd1d`; their counts are unchanged, but their seat split is superseded by the one in this section.
 
 **The decision saves time, not steps.** The counts are unchanged:
 
@@ -65,17 +65,23 @@ The 11 tickets, in the order they must clear:
 
 ## What the dispatcher should send Codex first
 
-Codex has 16 validations ready. Only five are on the path to anything else:
+This is the order after The Eye's decision, read from the board at `167b545`. The board carries it as a recommendation (each validation's `dispatch_order`); the order itself is Codex's call.
+
+Codex has 15 validations ready. Five are on a path to anything else:
 
 | Order | Validation | Tickets behind it | Why |
 |---|---|---|---|
-| 1 | VAL-ALLOWLIST | 44 | On the freeze path; the roster signature waits on it |
-| 2 | VAL-ROSTER-XAI | 42 | On the freeze path; the three-lab review waits on it |
-| 3 | VAL-SCH-V11 | 39 | On the freeze path; closes four schema tickets |
+| 1 | VAL-SCH-V11 | 39 | Four Wave 1 builds start the day it passes |
+| 2 | VAL-ALLOWLIST | 40 | On the freeze path; the roster signature waits on it |
+| 3 | VAL-ROSTER-XAI | 38 | On the freeze path; the three-lab review waits on it |
 | 4 | VAL-GATE | 32 | Wave 1's certification waits on the gate |
-| 5 | VAL-SCH4-SPLIT | 17 | Wave 4's audit compiler waits on it |
+| 5 | VAL-SCH4-SPLIT | 16 | Wave 4's audit compiler waits on it |
 
-The other 11 (VAL-CONES, VAL-COACH, VAL-RESEARCH-CHECKER, STRICT-JSON, VAL-BOARD-TOOL-FIELDS, VAL-ENGINE-FIX, VAL-REFLECT, VAL-REFLECT-2, VAL-RESEARCH-OPT, VAL-SEAT-AB, VAL-KG) each unblock one ticket or none. They can wait until the five above are done without delaying the freeze.
+VAL-SCH-V11 goes first although VAL-ALLOWLIST has one more ticket behind it: work can start on VAL-SCH-V11's result today, while VAL-ALLOWLIST's result can't be used until The Eye's key exists.
+
+The other 10 (VAL-CONES, VAL-COACH, VAL-RESEARCH-CHECKER, VAL-BOARD-TOOL-FIELDS, VAL-ENGINE-FIX, VAL-REFLECT, VAL-REFLECT-2, VAL-RESEARCH-OPT, VAL-SEAT-AB, VAL-KG) each unblock one ticket or none. They can wait until the five above are done without delaying the freeze.
+
+Before the decision, at `622fd1d`, the order was VAL-ALLOWLIST (44), VAL-ROSTER-XAI (42), VAL-SCH-V11 (39), VAL-GATE (32), VAL-SCH4-SPLIT (17), and Codex had 16 ready, counting STRICT-JSON, which is now Google's.
 
 ## The whole distance
 
