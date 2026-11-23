@@ -2,7 +2,7 @@
 // billed request, around the copied Carbon research team. The last test runs the real team code with scripted sessions.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { planEffort, overlapRefusal, scopesOverlap, guardRunNode, yieldOf, KINDS } from "../research/optimize.mjs";
+import { planEffort, overlapRefusal, scopesOverlap, guardRunNode, yieldOf, KINDS, marginalStop, servedModelMismatches, citationIntegrity, TOOL_CALLS, PRACTICE } from "../research/optimize.mjs";
 import { runResearchTeam } from "../pantheon/src/antigravity/research.mjs";
 import { researchLimits } from "../pantheon/src/route/fit-matrix.mjs";
 
@@ -98,4 +98,54 @@ test("through the real team: a fifth specialist and a repeated question are refu
   await runResearchTeam({ team: { id: "rt-labs-2", role: "scout", trigger: "intake", question: "What does the knowledge graph record about the four frontier labs' models?", scope: ["packages/model-client", "pantheon/src/config"] },
     coordinator: { seat: { model: "gemini-4-carbon" } }, subordinate: { model: "gemini-4-hydrogen" }, limits: researchLimits("gemini-4-carbon"), runNode: inner });
   assert.equal(sessions.length, 8);
+});
+
+test("tool-call tiers: a fact's coordinator and a comparison's specialists are held to the sources' tiers, never raised", async () => {
+  assert.deepEqual(TOOL_CALLS, { fact: 10, comparison: 15 });
+  const seen = [];
+  const inner = async a => { seen.push([a.node.kind, a.bounds.tool_calls]); return {}; };
+  const run = (plan, node, tool_calls) => guardRunNode(inner, plan).runNode({ node, bounds: { model_calls: 24, tool_calls } });
+  const spec = { id: "s", kind: "specialist", question: "Which OpenAI models are recorded and why?", scope: ["a"] }, coord = { id: "c", kind: "coordinator" };
+  await run(planEffort({ kind: "fact", ceiling: 8 }), coord, 80);
+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), coord, 80);
+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), spec, 80);
+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), spec, 6);
+  await run(planEffort({ kind: "investigation", ceiling: 8 }), spec, 80);
+  assert.deepEqual(seen, [["coordinator", 10], ["coordinator", 80], ["specialist", 15], ["specialist", 6], ["specialist", 80]]);
+  const brief = planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }).brief;
+  for (const line of PRACTICE) assert.ok(brief.includes(line));
+  for (const word of ["DELEGATION", "SEARCH", "STOP", "UNCLEAR"]) assert.match(brief, new RegExp(`^${word}:`, "m"));
+});
+
+test("yield per token, marginal stop, and which model answered", () => {
+  const node = (id, round, requests, tokens, texts, more = {}) => ({ id, kind: "specialist", round, state: "finished", seat: { model: "gemini-4-hydrogen" }, served_model: "gemini-4-hydrogen", usage: { requests, tokens },
+    report: { sources: [{ ref: "a.json", version: "v1" }], observations: texts.map(t => ({ id: "o", text: t, sources: ["a.json"] })) }, ...more });
+  const two = [node("s1", 1, 4, 20000, ["one", "two", "three"]), node("s2", 2, 5, 30000, ["one", "two"])];
+  const y = yieldOf(two);
+  assert.equal(y.tokens, 50000); assert.equal(y.pieces_per_1k_tokens, 0.06);
+  assert.deepEqual(marginalStop(y), { stop: true, round: 2, why: "round 2 billed 5 request(s) and added 0 new piece(s) of evidence" });
+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 5, 1, ["four"])])).stop, false);
+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 5, 1, ["four"])]), { min_new_pieces: 2 }).stop, true);
+  assert.equal(marginalStop(yieldOf([two[0]])).stop, false, "one round is nothing to compare");
+  assert.equal(marginalStop(yieldOf([node("s1", 1, 4, 100, [])])).stop, false, "a first round that found nothing is not a reason to stop: nothing has been tried twice");
+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 0, 0, [])])).stop, false, "a round that billed nothing is not evidence of low value");
+  assert.throws(() => marginalStop(y, { min_new_pieces: 0 }), /MARGINAL_INPUT/);
+  assert.equal(yieldOf([node("s1", 1, 1, 0, ["one"])]).pieces_per_1k_tokens, null);
+  assert.deepEqual(servedModelMismatches([two[0], node("s3", 1, 1, 1, [], { served_model: "gemini-3.8-flash" }), node("s4", 1, 1, 1, [], { served_model: null }), node("s5", 1, 1, 1, [], { state: "failed", served_model: null })]),
+    [{ id: "s3", asked: "gemini-4-hydrogen", served: "gemini-3.8-flash" }, { id: "s4", asked: "gemini-4-hydrogen", served: null }]);
+});
+
+test("citation integrity: attribution, faithfulness and their harmonic mean; a read source that does not support the claim is listed", () => {
+  const r = (claim, cited, verdict = null) => ({ claim, cited, verdict });
+  const c = citationIntegrity([r("a", true, "supported"), r("b", true, "partially_supported"), r("c", true, "contradicted"), r("d", true, "neutral"), r("e", false)]);
+  assert.equal(c.claims, 5); assert.equal(c.claim_attribution, 0.8); assert.equal(c.citation_faithfulness, 0.375); assert.equal(c.citation_integrity, 0.511);
+  assert.deepEqual(c.unsupported, [{ claim: "c", verdict: "contradicted" }, { claim: "d", verdict: "neutral" }]);
+  assert.equal(citationIntegrity([r("a", true, "supported")]).citation_integrity, 1);
+  assert.equal(citationIntegrity([r("a", true, "unverifiable")]).citation_integrity, 0, "cites everything, supports nothing");
+  const none = citationIntegrity([r("a", false)]);
+  assert.equal(none.claim_attribution, 0); assert.equal(none.citation_faithfulness, null); assert.equal(none.citation_integrity, null);
+  assert.equal(citationIntegrity([]).citation_integrity, null);
+  for (const bad of [[r("a", true, null)], [r("a", true, "true")], [r("a", false, "supported")], [{ claim: "", cited: true, verdict: "supported" }], [{ claim: "a", cited: "yes", verdict: "supported" }]]) {
+    assert.throws(() => citationIntegrity(bad), /CITATION_INPUT/, JSON.stringify(bad));
+  }
 });

@@ -24,14 +24,14 @@ For each of OpenAI, Anthropic, Google and xAI: what does the knowledge graph rec
 
 ## Fourth task: read the research on research (owner direction 2026-11-23)
 
-The owner asked that the team also search the sources below, which are the basis of `research/optimize.mjs`. I, the builder, read only search summaries of them. The team reads them in full and reports:
+The owner asked that the team also search the sources below, which are the basis of `research/optimize.mjs`. The builder has since read all seven in full ([key terms and patterns](research-on-research.md)). The team's own reading is still to do, as an independent second pass. It reports:
 - what each recommends for delegation, effort, verification and stopping;
 - which of those the team already does;
 - what should change.
 
 This is a **comparison across 7 subjects**, so under the effort rule it gets one specialist per source.
 
-**Blocked on more than the key.** Research sessions read repository paths only (`view_file`, `list_directory`, `search_directory`, `find_file`); they have no web tool. So the sources must first be fetched into the repository, as files with their digests. Their hosts (`www.anthropic.com`, `arxiv.org`, `dev.to`) are not on this environment's allowed list.
+**Blocked on more than the key.** Research sessions read repository paths only (`view_file`, `list_directory`, `search_directory`, `find_file`); they have no web tool. So the sources must first be fetched into the repository, as files with their digests. `arxiv.org` and `dev.to` were added to this environment's allowed hosts on 2026-11-23; `www.anthropic.com` is not on the list.
 
 ### Sources
 

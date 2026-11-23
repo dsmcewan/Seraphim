@@ -16,6 +16,19 @@ They come from published work on multi-agent research; see [the sources](../docs
 
 `guardRunNode(runNode, plan)` enforces rules 1 and 2. A refused specialist fails with `EFFORT_RULE` or `DUPLICATE_DELEGATION` **before its session starts**, so no request is sent and nothing is billed. The coordinator is never refused.
 
+## Added from the seven sources
+
+The sources were then read in full: [key terms and patterns](../docs/research/research-on-research.md). From them:
+
+| Addition | What it does |
+|---|---|
+| Tool-call tiers | A fact's coordinator gets at most 10 tool calls; a comparison's specialists get 15 each. The guard lowers a bound and never raises one. |
+| Practice lines in the brief | Four lines for the coordinator: what a delegation states, search broad then narrow, stop when answered, record what is unclear. |
+| Yield per token | `yieldOf` also reports tokens and evidence per 1,000 tokens. |
+| `marginalStop` | Advises stopping when the last billed round added fewer new pieces of evidence than a threshold. It needs two billed rounds. |
+| `servedModelMismatches` | Lists nodes answered by a model other than the one asked for. |
+| `citationIntegrity` | Claim Attribution, Citation Faithfulness and their harmonic mean, from a checker's verdicts. The checker is not built. |
+
 ## What building it found
 
 - Per-lab questions that differ only in the lab's name share most of their words. A first version refused them as duplicates, which would have blocked the comparison the owner asked for. Hence the subject rule in rule 2.
@@ -23,7 +36,7 @@ They come from published work on multi-agent research; see [the sources](../docs
 
 ## Tests
 
-`tests/research-optimize.test.mjs` has 4 tests. One runs the real team code with scripted sessions: of six delegations, four are admitted (one per lab), one is refused as a duplicate and one by the effort rule, with nothing billed for either. Twelve deliberate breaks each turned the tests red.
+`tests/research-optimize.test.mjs` has 7 tests. One runs the real team code with scripted sessions: of six delegations, four are admitted (one per lab), one is refused as a duplicate and one by the effort rule, with nothing billed for either. Twenty-seven deliberate breaks each turned the tests red.
 
 ## Open choices
 
@@ -31,4 +44,6 @@ They come from published work on multi-agent research; see [the sources](../docs
 |---|---|---|
 | RO1 | Who declares a question's kind | The caller, before the team runs. A coordinator can't raise it. |
 | RO2 | The 80% threshold | A starting value, with no run data behind it. Rule 3's yield figures are what would tune it. |
-| RO3 | Stopping on low yield, and a second specialist checking each key claim against its source | Not built: items 4 and 5 of the recommendations. |
+| RO3 | A second seat checking each key claim against its source | Not built. `citationIntegrity` measures its verdicts once it exists. The sources make this the largest gap: verification failures are 13% of all failures, and most citation errors are unsupported claims. |
+| RO4 | `marginalStop` is advice | The caller decides whether to stop the team. Stopping early can lose contradicting evidence, so the default only stops a round that added nothing. |
+| RO5 | A blind evaluation set | Not built. About 20 questions scored against a rubric would be the way to tune RO2. |
