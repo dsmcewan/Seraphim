@@ -1,0 +1,101 @@
+947b5d139ecca9e1c4a7c289735be4118542a9dc
+fd8f5183eadcbc351b1af63780bdfe3c79f7019a43967fc798fa196a59d851fb  proposals/router-allowlist/router_allowlist.v1.json
+5e66ebb60560f6552104308776194454aee538d76e55f9626b0bb935ee2de054  proposals/router-allowlist/allowlist.proposed.json
+04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51  proposals/router-allowlist/allowlist.mjs
+42c036056967a9cc4dcc38453ef6d1f249bdd6f044797dc8876d0d989b0f3e0c  proposals/router-allowlist/README.md
+afc306c0816f8b07e733993e7f5580343b2f2df5c6cabc91da46fd28469a6fff  tests/router-allowlist.test.mjs
+7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c  tests/lib/mini-schema.mjs
+80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413  tests/cross/jsonschema_check.py
+81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5  schemas/drafts/signed-bytes.mjs
+v22.23.4
+Python jsonschema 4.26.0
+TAP version 13
+# Subtest: the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+ok 1 - the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+  ---
+  duration_ms: 2.910244
+  type: 'test'
+  ...
+# Subtest: the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+ok 2 - the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+  ---
+  duration_ms: 3.329204
+  type: 'test'
+  ...
+# Subtest: a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+ok 3 - a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+  ---
+  duration_ms: 7.120351
+  type: 'test'
+  ...
+# Subtest: everything that could widen dispatch is refused
+ok 4 - everything that could widen dispatch is refused
+  ---
+  duration_ms: 18.12692
+  type: 'test'
+  ...
+# Subtest: a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+ok 5 - a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+  ---
+  duration_ms: 2.35684
+  type: 'test'
+  ...
+# Subtest: an amendment chains to the exact signed version it replaces
+ok 6 - an amendment chains to the exact signed version it replaces
+  ---
+  duration_ms: 3.934725
+  type: 'test'
+  ...
+# Subtest: a leading or trailing line ending on any patterned value is refused, at every depth
+ok 7 - a leading or trailing line ending on any patterned value is refused, at every depth
+  ---
+  duration_ms: 23.694686
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and the Node checker agree on every schema case
+ok 8 - Python jsonschema and the Node checker agree on every schema case
+  ---
+  duration_ms: 206.288275
+  type: 'test'
+  ...
+# Subtest: the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+ok 9 - the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+  ---
+  duration_ms: 318.907894
+  type: 'test'
+  ...
+# Subtest: a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+ok 10 - a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+  ---
+  duration_ms: 7.072289
+  type: 'test'
+  ...
+# Subtest: every schema compiles under Ajv in strict mode
+ok 11 - every schema compiles under Ajv in strict mode
+  ---
+  duration_ms: 209.37702
+  type: 'test'
+  ...
+# Subtest: Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+ok 12 - Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+  ---
+  duration_ms: 39.195855
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1072.25302
+01 proposed roster and attestation fields match
+02 required refusals pass; whitespace-only agreement and shared provider destination accepted
+03 quorum set arithmetic passes; two aliases for one base lineage satisfy quorum
+04 signature domain/key/edit refusals pass; standalone accepts malformed hex; signing path accepts lone surrogate
+05 requested link checks pass; a link to an unsigned predecessor is accepted
+07 domain grammar and blocker pass; blocker is advisory in verification
+08 tested host rewrites refused; port zero and DNS name longer than 253 characters accepted
+06 247 independent cases, one Node/Python mismatch on inherited property name

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "message": "VAL-ALLOWLIST round 1 by Codex: FAIL on items 2, 3, 4, 5, 6, 8 and 9; two Final Decisions (AL1, AL3), two fix tickets for Google with plans, and VAL-SCH-V11 waiting on the shared-checker fix",
+  "tickets": [
+    {
+      "key": "EYE-D-AL1",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: how the router knows which roster version is current (AL1)",
+      "detail": "Found by Codex in VAL-ALLOWLIST round 1, items 5 and 9: verifyAmendment accepts a version 2 whose predecessor was never signed, because the digest binds a link only to the predecessor it is handed; nothing anchors the current head, so a rollback or a rival history goes unnoticed. Options: (A) the router trusts only an unbroken chain of versions, each signed by The Eye's key, back to the first version The Eye signs; it refuses any version whose predecessor does not verify, and records each accepted head in the gate's hash-chained log, so a rollback is visible; (B) The Eye signs a separate head pointer at each amendment, and the router trusts only the newest pointer it has seen. Claude recommends A: it reuses the gate's log, and every version stays checkable on its own.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "found_by": "VAL-ALLOWLIST round 1 (Codex), items 5 and 9"
+    },
+    {
+      "key": "EYE-D-AL3",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: may two approved labs share one destination host? (AL3)",
+      "detail": "Found by Codex in VAL-ALLOWLIST round 1, items 2 and 9: two approved frontier labs with distinct endpoint ids can point at the same destination, so the roster's count of independent labs can be met by one provider. Options: (A) each approved lab has its own destination host, and the verifier refuses a duplicate; (B) a shared host is allowed only when The Eye's signed roster declares it, for example a cloud platform that serves another lab's models, and such entries count as one lab toward quorum. Claude recommends A: the quorum then means distinct providers, and B can be added later by amendment if a shared platform is ever wanted.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "found_by": "VAL-ALLOWLIST round 1 (Codex), items 2 and 9"
+    },
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "roadmap": "frozen-schemas",
+      "seat": "Google (implementer)",
+      "state": "ready",
+      "title": "Fix the shared schema checker's inherited-property lookup and make the canonicalizer refuse lone surrogates",
+      "detail": "Found by Codex in VAL-ALLOWLIST round 1, items 4 and 6. Both files are shared by every schema validation.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "found_by": "VAL-ALLOWLIST round 1 (Codex)",
+      "plan": {
+        "goal": "The repository's own checker and the RFC 8785 canonicalizer agree with Python jsonschema and the RFC on names JavaScript objects inherit and on lone surrogates.",
+        "team": "one Neon lead with up to 2 agents: the checker, and the canonicalizer",
+        "files": [
+          "tests/lib/mini-schema.mjs: property lookups use own properties only (Object.hasOwn), so toString, constructor, __proto__ and hasOwnProperty are ordinary unknown names",
+          "schemas/drafts/signed-bytes.mjs: canonical() refuses a string holding a lone UTF-16 surrogate, as RFC 8785 requires",
+          "tests/schemas-mini-schema-own.test.mjs (new) and tests/signed-bytes.test.mjs"
+        ],
+        "write_cone": [
+          "tests/lib/mini-schema.mjs",
+          "schemas/drafts/signed-bytes.mjs",
+          "tests/schemas-mini-schema-own.test.mjs",
+          "tests/signed-bytes.test.mjs"
+        ],
+        "acceptance_tests_first": [
+          "under additionalProperties false, an object with an extra property named toString, constructor, __proto__ or hasOwnProperty is refused by mini-schema, Ajv and Python jsonschema alike, at the top level and nested",
+          "canonical() throws on \\ud800 alone and on a low surrogate alone, and still serializes a valid surrogate pair",
+          "a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs"
+        ],
+        "measure": "npm test green on Node 22 and 24; reverting either fix turns a test red; node tests/fuzz/schema-fuzz.mjs --cases 10000 finds no disagreement",
+        "not_established": [
+          "whether other consumers of signed-bytes.mjs rely on lone surrogates passing: the board, the gate and the allowlist are checked by npm test, nothing outside the repository"
+        ],
+        "notes": [
+          "both files are pinned in the VAL-SCH-V11 and VAL-ALLOWLIST briefs, so both are re-pinned to the fix commit; the schema JSON files do not change",
+          "schemas/drafts/ is a pinned set: edit, add nothing there"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planner)",
+        "planned_on": "2026-11-23"
+      }
+    },
+    {
+      "key": "ALLOWLIST-FIX-V1",
+      "roadmap": "eye-decisions",
+      "seat": "Google (implementer)",
+      "depends": [
+        "EYE-D-AL1",
+        "EYE-D-AL3"
+      ],
+      "reason": "waits on The Eye's AL1 and AL3 decisions, which set what verifyAmendment and the destination check must do",
+      "title": "Fix the router allowlist for Codex's VAL-ALLOWLIST round 1 (items 2, 4, 5, 8, 9)",
+      "detail": "Found by Codex in VAL-ALLOWLIST round 1. The allowlist is ALLOWLIST-DRAFT, built by Claude, in The Eye's cone; it stays a proposal (activation_authority NONE) until The Eye signs it.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "found_by": "VAL-ALLOWLIST round 1 (Codex)",
+      "plan": {
+        "goal": "The allowlist verifier refuses every case Codex found, and the amendment chain and destination rule follow EYE-D-AL1 and EYE-D-AL3.",
+        "team": "one Neon lead with up to 3 agents: the schema and URL checks, the signature and amendment checks, and the tests",
+        "files": [
+          "proposals/router-allowlist/router_allowlist.v1.json and allowlist.mjs",
+          "proposals/router-allowlist/README.md (AL1 and AL3 as decided)",
+          "tests/router-allowlist.test.mjs"
+        ],
+        "write_cone": [
+          "proposals/router-allowlist/router_allowlist.v1.json",
+          "proposals/router-allowlist/allowlist.mjs",
+          "proposals/router-allowlist/README.md",
+          "tests/router-allowlist.test.mjs"
+        ],
+        "acceptance_tests_first": [
+          "an approved lab's agreement_ref of only spaces is refused",
+          "verifySignature refuses a signature that is not exactly 128 lower-case hex, including one with a trailing space",
+          "an endpoint on port 0 is refused, ports 1 to 65535 pass, and a host longer than 253 characters is refused",
+          "verifyAmendment refuses a version whose predecessor does not carry a verifying signature, and the chain behaves as EYE-D-AL1 decides",
+          "two approved labs on one destination host are handled as EYE-D-AL3 decides"
+        ],
+        "measure": "npm test green; each of Codex's round 1 reproductions is a named test that fails before its fix",
+        "not_established": [
+          "lineage evidence for local checkpoints (AL5): still unchecked, as the README says; two checkpoints of the same base weights count twice if labelled differently",
+          "which Google service the agreement covers (AL6): The Eye confirms"
+        ],
+        "notes": [
+          "the lone-surrogate and inherited-property findings are SHARED-CHECKER-FIX's, not this ticket's",
+          "the VAL-ALLOWLIST brief is re-pinned to the fix commit for round 2"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planner)",
+        "planned_on": "2026-11-23"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "VAL-ALLOWLIST",
+      "merge": {
+        "state": "blocked",
+        "depends_on": [
+          "SHARED-CHECKER-FIX",
+          "ALLOWLIST-FIX-V1"
+        ],
+        "depends_on_before": [],
+        "block": {
+          "reason": "Codex's round 1 FAILED items 2, 3, 4, 5, 6, 8 and 9; round 2 runs after SHARED-CHECKER-FIX and ALLOWLIST-FIX-V1, with the brief re-pinned. The allowlist signing (EYE-02-SIGN) stays blocked."
+        },
+        "results": [
+          {
+            "round": 1,
+            "result": "FAIL",
+            "run_on": "2026-11-23",
+            "tested_commit": "947b5d139ecca9e1c4a7c289735be4118542a9dc",
+            "verdicts": {
+              "1": "PASS",
+              "2": "FAIL",
+              "3": "FAIL",
+              "4": "FAIL",
+              "5": "FAIL",
+              "6": "FAIL",
+              "7": "PASS",
+              "8": "FAIL",
+              "9": "FAIL"
+            },
+            "repository_tests": "12/12 passed, no skips",
+            "private_corpus": "247 schema cases, one Node/Python disagreement",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI 0.170.0 in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-ALLOWLIST-round-1/report.md",
+                "sha256": "4d7b1e0ac02d18ceb1979bd041f188452b174b409a256c14f7e9cab05155fdf7"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-ALLOWLIST-round-1/raw.log",
+                "sha256": "9dafd0a28a1f43f68ded65d8bf54573db19c8faea6a29459b44bd9024f6c9aaa"
+              },
+              "held_out_script": {
+                "sha256": "26ffe2e7de5cafb7b3165d1ae2aee623ac81fd9004956ed84801fe4acc759b04",
+                "bytes": 10771,
+                "kept": "private to Codex"
+              },
+              "generated_corpus": {
+                "sha256": "ae22c5c2fe59e0f847276919053cb9a3160578452f52ea22164a8c9931e18533",
+                "bytes": 326580,
+                "kept": "private to Codex"
+              },
+              "event_log": {
+                "sha256": "735696cdf561eefce9b6547ea2c12638bc90e12629693531120cc0420061fe32",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "b7d3d08f93def5085704bb8e9dde61dc7793bef42266d44e8e392351e6f2e43e",
+                "shape": "a harness note (checkout, no network, the EPERM workaround, write only under .codex-validation/), then the brief verbatim"
+              }
+            },
+            "acceptor_checks": [
+              "all eight file digests in the report match the brief and the files on disk",
+              "the raw log's SHA-256 matches the report, and it holds no code",
+              "no tracked file changed in the checkout"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "depends_on": [
+          "SCH-FIX-V11",
+          "SHARED-CHECKER-FIX"
+        ],
+        "depends_on_before": [
+          "SCH-FIX-V11"
+        ],
+        "block": {
+          "reason": "Codex's round 1 FAILED items 6, 11, 12, 13 and 17; round 2 runs after SCH-FIX-V11, with the brief re-pinned. The four early Wave 1 builds stay blocked until the schemas pass (EYE-D-LAUNCH). It also waits on SHARED-CHECKER-FIX, because the shared checker and canonicalizer it pins are being fixed; round 2's cross-implementation corpus must include inherited property names such as toString."
+        }
+      }
+    }
+  ]
+}
