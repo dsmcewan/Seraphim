@@ -1,8 +1,8 @@
 # Validation brief: VAL-REFLECT-2 (the generator and the three experiments of reflection cycle 2)
 
-**Board ticket:** VAL-REFLECT-2. **Commit:** `7381350f20550cc4bf5e5c0a72743550974d676e`. **Seat:** Codex.
+**Board ticket:** VAL-REFLECT-2. **Commit:** `efbc886b353316835bf9fb2d1d98fa36bdcf74a6`. **Seat:** Codex.
 
-**Re-pinned 2026-11-23** from `2d942b1` after EXP-PYTHON-GRAMMAR (the grammar test also runs every string through Python's `re.search`) and SCH-DATE-REAL (real calendar dates).
+**Re-pinned 2026-11-23** to `efbc886` after EXP-REPLAY-TEST (the board rebuilt from the base's board ref), and before that from `2d942b1` after EXP-PYTHON-GRAMMAR (the grammar test also runs every string through Python's `re.search`) and SCH-DATE-REAL (real calendar dates).
 
 **Source:** The Eye's decision EYE-D-REFLECT-2 (2026-11-23, "Yes to all three"). It approved three experiments from reflection cycle 2, each kept or discarded on its stated measure, and three improvements that needed no decision. This brief covers:
 - IMP-AUDIT-GEN, the committed schema generator;
@@ -14,7 +14,7 @@ The other two improvements are validated under their own re-pinned briefs: IMP-E
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 7381350f20550cc4bf5e5c0a72743550974d676e
+git checkout --detach efbc886b353316835bf9fb2d1d98fa36bdcf74a6
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -36,6 +36,8 @@ Before testing anything, check these files against these SHA-256 digests. If any
 | `tests/board-packet-repo.mjs` | `d9d6b0baa8ba61fde9446ad7d0517f30d2bcd5fd18cf0ca7b55a706cab3b6b3a` |
 | `tests/schemas-pattern-grammar.test.mjs` | `91a7f459a06ad8d06d31b6345bc2fec144881bfccd4ad9e237ec41b848d63105` |
 | `tests/cross/pattern_check.py` | `71bffecccd86a55a2ed4a8ed18125b8a2234b9235fa5ea963cfc625114d036a5` |
+| `scripts/board-replay.mjs` | `b1c6c7363e0ffff19dc97e8c5f8d925384f0547b6bd6f7e0f11f59a1713fd35c` |
+| `tests/board-replay.test.mjs` | `cda76e9e505cfb353e5cfa3958a61c1dae92e2f361d68d8bb808d9f0dbd79f58` |
 | `docs/reflections/2026-11-23-cycle-2-experiments.md` | `22f17ee12cee419cae974aa3feebb1b0f0b6193d3086e5113d22fc60cbf9056e` |
 
 **Builder's own run** (Node 24.22.1 and 22.23.4, NODE_PATH unset). This is not a validation.
@@ -63,6 +65,8 @@ Before testing anything, check these files against these SHA-256 digests. If any
    - Find a pattern change that keeps every generated string and near miss in agreement, and say whether the grammar or the generator missed it.
    - The date finding is open and is The Eye's decision. Report whether anything else in the drafts promises more than its pattern checks.
 6. **Python (EXP-PYTHON-GRAMMAR).** Does `tests/cross/pattern_check.py` apply a pattern as Python jsonschema does? Is there a pattern that JavaScript and Python both read the same wrong way, so that neither leg sees it?
+
+7. **The board rebuild (EXP-REPLAY-TEST).** Does `node scripts/board-replay.mjs --from 0676e717a9adc0ead6244fc090a642cc7ff84f0b` rebuild the committed board exactly? Can a board write be matched to the wrong import file, or one with no file go unreported? The base has not moved since `0676e71`, so the builder has shown the rebuild only for a base with nothing new on its side. Simulate a base with new board writes and say whether the plan and the rebuild still hold.
 
 ## What to send back
 
