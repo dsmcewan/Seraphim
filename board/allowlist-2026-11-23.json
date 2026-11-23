@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "message": "ALLOWLIST-DRAFT offered for review at 7f82fe8; VAL-ALLOWLIST ready",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "ALLOWLIST-DRAFT",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "ccr-731cf5c5-fu8h7g",
+        "evidence": {
+          "commit": "7f82fe86295b399fb24ad3fe530e1b1d44c4fa44",
+          "activation_authority": "NONE",
+          "files": {
+            "proposals/router-allowlist/router_allowlist.v1.json": "8ec1932ff9cba63ee902170284a612e7b4db1c99ec6ffc466272bbbd73eb2bdf",
+            "proposals/router-allowlist/allowlist.proposed.json": "672b685210aa8aaec5e2725189529e35d40d638d54ce2d8f3ba32cd15131b758",
+            "proposals/router-allowlist/allowlist.mjs": "137c436f175334abcd5f4e85ed860f69c3f132b54c1c07d5664143c05b23b572",
+            "proposals/router-allowlist/README.md": "487eaa273c3ca4d7523ccd9cefa7f89633d5969758ce80e9a890a5e6d0d1d539",
+            "tests/router-allowlist.test.mjs": "543a322f75384a88b28442ea6ac2d6b7cc831866b3119b5bd302b0e372873c1e"
+          },
+          "tests": "9/9; npm test 184/184; graph runner 335/335",
+          "mutations": "16 of 16 deliberate breaks turned the tests red",
+          "found": "the base_url pattern first admitted a .. path segment; fixed and tested",
+          "blockers_to_sign": "each of OPENAI, ANTHROPIC, GOOGLE needs The Eye's zero-retention agreement reference and model ids; quorum 0 of 2 approved",
+          "open": "AL1-AL7; AL6: Google endpoint proposed as Vertex AI, an assumption that depends on which service the agreement covers"
+        },
+        "next": "Codex validation (VAL-ALLOWLIST), then The Eye's attestation and signature (EYE-02-SIGN, after EYE-03)."
+      }
+    },
+    {
+      "key": "VAL-ALLOWLIST",
+      "merge": {
+        "state": "ready",
+        "evidence": {
+          "candidate_commit": "7f82fe86295b399fb24ad3fe530e1b1d44c4fa44",
+          "brief": "docs/validation-briefs/VAL-ALLOWLIST.md"
+        }
+      }
+    }
+  ]
+}

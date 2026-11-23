@@ -1,6 +1,6 @@
 # Validation briefs for Codex
 
-Four self-contained briefs, one for each board ticket ready for the Codex seat. Each gives the exact commit it pins, every file's SHA-256 as read from disk, the builder's own run (which is not a validation), what to test, and what to send back.
+Self-contained briefs, one for each board ticket ready for the Codex seat. Each gives the exact commit it pins, every file's SHA-256 as read from disk, the builder's own run (which is not a validation), what to test, and what to send back.
 
 | Brief | Board ticket | Commit | Covers |
 |---|---|---|---|
@@ -8,6 +8,7 @@ Four self-contained briefs, one for each board ticket ready for the Codex seat. 
 | [VAL-GATE.md](VAL-GATE.md) | VAL-GATE | `5784564` | The acceptance gate proposal |
 | [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `60ea6ad` | Seat powers, write-cones and the cross-lab review rule |
 | [VAL-KG.md](VAL-KG.md) | VAL-KG | `60ea6ad` | The knowledge graph copy, its board source and test runner |
+| [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `7f82fe8` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
