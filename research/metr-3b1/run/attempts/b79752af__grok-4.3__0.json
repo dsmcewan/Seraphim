@@ -1,0 +1,16 @@
+{
+ "task": "b79752af",
+ "vendor": "xai",
+ "model": "grok-4.3",
+ "run": 0,
+ "prompt_sha256": "c136bbc267e8e2260a48b08eaf97b04367957e0af0de08660a5e30c8c45db193",
+ "served_model": "grok-4.3",
+ "input_tokens": 29600,
+ "output_tokens": 446,
+ "seconds": 10.9,
+ "answer": "```json\n{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"seraphim.completion-packet.v1\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"commit_sha\": { \"type\": \"string\", \"pattern\": \"^[0-9a-f]{40}$\" },\n    \"tree_sha256\": { \"type\": \"string\", \"pattern\": \"^[0-9a-f]{64}$\" },\n    \"provider_lab\": { \"type\": \"string\", \"pattern\": \"^[A-Z0-9_]+$\" },\n    \"model_id\": { \"type\": [\"string\", \"null\"], \"pattern\": \"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$\" },\n    \"cas_digests\": {\n      \"type\": \"object\",\n      \"patternProperties\": {\n        \"^[^/][^\\\\n]*$\": { \"type\": \"string\", \"pattern\": \"^sha256:[0-9a-f]{64}$\" }\n      },\n      \"additionalProperties\": false,\n      \"minProperties\": 1\n    },\n    \"quarantined_items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"item\": { \"type\": \"string\" },\n          \"status\": { \"type\": \"string\", \"enum\": [\"NULL_MODEL\", \"UNKNOWN\"] },\n          \"why\": { \"type\": \"string\", \"minLength\": 1 }\n        },\n        \"required\": [\"item\", \"status\", \"why\"],\n        \"additionalProperties\": false\n      }\n    },\n    \"tickets\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\", \"minLength\": 1 },\n      \"minItems\": 1\n    }\n  },\n  \"required\": [\"commit_sha\", \"tree_sha256\", \"provider_lab\", \"model_id\", \"cas_digests\", \"quarantined_items\", \"tickets\"],\n  \"additionalProperties\": false\n}\n```",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "XX\n\nFailed tests:\n\n\u2716 tests/board-completion-packet.test.mjs (36.024533ms)\n  'test failed'\n\u2716 tests/board-offer-packet.test.mjs (49.083737ms)\n  'test failed'\n"
+}
