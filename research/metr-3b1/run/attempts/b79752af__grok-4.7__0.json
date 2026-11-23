@@ -1,0 +1,16 @@
+{
+ "task": "b79752af",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "c136bbc267e8e2260a48b08eaf97b04367957e0af0de08660a5e30c8c45db193",
+ "served_model": "grok-4.7",
+ "input_tokens": 33061,
+ "output_tokens": 24,
+ "seconds": 25.5,
+ "answer": "I'll look through the repo for the packet-on-offer rule and any existing schema or board conventions the tests expect.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "XX\n\nFailed tests:\n\n\u2716 tests/board-completion-packet.test.mjs (39.847183ms)\n  'test failed'\n\u2716 tests/board-offer-packet.test.mjs (63.017427ms)\n  'test failed'\n"
+}

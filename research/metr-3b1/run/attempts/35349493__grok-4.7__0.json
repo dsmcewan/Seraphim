@@ -1,0 +1,16 @@
+{
+ "task": "35349493",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "f48be821f7519cab3f6141d9b4fddec643a7622b8a715d824c3f0d761ff32f5f",
+ "served_model": "grok-4.7",
+ "input_tokens": 11784,
+ "output_tokens": 35,
+ "seconds": 47.5,
+ "answer": "The tests import `validatorRefusal`, which the coach module does not export yet. I'll inspect the ownership rules and the rotation test so that function matches the cross-lab constraint.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/coach.test.mjs (40.377728ms)\n  'test failed'\n"
+}

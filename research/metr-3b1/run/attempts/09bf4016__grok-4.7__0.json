@@ -1,0 +1,16 @@
+{
+ "task": "09bf4016",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "served_model": "grok-4.7",
+ "input_tokens": 2562,
+ "output_tokens": 22,
+ "seconds": 9.4,
+ "answer": "I'll inspect the board engine and the fixture so the spread-lint matches the six known sites without false positives.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/board-spread-lint.test.mjs (39.837038ms)\n  'test failed'\n"
+}

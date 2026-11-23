@@ -1,0 +1,16 @@
+{
+ "task": "739c1070",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "827e63238e1b2c509290375f6cdd1d56273ab937b8a80665a27a4128143f8c80",
+ "served_model": "grok-4.7",
+ "input_tokens": 20165,
+ "output_tokens": 23,
+ "seconds": 12.7,
+ "answer": "I'll inspect the board store, git history, and how writes are recorded so the replay script can match the tests.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/board-replay.test.mjs (37.564523ms)\n  'test failed'\n"
+}
