@@ -90,3 +90,16 @@ test("tonight's recorded reflections are valid, one per team, and the CLI agrees
   assert.equal(cli.status, 0); assert.equal(JSON.parse(cli.stdout).length, 6);
   assert.equal(spawnSync(process.execPath, [join(ROOT, "reflect/reflect.mjs"), "nonsense"], { encoding: "utf8" }).status, 2);
 });
+
+test("the second cycle of 2026-11-23 (the afternoon's work) is recorded, valid, and the CLI agrees", () => {
+  const file = join(ROOT, "docs/reflections/2026-11-23-cycle-2.json"), doc = JSON.parse(readFileSync(file, "utf8"));
+  assert.deepEqual(doc.map(r => r.team), ["schemas", "ownership", "research", "graph"], "one reflection per team whose work ended since the first cycle");
+  for (const r of doc) {
+    assert.deepEqual(reflectionRefusal(r), [], r.team);
+    assert.ok(r.improvements.length >= 1 && r.alternatives.length >= 1 && r.unverified.length >= 1, `${r.team} answers both questions and says what it could not verify`);
+    assert.ok(r.improvements.every(i => /[0-9a-f]{7}|\.(mjs|json|md)\b|line \d+|HTTP \d{3}/.test(i.evidence)), `${r.team}: each improvement cites a commit, a file or a line`);
+  }
+  assert.deepEqual(doc.flatMap(r => experimentsFrom(r)).filter(e => e.classification === "CONTROL_PLANE_PROPOSAL"), [], "no alternative touches the control plane");
+  const cli = spawnSync(process.execPath, [join(ROOT, "reflect/reflect.mjs"), "check", file], { encoding: "utf8" });
+  assert.equal(cli.status, 0); assert.equal(JSON.parse(cli.stdout).length, 4);
+});

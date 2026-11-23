@@ -57,9 +57,19 @@ node reflect/reflect.mjs check docs/reflections/2026-11-23.json
 
 [docs/reflections/2026-11-23.json](../docs/reflections/2026-11-23.json) holds one reflection per team on the work of 2026-11-23, written by the builder from what actually happened. Together they give 11 improvements and 11 experiment proposals. One proposal is a control-plane proposal: a shared cone in `OWNERSHIP.json`.
 
+## The second cycle
+
+[docs/reflections/2026-11-23-cycle-2.json](../docs/reflections/2026-11-23-cycle-2.json) covers the work that ended after the first reflections: the schemas team's SCH-REV-3, SCH-REV-4 and fuzz target; the ownership team's xAI amendment; the research team's claim checker; and the graph team's engine fixes, board tool and depth fix. The seats and gate teams had no work end, so they have no reflection.
+
+The cycle gives 13 improvements and 8 experiment proposals, none on the control plane. Each improvement cites a commit, a file or a line, so a coach from another lab can check it.
+
+The first file is a record its test pins, so this cycle has its own file rather than being added to the first. That settles RF5 for now: one file per cycle, named by its day.
+
+The cycle's main finding is about coordination. The owner had to prompt three times for work that no team owns: taking ready tickets, keeping the validation briefs current, and writing the handoffs. Coordination work has no team here, so no reflection covered it until this one, which records it under the graph team.
+
 ## Tests
 
-`tests/reflect.test.mjs` has 5 tests. Fifteen deliberate breaks each turned them red.
+`tests/reflect.test.mjs` has 6 tests. Fifteen deliberate breaks turned the first five red. Two more turned the sixth red: an empty `unverified` list, and a vague change.
 
 ## Open choices for The Eye
 
