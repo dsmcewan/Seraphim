@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-SCH5: attach the part 2 packet (R1, R3, R4, R6, R7)",
+  "tickets": [],
+  "updates": [
+    { "key": "EYE-D-SCH5", "merge": { "packet_2": { "path": "docs/decision-packets/EYE-D-SCH5-2.md", "sha256": "93002c95c7dd4e1a6d9a0b77c92e32a9105af1508f6f9bd5a82f6a14e452bc68", "covers": ["R1", "R3", "R4", "R6", "R7"], "recommendation": "R1 C, R3 A, R4 C, R6 A, R7 A" },
+        "next": "The Eye decides R1, R3, R4, R6 and R7 from the part 2 packet; then SCH-5 (and, for R3, SCH-2's M5) is revised and VAL-SCH-V11 re-briefed for the changed fields." } }
+  ]
+}
