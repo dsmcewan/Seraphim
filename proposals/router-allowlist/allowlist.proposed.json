@@ -1,0 +1,65 @@
+{
+  "allowlist_id": "seraphim-router-allowlist",
+  "version": 1,
+  "supersedes_sha256": null,
+  "issued_ts_epoch": 1795392000,
+  "quorum": {
+    "min_distinct_labs_build_review": 2,
+    "require_distinct_challenger_lab": true,
+    "lineage_distinct_inside_vpc": true
+  },
+  "labs": [
+    {
+      "provider_lab": "OPENAI",
+      "status": "PENDING_ATTESTATION",
+      "endpoints": [
+        {
+          "endpoint_id": "openai-api",
+          "base_url": "https://api.openai.com/v1",
+          "model_ids": []
+        }
+      ],
+      "vpc_checkpoints": [],
+      "zero_retention": {
+        "required": true,
+        "agreement_ref": null,
+        "attested_by": "THE_EYE"
+      }
+    },
+    {
+      "provider_lab": "ANTHROPIC",
+      "status": "PENDING_ATTESTATION",
+      "endpoints": [
+        {
+          "endpoint_id": "anthropic-api",
+          "base_url": "https://api.anthropic.com/v1",
+          "model_ids": []
+        }
+      ],
+      "vpc_checkpoints": [],
+      "zero_retention": {
+        "required": true,
+        "agreement_ref": null,
+        "attested_by": "THE_EYE"
+      }
+    },
+    {
+      "provider_lab": "GOOGLE",
+      "status": "PENDING_ATTESTATION",
+      "endpoints": [
+        {
+          "endpoint_id": "google-vertex-ai",
+          "base_url": "https://aiplatform.googleapis.com/v1",
+          "model_ids": []
+        }
+      ],
+      "vpc_checkpoints": [],
+      "zero_retention": {
+        "required": true,
+        "agreement_ref": null,
+        "attested_by": "THE_EYE"
+      }
+    }
+  ],
+  "eye_sig_ed25519": null
+}

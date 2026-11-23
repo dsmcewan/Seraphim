@@ -1,0 +1,80 @@
+# The router allowlist (proposal)
+
+```
+activation_authority: NONE
+```
+
+This is the draft of `router/allowlist.json`: the multi-lab provider roster the router may dispatch to (roadmap v1.1 section 7, BLK-EYE-02). It follows The Eye's decision **EYE-02 option A** of 2026-11-23 ([packet](../../docs/decision-packets/EYE-02.md)).
+
+`router/allowlist.json` is in The Eye's write-cone and in the control plane, so this directory is a proposal by the Claude seat (board ticket ALLOWLIST-DRAFT). Only The Eye fills it in, signs it and installs it. Codex validates it (VAL-ALLOWLIST). The schema is not one of v1.1's five frozen schemas, so it sits here rather than in `schemas/drafts/`. It does reuse their checker and their signed bytes.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `router_allowlist.v1.json` | The schema (Draft 2020-12) |
+| `allowlist.proposed.json` | The proposed initial roster: version 1, unsigned |
+| `allowlist.mjs` | The verifier and a CLI |
+| `../../tests/router-allowlist.test.mjs` | The tests |
+
+```sh
+node proposals/router-allowlist/allowlist.mjs check proposals/router-allowlist/allowlist.proposed.json
+node proposals/router-allowlist/allowlist.mjs check FILE --pubkey EYE_PUBLIC_KEY_HEX [--previous PREVIOUS_VERSION]
+```
+
+`check` prints:
+- whether the document is valid;
+- whether it is signed;
+- its SHA-256, which is what an amendment chains to;
+- the approved labs and lineages the quorum counts;
+- every error;
+- `blockers_to_sign`: what still stands between the document and The Eye's signature.
+
+## The proposed roster
+
+- **Labs:** OpenAI, Anthropic and Google. No xAI. No VPC, because no checkpoint exists to pin.
+- **Quorum:**
+  - a build plus its review needs 2 distinct labs;
+  - the challenger's lab differs from the builder's;
+  - inside `LOCAL_VPC`, a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A).
+- **Status:** every lab is `PENDING_ATTESTATION`. Two things are The Eye's, and no seat fills them in:
+  - each vendor's **zero-data-retention agreement reference**, because no seat can verify a contract;
+  - the **approved model ids** on each endpoint.
+- **Before signing:** The Eye sets each lab to `APPROVED` and sets `issued_ts_epoch` to the time of issue. Until then the router dispatches to nothing.
+
+Today `check` gives four blockers: one per lab, plus the quorum (0 of 2 approved).
+
+## The rules
+
+| Rule | Where it is enforced |
+|---|---|
+| Only `https://` with a lower-case host. No user info, query, fragment, or `.` or `..` path segment. | Schema |
+| A frontier lab has endpoints and no checkpoints. `LOCAL_VPC` has checkpoints and no endpoints. | Schema |
+| `APPROVED` needs a zero-retention agreement reference. A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema |
+| Zero retention is always required, and always attested by `THE_EYE`. | Schema |
+| The quorum is at least 2, and the challenger and lineage rules are fixed `true`. | Schema |
+| Each lab appears once. Endpoint ids, checkpoint ids and weight digests are each unique across the roster. | Verifier |
+| `supersedes_sha256` is `null` exactly on version 1. | Verifier |
+| A **signed** roster meets its quorum. Each approved frontier lab counts once, and each distinct lineage of an approved VPC checkpoint counts once. Pending and suspended labs don't count. | Verifier |
+| The signature is Ed25519 over the EYE-D-SIGBYTES B bytes (`seraphim-sig-v1`, then this schema's `$id`, then JCS without `eye_sig_ed25519`). | Verifier |
+| An amendment keeps the roster id, adds 1 to the version, is issued later, and sets `supersedes_sha256` to the previous signed version's full digest, signature included. | Verifier (`--previous`) |
+
+**Tests:** 9 of 9 pass, including the Python jsonschema cross-check. Sixteen deliberate breaks of the verifier and schema each turned them red. Writing the tests found one real gap: the URL path pattern first admitted a `..` segment. It is fixed, and those cases are now tested.
+
+## Open choices for The Eye
+
+| # | Question | Draft choice |
+|---|---|---|
+| AL1 | How amendments chain | Versions count up from 1. Each version names the SHA-256 of the full signed version it replaces, so a re-signed or edited earlier version breaks the chain. |
+| AL2 | Withdrawing a lab | `SUSPENDED` keeps the entry, and the router never dispatches to it. Removing the entry also works. Either way it takes a signed amendment. |
+| AL3 | What an endpoint is | A base URL that the credential-brokering proxy (W1-C1) forwards to. Seats never see it with a key. Regional endpoints are separate entries. |
+| AL4 | What `weights_sha256` hashes | Not defined: one file, or a manifest of shards. It has to be fixed before the first VPC checkpoint is pinned. |
+| AL5 | What establishes a lineage | Free text (`lineage_evidence`), declared by The Eye. Nothing checks it. |
+| AL6 | **Google's endpoint** | Proposed as Vertex AI (`aiplatform.googleapis.com`) rather than the Gemini API (`generativelanguage.googleapis.com`). **This is an assumption.** The endpoint must be the one the zero-retention agreement covers, and only The Eye knows which service the agreement is for. The same goes for OpenAI's and Anthropic's endpoints. |
+| AL7 | Spend and budget | Not in this file. Per-step caps are in the route policy (SCH-5), and the budget is in COORD-LIVE-ROUTING. |
+
+## What this does not do
+
+- It doesn't sign anything. The Eye's key comes from the key ceremony (EYE-03), and signing is board ticket EYE-02-SIGN.
+- It doesn't install `router/allowlist.json`, and nothing loads it yet. The router is W1-C1.
+- It holds no API keys. Keys belong to the credential-brokering proxy, not to this file or any seat.

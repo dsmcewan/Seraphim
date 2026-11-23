@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:schemas/router_allowlist.v1.json",
+  "title": "RouterAllowlist v1 (DRAFT proposal; EYE-02 option A)",
+  "description": "The approved multi-lab provider roster (roadmap v1.1 section 7, BLK-EYE-02): which labs the router may dispatch to, at which endpoints and models or VPC checkpoints, under which zero-data-retention agreement, and under which cross-lab quorum. Installed by The Eye alone at router/allowlist.json, signed with The Eye's key; changed only by a signed amendment that chains to the version it replaces. Draft by the Claude seat (ALLOWLIST-DRAFT); open choices are in proposals/router-allowlist/README.md.",
+  "x-seraphim-signature": {
+    "field": "eye_sig_ed25519",
+    "algorithm": "Ed25519",
+    "signed_bytes": "UTF-8 of \"seraphim-sig-v1\\n\" + \"seraphim:schemas/router_allowlist.v1.json\" + \"\\n\" + RFC 8785 (JCS) canonical JSON of the record without eye_sig_ed25519; every number an integer (EYE-D-SIGBYTES B)"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allowlist_id",
+    "version",
+    "supersedes_sha256",
+    "issued_ts_epoch",
+    "quorum",
+    "labs",
+    "eye_sig_ed25519"
+  ],
+  "properties": {
+    "allowlist_id": {
+      "description": "This roster's identifier, the same across amendments.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "version": {
+      "description": "1 for the initial roster; each signed amendment adds 1 (AL1).",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "supersedes_sha256": {
+      "description": "SHA-256 of the full canonical bytes of the signed version this one replaces, its signature included; null exactly on version 1 (AL1, verifier check).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "issued_ts_epoch": {
+      "description": "When The Eye issued this version, integer Unix-epoch seconds.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "quorum": {
+      "description": "The cross-lab quorum rules (EYE-02 A).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_distinct_labs_build_review",
+        "require_distinct_challenger_lab",
+        "lineage_distinct_inside_vpc"
+      ],
+      "properties": {
+        "min_distinct_labs_build_review": {
+          "description": "Distinct labs a build plus its review needs; at least 2 (EYE-02 A).",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "require_distinct_challenger_lab": {
+          "description": "Always true: a challenger's lab differs from the builder's.",
+          "const": true
+        },
+        "lineage_distinct_inside_vpc": {
+          "description": "Always true: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A).",
+          "const": true
+        }
+      }
+    },
+    "labs": {
+      "description": "One entry per lab, each lab at most once (verifier check). Labs not listed are not approved.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "description": "A lab on the roster.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider_lab",
+          "status",
+          "endpoints",
+          "vpc_checkpoints",
+          "zero_retention"
+        ],
+        "properties": {
+          "provider_lab": {
+            "description": "The lab.",
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "ANTHROPIC",
+              "GOOGLE",
+              "XAI",
+              "LOCAL_VPC"
+            ]
+          },
+          "status": {
+            "description": "APPROVED: the router may dispatch to it. PENDING_ATTESTATION: proposed, awaiting The Eye's agreement reference and models; never dispatched. SUSPENDED: approved before, now withdrawn; never dispatched (AL2).",
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "PENDING_ATTESTATION",
+              "SUSPENDED"
+            ]
+          },
+          "endpoints": {
+            "description": "A frontier lab's endpoints: where the credential-brokering proxy forwards. Empty for LOCAL_VPC.",
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "description": "One endpoint and the models approved on it.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "endpoint_id",
+                "base_url",
+                "model_ids"
+              ],
+              "properties": {
+                "endpoint_id": {
+                  "description": "Unique across the roster (verifier check).",
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+                },
+                "base_url": {
+                  "description": "HTTPS only, lower-case host, optional port and path; no user info, query, fragment, or . or .. segment (AL3).",
+                  "type": "string",
+                  "pattern": "^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+(:[0-9]{1,5})?(/(?!\\.\\.?(?:/|(?![\\s\\S])))[A-Za-z0-9._~-]+)*/?(?![\\s\\S])"
+                },
+                "model_ids": {
+                  "description": "The provider's model names approved on this endpoint, as AgentIdentityChain.model_id names them; empty only while PENDING_ATTESTATION.",
+                  "type": "array",
+                  "uniqueItems": true,
+                  "maxItems": 64,
+                  "items": {
+                    "description": "A model name.",
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+                  }
+                }
+              }
+            }
+          },
+          "vpc_checkpoints": {
+            "description": "LOCAL_VPC's open-weight checkpoints, each pinned by digest and declared lineage. Empty for a frontier lab.",
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "description": "One local checkpoint.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "checkpoint_id",
+                "base_weight_lineage",
+                "weights_sha256",
+                "lineage_evidence"
+              ],
+              "properties": {
+                "checkpoint_id": {
+                  "description": "Unique across the roster (verifier check).",
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+                },
+                "base_weight_lineage": {
+                  "description": "The base weights it descends from, as AgentIdentityChain.base_weight_lineage names them (EYE-D-SCH5 A).",
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])"
+                },
+                "weights_sha256": {
+                  "description": "SHA-256 of the weights as deployed (AL4).",
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+                },
+                "lineage_evidence": {
+                  "description": "What establishes the lineage, e.g. the publisher's model card and release digest (AL5).",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "zero_retention": {
+            "description": "The vendor's zero-data-retention terms. No seat can verify a contract, so The Eye attests them (EYE-02 A).",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "required",
+              "agreement_ref",
+              "attested_by"
+            ],
+            "properties": {
+              "required": {
+                "description": "Always true: zero retention is required of every vendor.",
+                "const": true
+              },
+              "agreement_ref": {
+                "description": "The agreement's name and date, as a reference; null while not yet attested.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "attested_by": {
+                "description": "Always THE_EYE.",
+                "const": "THE_EYE"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "provider_lab"
+              ],
+              "properties": {
+                "provider_lab": {
+                  "const": "LOCAL_VPC"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "endpoints": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "provider_lab"
+              ],
+              "properties": {
+                "provider_lab": {
+                  "enum": [
+                    "OPENAI",
+                    "ANTHROPIC",
+                    "GOOGLE",
+                    "XAI"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "vpc_checkpoints": {
+                  "maxItems": 0
+                },
+                "endpoints": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "const": "APPROVED"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "zero_retention"
+              ],
+              "properties": {
+                "zero_retention": {
+                  "properties": {
+                    "agreement_ref": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "status",
+                "provider_lab"
+              ],
+              "properties": {
+                "status": {
+                  "const": "APPROVED"
+                },
+                "provider_lab": {
+                  "const": "LOCAL_VPC"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "vpc_checkpoints": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "const": "APPROVED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "endpoints": {
+                  "items": {
+                    "properties": {
+                      "model_ids": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "eye_sig_ed25519": {
+      "description": "The Eye's Ed25519 signature, 128 lower-case hex, over the bytes x-seraphim-signature names; null while a proposal no router may load.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+    }
+  }
+}
