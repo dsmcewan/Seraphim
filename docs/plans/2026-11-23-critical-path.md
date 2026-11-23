@@ -2,6 +2,33 @@
 
 **Planner:** Claude. **Read from:** the board on PR #3 at `622fd1d` (161 tickets), on 2026-11-23. **Status:** a plan for The Eye and the dispatcher. It changes nothing on the board. The board's writer checked every number against the board and recorded the plan as ticket CRITICAL-PATH; its two corrections (EYE-03 belongs at step 1, and the seat count omitted two tickets) are applied here.
 
+## After The Eye's decision (board at `167b545`, 163 tickets)
+
+The Eye decided EYE-D-LAUNCH: Wave 1 builds may start on validated schemas, and four later builds are pulled forward ([options](2026-11-23-launch-options.md)). The Eye also moved all 13 wave builds that Codex held to Google. I re-read the board afterwards. The sections below this one describe the board before those changes.
+
+**The decision saves time, not steps.** The counts are unchanged:
+
+| Target | Unfinished tickets before it | Longest chain |
+|---|---|---|
+| Schema freeze | 11 | 5 |
+| Wave 1 certified | 21 | 8 |
+| Launch | 57 | 24 |
+
+The longest chain to Wave 1's certification is still:
+
+EYE-03 → EYE-02-SIGN → ROSTER-XAI → REVIEW-3LAB-SCH → SCH-FREEZE → W1-C1 → W1-AGY → W1-GATE
+
+The router (W1-C1) still waits on the freeze and the signed roster, and Wave 1 can't be certified without it. What changed is that four of Wave 1's five builds (W1-C2, W1-C3, W1-L1, W1-L2) now wait only on Codex's schema validation, so they can be finished before the freeze. After the freeze, what remains is the router, any re-validation against a changed schema, the challenge and the gate.
+
+**What changes in practice:**
+
+- **VAL-SCH-V11 goes first in Codex's queue.** It now starts four builds the day it passes. VAL-ALLOWLIST (40 tickets behind it) and VAL-ROSTER-XAI (38) still matter for the freeze, but nothing can start on them until the key exists.
+- **The key ceremony still sets the launch date.** It is still the first step of the longest chain. The decision took it off the path of four builds, not off the path of Wave 1.
+- **Google is now the seat with the most to do.** Of the 57 tickets before launch, 30 are Google's (it was 17), 8 The Eye's, 6 Agy's, 6 the controller and TELOS's, 5 Codex's (it was 18), 1 the controller's alone and 1 Claude's. Codex's part of the path is now only validations.
+- **The four pulled-forward builds** (W3-L1, W3-L2, W4-C2, W5-C1) wait on Wave 1's gate. Each carries a condition: the implementer confirms it needs only Wave 1's certified results, or it goes back to its old gate.
+
+**Not decided:** the launch date, and whether "each wave waits on the previous wave's gate" is a rule or a default.
+
 ## The finding that matters most
 
 **The February 2027 launch lock is out of reach on the roadmap's own day counts, unless Wave 1 starts by 26 November.** The six waves take 95 days (roadmap v1.1 section 5). Day 95 lands in February only if Day 1 is 26 November 2026 or earlier:
