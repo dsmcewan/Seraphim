@@ -1,6 +1,6 @@
 # Critical path to the schema freeze, Wave 1 and the launch lock
 
-**Planner:** Claude. **Read from:** the board on PR #3 at `622fd1d` (161 tickets), on 2026-11-23. **Status:** a plan for The Eye and the dispatcher. It changes nothing on the board.
+**Planner:** Claude. **Read from:** the board on PR #3 at `622fd1d` (161 tickets), on 2026-11-23. **Status:** a plan for The Eye and the dispatcher. It changes nothing on the board. The board's writer checked every number against the board and recorded the plan as ticket CRITICAL-PATH; its two corrections (EYE-03 belongs at step 1, and the seat count omitted two tickets) are applied here.
 
 ## The finding that matters most
 
@@ -28,12 +28,13 @@ The 11 tickets, in the order they must clear:
 | 1 | VAL-ALLOWLIST: validate the roster | Codex | Ready now |
 | 1 | VAL-ROSTER-XAI: validate the xAI amendment | Codex | Ready now |
 | 1 | SCH-1, SCH-2, SCH-3, SCH-5 | Google (implementer) | Active; they close when VAL-SCH-V11 passes |
-| 2 | **EYE-03: the hardware key ceremony** | The Eye | **Blocked: no dedicated device yet** |
-| 3 | EYE-02-SIGN: sign the roster | The Eye | Waits on steps 1 and 2 |
-| 4 | ROSTER-XAI: sign the xAI amendment | The Eye | Waits on step 3 |
-| 5 | REVIEW-3LAB-SCH: OpenAI, Google and xAI review the schemas | Controller | Waits on step 4 |
+| 1 | **EYE-03: the hardware key ceremony** | The Eye | **Blocked: no dedicated device yet.** It depends on no other ticket, so it can happen today, in parallel with Codex. |
+| 2 | EYE-02-SIGN: sign the roster | The Eye | Waits on EYE-03 and VAL-ALLOWLIST |
+| 3 | ROSTER-XAI: sign the xAI amendment | The Eye | Waits on step 2 and VAL-ROSTER-XAI |
+| 4 | REVIEW-3LAB-SCH: OpenAI, Google and xAI review the schemas | Controller | Waits on step 3 |
+| 5 | SCH-FREEZE | The Eye | Waits on step 4 and the schemas |
 
-**EYE-03 is the critical item.** Everything Codex can do today finishes step 1. After that the path runs through The Eye's key three times in a row, and the key doesn't exist until a dedicated device does. Each day without the device moves the freeze, and so the launch, by a day.
+**EYE-03 is the critical item, and it doesn't wait on Codex.** It waits only on a device. After step 1 the path runs through The Eye's key three times in a row, and the key doesn't exist until a dedicated device does. Each day without the device moves the freeze, and so the launch, by a day.
 
 ## What the dispatcher should send Codex first
 
@@ -57,7 +58,7 @@ The other 11 (VAL-CONES, VAL-COACH, VAL-RESEARCH-CHECKER, STRICT-JSON, VAL-BOARD
 | Wave 1 certified | 21 | 8 steps |
 | Launch (W6-EYE) | 57 | 24 steps |
 
-Of the 57 before launch, 18 are Codex's, 17 Google's, 8 The Eye's, 6 the controller and TELOS's, 6 Agy's.
+Of the 57 before launch, 18 are Codex's, 17 Google's, 8 The Eye's, 6 the controller and TELOS's, 6 Agy's, 1 the controller's alone (REVIEW-3LAB-SCH) and 1 Claude's (SCH-REV-4, offered for review).
 
 **The review queue is the second risk.** 34 tickets are offered for review and 16 validations are ready, against one validating seat. Almost none of the 34 is on the critical path, so the queue doesn't delay the launch. It does mean most of what has been built is still unaccepted.
 
