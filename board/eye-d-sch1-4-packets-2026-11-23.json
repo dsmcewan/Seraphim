@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "Attach decision packets to EYE-D-SCH1 to EYE-D-SCH4",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-SCH1",
+      "merge": {
+        "packet": {
+          "path": "docs/decision-packets/EYE-D-SCH1.md",
+          "sha256": "f0c9f6bbabcc2aca3b5a60d3f3f4261d7d40a42856a49def327b4e504241c2b5",
+          "recommendation": "D1 A, D2 A, P1 A, S2 A, D3 A, D4 A, D5 A, D6 B, D7 A"
+        },
+        "next": "The Eye decides from the packet (docs/decision-packets/EYE-D-SCH1.md)."
+      }
+    },
+    {
+      "key": "EYE-D-SCH2",
+      "merge": {
+        "packet": {
+          "path": "docs/decision-packets/EYE-D-SCH2.md",
+          "sha256": "df94a2005bdcb0d0cf8f27742396418043e7bbc97b839ef18861365e7f9e9a56",
+          "recommendation": "M1 B, M2 A, M3 B, M4 B, M6 B, M8 A, M9 A"
+        },
+        "next": "The Eye decides from the packet (docs/decision-packets/EYE-D-SCH2.md)."
+      }
+    },
+    {
+      "key": "EYE-D-SCH3",
+      "merge": {
+        "packet": {
+          "path": "docs/decision-packets/EYE-D-SCH3.md",
+          "sha256": "13612c1cca90d9e1617e3d42cb0b206c18f01464b55c8f7dba120d26fec28529",
+          "recommendation": "L2 A, L3 A, L4 B, L5 B, L6 A, L8 A"
+        },
+        "next": "The Eye decides from the packet (docs/decision-packets/EYE-D-SCH3.md)."
+      }
+    },
+    {
+      "key": "EYE-D-SCH4",
+      "merge": {
+        "packet": {
+          "path": "docs/decision-packets/EYE-D-SCH4.md",
+          "sha256": "1d0e91d89668b1a883c29a638236bea4823bc1844c8addd0ae87ed02ec67c17b",
+          "recommendation": "A1 A, A2 A, A3 B, A4 A, A7 A, A8 A, A9 A, A10 A; counsel review of the statutory content before SCH-FREEZE"
+        },
+        "next": "The Eye decides from the packet (docs/decision-packets/EYE-D-SCH4.md)."
+      }
+    }
+  ]
+}
