@@ -16,8 +16,8 @@
 //
 // Output is exactly one board commit, or a no-op refusal that leaves HEAD where it was. There is no
 // partial ship.
-import { treeSlots, changedSlots, putTree, putCommit, entriesOfKind } from "./dag.mjs";
-import { planMerge, mergeBase, DEFAULT_POLICY } from "./merge.mjs";
+import { treeSlots, changedSlots, putTree, putCommit } from "./dag.mjs";
+import { planMerge, mergeBase, standingCritiques, DEFAULT_POLICY } from "./merge.mjs";
 import { boardState, boardStatus, acceptanceStatus } from "./controller.mjs";
 import { parseRef } from "./refs.mjs";
 import { authorClassOf, VENDORS } from "./schema.mjs";
@@ -51,7 +51,8 @@ export function reviewAck(store, fromCommit, artifactEntry) {
   const target = artifactEntry?.links?.bytes;
   const maker = artifactEntry?.author?.vendor ?? null;
   if (!target) return { ok: false, why: "the artifact has no bytes link, so nothing can be bound to it" };
-  const bound = entriesOfKind(store, fromCommit, "critique").filter(c => c.links.target === target);
+  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the same standing-critique rule as approvalFor.
+  const bound = standingCritiques(store, fromCommit, artifactEntry);
   const blocks = bound.filter(c => c.payload.findings.some(f => f.severity === "block"));
   const approvals = bound.filter(c => c.payload.verdict === "approve");
   const sameLab = approvals.filter(c => c.author.vendor === maker);

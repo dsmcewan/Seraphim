@@ -104,7 +104,7 @@ test("a fast-forward does not bypass bound-review", () => withBoard(async (board
 
 test("a blocking finding blocks even alongside an approval from another vendor", () => withBoard(async (board) => {
   const { ref, slot } = await seeded(board);
-  const { wip, bytes } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
+  const { wip, bytes, entryCid } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
   await review(board, { slot, rev: 1, bytes, verdict: "approve", from: wip });
   await review(board, { slot, rev: 1, bytes, verdict: "request_changes",
     findings: [{ severity: "block", loc: "lock.mjs:12", note: "no generation token; a slow holder still wins" }],
@@ -115,7 +115,9 @@ test("a blocking finding blocks even alongside an approval from another vendor",
   assert.equal(m.ok, false);
   assert.match(m.why, /1 blocking finding/);
 
-  const ap = approvalFor(board.store, board.refs.resolve(wip), { links: { bytes } });
+  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the real entry, as approvalFor's contract says. A
+  // stub carrying only links.bytes names no slot, and a critique now stands only for its own slot.
+  const ap = approvalFor(board.store, board.refs.resolve(wip), board.store.get(entryCid));
   assert.equal(ap.critiques, 2);
   assert.equal(ap.approvals, 1);
   assert.equal(ap.blocks, 1);
