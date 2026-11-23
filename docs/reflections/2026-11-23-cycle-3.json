@@ -1,0 +1,150 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "schemas",
+    "work": { "id": "IMP-AUDIT-GEN, EXP-PATTERN-GRAMMAR and the completion packet's schema", "commit": "e6ef8df" },
+    "went_well": [
+      "Every pattern in the drafts now has a grammar, and with the old glob pattern, generation alone found all three escape classes.",
+      "The committed generator reproduces audit_record.v1.json byte for byte."
+    ],
+    "improvements": [
+      {
+        "id": "near-miss-gap",
+        "observation": "The grammar test's near misses never swapped in an ordinary letter or digit, so its first deliberate breaks caught only one of three loosened patterns.",
+        "evidence": "e6ef8df: a day of 30 to 39 and a UUID of any version went unseen until a same-alphabet substitution was added.",
+        "change": "Break every new test on purpose before trusting its first green run, and keep each break that survived as a named case."
+      },
+      {
+        "id": "pinned-set",
+        "observation": "The completion packet's schema was first put in schemas/drafts/, a directory whose contents two suites pin as the v1.1 schemas.",
+        "evidence": "b79752a: two schema suites refused an eighth draft, and it moved to schemas/proposals/.",
+        "change": "Before adding a file to a directory, check whether a test pins that directory's contents."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "python-grammar",
+        "kind": "approach",
+        "approach": "Run each grammar's generated strings through Python's re as well as JavaScript's.",
+        "why": "JavaScript's $ never matches before a trailing newline, so a pattern bug only Python sees would pass the grammar test; the differential fuzz covers it today only on whole records.",
+        "test": "A pattern with $ in place of the end lookahead is caught by the grammar test.",
+        "cost": "hours",
+        "paths": ["tests/schemas-pattern-grammar.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "No other lab has reviewed the grammars; a grammar that repeats its pattern's mistake would agree with it.",
+      "Whether dates must be real calendar dates is The Eye's decision; the grammar follows the pattern's day range, not the README."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "ownership",
+    "work": { "id": "IMP-XAI-TERMS: the xAI pages kept", "commit": "10d6a91" },
+    "went_well": [
+      "Keeping copies of the pages found that the README overstated the WebSocket limit under zero retention, before Codex or The Eye relied on it."
+    ],
+    "improvements": [
+      {
+        "id": "two-unkept",
+        "observation": "Two of the seven cited pages, the enterprise terms and the changelog, could not be kept: the proxy refused x.ai, and after the host was allowed, the retry was refused by the session's permission check.",
+        "evidence": "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json records both as not kept, with why.",
+        "change": "The Eye or Codex fetches the enterprise terms and adds them to the record; until then, three zero-retention points stay NOT_ESTABLISHED."
+      },
+      {
+        "id": "attribution",
+        "observation": "The README credited the 10% premium to the Grok 4.7 guide alone; the Regional endpoints page states it in full.",
+        "evidence": "The passages in xai-sources-2026-11-23.json; the README's correction in 10d6a91.",
+        "change": "Cite the page that states a fact in full, not one that mentions it in passing."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "terms-diff",
+        "kind": "approach",
+        "approach": "Fetch the kept pages again at each check-in, and report a changed digest with the quoted passage it affects.",
+        "why": "Vendor documentation changes without notice; the record shows only what it said on one day.",
+        "test": "A changed page is reported with the quote that no longer appears; an unchanged page is not reported.",
+        "cost": "hours",
+        "paths": ["proposals/router-allowlist/amendments/"]
+      }
+    ],
+    "unverified": [
+      "The enterprise terms were not read in this delivery.",
+      "A page's digest can change for reasons that leave the quoted passages alone, such as the scripts in the page."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": { "id": "IMP-EVAL-ANSWERS: the evaluation answers kept apart", "commit": "8fe96b4" },
+    "went_well": [
+      "The split changed no finding, source or answer; the content was compared before and after."
+    ],
+    "improvements": [
+      {
+        "id": "history-leak",
+        "observation": "Moving the answers to their own file protects nothing from a seat that can read the repository, because they are in its history since b3005ea.",
+        "evidence": "research/fixtures/claim-check-eval.json's description and commit 8fe96b4 say so; the protection is the run's protocol, which no code enforces.",
+        "change": "Run EXP-CLAIM-CHECK-RUN with a checker that has no repository access, and keep the next evaluation set's answers outside the repository from the start."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "held-out-set",
+        "kind": "research",
+        "approach": "A second evaluation set whose answers the controller holds outside the repository, with only their digest committed.",
+        "why": "It is the only kind of set on which a checker seat with repository access could be measured.",
+        "test": "The checker's recall on the held-out set against its recall on the committed set, with the answers' digest matching at scoring.",
+        "cost": "a day",
+        "paths": ["research/fixtures/"]
+      }
+    ],
+    "unverified": [
+      "No checker model has run, and nothing in the code stops a checker from reading the repository."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": { "id": "EXP-SPREAD-LINT and EXP-PACKET-ON-OFFER", "commit": "b79752a" },
+    "went_well": [
+      "Every one of the 25 offered tickets got a packet that verifies, and all 69 digests in their evidence matched.",
+      "The spread lint found the six pre-fix sites and the one latent site outside the board engine, and nothing else."
+    ],
+    "improvements": [
+      {
+        "id": "test-data-guess",
+        "observation": "The offer-rule tests first failed on their own data: an offered item must name its offer_ref, and the tests did not.",
+        "evidence": "tests/board-offer-packet.test.mjs before b79752a: the engine refused each test offer for a missing offer_ref.",
+        "change": "Build test fixtures from a write the engine has accepted, not from memory of the schema."
+      },
+      {
+        "id": "no-team-tests-lib",
+        "observation": "tests/lib/ belongs to no team, so a helper there would fail the team-ownership test; the helpers went under tests/board-* and scripts/ instead.",
+        "evidence": "scripts/spread-lint.mjs (09bf401) and tests/board-packet-repo.mjs (b79752a).",
+        "change": "Give tests/lib/ a team, or keep helpers beside the team's tests, and say which in reflect/README.md."
+      },
+      {
+        "id": "replay-untested",
+        "observation": "Replaying the 47 committed imports from the seed fails for 36 of them, with or without the new rule, so the check-in's replay step has never been shown to rebuild this board.",
+        "evidence": "b79752a's commit message and docs/reflections/2026-11-23-cycle-2-experiments.md.",
+        "change": "Test the check-in's replay step: start from the base's board ref, re-run this branch's imports, and compare with the committed board."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "replay-test",
+        "kind": "approach",
+        "approach": "A test that rebuilds the board from the base's board ref and this branch's imports, and compares every ticket with the committed board.",
+        "why": "The check-in relies on that replay after the base moves, and nothing has shown it works.",
+        "test": "The rebuilt board equals the committed board, ticket for ticket.",
+        "cost": "a day",
+        "paths": ["tests/", "scripts/board.mjs"]
+      }
+    ],
+    "unverified": [
+      "No other session has offered a ticket under the new rule, and the session that writes the board has not been told about it."
+    ]
+  }
+]
