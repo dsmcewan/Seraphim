@@ -25,6 +25,8 @@ What changed:
 
 Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digests only (`schemas/drafts/VALIDATION.md`).
 
+**Scope change (The Eye, 2026-11-23, EYE-D-LEGAL F1 and S1).** SCH-1, SCH-2, SCH-3 and SCH-5 now freeze without waiting on SCH-4. SCH-4 (`ab1405_report.v1.json`) is being restructured after an outside-lab legal-authority audit (SCH-REV-4; `docs/legal-audits/2026-11-23-authority-audit.md`) and will be validated separately (VAL-SCH4-SPLIT). **Leave SCH-4 out of this validation:** skip item 16 and the SCH-4 parts of the other items. Everything else stands, at the same commit and digests.
+
 ## Start here
 
 ```sh
