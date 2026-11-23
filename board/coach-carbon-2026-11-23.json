@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "message": "Coach stage offered for review; Carbon research on the four labs prepared, blocked on a Gemini key",
+  "tickets": [
+    {
+      "key": "COACH",
+      "title": "Coach stage: a cross-lab seat coaches work between implement and review (owner direction: the Codex coach built into OPHANIM)",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "f276fdcd43625494a478888f4991707f4709e908",
+        "activation_authority": "NONE",
+        "files": {
+          "coach/coach.mjs": "a0d8f13f994a9bc457cbe03195c715b5b312b813373415458d8a86085debf0fe",
+          "coach/README.md": "00a0a7b6b88eb81de229fc3d6d2dd4b10a6b438094a34d719fe0c22f3a89681a",
+          "tests/coach.test.mjs": "e5ebd0743cb8da77d060fab09b8104c29d305c7d0a2253b07b107899eaf9be54"
+        },
+        "tests": "6/6; npm test 191/191",
+        "mutations": "12 of 12 deliberate breaks turned the tests red",
+        "open": "C1-C5; C1: a coach is a recorded contribution, so whether the coach may also validate the same work is The Eye's to decide"
+      }
+    },
+    {
+      "key": "VAL-COACH",
+      "title": "Validate the coach module",
+      "roadmap": "coordination",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "candidate_commit": "f276fdcd43625494a478888f4991707f4709e908"
+      }
+    },
+    {
+      "key": "EYE-D-COACH",
+      "title": "Decide the coach's open choices C1-C5, first C1: may the seat that coached a piece of work also validate it",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "reference": "coach/README.md"
+    },
+    {
+      "key": "CARBON-LABS",
+      "title": "Three rounds of Carbon research with Hydrogen subagents: what the knowledge graph records about the four frontier labs' models and capabilities, against the labs' own documentation",
+      "roadmap": "coordination",
+      "seat": "Agy (Carbon team)",
+      "depends": [
+        "COORD-CARBON"
+      ],
+      "reason": "no Gemini API key is configured (COORD-CARBON); the plan is docs/research/carbon-frontier-labs.md",
+      "evidence": {
+        "plan": "docs/research/carbon-frontier-labs.md",
+        "plan_sha256": "b6ffe0b3606b2429928409419064049c840a5e90f56bf7a81fcb120873ebf616",
+        "prepared": "google-antigravity 0.1.24 downloads here; generativelanguage.googleapis.com is reachable; Anthropic's docs host is not on the allowed list"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "COORD-CARBON",
+      "merge": {
+        "block": {
+          "reason": "No Gemini API key in this environment: the secure key form was declined on 2026-11-23. The SDK installs and the Gemini host is reachable; the key is the only blocker. Add it in the Seraphim environment's settings (host generativelanguage.googleapis.com, header x-goog-api-key)."
+        }
+      }
+    }
+  ]
+}
