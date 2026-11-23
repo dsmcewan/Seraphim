@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "message": "SCH-REV-1 and GATE-PREFIX offered for review at 5784564; VAL-SCH-V11 and VAL-GATE ready on new briefs",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SCH-1",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/agent_identity_chain.v1.json",
+          "draft_sha256": "7f30a46b465ddd88437cf1fa98e99ba96507d954963ab007caff9c79b52b2d20",
+          "roadmap": "v1.1",
+          "superseded_v1": {
+            "draft": "schemas/drafts/agent_identity_chain.v1.json",
+            "draft_sha256": "1bd81d4837ac6938ce323abc37ad1ef391950be8058627377bcf09944d9915b8",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "8d69c55396399b3f65cc262c5b8bc39780f42b9f",
+                "by": "Codex",
+                "draft_sha256": "e904fbed95d064cb01165168f5bccec7a92edba1f913566cc7aa5eddc42926e8",
+                "receipt_sha256": "d89c7d91e4ed770c15a513f1371ad2bb72b12f29058a999d4a89b5053dc84bd5",
+                "result": "finding: Python jsonschema 4.26.0 accepted a trailing LF on five wire fields",
+                "round": 1
+              },
+              {
+                "at_commit": "782b96c350a79994acba98e3c623bfbf33f2b9de",
+                "by": "Codex",
+                "receipt_sha256": "dfe7974e51fc28f21663676746b1c17ede5702cdd43fdbb2a9b85fa74c88ba12",
+                "result": "finding closed on this digest; 102/102; 36-input matrix, 72 verdicts across Node and Python",
+                "round": 2
+              },
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          },
+          "validations": [],
+          "revised_at": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "revised_for": [
+            "EYE-D-SCH5 A",
+            "EYE-D-SIGBYTES B"
+          ]
+        }
+      }
+    },
+    {
+      "key": "SCH-2",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/mandate_envelope.v1.json",
+          "draft_sha256": "f6f0945bdc299458e7e0d8dfb10ea75127493441aa5e9668937f159f61c03730",
+          "roadmap": "v1.1",
+          "superseded_v1": {
+            "draft": "schemas/drafts/mandate_envelope.v1.json",
+            "draft_sha256": "56f8c85e02af826d82b23b55fc0fca01a1df33d049a51abad62257433129bd03",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          },
+          "validations": [],
+          "revised_at": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "revised_for": [
+            "EYE-D-SCH5 A",
+            "EYE-D-SIGBYTES B"
+          ]
+        }
+      }
+    },
+    {
+      "key": "SCH-3",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/ledger_line.v1.json",
+          "draft_sha256": "8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d",
+          "roadmap": "v1.1",
+          "superseded_v1": {
+            "draft": "schemas/drafts/ledger_line.v1.json",
+            "draft_sha256": "099e8c0be79e4b9fa48f755a6be6117f3e4854771aab12d41d10b6c6262185a3",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          },
+          "validations": [],
+          "revised_at": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "revised_for": [
+            "EYE-D-SCH5 A",
+            "EYE-D-SIGBYTES B"
+          ]
+        }
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/ab1405_report.v1.json",
+          "draft_sha256": "65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60",
+          "roadmap": "v1.1",
+          "superseded_v1": {
+            "draft": "schemas/drafts/ab1405_report.v1.json",
+            "draft_sha256": "51acfbf6cfb68589dff51cb0387307c04d3c3afbc1e22a7cdd6a60277de21ea8",
+            "open_choices_doc": "schemas/drafts/README.md",
+            "record": "schemas/drafts/VALIDATION.md",
+            "validations": [
+              {
+                "at_commit": "97c3e5bde6591a711c209cfec6b63e617b306baa",
+                "by": "Codex (owner-requested)",
+                "kind": "digest match + full repository test run in local bwrap",
+                "receipt_sha256": "9afe90c6e47103ac8885289cf33a56df6787b786189ef7bc949f3f4215946929",
+                "record": "schemas/drafts/VALIDATION.md",
+                "result": "all four drafts matched committed bytes; npm test 118/118, 0 skipped/cancelled/TODO; worktree clean",
+                "scope_limit": "not an independent input matrix or semantic review"
+              }
+            ]
+          },
+          "validations": [],
+          "revised_at": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "revised_for": [
+            "EYE-D-SCH5 A",
+            "EYE-D-SIGBYTES B"
+          ]
+        }
+      }
+    },
+    {
+      "key": "SCH-5",
+      "merge": {
+        "evidence": {
+          "draft": "schemas/drafts/model_route_policy.v1.json",
+          "draft_sha256": "4e4f02e52033755bb43f5b7027378d7e5df58a57c2195ede3b27709809906a44",
+          "roadmap": "v1.1",
+          "validations": [],
+          "revised_at": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "revised_for": [
+            "EYE-D-SCH5 A",
+            "EYE-D-SIGBYTES B"
+          ]
+        }
+      }
+    },
+    {
+      "key": "SCH-REV-1",
+      "merge": {
+        "state": "offered_review",
+        "evidence": {
+          "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "files": {
+            "schemas/drafts/agent_identity_chain.v1.json": "7f30a46b465ddd88437cf1fa98e99ba96507d954963ab007caff9c79b52b2d20",
+            "schemas/drafts/mandate_envelope.v1.json": "f6f0945bdc299458e7e0d8dfb10ea75127493441aa5e9668937f159f61c03730",
+            "schemas/drafts/ledger_line.v1.json": "8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d",
+            "schemas/drafts/ab1405_report.v1.json": "65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60",
+            "schemas/drafts/model_route_policy.v1.json": "4e4f02e52033755bb43f5b7027378d7e5df58a57c2195ede3b27709809906a44",
+            "schemas/drafts/signed-bytes.mjs": "81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5",
+            "schemas/drafts/README.md": "a17fd8529edee7d5c11e1145e515f4c1bff3f970d74576e963e4da3683629b8e",
+            "tests/schemas.test.mjs": "4048a3872364675c29707a36588a72a507742b847135ac0d5218d74ff2efd5fc",
+            "tests/schemas-2-5.test.mjs": "e0ad5316deb2e9c2b3906986b3c735c36f3671a804ace978658f5394d59739cd",
+            "tests/signed-bytes.test.mjs": "f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b",
+            "tests/lib/mini-schema.mjs": "7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c",
+            "tests/cross/jcs_bytes.py": "98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3"
+          },
+          "tests": "33/33 schema and signed-bytes tests; npm test 175/175; graph runner 335/335, 346/346 with TELOS 0c9b539",
+          "mutations": "13 of 13 deliberate breaks of the new rules turned the tests red",
+          "found": "S2: a number written 1.0 is the integer 1 in JavaScript but a float in Python; recorded as open in the drafts README"
+        },
+        "next": "Codex validation (VAL-SCH-V11, brief at 5784564).",
+        "offer_ref": "ccr-731cf5c5-fu8h7g"
+      }
+    },
+    {
+      "key": "GATE-PREFIX",
+      "merge": {
+        "state": "offered_review",
+        "evidence": {
+          "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "files": {
+            "proposals/acceptance-gate/gate.mjs": "87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162",
+            "proposals/acceptance-gate/README.md": "cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0",
+            "tests/acceptance-gate.test.mjs": "3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b"
+          },
+          "tests": "13/13",
+          "mutations": "dropping the prefix turned the tests red"
+        },
+        "next": "Codex validation (VAL-GATE, brief at 5784564).",
+        "offer_ref": "ccr-731cf5c5-fu8h7g"
+      }
+    },
+    {
+      "key": "ACCEPT-GATE",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "files": {
+            "proposals/acceptance-gate/gate.mjs": "87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162",
+            "proposals/acceptance-gate/README.md": "cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0",
+            "tests/acceptance-gate.test.mjs": "3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b"
+          },
+          "limits": "log lines unsigned (tail truncation needs an external anchor); accepted_ts_epoch is unsigned local time; no Eye key yet",
+          "mutations": "10 of 10 deliberate breaks turned the tests red",
+          "tests": "13/13; full suite 175/175",
+          "signing": "EYE-D-SIGBYTES B prefix (GATE-PREFIX)"
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "evidence": {
+          "candidate_commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md"
+        }
+      }
+    },
+    {
+      "key": "VAL-GATE",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "evidence": {
+          "candidate_commit": "5784564dfb2129eabbb9b11100eb498adbcb477a",
+          "gate_sha256": "87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162",
+          "tests_sha256": "3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b",
+          "brief": "docs/validation-briefs/VAL-GATE.md"
+        },
+        "title": "Validate the acceptance-gate proposal at 5784564: tree hash vs git, the signing prefix, refusals, log tampering, archive replay, interruption"
+      }
+    }
+  ]
+}

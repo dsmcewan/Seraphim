@@ -1,14 +1,19 @@
 # Validation brief: VAL-GATE (the acceptance gate proposal)
 
-**Board ticket:** VAL-GATE. **Commit:** `60ea6add0e35b7b3db29028d80ef11a35009a1d0`. The gate files are unchanged since `1d4ed87`. **Seat:** Codex.
+**Board ticket:** VAL-GATE. **Commit:** `5784564dfb2129eabbb9b11100eb498adbcb477a`. **Seat:** Codex.
 
-`proposals/acceptance-gate/` is an inert proposal with `activation_authority: NONE`. It accepts a candidate only when the candidate's tree hash, re-derived from disk, matches a decision that says ACCEPT and is Ed25519-signed by the one pinned key, and the acceptance log verifies end to end. The rule and its limits are in its README.
+`proposals/acceptance-gate/` is an inert proposal with `activation_authority: NONE`. It accepts a candidate only when all of these hold:
+- the candidate's tree hash, re-derived from disk, matches a decision that says ACCEPT;
+- that decision is Ed25519-signed by the one pinned key;
+- the acceptance log verifies end to end.
+
+**This brief replaces the one written for `60ea6ad`.** Since then, under The Eye's decision EYE-D-SIGBYTES B (board ticket GATE-PREFIX), the decision is signed under the domain prefix `seraphim-sig-v1\n` + `seraphim.acceptance.decision/v1` + `\n`. A signature over the bare canonical bytes is refused.
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 60ea6add0e35b7b3db29028d80ef11a35009a1d0
+git checkout --detach 5784564dfb2129eabbb9b11100eb498adbcb477a
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -16,11 +21,11 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 
 | File | SHA-256 |
 |---|---|
-| `proposals/acceptance-gate/gate.mjs` | `10eb95aa2a3f6b618c66c6e34eab67ff72b5990d78b08337e7b5aee8cf6fc196` |
-| `proposals/acceptance-gate/README.md` | `aa5c8adb53e6a97ddacb5bf365b811355b3bcd8aedc3a961ae15c4ac75233aef` |
-| `tests/acceptance-gate.test.mjs` | `172c00766c3d2acedd54500dae99c9a26474958e16fccbc72e080450fa42b178` |
+| `proposals/acceptance-gate/gate.mjs` | `87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162` |
+| `proposals/acceptance-gate/README.md` | `cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0` |
+| `tests/acceptance-gate.test.mjs` | `3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b` |
 
-**Builder's own run here (Node 22.23.5, git 2.43.0):** `node --test tests/acceptance-gate.test.mjs` gives 12/12. Ten deliberate breaks of `gate.mjs` each failed it (listed in the README). This is not a validation.
+**Builder's own run here (Node 22.23.5, git 2.43.0):** `node --test tests/acceptance-gate.test.mjs` gives 13/13. Earlier, ten deliberate breaks of `gate.mjs` each failed it (listed in the README). Now, dropping the prefix also fails it. This is not a validation.
 
 ## What to test
 
@@ -32,23 +37,26 @@ Before testing anything, check the files below against these SHA-256 digests (`s
    - a `.git` entry, which is excluded.
 
    A FIFO or other special file must be refused.
-2. **Signature.** Only an RFC 8785 canonical decision, without `sig_ed25519`, signed by the **pinned** key verifies. Each of these must be refused, and must leave the log byte-identical:
+2. **Signature.** Only the prefixed RFC 8785 bytes of the decision, without `sig_ed25519`, signed by the **pinned** key, verify. Each of these must be refused, and must leave the log byte-identical:
+   - a signature over the bare canonical bytes;
    - a different key, or a key file whose key does not hash to the pin;
    - any edit to a signed field;
    - an extra unsigned field;
    - a `REFUSE` decision;
    - a tree mismatch.
+
+   Check that the gate's bytes equal what `schemas/drafts/signed-bytes.mjs`'s rule gives, with `seraphim.acceptance.decision/v1` in place of a `$id`.
 3. **Replay.** `replay` refuses:
    - any edit, deletion, reordering or duplication of a log line;
    - a decision from a foreign signer.
 
    With `--archive DIR`, it also refuses an accepted tree that is missing from the archive, or that differs from it.
 4. **Interruption.**
-   - A torn final line (a crash mid-append) never counts.
+   - A torn final line never counts.
    - Acceptance and replay both refuse with `TORN_TAIL` until `recover` removes exactly that line.
    - A held lock refuses with `LOCKED`.
    - A candidate that changes between the two hashes refuses with `CANDIDATE_CHANGED`.
-5. **Limits.** The README states the gate's limits: lines are unsigned, `accepted_ts_epoch` is unsigned, and no Eye key exists yet. Are those limits complete and honest? Name any way to get a line accepted without the pinned key's ACCEPT over the exact tree.
+5. **Limits.** The README states the gate's limits: lines are unsigned, `accepted_ts_epoch` is unsigned, and no Eye key exists until EYE-03. Are those limits complete and honest? Name any way to get a line accepted without the pinned key's ACCEPT over the exact tree.
 
 ## What to send back
 
