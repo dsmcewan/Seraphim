@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys, time, shutil, urllib.request, urllib.error
 ap = argparse.ArgumentParser()
 ap.add_argument("repo"); ap.add_argument("run")
 ap.add_argument("--models", default="openai:gpt-6-luna,openai:gpt-6-sol,openai:gpt-6.1-sol,google:gemini-3.6-flash,google:gemini-4-carbon,xai:grok-4.3,xai:grok-4.7")
-ap.add_argument("--tasks", default=""); ap.add_argument("--runs", type=int, default=3); ap.add_argument("--dry", action="store_true")
+ap.add_argument("--tasks", default=""); ap.add_argument("--keys-file", default="", help="JSON {env:{OPENAI_API_KEY,...}}; never printed. Without it the network proxy must add the key."); ap.add_argument("--runs", type=int, default=3); ap.add_argument("--dry", action="store_true")
 A = ap.parse_args()
 REPO, RUN = A.repo, A.run
 tasks = [t for t in json.load(open(f"{RUN}/tasks.json")) if t["usable"] and (not A.tasks or t["id"] in A.tasks.split(","))]
@@ -53,6 +53,8 @@ def prompt(t):
                '), each as <file path="...">...</file>, with nothing else inside the tags. Do not write any other file.')
     return "\n".join(out)
 
+KEYS = json.load(open(A.keys_file)).get("env", {}) if A.keys_file else {}
+def key(name): return KEYS.get(name) or "placeholder"
 CA = os.environ.get("SSL_CERT_FILE") or "/root/.ccr/ca-bundle.crt"
 import ssl
 CTX = ssl.create_default_context(cafile=CA) if os.path.exists(CA) else None
@@ -63,24 +65,25 @@ def post(url, body, headers):
 def call(vendor, model, text):
     t0 = time.time()
     if vendor == "openai":
-        j = post("https://api.openai.com/v1/responses", {"model": model, "input": text}, {"authorization": "Bearer placeholder"})
+        j = post("https://api.openai.com/v1/responses", {"model": model, "input": text}, {"authorization": "Bearer " + key("OPENAI_API_KEY")})
         out = "".join(c.get("text", "") for o in j.get("output", []) if o.get("type") == "message" for c in o.get("content", []))
         u = j.get("usage", {}); served = j.get("model"); tin, tout = u.get("input_tokens"), u.get("output_tokens")
     elif vendor == "xai":
-        j = post("https://api.x.ai/v1/chat/completions", {"model": model, "messages": [{"role": "user", "content": text}]}, {"authorization": "Bearer placeholder"})
+        j = post("https://api.x.ai/v1/chat/completions", {"model": model, "messages": [{"role": "user", "content": text}]}, {"authorization": "Bearer " + key("XAI_API_KEY")})
         out = j["choices"][0]["message"]["content"]; u = j.get("usage", {}); served = j.get("model"); tin, tout = u.get("prompt_tokens"), u.get("completion_tokens")
     elif vendor == "google":
-        j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {"contents": [{"role": "user", "parts": [{"text": text}]}]}, {"x-goog-api-key": "placeholder"})
+        j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {"contents": [{"role": "user", "parts": [{"text": text}]}]}, {"x-goog-api-key": key("GEMINI_API_KEY")})
         out = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]); u = j.get("usageMetadata", {})
         served = j.get("modelVersion"); tin, tout = u.get("promptTokenCount"), u.get("candidatesTokenCount")
     else: raise ValueError(vendor)
     return out, {"served_model": served, "input_tokens": tin, "output_tokens": tout, "seconds": round(time.time() - t0, 1)}
 
 FILE = re.compile(r'<file path="([^"]+)">\n?(.*?)\n?</file>', re.S)
+WT_TAG = A.models.replace(",", "+")[:60]
 def score(t, answer):
     files = {p: s for p, s in FILE.findall(answer)}
     wrote = [p for p in files if p in t["impl"]]
-    wt = f"{RUN}/wt-score"
+    wt = f"{RUN}/wt-score-" + re.sub(r"[^A-Za-z0-9.-]", "_", WT_TAG)
     subprocess.run(["git", "worktree", "remove", "--force", wt], cwd=REPO, capture_output=True); shutil.rmtree(wt, ignore_errors=True)
     subprocess.run(["git", "worktree", "add", "--detach", wt, t["commit"]], cwd=REPO, capture_output=True, check=True)
     try:
