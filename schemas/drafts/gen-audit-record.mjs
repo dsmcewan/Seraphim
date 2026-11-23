@@ -11,7 +11,9 @@ const END = "(?![\\s\\S])";
 const ID = { type: "string", pattern: `^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}${END}` };
 const HEX64 = { type: "string", pattern: `^[0-9a-f]{64}${END}` };
 const SIG = d => ({ description: d, type: ["string", "null"], pattern: `^[0-9a-f]{128}${END}` });
-const DATE = d => ({ description: d, type: ["string", "null"], pattern: `^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])${END}` });
+// A real Gregorian date (EYE-D-DATES A, 2026-11-23): each month's own length, and February 29 only in a leap year
+// (divisible by 4, and by 400 if a century). The pattern checks the calendar so no second check is needed.
+const DATE = d => ({ description: d, type: ["string", "null"], pattern: `^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)${END}` });
 const TEXT = (d, max = 65536) => ({ ...(d ? { description: d } : {}), type: "string", minLength: 1, maxLength: max });
 const NTEXT = (d, max = 8192) => ({ description: d, type: ["string", "null"], minLength: 1, maxLength: max });
 const BOOL = d => ({ description: d, type: "boolean" });

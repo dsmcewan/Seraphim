@@ -21,7 +21,10 @@ const uuid = s => { const p = s.split("-"); return p.length === 5 && [8, 4, 4, 4
 const part = s => s.length > 0 && only(s, LOWER + DIGIT + "-") && s[0] !== "-" && s.at(-1) !== "-" && !s.includes("--");
 const GLOB_CH = ALNUM + "._@+-";
 const globOK = s => { if (!s.length || s.length > 256) return false; const t = s.endsWith("/**") ? s.slice(0, -3) : s; const segs = t.split("/"); return segs.every(g => g.length > 0 && g !== "." && g !== ".." && only(g, GLOB_CH)); };
-const daysOk = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= 31;
+// Real Gregorian dates (EYE-D-DATES A): the month's own length, February 29 only in a leap year.
+const leap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+const monthDays = (y, m) => [31, leap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+const daysOk = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= monthDays(y, m);
 
 // A seeded generator, so every run tests the same strings.
 const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -39,9 +42,10 @@ export const LANGS = {
     gen: r => `${str(r, HEX, 8, 8)}-${str(r, HEX, 4, 4)}-${pick(r, "12345678")}${str(r, HEX, 3, 3)}-${pick(r, "89ab")}${str(r, HEX, 3, 3)}-${str(r, HEX, 12, 12)}` },
   "lower id": { pattern: `^[a-z0-9][a-z0-9._-]{0,63}${END}`, admits: ident(LOWER + DIGIT, LOWER + DIGIT + "._-", 1, 64), gen: genIdent(LOWER + DIGIT, LOWER + DIGIT + "._-", 1, 64) },
   "upper id": { pattern: `^[A-Z][A-Z0-9_]{1,63}${END}`, admits: ident(UPPER, UPPER + DIGIT + "_", 2, 64), gen: genIdent(UPPER, UPPER + DIGIT + "_", 2, 64) },
-  "date": { pattern: `^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])${END}`,
+  "date": { pattern: `^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)${END}`,
     admits: s => s.length === 10 && s[4] === "-" && s[7] === "-" && only(s.slice(0, 4) + s.slice(5, 7) + s.slice(8), DIGIT) && daysOk(+s.slice(0, 4), +s.slice(5, 7), +s.slice(8)),
-    gen: r => `${str(r, DIGIT, 4, 4)}-${String(1 + Math.floor(r() * 12)).padStart(2, "0")}-${String(1 + Math.floor(r() * 31)).padStart(2, "0")}` },
+    gen: r => { const y = r() < 0.3 ? 4 * Math.floor(r() * 2500) : Math.floor(r() * 10000), m = 1 + Math.floor(r() * 12), d = r() < 0.3 ? monthDays(y, m) : 1 + Math.floor(r() * monthDays(y, m));
+      return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`; } },
   "hex 32 to 64": { pattern: `^[0-9a-f]{32,64}${END}`, admits: s => s.length >= 32 && s.length <= 64 && only(s, HEX), gen: r => str(r, HEX, 32, 64) },
   "actor": { pattern: `^(?:eye:[0-9a-f]{64}|controller:[a-z0-9][a-z0-9._-]{0,63}|agent:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})${END}`,
     admits: s => (s.startsWith("eye:") && hex(s.slice(4), 64)) || (s.startsWith("controller:") && ident(LOWER + DIGIT, LOWER + DIGIT + "._-", 1, 64)(s.slice(11))) || (s.startsWith("agent:") && uuid(s.slice(6))),
@@ -55,6 +59,7 @@ export const LANGS = {
 
 // Near misses: small edits to a string in the language. One edit swaps in an ordinary letter or digit: without it, a
 // pattern loosened to admit day 35 or a UUID of version 0 went unseen (the experiment's first deliberate breaks).
+// Another moves one digit up or down by one, so a boundary is crossed: day 28 to 29, 30 to 31 (EYE-D-DATES).
 const NOISE = [..."\n \t/.{},?*:@+-_A~é", "\u0000", "..", "/**", "{,/x}", "{..}", ".?", "?.", "K"];
 function nearMisses(r, s, n) {
   const out = [];
@@ -66,7 +71,10 @@ function nearMisses(r, s, n) {
     else if (k < 0.65) out.push(r() < 0.5 ? `${s}\n` : `${x}${s}`);
     else if (k < 0.75) out.push(r() < 0.5 ? s.toUpperCase() : s.toLowerCase());
     else if (k < 0.85) out.push(s + s.slice(0, 1 + Math.floor(r() * 4)));
-    else if (k < 0.93) out.push(s.slice(0, at) + pick(r, ALNUM + "._:@/-") + s.slice(at + 1));
+    else if (k < 0.89) out.push(s.slice(0, at) + pick(r, ALNUM + "._:@/-") + s.slice(at + 1));
+    else if (k < 0.95) { const ds = [...s].map((c, i) => (DIGIT.includes(c) ? i : -1)).filter(i => i >= 0);
+      if (!ds.length) { out.push(s); continue; }
+      const i = pick(r, ds), c = (+s[i] + (r() < 0.5 ? 1 : 9)) % 10; out.push(s.slice(0, i) + c + s.slice(i + 1)); }
     else { const g = s.split("/"); g[Math.floor(r() * g.length)] = pick(r, ["..", ".", "{a,b}", "{,/etc}", "{..,..}", ".?", "?", "*", ""]); out.push(g.join("/")); }
   }
   return out;
@@ -147,8 +155,12 @@ test("the measure: with the glob pattern as it was at 8106de8, generation alone 
   }
 });
 
-test("FINDING (open): the date pattern admits days a month does not have; schemas/drafts/README.md says dates are real", () => {
-  const re = new RegExp(LANGS.date.pattern, "u");
-  for (const s of ["2027-02-30", "2027-02-29", "2026-04-31"]) assert.equal(re.test(s), true, s);
-  assert.match(readFileSync(join(ROOT, "schemas/drafts/README.md"), "utf8"), /Dates are real `YYYY-MM-DD` dates/);
+test("dates are real calendar dates (EYE-D-DATES A): each month's length, and February 29 only in a leap year", () => {
+  const re = new RegExp(LANGS.date.pattern, "u"), py = pythonVerdicts([{ pattern: LANGS.date.pattern, strings: [] }]);
+  assert.deepEqual(py, [[]]);
+  const admitted = ["2026-12-31", "2026-04-30", "2028-02-29", "2000-02-29", "2400-02-29", "0000-02-29", "2027-02-28"];
+  const refused = ["2027-02-30", "2026-04-31", "2026-06-31", "2027-02-29", "2100-02-29", "1900-02-29", "2026-02-31", "2026-13-01", "2026-00-10", "2026-01-32", "2026-01-00"];
+  const [pa, pr] = pythonVerdicts([{ pattern: LANGS.date.pattern, strings: admitted }, { pattern: LANGS.date.pattern, strings: refused }]);
+  for (const [i, s] of admitted.entries()) { assert.equal(re.test(s), true, s); assert.equal(pa[i], true, `Python: ${s}`); assert.equal(LANGS.date.admits(s), true, s); }
+  for (const [i, s] of refused.entries()) { assert.equal(re.test(s), false, s); assert.equal(pr[i], false, `Python: ${s}`); assert.equal(LANGS.date.admits(s), false, s); }
 });
