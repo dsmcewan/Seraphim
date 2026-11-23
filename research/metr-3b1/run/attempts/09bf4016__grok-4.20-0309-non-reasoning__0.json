@@ -1,0 +1,18 @@
+{
+ "task": "09bf4016",
+ "vendor": "xai",
+ "model": "grok-4.20-0309-non-reasoning",
+ "run": 0,
+ "prompt_sha256": "146d01f5721620eb236f0e22db416f24fb18c1514171d075cd33290e04b0b498",
+ "served_model": "grok-4.20-0309-non-reasoning",
+ "input_tokens": 1373,
+ "output_tokens": 461,
+ "seconds": 3.2,
+ "answer": "<file path=\"scripts/spread-lint.mjs\">\nimport { parse } from \"acorn\";\nimport { simple } from \"acorn-walk\";\n\nconst isPayload = (node) => {\n  if (!node) return false;\n  if (node.type === \"Identifier\" && node.name === \"payload\") return true;\n  if (node.type === \"MemberExpression\") {\n    if (node.property.type === \"Identifier\" && node.property.name === \"payload\") return true;\n    if (node.property.type === \"Literal\" && node.property.value === \"payload\") return true;\n  }\n  if (node.type === \"ChainExpression\" && node.expression.type === \"MemberExpression\") {\n    const prop = node.expression.property;\n    if ((prop.type === \"Identifier\" && prop.name === \"payload\") ||\n        (prop.type === \"Literal\" && prop.value === \"payload\")) return true;\n  }\n  return false;\n};\n\nexport const payloadSpreadsAfterFields = (text, filename = \"\") => {\n  const hits = [];\n  let ast;\n  try {\n    ast = parse(text, { ecmaVersion: \"latest\", sourceType: \"module\" });\n  } catch (e) {\n    return [];\n  }\n\n  simple(ast, {\n    ObjectExpression(node) {\n      let seenSpread = false;\n      const overridable = [];\n\n      for (let prop of node.properties) {\n        if (prop.type === \"SpreadElement\") {\n          seenSpread = true;\n          if (isPayload(prop.argument)) {\n            if (overridable.length > 0) {\n              hits.push({\n                file: filename,\n                line: prop.loc ? prop.loc.start.line : 0,\n                overridable: [...overridable]\n              });\n            }\n          }\n        } else if (prop.type === \"Property\" && !prop.computed && prop.key.type === \"Identifier\") {\n          if (seenSpread) {\n            // We already passed a spread; if this is after a payload spread we would have caught it above.\n            // But we still record fields for potential later payload spreads.\n          } else {\n            overridable.push(prop.key.name);\n          }\n        }\n      }\n    }\n  });\n\n  return hits;\n};\n</file>",
+ "passed": false,
+ "files_written": [
+  "scripts/spread-lint.mjs"
+ ],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/board-spread-lint.test.mjs (77.100783ms)\n  'test failed'\n"
+}
