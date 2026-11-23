@@ -14,6 +14,8 @@ import { readFileSync, mkdirSync, existsSync, realpathSync } from "node:fs";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { verifyPacket } from "./completion-packet.mjs";
 import { openBoard } from "../pantheon/src/board/index.mjs";
 import { publish } from "../pantheon/src/board/dag.mjs";
 import { boardState } from "../pantheon/src/board/controller.mjs";
@@ -25,6 +27,8 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(process.env.SERAPHIM_BOARD_ROOT ?? join(REPO, "board", "store"));
 const SEED = resolve(process.env.SERAPHIM_BOARD_SEED ?? join(REPO, "board", "seed.json"));
 const ROADMAP = resolve(process.env.SERAPHIM_ROADMAP ?? join(REPO, "board", "roadmap.json"));
+// Import files committed before offers needed a completion packet (EXP-PACKET-ON-OFFER), by SHA-256: they replay unchanged.
+const PRE_PACKET = resolve(process.env.SERAPHIM_PRE_PACKET ?? join(REPO, "board", "pre-packet-imports.json"));
 
 const fail = (msg, code = 2) => { console.error(`board: ${msg}`); process.exit(code); };
 
@@ -180,7 +184,21 @@ async function main() {
     // `updates` ([{key, merge}]) changes existing tickets in the same commit: merge's fields replace the ticket's,
     // under the same checks, and a field set to null is removed. key, slot, cid and links cannot be merged.
     if (typeof args.file !== "string") fail("import needs --file");
-    const doc = JSON.parse(readFileSync(resolve(args.file), "utf8"));
+    const raw = readFileSync(resolve(args.file));
+    const doc = JSON.parse(raw.toString("utf8"));
+    // AN OFFER CARRIES ITS PACKET (EXP-PACKET-ON-OFFER; roadmap v1.1 section 6 rule 3, "zero prose handoffs"). A new
+    // ticket in offered_review, or an update that sets offered_review, needs evidence.completion_packet naming the
+    // ticket and verifying against its commit: the tree re-derived, every named file's digest. A file listed in
+    // board/pre-packet-imports.json was committed before the rule and replays as it was.
+    const preRule = new Set(existsSync(PRE_PACKET) ? JSON.parse(readFileSync(PRE_PACKET, "utf8")).sha256 : []).has(createHash("sha256").update(raw).digest("hex"));
+    const offerNeedsPacket = (key, payload) => {
+      if (preRule) return;
+      const p = payload.evidence?.completion_packet;
+      if (!p) fail(`${key}: an offer for review needs evidence.completion_packet (node scripts/completion-packet.mjs build)`);
+      if (!Array.isArray(p.tickets) || !p.tickets.includes(key)) fail(`${key}: its completion_packet does not name ${key}`);
+      const bad = verifyPacket(p);
+      if (bad.length) fail(`${key}: its completion_packet does not verify: ${bad.map(b => `${b.code}: ${b.why}`).join("; ")}`);
+    };
     doc.tickets ??= [];
     doc.updates ??= [];
     if (doc.schema_version !== 1 || !Array.isArray(doc.tickets) || !Array.isArray(doc.updates) || !(doc.tickets.length + doc.updates.length)) {
@@ -209,6 +227,7 @@ async function main() {
       if (!WORK_STATES.has(state)) fail(`ticket ${key}: state must be one of ${[...WORK_STATES].join("|")}`);
       const payload = { ...extra, key, title, roadmap, state, depends_on: depends, artifact_slots: [] };
       if (state === "blocked") payload.block = { reason: reason ?? (depends.length ? `waits on ${depends.join(", ")}` : fail(`ticket ${key}: a blocked ticket needs a reason`)) };
+      if (state === "offered_review") offerNeedsPacket(key, payload);
       entries.push({ kind: "work_item", payload });
       seen.add(key);
     }
@@ -228,6 +247,7 @@ async function main() {
       for (const d of next.depends_on ?? []) if (d === u.key || !seen.has(d)) fail(`update ${u.key}: depends on ${d}, which is ${d === u.key ? "itself" : "not on the board"}`);
       if (next.state === "blocked" && !next.block?.reason) fail(`update ${u.key}: a blocked ticket needs block.reason`);
       if (next.state !== "blocked") delete next.block;
+      if (u.merge.state === "offered_review") offerNeedsPacket(u.key, next);
       entries.push({ kind: "work_item", payload: next });
       updated.add(u.key);
     }
@@ -252,6 +272,7 @@ async function main() {
     }
     if (typeof args.state === "string") {
       if (!WORK_STATES.has(args.state)) fail(`--state must be one of ${[...WORK_STATES].join("|")}`);
+      if (args.state === "offered_review") fail("an offer for review goes through an import file with a completion packet (EXP-PACKET-ON-OFFER)");
       next.state = args.state;
     }
     if (next.state === "blocked") {
