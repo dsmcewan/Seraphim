@@ -195,6 +195,13 @@ async function main() {
       for (const k of ["key", "title", "roadmap"]) if (typeof t[k] !== "string" || !t[k]) fail(`ticket ${t.key ?? "?"}: missing ${k}`);
       if (!declared.has(t.roadmap)) fail(`ticket ${t.key}: roadmap category "${t.roadmap}" is not declared in board/roadmap.json`);
       if (seen.has(t.key)) fail(`ticket ${t.key} already exists or is listed twice`);
+      // The engine sets slot, cid and links; this tool sets depends_on, block and artifact_slots from depends and reason.
+      // A ticket naming any of them is refused: the engine's projection would let a payload slot overwrite another
+      // item's (BUG-BOARD-SLOT-CLOBBER), and the tool's own fields would be silently overwritten.
+      for (const [k, why] of [["slot", "the engine sets it"], ["cid", "the engine sets it"], ["links", "the engine sets it"],
+        ["depends_on", "use depends"], ["block", "use reason"], ["artifact_slots", "this tool sets it"]]) {
+        if (k in t) fail(`ticket ${t.key}: ${k} cannot be set on a new ticket (${why})`);
+      }
       const { key, title, roadmap, depends = [], state: given, reason, ...extra } = t;
       if (!Array.isArray(depends)) fail(`ticket ${key}: depends must be an array`);
       for (const d of depends) if (!seen.has(d)) fail(`ticket ${key}: depends on ${d}, which is neither on the board nor earlier in the file`);

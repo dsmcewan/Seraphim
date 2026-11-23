@@ -176,3 +176,23 @@ test("the committed roadmap tickets all name declared categories and existing de
     keys.add(t.key);
   }
 });
+
+// BUG-BOARD-SLOT-CLOBBER, reached through this tool: a new ticket could carry `slot`, and the engine's projection spreads
+// the payload after the slot, so the ticket took another item's slot (found 2026-11-23 on a scratch board). A new ticket
+// may not name the engine's own fields (slot, cid, links) or the ones this tool sets from `depends` and `reason`
+// (depends_on, block, artifact_slots): before, those last three were silently overwritten.
+test("import refuses a new ticket that names a field the engine or this tool sets, and writes nothing", () => {
+  const b = scratch(); b.ok("init");
+  b.ok("add", "--key", "A-1", "--title", "a", "--roadmap", "core");
+  const head = b.status().commit;
+  const file = (t) => { const p = join(b.dir, `t-${Math.random()}.json`); writeFileSync(p, JSON.stringify({ schema_version: 1, tickets: [{ key: "C-1", title: "c", roadmap: "core", ...t }] })); return p; };
+  for (const [field, value, hint] of [["slot", "item:A-1", /engine sets it/], ["cid", "entry:x", /engine sets it/], ["links", {}, /engine sets it/],
+    ["depends_on", ["A-1"], /use depends/], ["block", { reason: "x" }, /use reason/], ["artifact_slots", ["x"], /this tool sets it/]]) {
+    const r = b.run("import", "--file", file({ [field]: value }));
+    assert.equal(r.status, 2, field); assert.match(r.stderr, new RegExp(`C-1: ${field}`)); assert.match(r.stderr, hint, field);
+    assert.equal(b.status().commit, head, `${field}: nothing written`);
+  }
+  assert.deepEqual(b.status().groups.core.map(i => [i.key, i.slot]), [["A-1", "item:A-1"]], "A-1 keeps its slot, alone");
+  const upd = join(b.dir, "u.json"); writeFileSync(upd, JSON.stringify({ schema_version: 1, updates: [{ key: "A-1", merge: { slot: "item:Z-9" } }] }));
+  assert.match(b.run("import", "--file", upd).stderr, /cannot be merged/, "an update still cannot move a slot");
+});
