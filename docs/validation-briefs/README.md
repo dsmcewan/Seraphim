@@ -6,10 +6,16 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 |---|---|---|---|
 | [VAL-SCH-V11.md](VAL-SCH-V11.md) | VAL-SCH-V11 | `42f1f83` | The roadmap v1.1 schema drafts SCH-1, 2, 3 and 5 (SCH-4 left out since EYE-D-LEGAL) |
 | [VAL-GATE.md](VAL-GATE.md) | VAL-GATE | `e9b7ae2` | The acceptance gate proposal |
-| [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `60ea6ad` | Seat powers, write-cones and the cross-lab review rule |
-| [VAL-KG.md](VAL-KG.md) | VAL-KG | `60ea6ad` | The knowledge graph copy, its board source and test runner |
+| [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `b3005ea` | Seat powers, write-cones and the cross-lab review rule |
+| [VAL-KG.md](VAL-KG.md) | VAL-KG | `b3005ea` | The knowledge graph copy, its board source and test runner, the ledger fix and the depth fix |
 | [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `947b5d1` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
 | [VAL-SCH4-SPLIT.md](VAL-SCH4-SPLIT.md) | VAL-SCH4-SPLIT | `f3d1b7f` | SCH-4 restructured as `audit_record.v1.json` (EYE-D-LEGAL S1) |
+| [VAL-ROSTER-XAI.md](VAL-ROSTER-XAI.md) | VAL-ROSTER-XAI | `b3005ea` | The roster amendment adding xAI (EYE-D-THIRD-LAB) |
+| [VAL-COACH.md](VAL-COACH.md) | VAL-COACH | `b3005ea` | The coach module (EYE-D-COACH C1 to C5 decided) |
+| [VAL-REFLECT.md](VAL-REFLECT.md) | VAL-REFLECT | `b3005ea` | The reflection module, the first reflections' evidence and the experiments' results |
+| [VAL-RESEARCH-OPT.md](VAL-RESEARCH-OPT.md) | VAL-RESEARCH-OPT | `b3005ea` | The research optimization module |
+| [VAL-SEAT-AB.md](VAL-SEAT-AB.md) | VAL-SEAT-AB | `b3005ea` | The seat A/B module |
+| [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `b3005ea` | The claim checker (RO3) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
@@ -22,3 +28,5 @@ VAL-ALLOWLIST was re-pinned again to `947b5d1` after the verifier gained its par
 VAL-GATE and VAL-SCH-V11 were re-pinned to `e9b7ae2` after the day-cost experiments: the gate gained checkpoints, and the schema README gained open choice L9. The schema files themselves did not change.
 
 VAL-SCH-V11 was re-pinned to `c9d81fd`, then to `42f1f83`, on 2026-11-23: the glob escapes' tests, then S2 A's two explicit rules. After The Eye's Final Decisions on the outside-lab legal-authority audit (EYE-D-LEGAL), it leaves SCH-4 out. SCH-4's restructure has its own brief, VAL-SCH4-SPLIT, pinned to `f3d1b7f`.
+
+On 2026-11-23 every ready validation ticket was checked for a brief. Six had none (VAL-ROSTER-XAI, VAL-COACH, VAL-REFLECT, VAL-RESEARCH-OPT, VAL-SEAT-AB, VAL-RESEARCH-CHECKER); each now has one, pinned to `b3005ea`. VAL-KG was re-pinned from `60ea6ad`, which predated the ledger fix, the depth fix and the frozen records; VAL-CONES was re-pinned because the ownership README gained the shared-cone variants. VAL-GATE, VAL-ALLOWLIST and VAL-SCH4-SPLIT were unchanged since their pins; VAL-SCH-V11's later changes concern only SCH-4, which it leaves out.
