@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "message": "EXP-PLANNER-AB proposed (smaller Claude tiers in the planner seat, scored by Codex) and EYE-D-AB-NONINF opened (whether a cheaper model shown no worse may replace a seat's model)",
+  "tickets": [
+    {
+      "key": "EYE-D-AB-NONINF",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: may a cheaper model replace a seat's model when it is shown no worse, rather than better?",
+      "detail": "seats/ab.mjs, and the board's rule it encodes (COORD-102, COORD-115, COORD-141), promote a challenger only when it leads: an exact two-sided sign test on discordant matched pairs, p <= 0.05, at least 20 pairs. A tie keeps the incumbent, and cost never decides. So a smaller model that does the work as well at lower cost can never be promoted. Options: (A) keep the rule: a challenger must be better; (B) add a non-inferiority path for a cheaper challenger: it may replace the incumbent when its first-pass gate survival is shown no worse than the incumbent's by more than a margin The Eye sets (for example 5 points, with the one-sided 95% bound inside the margin), and only then does cost decide; (C) as B, but only for helper work inside a seat (sweeps, drafts, checks), never for the seat's judgment. Claude recommends C to start: it lets cheaper models take bounded work now, and B can follow if EXP-PLANNER-AB shows the gap is small.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "raised_by": "Claude (planner), 2026-11-23, after the METR session's one-shot run put the three Claude tiers at the ceiling (17 to 18 of 19)"
+    },
+    {
+      "key": "EXP-PLANNER-AB",
+      "roadmap": "coordination",
+      "seat": "Claude (planner), arms run as helper agents; Codex scores",
+      "depends": [
+        "EYE-D-AB-NONINF"
+      ],
+      "reason": "awaits The Eye: approval to run it (RF2) and EYE-D-AB-NONINF, which sets whether a tie at lower cost can count",
+      "title": "Experiment: the planner seat's incumbent model against the two smaller Claude tiers, on planning tasks harder than the METR set",
+      "detail": "The METR session's run put all three Claude tiers at 17 to 18 of 19 on small one-shot tasks, so it cannot rank them. This experiment uses the planner seat's real work, which needs reading the board and the repository, and is scored by another lab.",
+      "activation_authority": "NONE",
+      "plan": {
+        "question": "Can a smaller Claude tier do the planner seat's work as well as the incumbent, and at what cost?",
+        "tasks": "at least 20, and up to 100 for sequential looks, each reconstructed at the commit before Claude did it, so no arm sees the incumbent's answer. Three kinds: (1) turn a validator's report into fix tickets and plans, as for VAL-SCH-V11 and VAL-ALLOWLIST round 1; (2) write the plan for a ready ticket, as for SCH-4-ENGAGEMENT-REF, STRICT-JSON, RES-CA-CHAPTERED, SHARED-CHECKER-FIX and ALLOWLIST-FIX-V1; (3) check another session's finding against the board, as for the critical-path and register plans",
+        "arms": "A: the incumbent planner model. B: one smaller Claude tier at a time, each its own experiment. Identical prompts and inputs; firstArm(task, seed) fixes which arm runs first",
+        "validator": "Codex (OpenAI) alone, so one lab judges both arms and none judges itself. It scores each answer blind, as passed, failed or not_established, against a rubric committed with its SHA-256 before any arm runs: every finding covered; files and write-cone correct, within a team reflect/reflect.mjs knows and respecting the pinned sets; acceptance tests that would fail before the fix; no seat-rule violation; every cited hash verifiable; nothing built on an unverified text",
+        "decision": "seats/ab.mjs decide(): first-pass gate survival on matched live pairs, as today, unless EYE-D-AB-NONINF adds a non-inferiority path. Cost per pass is reported for both arms either way",
+        "cost": "about a day: the arms run on the owner's Claude plan, and Codex scores on the owner's ChatGPT sign-in",
+        "not_established": [
+          "planning tasks drawn from one board on one day may share blind spots: a pass here says nothing about work unlike it",
+          "Claude chooses the tasks and runs the arms, so the task list and the prompts are committed with their SHA-256 before any arm runs, and The Eye or a coach from another lab may veto tasks"
+        ],
+        "adoption": "a result changes nothing by itself: The Eye decides whether any seat changes model"
+      }
+    }
+  ],
+  "updates": []
+}
