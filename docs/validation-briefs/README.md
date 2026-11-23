@@ -10,7 +10,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-KG.md](VAL-KG.md) | VAL-KG | `b3005ea` | The knowledge graph copy, its board source and test runner, the ledger fix and the depth fix |
 | [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `947b5d1` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
 | [VAL-SCH4-SPLIT.md](VAL-SCH4-SPLIT.md) | VAL-SCH4-SPLIT | `f3d1b7f` | SCH-4 restructured as `audit_record.v1.json` (EYE-D-LEGAL S1) |
-| [VAL-ROSTER-XAI.md](VAL-ROSTER-XAI.md) | VAL-ROSTER-XAI | `b3005ea` | The roster amendment adding xAI (EYE-D-THIRD-LAB) |
+| [VAL-ROSTER-XAI.md](VAL-ROSTER-XAI.md) | VAL-ROSTER-XAI | `10d6a91` | The roster amendment adding xAI (EYE-D-THIRD-LAB) |
 | [VAL-COACH.md](VAL-COACH.md) | VAL-COACH | `b3005ea` | The coach module (EYE-D-COACH C1 to C5 decided) |
 | [VAL-REFLECT.md](VAL-REFLECT.md) | VAL-REFLECT | `b3005ea` | The reflection module, the first reflections' evidence and the experiments' results |
 | [VAL-RESEARCH-OPT.md](VAL-RESEARCH-OPT.md) | VAL-RESEARCH-OPT | `b3005ea` | The research optimization module |
@@ -37,3 +37,5 @@ VAL-ENGINE-FIX was added on 2026-11-23, pinned to `eca4309`, after The Eye's dec
 VAL-REFLECT stays pinned to `b3005ea`. The second reflection cycle (2026-11-23) added a record, a test and a README section, but `reflect/reflect.mjs` is unchanged, and the new record is not in that validation's scope.
 
 VAL-RESEARCH-CHECKER was re-pinned to `8fe96b4` after IMP-EVAL-ANSWERS moved the evaluation set's answers into their own file. The checker module is unchanged.
+
+VAL-ROSTER-XAI was re-pinned to `10d6a91` after IMP-XAI-TERMS kept the cited xAI pages and corrected the README. `amend.mjs` and the entry are unchanged.
