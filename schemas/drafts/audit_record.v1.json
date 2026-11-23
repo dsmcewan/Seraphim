@@ -1,0 +1,829 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:schemas/audit_record.v1.json",
+  "title": "AuditRecord v1 (DRAFT, not frozen; SCH-4 restructured for EYE-D-LEGAL S1)",
+  "description": "One audit or review record: a shared evidence envelope, an authority record for every law, framework or policy it relies on, findings that keep a control's result apart from a statute's applicability and from an obligation being met, and exactly one engagement record (a covered third-party audit, an SB 813 IVO assessment, or an internal review). Supersedes the ab1405_report.v1.json draft, which mixed all three. The schema checks shape only; it makes no record compliant with any statute (A8). Every statutory element named here is an outside-lab audit's reading (docs/legal-audits/2026-11-23-authority-audit.md), NOT_ESTABLISHED until counsel confirms it (COUNSEL-AB1405). Draft by the Claude seat (SCH-REV-4) for The Eye to freeze (SCH-4-FREEZE).",
+  "x-seraphim-signature": {
+    "field": "record_sig_ed25519",
+    "algorithm": "Ed25519",
+    "signed_bytes": "UTF-8 of \"seraphim-sig-v1\\n\" + \"seraphim:schemas/audit_record.v1.json\" + \"\\n\" + RFC 8785 (JCS) canonical JSON of the record without record_sig_ed25519; every number an integer (EYE-D-SIGBYTES B)"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "engagement_type",
+    "evaluated_models",
+    "evidence_cas_digests",
+    "authority_records",
+    "findings",
+    "limitations_and_not_established",
+    "issued_ts_epoch",
+    "retention",
+    "covered_audit",
+    "ivo_assessment",
+    "internal_review",
+    "record_sig_ed25519"
+  ],
+  "properties": {
+    "record_id": {
+      "description": "This record's identifier.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "engagement_type": {
+      "description": "Which engagement record this is; exactly the matching block below is an object, the other two are null (LA-5).",
+      "type": "string",
+      "enum": [
+        "THIRD_PARTY_COVERED_AUDIT",
+        "SB813_IVO_ASSESSMENT",
+        "INTERNAL_GOVERNANCE"
+      ]
+    },
+    "evaluated_models": {
+      "description": "Every model evaluated (A9).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider_lab",
+          "model_id",
+          "config_sha256"
+        ],
+        "properties": {
+          "provider_lab": {
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "ANTHROPIC",
+              "GOOGLE",
+              "XAI",
+              "LOCAL_VPC"
+            ]
+          },
+          "model_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "evidence_cas_digests": {
+      "description": "The evidence the record rests on: the content-addressed digests the ledger records in artifact_cas_digests (A3 B). Every finding's digests are drawn from this list (verifier check).",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+      }
+    },
+    "authority_records": {
+      "description": "One per law, framework, order, contract or Seraphim policy the record relies on: its kind, whether and why it applies, its dates, and whether that reading is established (LA-14, LA-18, LA-19). A finding names these by authority_id.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authority_id",
+          "citation",
+          "source_version",
+          "authority_kind",
+          "applicability",
+          "applicability_basis",
+          "effective_date",
+          "operative_date",
+          "exceptions_checked",
+          "verification_status",
+          "established_by"
+        ],
+        "properties": {
+          "authority_id": {
+            "description": "This record's handle for the authority, e.g. CA_AB_1405.",
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,63}(?![\\s\\S])"
+          },
+          "citation": {
+            "description": "The specific clause, e.g. a Government Code section and subdivision, a NIST tenet, a contract clause.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "source_version": {
+            "description": "Which version of the source: chapter and statutes year, publication date, contract revision.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "authority_kind": {
+            "description": "What kind of authority it is (proposals/roadmap-v1.2/CROSSWALK.md, section 1). Only ENACTED_OPERATIVE, ENACTED_FUTURE and CONTRACTUAL can ground a legal obligation (verifier check).",
+            "type": "string",
+            "enum": [
+              "ENACTED_OPERATIVE",
+              "ENACTED_FUTURE",
+              "EXECUTIVE_DIRECTION",
+              "PUBLISHED_VOLUNTARY",
+              "PROPOSED_GUIDANCE",
+              "PROPOSED_LEGISLATION",
+              "SERAPHIM_VOLUNTARY",
+              "CONTRACTUAL"
+            ]
+          },
+          "applicability": {
+            "description": "Whether it applies to this engagement: CONDITIONAL applies only to a qualifying entity or activity; NOT_ESTABLISHED never becomes a pass.",
+            "type": "string",
+            "enum": [
+              "APPLIES",
+              "CONDITIONAL",
+              "NOT_APPLICABLE",
+              "NOT_ESTABLISHED"
+            ]
+          },
+          "applicability_basis": {
+            "description": "The determination: jurisdiction, client activity, entity role, audit subject and covered provision (LA-14).",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "effective_date": {
+            "description": "When the authority took or takes effect, YYYY-MM-DD; null if not established.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)(?![\\s\\S])"
+          },
+          "operative_date": {
+            "description": "A later trigger for the provision relied on, YYYY-MM-DD, e.g. a registration requirement's start; null if none or not established.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)(?![\\s\\S])"
+          },
+          "exceptions_checked": {
+            "description": "Whether the authority's exceptions were assessed for this engagement.",
+            "type": "boolean"
+          },
+          "verification_status": {
+            "description": "Whether this reading of the authority is established. ESTABLISHED needs established_by.",
+            "type": "string",
+            "enum": [
+              "ESTABLISHED",
+              "FAILED",
+              "NOT_ESTABLISHED"
+            ]
+          },
+          "established_by": {
+            "description": "Who established the reading (for a statute, counsel), with their role; null unless ESTABLISHED.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "if": {
+          "required": [
+            "verification_status"
+          ],
+          "properties": {
+            "verification_status": {
+              "const": "ESTABLISHED"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "established_by": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "description": "What the record finds, keeping three kinds apart: a control's result (CONTROL_RESULT), whether an authority applies (APPLICABILITY), and whether a legal obligation is met (OBLIGATION_SATISFIED). A passing control never stands for a met obligation.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "finding_kind",
+          "authority_ids",
+          "status",
+          "statement",
+          "evidence_cas_digests"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+          },
+          "finding_kind": {
+            "type": "string",
+            "enum": [
+              "CONTROL_RESULT",
+              "APPLICABILITY",
+              "OBLIGATION_SATISFIED"
+            ]
+          },
+          "authority_ids": {
+            "description": "The authority records this finding rests on.",
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{1,63}(?![\\s\\S])"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ESTABLISHED",
+              "FAILED",
+              "NOT_ESTABLISHED"
+            ]
+          },
+          "statement": {
+            "description": "What was found.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "evidence_cas_digests": {
+            "type": "array",
+            "maxItems": 4096,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            }
+          }
+        },
+        "if": {
+          "required": [
+            "finding_kind"
+          ],
+          "properties": {
+            "finding_kind": {
+              "enum": [
+                "APPLICABILITY",
+                "OBLIGATION_SATISFIED"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "authority_ids": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "limitations_and_not_established": {
+      "description": "Limitations, and every claim not established; never empty. For a covered audit this is the report's limitations element.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      }
+    },
+    "issued_ts_epoch": {
+      "description": "When the record was issued, integer Unix-epoch seconds. The ledger establishes it: the earliest REPORT_ISSUED line naming this record's digest counts, and a record claiming a later issue fails (verifier check, EYE-D-A5).",
+      "type": "integer",
+      "minimum": 0
+    },
+    "retention": {
+      "description": "How long the record is kept, and under which duty.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retention_class",
+        "retention_until_ts_epoch"
+      ],
+      "properties": {
+        "retention_class": {
+          "description": "Which retention duty this record falls under; the classes are kept apart (LA-12). AB1405_AUDIT_DOCUMENTATION is at least ten years from issue, counted as 315,576,000 s (EYE-D-A5, kept by EYE-D-LEGAL T1; verifier check).",
+          "type": "string",
+          "enum": [
+            "AB1405_AUDIT_DOCUMENTATION",
+            "SB813_REDACTED_REPORT_INFORMATION",
+            "SB53_DISCLOSURE",
+            "SERAPHIM_VOLUNTARY_ARCHIVE"
+          ]
+        },
+        "retention_until_ts_epoch": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "covered_audit": {
+      "description": "The covered third-party audit (AB 1405, where it applies): an object exactly when engagement_type is THIRD_PARTY_COVERED_AUDIT.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "auditor",
+        "report_elements",
+        "independence",
+        "compliance_statement"
+      ],
+      "properties": {
+        "auditor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "registration_status",
+            "registration_id"
+          ],
+          "properties": {
+            "name": {
+              "description": "The auditing entity.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "registration_status": {
+              "description": "The auditor's registration under AB 1405. REGISTRY_NOT_OPEN before the registry exists.",
+              "type": "string",
+              "enum": [
+                "REGISTERED",
+                "NOT_REGISTERED",
+                "REGISTRY_NOT_OPEN",
+                "NOT_ESTABLISHED"
+              ]
+            },
+            "registration_id": {
+              "description": "The registration number, once registered; null otherwise.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
+        "report_elements": {
+          "description": "The report's elements; with limitations_and_not_established and compliance_statement they make the six a covered-audit report carries (LA-10; counsel maps each to its clause).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope_and_objectives",
+            "results_summary",
+            "deficiency_remediations",
+            "internal_framework_assessment"
+          ],
+          "properties": {
+            "scope_and_objectives": {
+              "description": "Scope and objectives, including the statute assessed.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            "results_summary": {
+              "description": "Results; the evidence is evidence_cas_digests and the findings.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            "deficiency_remediations": {
+              "description": "One entry per deficiency; may be empty.",
+              "type": "array",
+              "maxItems": 4096,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "owner",
+                  "action",
+                  "due_ts_epoch"
+                ],
+                "properties": {
+                  "owner": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+                  },
+                  "action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
+                  },
+                  "due_ts_epoch": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "internal_framework_assessment": {
+              "description": "The assessment of the auditee's internal safety framework: its implementation and adherence, not only a comparison (LA-10).",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "framework_ref",
+                "implementation_assessed",
+                "adherence_assessed",
+                "assessment"
+              ],
+              "properties": {
+                "framework_ref": {
+                  "description": "The auditee's internal safety framework, as published or provided.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "implementation_assessed": {
+                  "description": "Whether the framework's implementation was assessed, not only its text (LA-10).",
+                  "type": "boolean"
+                },
+                "adherence_assessed": {
+                  "description": "Whether the auditee's adherence to it was assessed (LA-10).",
+                  "type": "boolean"
+                },
+                "assessment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 65536
+                }
+              }
+            }
+          }
+        },
+        "independence": {
+          "description": "The independence conditions for a covered audit. All must hold; the verdicts are attested facts, and counsel confirms the list (LA-9).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "financial_or_business_interest_in_auditee",
+            "auditor_built_or_operated_subject",
+            "reviews_own_work",
+            "engagement_employment_conflict",
+            "subject_matter_employment_within_12_months",
+            "impartiality_threat_unresolved",
+            "competence_established",
+            "fee_contingent_on_outcome",
+            "agency_standards_applied",
+            "professional_standards_exception",
+            "cross_lab_verifier_enforced"
+          ],
+          "properties": {
+            "financial_or_business_interest_in_auditee": {
+              "description": "A financial or business interest in the auditee (LA-9).",
+              "type": "boolean"
+            },
+            "auditor_built_or_operated_subject": {
+              "description": "The auditor designed, built, implemented or operated the subject (A1's built_by_auditor).",
+              "type": "boolean"
+            },
+            "reviews_own_work": {
+              "description": "The audit would review work the auditor materially performed (LA-9).",
+              "type": "boolean"
+            },
+            "engagement_employment_conflict": {
+              "description": "An employment conflict arising from the engagement (LA-9).",
+              "type": "boolean"
+            },
+            "subject_matter_employment_within_12_months": {
+              "description": "Someone on the audit worked for the auditee on the subject matter within the prior 12 months (A1's cooling-off; LA-9).",
+              "type": "boolean"
+            },
+            "impartiality_threat_unresolved": {
+              "description": "A threat to impartiality that is not resolved (LA-9).",
+              "type": "boolean"
+            },
+            "competence_established": {
+              "description": "The auditor's competence for this audit is established (LA-9).",
+              "type": "boolean"
+            },
+            "fee_contingent_on_outcome": {
+              "description": "The fee depends on the result (A1).",
+              "type": "boolean"
+            },
+            "agency_standards_applied": {
+              "description": "The agency's independence standards applied, once issued; null until then (LA-9).",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "professional_standards_exception": {
+              "description": "A statutory professional-standards exception relied on, e.g. for a CPA firm; null if none (LA-9; counsel confirms).",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "cross_lab_verifier_enforced": {
+              "description": "Seraphim's voluntary cross-lab rule (SERAPHIM_VOLUNTARY, EYE-D-SCH4 A1). It improves the review; it is not one of the statutory independence conditions (LA-9).",
+              "type": "boolean"
+            }
+          }
+        },
+        "compliance_statement": {
+          "description": "The auditor-signed, dated compliance statement (LA-10).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "signer_name",
+            "signer_role",
+            "signer_authority",
+            "signed_date",
+            "statement",
+            "signer_sig_ed25519"
+          ],
+          "properties": {
+            "signer_name": {
+              "description": "Who signs the statement.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "signer_role": {
+              "description": "Their role in the auditing entity.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "signer_authority": {
+              "description": "Their authority to sign for the auditing entity (LA-10).",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "signed_date": {
+              "description": "The date the statement is signed, YYYY-MM-DD; null until signed.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)(?![\\s\\S])"
+            },
+            "statement": {
+              "description": "The compliance statement.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            "signer_sig_ed25519": {
+              "description": "The signer's own Ed25519 signature over the statement, 128 lower-case hex; null until signed. It is not record_sig_ed25519: a ledger or record signature authenticates bytes, not the statement (LA-10).",
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+            }
+          }
+        }
+      }
+    },
+    "ivo_assessment": {
+      "description": "The SB 813 IVO assessment: an object exactly when engagement_type is SB813_IVO_ASSESSMENT. SB 813 does not, by itself, require any developer or operator to undergo one (LA-6).",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "ivo_name",
+        "designation_status",
+        "designation_date",
+        "approved_criteria_ref",
+        "submitted_methodologies",
+        "fee_contingent_on_outcome"
+      ],
+      "properties": {
+        "ivo_name": {
+          "description": "The independent verification organization.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "designation_status": {
+          "description": "The organization's designation under SB 813 (LA-13).",
+          "type": "string",
+          "enum": [
+            "DESIGNATED",
+            "APPLICATION_PENDING",
+            "NOT_DESIGNATED",
+            "NOT_ESTABLISHED"
+          ]
+        },
+        "designation_date": {
+          "description": "The designation date, YYYY-MM-DD; null unless DESIGNATED.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[048]|[2468][048]|[13579][26])00)-02-29)(?![\\s\\S])"
+        },
+        "approved_criteria_ref": {
+          "description": "The government-approved criteria the assessment follows; null until approved (LA-13).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "submitted_methodologies": {
+          "description": "The methodologies and benchmarks the organization declared in its application: declared, not government-approved (LA-13).",
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        },
+        "fee_contingent_on_outcome": {
+          "description": "Payment conditioned on the assessment's result (LA-13).",
+          "type": "boolean"
+        }
+      }
+    },
+    "internal_review": {
+      "description": "An internal governance review: an object exactly when engagement_type is INTERNAL_GOVERNANCE.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "statutory_audit"
+      ],
+      "properties": {
+        "reviewer": {
+          "description": "Who reviewed.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "statutory_audit": {
+          "description": "Always false: an internal review is not a covered audit and claims no statutory compliance (LA-5).",
+          "const": false
+        }
+      }
+    },
+    "record_sig_ed25519": {
+      "description": "The issuer's Ed25519 signature over the whole record, over the bytes x-seraphim-signature names; null until signed (EYE-D-SIGBYTES B). It authenticates the record; it is not the auditor's compliance statement.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{128}(?![\\s\\S])"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "engagement_type"
+        ],
+        "properties": {
+          "engagement_type": {
+            "const": "THIRD_PARTY_COVERED_AUDIT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "covered_audit": {
+            "type": "object",
+            "properties": {
+              "independence": {
+                "properties": {
+                  "financial_or_business_interest_in_auditee": {
+                    "const": false
+                  },
+                  "auditor_built_or_operated_subject": {
+                    "const": false
+                  },
+                  "reviews_own_work": {
+                    "const": false
+                  },
+                  "engagement_employment_conflict": {
+                    "const": false
+                  },
+                  "subject_matter_employment_within_12_months": {
+                    "const": false
+                  },
+                  "impartiality_threat_unresolved": {
+                    "const": false
+                  },
+                  "competence_established": {
+                    "const": true
+                  },
+                  "fee_contingent_on_outcome": {
+                    "const": false
+                  },
+                  "cross_lab_verifier_enforced": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "ivo_assessment": {
+            "type": "null"
+          },
+          "internal_review": {
+            "type": "null"
+          },
+          "retention": {
+            "properties": {
+              "retention_class": {
+                "const": "AB1405_AUDIT_DOCUMENTATION"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "engagement_type"
+        ],
+        "properties": {
+          "engagement_type": {
+            "const": "SB813_IVO_ASSESSMENT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ivo_assessment": {
+            "type": "object",
+            "properties": {
+              "fee_contingent_on_outcome": {
+                "const": false
+              }
+            }
+          },
+          "covered_audit": {
+            "type": "null"
+          },
+          "internal_review": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "engagement_type"
+        ],
+        "properties": {
+          "engagement_type": {
+            "const": "INTERNAL_GOVERNANCE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "internal_review": {
+            "type": "object"
+          },
+          "covered_audit": {
+            "type": "null"
+          },
+          "ivo_assessment": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

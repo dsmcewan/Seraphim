@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's decision EYE-D-ENGINE-FIX: fix the six board-engine flaws in Seraphim's copy, as recorded divergences",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-ENGINE-FIX",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "packet": null,
+          "option": "Fix here",
+          "owner_words": "fix the engine bugs here",
+          "put_as": "Claude's recommendation in chat: fix the six flaws here, before Wave 1 has several seats writing the board, each changed copy recorded in PROVENANCE.json diverged; the alternative was to leave the copy identical and fix them in a successor engine",
+          "content": "The six reported flaws are fixed in Seraphim's copy of the board engine. Each changed copied file is recorded in PROVENANCE.json diverged with its SHA-256, why and the bug's ticket; files stays 4e5cdd2's. Each fix is test-first and offered for review; a non-Anthropic lab validates it.",
+          "starts": [
+            "BUG-BOARD-SELF-ACCEPT",
+            "BUG-BOARD-OFFER-DRIFT",
+            "BUG-BOARD-LEASE-FENCE",
+            "BUG-BOARD-OURS-POLICY",
+            "BUG-BOARD-APPROVAL-LAUNDER",
+            "BUG-BOARD-SLOT-CLOBBER"
+          ]
+        }
+      }
+    },
+    {
+      "key": "BUG-BOARD-SELF-ACCEPT",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    },
+    {
+      "key": "BUG-BOARD-OFFER-DRIFT",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    },
+    {
+      "key": "BUG-BOARD-LEASE-FENCE",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    },
+    {
+      "key": "BUG-BOARD-OURS-POLICY",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    },
+    {
+      "key": "BUG-BOARD-APPROVAL-LAUNDER",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    },
+    {
+      "key": "BUG-BOARD-SLOT-CLOBBER",
+      "merge": {
+        "seat": "Claude",
+        "state": "ready",
+        "block": null
+      }
+    }
+  ]
+}

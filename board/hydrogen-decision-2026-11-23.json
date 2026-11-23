@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "message": "The Eye chose A on Hydrogen (EYE-D-HYDROGEN): no delegation until shown safe, 10 counts the whole tree, an unadmitted agent ends the session",
+  "tickets": [
+    {
+      "key": "GOV-UNADMITTED-STOP",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-D-HYDROGEN"
+      ],
+      "state": "ready",
+      "seat": "Google (implementer)",
+      "title": "End an implementer session when an agent appears that the governor did not admit (EYE-D-HYDROGEN A)",
+      "detail": "Planned by Claude, dispatched by Codex, implemented by Google (Neon: a small dispatch), validated by Codex; Claude accepts or rejects after the validation. Needs the Google key to run against the SDK; the acceptance tests run on recorded event streams without it.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google (Neon)",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "a trajectory the governor did not admit ends the implementer session at once, fail closed, with the trajectory and its parent recorded",
+        "files": [
+          "pantheon/src/antigravity/subagents.mjs (it already records unbound_trajectories, line 173)",
+          "the session code that reads the governor's state",
+          "PROVENANCE.json (diverged entries: copied OPHANIM files)",
+          "tests on recorded event streams"
+        ],
+        "write_cone": "the files above only",
+        "acceptance_tests_first": [
+          "an event stream with a trajectory the governor never admitted ends the session with its own code, naming the trajectory and its parent",
+          "a stream where every trajectory was admitted is unaffected",
+          "a trajectory first seen through an event, with no admission before it, counts as unadmitted"
+        ],
+        "measure": "the tests pass, and removing the stop turns the first one red",
+        "not_established": [
+          "whether the SDK emits any event for an agent created through the three unhooked tools (L-715); if it does not, this stop cannot see that agent, and RES-HYDROGEN-REPLICATION finds out"
+        ],
+        "send_back": "a completion packet (node scripts/completion-packet.mjs build) naming GOV-UNADMITTED-STOP"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-HYDROGEN",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "owner_words": "A on Hydrogen",
+          "option": "A",
+          "put_as": "a Final Decision question with three options; Claude recommended A",
+          "content": "Hydrogen stays at no delegation (ceiling 0, depth 1) until RES-HYDROGEN-REPLICATION shows every spawn reaches the controller. Carbon's 10 counts every live agent under a Carbon agent, at any depth. Any session in which an agent appears that the controller did not admit is ended.",
+          "starts": [
+            "GOV-UNADMITTED-STOP"
+          ]
+        }
+      }
+    },
+    {
+      "key": "GOV-CARBON-10",
+      "merge": {
+        "plan": {
+          "acceptance_tests_first": [
+            "a Carbon implementer is admitted a 10th live subagent and refused an 11th, with the refusal naming the ceiling",
+            "the count is over the whole tree: a live agent at depth 2, were one admitted, counts toward the same 10",
+            "Neon still refuses a 5th, and Hydrogen still delegates to none",
+            "PROVENANCE.json verifies, with each changed copied file in diverged, ticket GOV-CARBON-10"
+          ],
+          "files": [
+            "pantheon/src/config/antigravity-sdk.json (subagents.ceilings and its basis)",
+            "pantheon/src/capability/runtimes.json (states the ceilings)",
+            "PROVENANCE.json (a diverged entry: both are copied OPHANIM files)",
+            "the tests that read the ceilings (pantheon/src/antigravity/subagents.mjs and config.mjs read them)"
+          ],
+          "goal": "Carbon admits up to 10 live agents under it, counted over its whole tree at any depth (EYE-D-GOOGLE-LEADS, EYE-D-HYDROGEN A); Neon stays at 4 and Hydrogen at 0",
+          "measure": "the acceptance tests pass, and putting 8 back turns the first one red",
+          "not_established": [
+            "whether the Antigravity SDK runtime itself admits 10 live subagents under one parent; the ceilings were observed on SDK 0.1.24 and 10 has not been run",
+            "whether OPHANIM takes the same change upstream"
+          ],
+          "send_back": "a completion packet (node scripts/completion-packet.mjs build) naming GOV-CARBON-10",
+          "write_cone": "the files above only; no other copied file"
+        }
+      }
+    },
+    {
+      "key": "RES-HYDROGEN-REPLICATION",
+      "merge": {
+        "decides": "whether EYE-D-HYDROGEN A can relax: Hydrogen stays at no delegation until this shows every spawn reaches the controller"
+      }
+    }
+  ]
+}

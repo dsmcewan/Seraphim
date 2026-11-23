@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "message": "HANDOFF-PIPELINE: show the handoff chain as GitHub Actions blocks (deferred by the owner)",
+  "tickets": [
+    {
+      "key": "HANDOFF-PIPELINE",
+      "roadmap": "coordination",
+      "state": "blocked",
+      "reason": "deferred by the owner on 2026-11-23 (\"we'll do it later\")",
+      "seat": "Google (implementer)",
+      "title": "A GitHub Actions workflow in Seraphim that shows each ticket's handoff chain as linked blocks",
+      "detail": "Seraphim has no workflows, so GitHub never runs its tests and shows no handoffs. A workflow on each push could draw one linked block per stage (Claude plans, Codex dispatches, Google implements, Codex validates, Claude or The Eye accepts) for each ticket in flight, with its evidence (completion packet, validation result), plus the test suite and the board rebuild as blocks. It can show only handoffs recorded in the repository. When the owner un-defers it, Claude writes the plan and Codex dispatches it to Google (a small Neon team)."
+    }
+  ],
+  "updates": []
+}

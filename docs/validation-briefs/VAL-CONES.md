@@ -1,14 +1,16 @@
 # Validation brief: VAL-CONES (seat powers and write-cones, roadmap v1.1)
 
-**Board ticket:** VAL-CONES. **Commit:** `60ea6add0e35b7b3db29028d80ef11a35009a1d0`. **Seat:** Codex. **Source:** roadmap v1.1, section 2.
+**Board ticket:** VAL-CONES. **Commit:** `b3005eadf7965b4d5269ffcbf0378092d9992f34`. **Seat:** Codex. **Source:** roadmap v1.1, section 2.
 
 `proposals/ownership/` is an inert proposal (`activation_authority: NONE`) of `OWNERSHIP.json`, which is The Eye's to install, plus `cone-check.mjs`. `cone-check.mjs` checks a seat's changes against its write cone and checks reviews against the cross-lab rule.
+
+**Re-pinned 2026-11-23** from `60ea6ad`. Only `proposals/ownership/README.md` changed: it records, under O1, the three workable variants the shared-cone experiment found (The Eye's choice; the proposal file is unchanged).
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 60ea6add0e35b7b3db29028d80ef11a35009a1d0
+git checkout --detach b3005eadf7965b4d5269ffcbf0378092d9992f34
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -18,7 +20,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 |---|---|
 | `proposals/ownership/OWNERSHIP.proposed.json` | `cf94f16c67ed2b30d70634dcce24d9b568f6bd4b047153c6a6f7738bff7a6e86` |
 | `proposals/ownership/cone-check.mjs` | `07df45a94d94c18ed79e5510ba5b49f75fa2349c4abaf3cd451e48430b2f4e79` |
-| `proposals/ownership/README.md` | `11d6b6e4598de31e400e6216cd63f5e10d236daf58596b9850e2ffaa70e8b5a7` |
+| `proposals/ownership/README.md` | `1e82c5447de2432509fb58e499627beffc451e59bd1c18543682df4e4ce27e70` |
 | `tests/ownership.test.mjs` | `250b93cd27123f59a4bdf5f3a5d3d53efbe13a14b7556c0e13ad55d79e77de16` |
 | `docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md` (the source) | `23e7f78a42a481e061be4ec30510ecee79fa133c72f23906f05341440c24ea9e` |
 

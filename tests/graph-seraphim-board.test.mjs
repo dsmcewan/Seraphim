@@ -97,6 +97,10 @@ test("in the composed graph: the board's tickets, their state, and bounded closu
     const dependents = reach(view, "A-1", { direction: "reverse", depth: 4 });
     assert.deepEqual(dependents.nodes.map(n => [n.key, n.depth]), [["B-1", 1], ["C-1", 2]]);
     assert.deepEqual(reach(view, "C-1", { direction: "forward", depth: 1 }).nodes.map(n => n.key), ["B-1"]);
+    // A list the depth cut short says so: C-1 is two steps from A-1, so at depth 1 the answer is incomplete.
+    assert.equal(dependents.complete, true, "depth 4 reaches everything downstream of A-1");
+    const cut = reach(view, "A-1", { direction: "reverse", depth: 1 });
+    assert.deepEqual([cut.nodes.map(n => n.key), cut.complete], [["B-1"], false]);
     assert.equal(reach(view, "NOPE", { direction: "reverse" }).ok, false);
   } finally { g.close(); }
 });

@@ -30,8 +30,13 @@ const good = () => ({
   ephemeral_pubkey_ed25519: "0123456789abcdef".repeat(4), issued_ts_epoch: 1795373295, expires_ts_epoch: 1795376895, parent_key_epoch_id: null,
 });
 const rotated = () => ({ ...good(), provider_lab: "LOCAL_VPC", base_weight_lineage: "example-base-a", parent_key_epoch_id: "epoch-0001" });
-// What JSON Schema cannot say (draft choice D5); the verifier adds it.
-const verify = r => [...check(identity, r), ...(r.expires_ts_epoch > r.issued_ts_epoch ? [] : ["$: expires_ts_epoch must be after issued_ts_epoch"])];
+// What JSON Schema cannot say; the verifier adds it: expiry after issue (D5 A) and at most 24 hours after it (D6 B,
+// decided by The Eye 2026-11-23, EYE-D-SCH1).
+const KEY_LIFETIME_MAX = 86400;
+const verify = r => [...check(identity, r),
+  ...(r.expires_ts_epoch > r.issued_ts_epoch ? [] : ["$: expires_ts_epoch must be after issued_ts_epoch"]),
+  ...(Number.isInteger(r.expires_ts_epoch) && Number.isInteger(r.issued_ts_epoch) && r.expires_ts_epoch - r.issued_ts_epoch > KEY_LIFETIME_MAX
+    ? [`$: expires_ts_epoch must be at most ${KEY_LIFETIME_MAX} s after issued_ts_epoch`] : [])];
 
 test("AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted", () => {
   assert.deepEqual(Object.keys(identity.properties), IDENTITY_FIELDS);
@@ -76,6 +81,16 @@ test("AgentIdentityChain: each missing field, an extra field, and an expiry not 
   for (const f of IDENTITY_FIELDS) { const r = good(); delete r[f]; assert.ok(verify(r).some(e => e.includes(`missing ${f}`)), f); }
   assert.ok(verify({ ...good(), model_digest: "x" }).some(e => e.includes("unexpected field model_digest")), "v1's model_digest is gone");
   assert.ok(verify({ ...good(), expires_ts_epoch: 1795373295 }).some(e => e.includes("after issued")));
+});
+
+test("AgentIdentityChain: a key lives at most 24 hours, and the router checks model_id against the allowlist (EYE-D-SCH1 D6 B, D3 A)", () => {
+  const at = 1795373295;
+  assert.deepEqual(verify({ ...good(), issued_ts_epoch: at, expires_ts_epoch: at + 86400 }), [], "exactly 24 hours");
+  assert.ok(verify({ ...good(), issued_ts_epoch: at, expires_ts_epoch: at + 86401 }).some(e => e.includes("at most 86400")), "one second over");
+  assert.match(identity.properties.expires_ts_epoch.description, /86,400 s/);
+  assert.match(identity.properties.expires_ts_epoch.description, /D6 B/);
+  assert.match(identity.properties.model_id.description, /allowlist/);
+  assert.match(identity.properties.model_id.description, /D3 A/);
 });
 
 test("AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)", () => {

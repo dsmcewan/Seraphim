@@ -492,6 +492,44 @@
     "graph/README.md",
     "scripts/test-graph.mjs",
     "tests/graph-copy.test.mjs",
-    "tests/graph-seraphim-board.test.mjs"
-  ]
+    "tests/graph-seraphim-board.test.mjs",
+    "packages/ledger/tests/fixtures/partial-append.mjs"
+  ],
+  "diverged": {
+    "packages/ledger/chain.mjs": {
+      "sha256": "sha256:feaa5a796da633d9e3c89b4779a7b00a8109d36ec7dd3b0ff4e0b59d9519e4d6",
+      "why": "A reader that catches another process mid-append read the live tail as a torn append and refused (OPHANIM CI 2026-11-21, KD2-8). read() now reads again while a live writer holds the lock, until the line is complete or lockTimeoutMs passes; a tail with no writer, a stale lock, or a writer refusing its own torn tail is still refused, and nothing is repaired or discarded. append() now loops until every byte is written, so a short write cannot leave a half line. Ported from OPHANIM PR #91 commit d58ca4b, which never landed in OPHANIM.",
+      "ticket": "KG-LEDGER-RACE"
+    },
+    "packages/ledger/tests/append.test.mjs": {
+      "sha256": "sha256:ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+      "why": "Two tests for KG-LEDGER-RACE: d58ca4b's test that a reader sees a complete signed append while a worker writer has published only the first half (and that the same missing newline with no writer is refused), and a Seraphim test that an append refuses a torn tail at once rather than waiting out the lock timeout.",
+      "ticket": "KG-LEDGER-RACE"
+    },
+    "pantheon/src/board/controller.mjs": {
+      "sha256": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+      "why": "Three of the six engine flaws in the local builder's report of 2026-11-23 (The Eye's decision EYE-D-ENGINE-FIX). BUG-BOARD-SLOT-CLOBBER: boardState's projections, and acceptanceStatus's list of a branch's artifacts, spread the payload last, so a work_item carrying {slot, cid, links} was projected as occupying a slot it does not, and an artifact naming another revision's cid borrowed that revision's passing run; the payload now goes first and the derived fields after it. BUG-BOARD-SELF-ACCEPT: artifacts are projected with their author, and acceptanceStatus treats an unknown maker as not independent instead of counting every seat's run. BUG-BOARD-OFFER-DRIFT: each offer lists the artifact slots where its ref's head no longer carries what was offered (an offered slot moved or removed, or an artifact the offer never named), and the integrate trigger drops a drifted offer. Reproductions and deliberate breaks: tests/board-engine-fixes.test.mjs.",
+      "ticket": "EYE-D-ENGINE-FIX"
+    },
+    "pantheon/src/board/integrate.mjs": {
+      "sha256": "sha256:a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+      "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): reviewAck, which ship()'s REVIEW gate reads, uses merge.mjs's standingCritiques, the same rule as approvalFor, instead of matching critiques by content digest across history.",
+      "ticket": "EYE-D-ENGINE-FIX"
+    },
+    "pantheon/src/board/merge.mjs": {
+      "sha256": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+      "why": "Two of the six engine flaws (EYE-D-ENGINE-FIX). BUG-BOARD-OURS-POLICY: the \"ours\" policy declared for the root ticket was never implemented and fell through to take-theirs; planMerge now keeps ours for such a slot whichever side moved. BUG-BOARD-APPROVAL-LAUNDER: approvalFor matched critiques by content digest across history; the new standingCritiques counts only a reviewer's current critique head in the commit's tree, for the artifact's own slot, bound to its bytes, with board visibility, and an entry that names no slot finds none. Reproductions: tests/board-engine-fixes.test.mjs.",
+      "ticket": "EYE-D-ENGINE-FIX"
+    },
+    "pantheon/src/board/refs.mjs": {
+      "sha256": "sha256:b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+      "why": "BUG-BOARD-LEASE-FENCE (EYE-D-ENGINE-FIX): the lease fence read item covers only from the tree being landed, so a seat could list a leased item's artifact under an item it leased itself, or land a tree with no items, and move the artifact. Covers now come from the landed tree, the tree it replaces and every board ref's head, and every active lease covering a changed slot must be the one presented. Reproductions: tests/board-engine-fixes.test.mjs.",
+      "ticket": "EYE-D-ENGINE-FIX"
+    },
+    "pantheon/tests/board-merge.test.mjs": {
+      "sha256": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+      "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): one call in \"a blocking finding blocks even alongside an approval from another vendor\" passed approvalFor a stub {links: {bytes}}, which approvalFor's own contract says not to do; under the standing-critique rule a stub names no slot and finds nothing. It now passes the real artifact entry; the test's four assertions (2 critiques, 1 approval, 1 block, not ok) are unchanged.",
+      "ticket": "EYE-D-ENGINE-FIX"
+    }
+  }
 }

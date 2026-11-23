@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "message": "VAL-BOARD-TOOL-FIELDS ready for Codex: the one Claude-built candidate no brief covered",
+  "tickets": [
+    {
+      "key": "VAL-BOARD-TOOL-FIELDS",
+      "roadmap": "coordination",
+      "state": "ready",
+      "seat": "Codex",
+      "title": "Validate BOARD-TOOL-FIELDS: the board tool refuses reserved fields on a new ticket (at 15fc72b)",
+      "detail": "Codex validates the Claude-built candidate BOARD-TOOL-FIELDS against the brief; The Eye accepts or rejects it after the result (EYE-D-CLAUDE-WORK A).",
+      "evidence": {
+        "brief": "docs/validation-briefs/VAL-BOARD-TOOL-FIELDS.md",
+        "candidate_commit": "15fc72bcf791ebffe076b8ca547ba777dc4e624f"
+      }
+    }
+  ],
+  "updates": []
+}

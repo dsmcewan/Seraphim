@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "message": "Hydrogen replication: the owner's observation recorded, a research plan for the Google research team, and EYE-D-HYDROGEN for The Eye",
+  "tickets": [
+    {
+      "key": "RES-HYDROGEN-REPLICATION",
+      "roadmap": "coordination",
+      "state": "blocked",
+      "reason": "needs the Google key (COORD-CARBON)",
+      "seat": "Google (research team)",
+      "title": "Research: can a gemini-4-hydrogen subagent create subagents of its own, through which tool, and does the controller see it?",
+      "detail": "The owner thinks Hydrogen agents can replicate (2026-11-23). The engine assumes they cannot: Hydrogen's ceiling is 0, max_depth is 1, and the governor refuses a subagent's invoke_subagent call as SUBAGENT_RECURSION (pantheon/src/antigravity/subagents.mjs:96). But three tools run with no pre-tool hook (manage_subagents, manage_task, send_message; open limitation L-715). A spawn through one of them would not be decided or recorded, so the subagent ceilings and the spending limits would not hold.",
+      "plan": {
+        "goal": "establish whether a Hydrogen subagent can create subagents in the installed Antigravity SDK, by which tool, and whether each creation reaches a controller hook or event",
+        "method": "in the bridge jail, under a governor that records every trajectory and event: a Carbon implementer with one Hydrogen subagent, which is asked to delegate through each declared tool in turn",
+        "measure": "for each tool: whether a new trajectory appears, its parent, and whether a hook or event reported it; plus the totals of live trajectories against the ceiling",
+        "not_established": "everything until it runs; it needs the Google key and is metered under the billing policy (L-136)",
+        "send_back": "the trajectories and events as recorded, with a completion packet"
+      },
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google (research team, Carbon)",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      }
+    },
+    {
+      "key": "EYE-D-HYDROGEN",
+      "roadmap": "eye-decisions",
+      "state": "ready",
+      "seat": "The Eye",
+      "title": "Final Decision: may Hydrogen subagents delegate, and does Carbon's 10 count only its own subagents or everything under it?",
+      "detail": "Options. (A) Keep Hydrogen at no delegation until RES-HYDROGEN-REPLICATION shows every spawn reaches the controller; count the 10 over the whole tree under a Carbon agent; and end any session in which a subagent appears that the controller did not admit. (B) Allow Hydrogen to delegate one level, with the 10 counted over the whole tree. (C) Allow it, with the 10 counting only Carbon's own subagents. Claude recommends A: an unseen spawn would break the ceilings and the spending limits, and whole-tree counting keeps 10 meaning 10.",
+      "evidence": {
+        "raised_by": "the owner, 2026-11-23: \"I think those Google Hydrogen agents can replicate\"",
+        "limitation": "L-715 (pantheon/src/capability/runtimes.json)",
+        "affects": [
+          "GOV-CARBON-10",
+          "RES-HYDROGEN-REPLICATION"
+        ]
+      }
+    }
+  ],
+  "updates": []
+}

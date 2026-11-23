@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "message": "Validation briefs: six written and two re-pinned at b3005ea (f0c912f)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-ROSTER-XAI",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-ROSTER-XAI.md (f0c912f)",
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34"
+        }
+      }
+    },
+    {
+      "key": "VAL-COACH",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "brief": "docs/validation-briefs/VAL-COACH.md (f0c912f)"
+        }
+      }
+    },
+    {
+      "key": "VAL-REFLECT",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "brief": "docs/validation-briefs/VAL-REFLECT.md (f0c912f)"
+        }
+      }
+    },
+    {
+      "key": "VAL-RESEARCH-OPT",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "brief": "docs/validation-briefs/VAL-RESEARCH-OPT.md (f0c912f)"
+        }
+      }
+    },
+    {
+      "key": "VAL-SEAT-AB",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "brief": "docs/validation-briefs/VAL-SEAT-AB.md (f0c912f)"
+        }
+      }
+    },
+    {
+      "key": "VAL-RESEARCH-CHECKER",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-RESEARCH-CHECKER.md (f0c912f)",
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34"
+        }
+      }
+    },
+    {
+      "key": "VAL-KG",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-KG.md (f0c912f)",
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "repinned": "re-pinned from 60ea6ad, which predated the ledger fix, the depth fix and the frozen records"
+        }
+      }
+    },
+    {
+      "key": "VAL-CONES",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-CONES.md (f0c912f)",
+          "candidate_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+          "repinned": "re-pinned from 60ea6ad: the ownership README gained the shared-cone variants"
+        }
+      }
+    }
+  ]
+}

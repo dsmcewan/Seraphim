@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "message": "The 13 Codex-seated wave builds re-seated under EYE-D-SEATS: Google implements, Codex dispatches and validates (owner's go-ahead)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "W1-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W1-C2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W1-C3",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W3-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W3-C2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W2-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W2-C2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W2-C3",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W4-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W4-C2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W5-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W5-C2",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    },
+    {
+      "key": "W6-C1",
+      "merge": {
+        "seat": "Google (implementer)",
+        "seat_before": "Codex",
+        "dispatch": {
+          "dispatcher": "Codex",
+          "implementer": "Google",
+          "validator": "Codex",
+          "adversarial_review": "xAI",
+          "planner_and_acceptor": "Claude",
+          "decision": "EYE-D-SEATS"
+        },
+        "reseated": {
+          "on": "2026-11-23",
+          "why": "Seated with Codex as builder from roadmap v1.1, before EYE-D-SEATS; under the seat rule Google builds and Codex dispatches and validates, so Codex does not validate its own build. Re-seated at the owner's go-ahead."
+        }
+      }
+    }
+  ]
+}

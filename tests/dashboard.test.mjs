@@ -1,7 +1,11 @@
 // The Horizon dashboard is built from the knowledge graph and proved complete against the board before it is written.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collect, render, embedded, boardItems, forecast } from "../scripts/build-dashboard.mjs";
+import { collect, render, embedded, boardItems, forecast, downstream } from "../scripts/build-dashboard.mjs";
+import { seraphimGraph } from "../graph/seraphim-graph.mjs";
+import { ticketId } from "../graph/seraphim-board.mjs";
+import { openBoard } from "../pantheon/src/board/index.mjs";
+import { boardState } from "../pantheon/src/board/controller.mjs";
 
 test("the build holds exactly the board's tickets, and refuses to write when the graph and the board disagree", () => {
   const items = boardItems();
@@ -43,4 +47,25 @@ test("the forecast: what blocks now, what will block next, what waits on somethi
   for (const k of fr.nw) assert.ok(["ready", "active", "offered_review"].includes(real[k].s), k);
   for (const k of fr.nx) assert.equal(real[k].s, "blocked", k);
   for (const k of r.data.outside) assert.equal(real[k].d.filter(d => real[d] && !["done", "cancelled"].includes(real[d].s)).length, 0, k);
+});
+
+// The graph's closure stops at depth 16, its ceiling, and says so (coverage.limit "depth"). The board's chains are
+// deeper than that (VAL-ALLOWLIST to W6-EYE is 17 steps on 2026-11-23), so the dashboard continues from the frontier.
+// Capped at any depth from 1 to 16, the result must be the same set of tickets as an uncapped walk of the board.
+test("downstream counts are complete at any depth cap: the walk continues from where the graph's ceiling stops it", () => {
+  // The reference reads the board store directly, not the graph: keys and dependencies as the board holds them.
+  const items = boardState({ ...openBoard(new URL("../board/store", import.meta.url).pathname), ref: "refs/board/seraphim" }).items, rev = new Map();
+  for (const i of items) for (const d of i.depends_on ?? []) rev.set(d, [...(rev.get(d) ?? []), i.key]);
+  assert.ok(rev.size > 50, "the reference sees the board's dependencies");
+  const uncapped = k => { const s = new Set(), q = [k]; while (q.length) for (const n of rev.get(q.pop()) ?? []) if (!s.has(n)) { s.add(n); q.push(n); } return [...s].sort(); };
+  const deepest = items.map(i => i.key).reduce((a, k) => (uncapped(k).length > uncapped(a).length ? k : a));
+  const g = seraphimGraph();
+  try {
+    const view = g.graph.view();
+    for (const depth of [1, 2, 5, 16]) for (const i of items) {
+      const got = [...downstream(view, ticketId(i.key), depth)].map(id => view.node(id).attributes.key).sort();
+      assert.deepEqual(got, uncapped(i.key), `${i.key} at depth ${depth}`);
+    }
+    assert.ok(uncapped(deepest).length > 40, `${deepest} has ${uncapped(deepest).length} tickets downstream`);
+  } finally { g.close(); }
 });

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-GOOGLE-LEADS: Codex may send up to 2 Carbons, a Neon and a Hydrogen",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-GOOGLE-LEADS",
+      "merge": {
+        "dispatch_allowance": {
+          "owner_words": "it can send 2 Carbons, a neon, and a hydrogen if it wants",
+          "reading": "at Codex's discretion, up to 4 Google lead agents at a time: 2 gemini-4-carbon, 1 gemini-4-neon and 1 gemini-4-hydrogen",
+          "with_the_ceilings": "each Carbon may have up to 10 live agents under it (whole tree), the Neon up to 4, and the Hydrogen none (EYE-D-HYDROGEN A), so at most 28 live Google agents at once: 2 x (1 + 10) + (1 + 4) + 1",
+          "not_established": "whether the owner meant at a time or per dispatch; Claude recorded its reading and asked"
+        }
+      }
+    }
+  ]
+}

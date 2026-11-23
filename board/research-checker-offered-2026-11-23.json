@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "message": "RESEARCH-CHECKER offered for review at 309b85b; VAL-RESEARCH-CHECKER for Codex; EXP-CLAIM-CHECK-RUN for the measured run; SCH-4's next step",
+  "tickets": [
+    {
+      "key": "VAL-RESEARCH-CHECKER",
+      "roadmap": "coordination",
+      "state": "ready",
+      "seat": "Codex",
+      "decisions": [
+        "EYE-D-EXPERIMENTS"
+      ],
+      "title": "Validate the claim checker (RESEARCH-CHECKER): the cross-lab admission, the verbatim-quote rule, the verdict aggregation, the evaluation set and the measure",
+      "detail": "Candidate 309b85b5239eb91b973f3be69420924bb3495fbe. Files and SHA-256: research/claim-checker.mjs 34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5; research/fixtures/claim-check-eval.json 6321bb503dfd2196de634719fae296b313c7eb108fb6a82f086feb7ff8fab165; research/README.md 4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026; tests/research-claim-checker.test.mjs aae56cdd1faaac2e69369c3ae101fdf012ddeb194a647af09e80baa8e2468a92. Check: a refused checker is never called; support, partial support and contradiction need a verbatim quote of at most 2,000 characters, never normalized; failures are never support; a contradiction is never hidden; the evaluation set's truth is consistent with its sources and is never shown to a checker; plantedRecall lists exactly what citationIntegrity calls unsupported. Try to get unsupported support past the module. Claude wrote this; a non-Anthropic lab validates it."
+    },
+    {
+      "key": "EXP-CLAIM-CHECK-RUN",
+      "roadmap": "coordination",
+      "seat": "Controller",
+      "decisions": [
+        "EYE-D-EXPERIMENTS"
+      ],
+      "depends": [
+        "VAL-RESEARCH-CHECKER"
+      ],
+      "title": "Run the claim-checker measure with a real model seat: on research/fixtures/claim-check-eval.json, the checker must list all 5 planted unsupported claims (and report its false flags)",
+      "reason": "after Codex validates the module; needs a checker seat from a lab other than the Carbon team's (Google) and that seat's key, held by the credential proxy, never by the seat"
+    }
+  ],
+  "updates": [
+    {
+      "key": "RESEARCH-CHECKER",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "candidate_commit": "309b85b5239eb91b973f3be69420924bb3495fbe",
+          "files": {
+            "research/claim-checker.mjs": "34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5",
+            "research/fixtures/claim-check-eval.json": "6321bb503dfd2196de634719fae296b313c7eb108fb6a82f086feb7ff8fab165",
+            "research/README.md": "4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026",
+            "tests/research-claim-checker.test.mjs": "aae56cdd1faaac2e69369c3ae101fdf012ddeb194a647af09e80baa8e2468a92"
+          },
+          "built": "research/claim-checker.mjs: admitChecker (cross-lab rule), checkClaims (one request per cited source; uncited not sent; unreadable sources free; verbatim-quote rule; failures never support), claimVerdict (contradiction wins), plantedRecall (the measure)",
+          "tests": "tests/research-claim-checker.test.mjs 10/10 with scripted checkers; a lazy checker with real quotes misses all 5 planted claims, so only the measure catches it; eleven deliberate breaks each turned the tests red (two survived the first run; two added tests catch them); npm test 257/257, graph runner 337/337 on Node 24.22.1; research tests 17/17 on Node 22.23.4",
+          "limits": "the measure has not been run against a model (EXP-CLAIM-CHECK-RUN)",
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "SCH-4",
+      "merge": {
+        "next": "Restructured as schemas/drafts/audit_record.v1.json (SCH-REV-4, offered for review); validated by VAL-SCH4-SPLIT, reviewed by counsel (COUNSEL-AB1405), frozen separately (SCH-4-FREEZE)."
+      }
+    }
+  ]
+}

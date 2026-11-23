@@ -47,7 +47,8 @@ export function reach(view, key, {direction, depth = 4} = {}) {
     const a = view.node(n.id).attributes ?? {};
     return {key: a.key, depth: n.depth, state: a.state ?? null, unresolved: Boolean(a.unresolved)};
   });
-  return {ok: true, key, direction, depth: d, complete: r.coverage?.complete ?? null, coverage: r.coverage, nodes};
+  // complete: nothing was cut off. The closure reports a cut as coverage.limit ('depth', 'nodes' or 'edges').
+  return {ok: true, key, direction, depth: d, complete: r.coverage.limit === null, coverage: r.coverage, nodes};
 }
 
 function main(argv) {

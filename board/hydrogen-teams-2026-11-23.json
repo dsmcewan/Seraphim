@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-GOOGLE-LEADS: the owner prefers Hydrogen sent as building teams of 3",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-GOOGLE-LEADS",
+      "merge": {
+        "hydrogen_teams": {
+          "owner_words": "I always encourage you to send the Hydrogens as building teams of 3 though. They are so fast",
+          "for_planning": "Claude sizes Hydrogen work as building teams of 3: three Hydrogen agents, each with its own items and files, none writing the same file, and no Hydrogen delegating (EYE-D-HYDROGEN A). Under a Carbon (10) that is up to three teams of 3; under a Neon (4), one team of 3.",
+          "not_established": "whether a Hydrogen team of 3 dispatched on its own counts as the one Hydrogen in the dispatch allowance, or is three; Claude asked"
+        }
+      }
+    }
+  ]
+}

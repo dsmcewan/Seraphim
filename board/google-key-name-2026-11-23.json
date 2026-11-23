@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "message": "The Google key: the engine reads GEMINI_API_KEY, not GOOGLE_API_KEY; the research plan names the google-antigravity SDK",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "COORD-CARBON",
+      "merge": {
+        "evidence": {
+          "key_name": {
+            "owner_named": "GOOGLE_API_KEY",
+            "engine_reads": "GEMINI_API_KEY",
+            "where": [
+              "pantheon/src/board/run-item.mjs:636 (refuses an agy seat without GEMINI_API_KEY)",
+              "pantheon/bin/agy-seat.mjs:67 (refuses early: SEAT_NO_CREDENTIAL)"
+            ],
+            "note": "The controller's model gateway holds the key; the seat never does. A key saved only as GOOGLE_API_KEY is refused before any request. Either the same key is also set as GEMINI_API_KEY, or the engine is changed to accept GOOGLE_API_KEY (implementation: Google via Codex, in copied files). The owner decides."
+          },
+          "sdk": {
+            "distribution": "google-antigravity",
+            "verified_version": "0.1.24",
+            "source": "pantheon/src/config/antigravity-sdk.json",
+            "installed_here": false
+          }
+        }
+      }
+    },
+    {
+      "key": "EYE-D-GOOGLE-LEADS",
+      "merge": {
+        "key_name": {
+          "owner_named": "GOOGLE_API_KEY",
+          "engine_reads": "GEMINI_API_KEY",
+          "where": [
+            "pantheon/src/board/run-item.mjs:636 (refuses an agy seat without GEMINI_API_KEY)",
+            "pantheon/bin/agy-seat.mjs:67 (refuses early: SEAT_NO_CREDENTIAL)"
+          ],
+          "note": "The controller's model gateway holds the key; the seat never does. A key saved only as GOOGLE_API_KEY is refused before any request. Either the same key is also set as GEMINI_API_KEY, or the engine is changed to accept GOOGLE_API_KEY (implementation: Google via Codex, in copied files). The owner decides."
+        }
+      }
+    },
+    {
+      "key": "RES-HYDROGEN-REPLICATION",
+      "merge": {
+        "plan": {
+          "goal": "establish whether a Hydrogen subagent can create subagents in the installed Antigravity SDK, by which tool, and whether each creation reaches a controller hook or event",
+          "measure": "for each tool: whether a new trajectory appears, its parent, and whether a hook or event reported it; plus the totals of live trajectories against the ceiling",
+          "method": "in the bridge jail, under a governor that records every trajectory and event: a Carbon implementer with one Hydrogen subagent, which is asked to delegate through each declared tool in turn",
+          "not_established": "everything until it runs; it needs the Google key and is metered under the billing policy (L-136)",
+          "send_back": "the trajectories and events as recorded, with a completion packet",
+          "sdk": {
+            "distribution": "google-antigravity",
+            "verified_version": "0.1.24",
+            "source": "pantheon/src/config/antigravity-sdk.json",
+            "installed_here": false,
+            "owner_words": "ITS THE GOODLE-ANTIGRAVITY DDK",
+            "needs": "the google-antigravity SDK installed where the trial runs (0.1.24 is the version the ceilings and the unhooked tools were observed on; a newer one may differ, and the trial records which it ran)"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:schemas/completion_packet.v1.json",
+  "title": "CompletionPacket v1 (DRAFT, not frozen; EXP-PACKET-ON-OFFER)",
+  "description": "A seat's completion packet (roadmap v1.1, section 6, rule 3: zero prose handoffs): the roadmap's six fields and the tickets it completes. The shape only; scripts/completion-packet.mjs verifies a packet against its commit (the tree re-derived, each file's digest) and requires a null model_id to be quarantined. Draft by the Claude seat for The Eye.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["commit_sha", "tree_sha256", "provider_lab", "model_id", "cas_digests", "quarantined_items", "tickets"],
+  "properties": {
+    "commit_sha": { "description": "The full commit the work is at.", "type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])" },
+    "tree_sha256": { "description": "Git's SHA-256 tree id of the commit's files, re-derived from git archive.", "type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])" },
+    "provider_lab": { "description": "The lab of the seat that built it.", "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,31}(?![\\s\\S])" },
+    "model_id": { "description": "The model, or null with a quarantined item saying why.", "type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}(?![\\s\\S])" },
+    "cas_digests": {
+      "description": "Each named file's SHA-256 at the commit, by relative repository path.",
+      "type": "object", "minProperties": 1, "maxProperties": 1000,
+      "propertyNames": { "type": "string", "maxLength": 512, "pattern": "^(?:(?!\\.\\.?/)[^/\\u0000-\\u001f]+/)*(?!\\.\\.?(?![\\s\\S]))[^/\\u0000-\\u001f]+(?![\\s\\S])" },
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])" }
+    },
+    "quarantined_items": {
+      "description": "What is QUARANTINED or NOT_ESTABLISHED, and why.",
+      "type": "array", "maxItems": 100,
+      "items": { "type": "object", "additionalProperties": false, "required": ["item", "status", "why"],
+        "properties": { "item": { "type": "string", "minLength": 1, "maxLength": 300 }, "status": { "type": "string", "enum": ["QUARANTINED", "NOT_ESTABLISHED"] }, "why": { "type": "string", "minLength": 1, "maxLength": 2000 } } }
+    },
+    "tickets": { "description": "The board tickets it completes.", "type": "array", "minItems": 1, "maxItems": 50,
+      "items": { "type": "string", "maxLength": 64, "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*(?![\\s\\S])" } }
+  }
+}

@@ -30,15 +30,15 @@ implement ──► coach ⇄ builder (at most 3 rounds) ──► review ──
 
 The module calls no provider. The caller supplies `coachTurn` and `builderTurn`, the same way the research team is given `runNode`.
 
-## Open choices for The Eye
+## Choices (all decided by The Eye, 2026-11-23)
 
 | # | Question | Draft choice |
 |---|---|---|
 | C1 | Can the coach also validate the same work? | **Decided (The Eye, 2026-11-23): rotate.** The seat or lab that coached a piece of work never validates it; Agy coaches what Codex validates. `validatorRefusal` enforces it from the recorded contributions (`COACH_VALIDATES`). |
-| C2 | Is the coach always Codex? | No. Any model seat that passes the cross-lab rule. |
-| C3 | Is coaching mandatory? | Not decided. Nothing calls this module yet. |
-| C4 | Log lines are unsigned | The chain detects edits. As with the gate's log, cutting lines off the end needs an external anchor. The ledger (SCH-3) is the intended home, once frozen. |
-| C5 | Coach turns as a graph source | Not built. The log's form would let the knowledge graph index findings and disputes per ticket. |
+| C2 | Is the coach always Codex? | **Decided (The Eye, 2026-11-23): no.** Any model seat that passes the cross-lab rule. |
+| C3 | Is coaching mandatory? | **Decided (The Eye, 2026-11-23): optional for now.** Nothing calls this module yet, and Codex has not validated it (VAL-COACH). |
+| C4 | Log lines are unsigned | **Decided (The Eye, 2026-11-23): the log moves onto the signed ledger (SCH-3) once the schemas are frozen** (board ticket COACH-LEDGER). Until then the chain detects edits, and, as with the gate's log, cutting lines off the end needs an external anchor. |
+| C5 | Coach turns as a graph source | **Decided (The Eye, 2026-11-23): later** (board ticket COACH-GRAPH, after VAL-COACH). The log's form would let the knowledge graph index findings and disputes per ticket. |
 
 ## Tests
 

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "message": "The Eye chose A for the Google key: save it as GEMINI_API_KEY; the board-rule handoff sent",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "COORD-CARBON",
+      "merge": {
+        "evidence": {
+          "key_name": {
+            "engine_reads": "GEMINI_API_KEY",
+            "note": "The controller's model gateway holds the key; the seat never does. A key saved only as GOOGLE_API_KEY is refused before any request. Either the same key is also set as GEMINI_API_KEY, or the engine is changed to accept GOOGLE_API_KEY (implementation: Google via Codex, in copied files). The owner decides.",
+            "owner_named": "GOOGLE_API_KEY",
+            "where": [
+              "pantheon/src/board/run-item.mjs:636 (refuses an agy seat without GEMINI_API_KEY)",
+              "pantheon/bin/agy-seat.mjs:67 (refuses early: SEAT_NO_CREDENTIAL)"
+            ],
+            "decision": {
+              "decided_by": "The Eye",
+              "decided_ts": "2026-11-23",
+              "recorded_by": "Claude",
+              "owner_words": "A",
+              "option": "A",
+              "content": "The same Google key is saved under the name the engine reads, GEMINI_API_KEY; no code change. On the owner's machine, as an environment variable. In this cloud environment, as a network secret for generativelanguage.googleapis.com (header x-goog-api-key), with GEMINI_API_KEY set to a placeholder so the real key never sits in a variable. The owner saves it; Claude never handles the value.",
+              "options_offered": [
+                "(A) save the same key as GEMINI_API_KEY (recommended)",
+                "(B) change the engine to accept GOOGLE_API_KEY"
+              ]
+            }
+          },
+          "sdk": {
+            "distribution": "google-antigravity",
+            "installed_here": false,
+            "source": "pantheon/src/config/antigravity-sdk.json",
+            "verified_version": "0.1.24"
+          },
+          "waiting_on": "the owner saving the key as GEMINI_API_KEY"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-GOOGLE-LEADS",
+      "merge": {
+        "key_name": {
+          "engine_reads": "GEMINI_API_KEY",
+          "note": "The controller's model gateway holds the key; the seat never does. A key saved only as GOOGLE_API_KEY is refused before any request. Either the same key is also set as GEMINI_API_KEY, or the engine is changed to accept GOOGLE_API_KEY (implementation: Google via Codex, in copied files). The owner decides.",
+          "owner_named": "GOOGLE_API_KEY",
+          "where": [
+            "pantheon/src/board/run-item.mjs:636 (refuses an agy seat without GEMINI_API_KEY)",
+            "pantheon/bin/agy-seat.mjs:67 (refuses early: SEAT_NO_CREDENTIAL)"
+          ],
+          "decision": {
+            "decided_by": "The Eye",
+            "decided_ts": "2026-11-23",
+            "recorded_by": "Claude",
+            "owner_words": "A",
+            "option": "A",
+            "content": "The same Google key is saved under the name the engine reads, GEMINI_API_KEY; no code change. On the owner's machine, as an environment variable. In this cloud environment, as a network secret for generativelanguage.googleapis.com (header x-goog-api-key), with GEMINI_API_KEY set to a placeholder so the real key never sits in a variable. The owner saves it; Claude never handles the value.",
+            "options_offered": [
+              "(A) save the same key as GEMINI_API_KEY (recommended)",
+              "(B) change the engine to accept GOOGLE_API_KEY"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

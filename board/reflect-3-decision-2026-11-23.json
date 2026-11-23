@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's decisions EYE-D-DATES (A) and EYE-D-REFLECT-3 (schemas/python-grammar runs)",
+  "tickets": [
+    {
+      "key": "EYE-D-REFLECT-3",
+      "roadmap": "eye-decisions",
+      "state": "done",
+      "seat": "The Eye",
+      "title": "Reflection cycle 3: which experiments run (RF2), and whether the board session is told about the offer rule",
+      "decision": {
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-23",
+        "recorded_by": "Claude",
+        "packet": null,
+        "owner_words": "Yes to all three",
+        "put_as": "three Final Decision questions in chat, each with Claude's recommendation, after 7b1b2fe",
+        "content": "RF2: schemas/python-grammar runs, the cheapest of cycle 3's four proposals; the other three wait. The handoff about the offer rule is sent to the session that writes the board.",
+        "starts": [
+          "EXP-PYTHON-GRAMMAR"
+        ]
+      }
+    },
+    {
+      "key": "EXP-PYTHON-GRAMMAR",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-D-REFLECT-3"
+      ],
+      "state": "ready",
+      "seat": "Claude",
+      "title": "Experiment schemas/python-grammar: run every grammar's strings through Python's re as well as JavaScript's",
+      "detail": "Approach spike, costed at hours; kept or discarded on the stated measure.",
+      "evidence": {
+        "from_reflection": "docs/reflections/2026-11-23-cycle-3.json, schemas/python-grammar",
+        "measure": "A pattern with $ in place of the end lookahead is caught by the grammar test."
+      }
+    },
+    {
+      "key": "SCH-DATE-REAL",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-D-DATES"
+      ],
+      "state": "ready",
+      "seat": "Claude",
+      "title": "Dates in the schema drafts are real calendar dates: the pattern encodes the calendar (EYE-D-DATES A)",
+      "detail": "The date pattern admits 2027-02-30 and 2026-04-31. Under EYE-D-DATES A it encodes the Gregorian calendar, leap years included, checked by the three implementations and the grammar test. Re-pins the briefs that pin a changed draft."
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-DATES",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "recorded_by": "Claude",
+          "packet": null,
+          "owner_words": "Yes to all three",
+          "option": "A",
+          "put_as": "a Final Decision question in chat with three options; Claude recommended A",
+          "content": "Dates in the schema drafts are real calendar dates: the pattern encodes the calendar, leap years included.",
+          "starts": [
+            "SCH-DATE-REAL"
+          ]
+        }
+      }
+    }
+  ]
+}

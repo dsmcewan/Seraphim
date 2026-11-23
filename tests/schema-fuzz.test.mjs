@@ -15,7 +15,7 @@ const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "
 
 test("three implementations agree on 600 mutated records per schema, and the same seed gives the same cases", () => {
   const r = fuzz({ cases: 600, seed: 1, python: PY });
-  assert.equal(r.length, 6); assert.equal(TARGETS.length, 6);
+  assert.equal(r.length, 7); assert.equal(TARGETS.length, 7, "the six schemas, and audit_record.v1.json (SCH-4 restructured, SCH-REV-4)");
   for (const t of r) { assert.deepEqual(t.disagreements, [], t.file); assert.ok(t.valid >= 20 && t.invalid >= 300, `${t.file}: the sample has both valid (${t.valid}) and invalid (${t.invalid}) records`); }
   assert.equal(JSON.stringify(fuzz({ cases: 200, seed: 9, python: false })), JSON.stringify(fuzz({ cases: 200, seed: 9, python: false })));
   assert.notEqual(JSON.stringify(fuzz({ cases: 200, seed: 9, python: false })), JSON.stringify(fuzz({ cases: 200, seed: 10, python: false })));

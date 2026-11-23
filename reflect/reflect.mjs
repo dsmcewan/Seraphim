@@ -40,7 +40,7 @@ export const QUESTIONS = Object.freeze(["What could we improve, and what in this
 // The specialist teams: what each builds here, and what it is expected to know. A path belongs to the first team whose
 // prefix covers it; a team's own tests travel with it.
 export const TEAMS = Object.freeze({
-  schemas: { specialty: "Record formats and their signed bytes: JSON Schema, canonical JSON, cross-implementation agreement.", paths: ["schemas/", "tests/schemas", "tests/signed-bytes", "tests/lib/mini-schema", "tests/cross/"] },
+  schemas: { specialty: "Record formats and their signed bytes: JSON Schema, canonical JSON, cross-implementation agreement.", paths: ["schemas/", "tests/schemas", "tests/signed-bytes", "tests/lib/mini-schema", "tests/cross/", "proposals/roadmap-v1.2/"] },
   gate: { specialty: "Acceptance and tamper evidence: tree hashes, signatures, hash-chained logs, crash recovery.", paths: ["proposals/acceptance-gate/", "tests/acceptance-gate"] },
   ownership: { specialty: "Who may write and review what: write-cones, the control plane, the cross-lab rule, the provider roster.", paths: ["proposals/ownership/", "proposals/router-allowlist/", "tests/ownership", "tests/router-allowlist"] },
   graph: { specialty: "The knowledge graph and the board: sources, provenance, traversal, the dashboard built from them.", paths: ["graph/", "board/", "scripts/", "docs/dashboard/", "tests/graph", "tests/board", "tests/dashboard"] },

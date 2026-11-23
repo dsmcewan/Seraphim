@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's decision EYE-D-REPLAY: run the board-rebuild test (reflection cycle 3, graph/replay-test)",
+  "tickets": [
+    {
+      "key": "EYE-D-REPLAY",
+      "roadmap": "eye-decisions",
+      "state": "done",
+      "seat": "The Eye",
+      "title": "Run reflection cycle 3's board-rebuild experiment (graph/replay-test)?",
+      "decision": {
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-23",
+        "recorded_by": "Claude",
+        "packet": null,
+        "owner_words": "Run the board-rebuild test",
+        "put_as": "Claude recommended it among the four waiting proposals, because the check-in relies on the replay and nothing has shown it works",
+        "content": "graph/replay-test runs: rebuild the board from the base's board ref and this branch's import files, and compare it with the committed board ticket by ticket.",
+        "starts": [
+          "EXP-REPLAY-TEST"
+        ]
+      }
+    },
+    {
+      "key": "EXP-REPLAY-TEST",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-D-REPLAY"
+      ],
+      "state": "ready",
+      "seat": "Claude",
+      "title": "Experiment graph/replay-test: rebuild the board from the base's board ref and the branch's imports, and compare it with the committed board",
+      "detail": "Approach spike, costed at a day; kept or discarded on the stated measure.",
+      "evidence": {
+        "from_reflection": "docs/reflections/2026-11-23-cycle-3.json, graph/replay-test",
+        "measure": "The rebuilt board equals the committed board, ticket for ticket."
+      }
+    }
+  ],
+  "updates": []
+}

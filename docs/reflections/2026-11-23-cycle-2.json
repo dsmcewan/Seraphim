@@ -1,0 +1,221 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "schemas",
+    "work": { "id": "SCH-REV-3, SCH-REV-4, the audit_record fuzz target and ROADMAP-V12", "commit": "9cf890a" },
+    "went_well": [
+      "audit_record.v1.json ran through 40,000 fuzzed cases with 0 disagreements between the three implementations, and a planted anchor bug was found 26 times.",
+      "Ten deliberate breaks of audit_record.v1.json each turned its tests red."
+    ],
+    "improvements": [
+      {
+        "id": "schema-before-test",
+        "observation": "audit_record.v1.json was first written before its tests. It was thrown away, the tests were written and seen to fail, and the schema was generated again.",
+        "evidence": "The first draft never reached a commit; f3d1b7f holds the test-first version and tests/schemas-audit-record.test.mjs.",
+        "change": "For a new schema, write and run its failing test file before generating or writing the schema."
+      },
+      {
+        "id": "generator-outside",
+        "observation": "The committed schema was produced by a generator script that is not in the repository, so nobody else can regenerate it or see how it was built.",
+        "evidence": "gen-audit-record.mjs exists only in the builder's scratch space; git ls-files has no generator for schemas/drafts/audit_record.v1.json.",
+        "change": "Commit the generator beside the schema, with a test that regenerating gives identical bytes, or maintain the schema by hand and drop the generator."
+      },
+      {
+        "id": "shared-blindness",
+        "observation": "The three-implementation fuzzer could not find the six glob escapes, because all three implementations agreed the strings were valid.",
+        "evidence": "schemas/drafts/README.md under M3 B: a test of what the pattern admits, over 20,000 generated paths, was needed to catch them.",
+        "change": "For every pattern in a schema, add a test of what it admits, beside the differential fuzz."
+      },
+      {
+        "id": "invented-hash",
+        "observation": "A commit hash that does not exist was cited for the legal audit in PR #3's description.",
+        "evidence": "PR #3 part 8 cited 6cdb5a3; the commit is 0ea9e55.",
+        "change": "Check every commit hash with git cat-file before citing it; the check-in now says so."
+      },
+      {
+        "id": "statute-text",
+        "observation": "The crosswalk corrections and SCH-4's restructure were drafted from the audit's reading of the statutes, not from the statute text.",
+        "evidence": "LegiScan and leginfo returned HTTP 403 here (0ea9e55); every statutory element in audit_record.v1.json is NOT_ESTABLISHED.",
+        "change": "Put the enacted text of AB 1405 and SB 813 in the repository, with its digest, before counsel's review, so each draft element can cite a section."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "pattern-grammar",
+        "kind": "approach",
+        "approach": "For each pattern in the drafts, write the language it should admit as a small grammar, and test the pattern against strings generated from the grammar and from near misses.",
+        "why": "The differential fuzz only finds disagreements between implementations; a grammar finds a pattern that all of them read the same wrong way.",
+        "test": "With M3 B's glob pattern reverted, it finds all six known escapes; on the current drafts it reports none.",
+        "cost": "a day",
+        "paths": ["tests/"]
+      },
+      {
+        "id": "statute-elements",
+        "kind": "research",
+        "approach": "Once the statute text is in the repository, list every element audit_record.v1.json requires that the text does not, and every requirement of the text the schema lacks.",
+        "why": "Every element is now the audit's reading; a section-by-section check would show which are established before counsel's time is spent.",
+        "test": "Each element marked established or contradicted by a cited section, and compared with counsel's findings under COUNSEL-AB1405.",
+        "cost": "a day",
+        "paths": ["schemas/drafts/audit_record.v1.json", "docs/legal-audits/"]
+      }
+    ],
+    "unverified": [
+      "No seat other than the builder has validated SCH-REV-3 or SCH-REV-4 (VAL-SCH-V11, VAL-SCH4-SPLIT).",
+      "No statutory reading has been checked against the statute text, and counsel has not reviewed them (COUNSEL-AB1405)."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "ownership",
+    "work": { "id": "ROSTER-XAI: the drafted roster amendment adding xAI", "commit": "a1b9719" },
+    "went_well": [
+      "Eight deliberate breaks of amend.mjs each turned its five tests red.",
+      "The files VAL-ALLOWLIST pins were left unchanged, so that validation still stands."
+    ],
+    "improvements": [
+      {
+        "id": "terms-not-kept",
+        "observation": "What xAI's documentation says about its endpoint and zero data retention was summarized from one reading on 2026-11-23, and no copy of what the pages said was kept.",
+        "evidence": "proposals/router-allowlist/amendments/README.md links its sources but holds no copy or digest of them (line 27: checked 2026-11-23).",
+        "change": "Keep the vendor text a roster entry relies on, with its date and SHA-256, beside the amendment, so the validator and The Eye check the same text."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "retention-compare",
+        "kind": "research",
+        "approach": "Compare the zero-data-retention terms of every lab on the roster, as the router needs them: who enables it, at what level, and what the customer must do.",
+        "why": "The router's zero_retention field is the same for every lab, but each vendor's terms put different duties on the customer.",
+        "test": "A table of each lab's terms with the cited clause, checked by a seat from another lab.",
+        "cost": "hours",
+        "paths": ["proposals/router-allowlist/amendments/"]
+      }
+    ],
+    "unverified": [
+      "The endpoint and retention terms were read from xAI's public documentation, not from a contract; The Eye's agreement terms are not known.",
+      "No seat other than the builder has validated the amendment (VAL-ROSTER-XAI)."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": { "id": "RESEARCH-CHECKER: the claim checker and its evaluation set", "commit": "b3005ea" },
+    "went_well": [
+      "A checker that calls everything supported, with real quotes, passes the quote rule and misses all five planted claims, so the measure is shown not to be blind."
+    ],
+    "improvements": [
+      {
+        "id": "rules-untested",
+        "observation": "Two of eleven deliberate breaks survived the first test run, because two of the module's rules had no test of their own.",
+        "evidence": "Commit 309b85b: two tests were added so that both breaks now turn the tests red.",
+        "change": "Give each rule the module's header states a test named after it, and check the two lists match before running the breaks."
+      },
+      {
+        "id": "answers-readable",
+        "observation": "The evaluation set keeps the answers in the same file as the findings and sources, and a checker seat with read access to the repository could read them during the measured run.",
+        "evidence": "research/fixtures/claim-check-eval.json holds sources, findings, planted and truth together; EXP-CLAIM-CHECK-RUN will run a model seat against it.",
+        "change": "Before EXP-CLAIM-CHECK-RUN, move truth and planted to a file the checker's seat cannot read, held by the controller, with only its digest committed."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "other-lab-set",
+        "kind": "research",
+        "approach": "A second evaluation set whose planted claims are written by a seat from another lab, which Claude does not see.",
+        "why": "Claude wrote both the checker's rules and the planted claims; a checker may catch the errors its author thinks of and miss others.",
+        "test": "Planted recall and false flags on the other lab's set, against the same checker's results on Claude's set.",
+        "cost": "a day",
+        "paths": ["research/fixtures/"]
+      },
+      {
+        "id": "two-checkers",
+        "kind": "model",
+        "approach": "Run the measure with checker seats from two labs on the same set.",
+        "why": "One lab's checker passing five of five says little about which lab should hold the seat.",
+        "test": "Planted recall and false flags for each lab over the 20 findings, judged by the A/B rule in seats/ab.mjs.",
+        "cost": "hours",
+        "paths": ["research/"]
+      }
+    ],
+    "unverified": [
+      "No model has run as the checker; every test uses scripted checkers.",
+      "No seat other than the builder has validated the checker (VAL-RESEARCH-CHECKER)."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": { "id": "The six BUG-BOARD engine fixes, BOARD-TOOL-FIELDS and the depth fix", "commit": "4fe2437" },
+    "went_well": [
+      "All 8 engine reproductions failed on 43ce7ac's engine and pass at eca4309, and 14 deliberate breaks each turned exactly one reproduction red.",
+      "Strict ours and the wider lease fence broke none of the 84 copied engine tests; the one test that failed was calling approvalFor with a stub its own contract rules out.",
+      "The depth fix is tested against an uncapped walk of the whole board at caps of 1, 2, 5 and 16."
+    ],
+    "improvements": [
+      {
+        "id": "missed-site",
+        "observation": "The first engine pass fixed boardState's projections but missed acceptanceStatus's own list of a branch's artifacts, the same bug in the same file. It was found while writing the validation brief, not by a search.",
+        "evidence": "f95371b fixed five spreads; eca4309 fixed the sixth, with a reproduction in which rev 2 borrowed rev 1's passing run.",
+        "change": "Before fixing a pattern bug, search the whole module for the pattern, list every site in the ticket, and write one reproduction per site before changing code."
+      },
+      {
+        "id": "clause-before-test",
+        "observation": "The drift clause for artifacts an offer never named was written before its test.",
+        "evidence": "The second 3.2 reproduction in tests/board-engine-fixes.test.mjs was added after the clause in f95371b; only a deliberate break showed it catches the clause.",
+        "change": "Write a reproduction for every clause a fix adds, not only for the reported case, before writing the clause."
+      },
+      {
+        "id": "no-handoffs",
+        "observation": "The engine fixes were offered for review with no completion packet and no handoff to Codex, the reviewing lab, the reporting builder or the session that writes the board. The owner had to ask for them.",
+        "evidence": "Roadmap v1.1 line 186 requires strict JSON completion packets; ENGINE-FIX.completion.json and four handoffs were written only after the owner asked at 15:02, after 4fe2437.",
+        "change": "Make a completion packet, its tree digest re-derived with the gate's treeHash, and one handoff per next actor, part of offering a ticket for review."
+      },
+      {
+        "id": "hidden-warning",
+        "observation": "A board import's 'dashboard NOT rebuilt' line was dropped by the builder's own output filter, so the depth-ceiling failure behind it was found late.",
+        "evidence": "a85aa76 fixed the depth ceiling after the hidden failure; the check-in now requires each import's full output.",
+        "change": "Show every board write's output whole, and treat any 'NOT rebuilt' line as a failure."
+      },
+      {
+        "id": "owner-prompted",
+        "observation": "The owner had to prompt the coordination work three times: to take ready tickets, to check the validation tickets, and to write the handoffs.",
+        "evidence": "309b85b (14:11 UTC) followed the owner's 14:07 prompt to take tickets; f0c912f and 9b07413 (14:20 and 14:22) followed the 14:16 prompt about the validation tickets; the handoffs followed the 15:02 prompt, after 4fe2437 (14:55).",
+        "change": "End every delivery with the same three steps: take the next ready ticket, check every VAL-* brief's pins, and write the packet and handoffs. The check-in carries the first two; add the third."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "spread-lint",
+        "kind": "approach",
+        "approach": "A static test over pantheon/src/board that refuses an object literal spreading a payload after fields the engine derives.",
+        "why": "It would have found both SLOT-CLOBBER sites at once, and it stops a new one from being written.",
+        "test": "It flags both sites on 43ce7ac's engine, none at eca4309, and a third site planted on purpose.",
+        "cost": "hours",
+        "paths": ["tests/"]
+      },
+      {
+        "id": "other-lab-repros",
+        "kind": "model",
+        "approach": "A seat from another lab writes its own reproductions from the report's descriptions, without seeing Claude's.",
+        "why": "Claude's reproductions and fixes rest on one reading of the report; an independent reading tests that reading.",
+        "test": "How many of the 14 deliberate breaks each set catches, and whether the other lab's set finds a case eca4309 still fails.",
+        "cost": "hours",
+        "paths": ["tests/"]
+      },
+      {
+        "id": "packet-on-offer",
+        "kind": "approach",
+        "approach": "A completion-packet schema, and the board tool refusing an offer for review without a packet whose tree digest re-derives from its commit.",
+        "why": "It makes the handoff step something the tool enforces, not something remembered.",
+        "test": "The tool refuses an offer with no packet, or with a tree digest that does not re-derive; every ticket now offered for review can be given a valid packet.",
+        "cost": "a day",
+        "paths": ["schemas/drafts/", "scripts/board.mjs", "tests/board-roadmap.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The local builder's own reproductions were not run against eca4309.",
+      "No other lab has reviewed the six engine fixes or run VAL-ENGINE-FIX.",
+      "The accepted costs (a slot two leases cover is held by both; a refreshed seat branch keeps its own ticket) have not been exercised with several seats writing the board."
+    ]
+  }
+]

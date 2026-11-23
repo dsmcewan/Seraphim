@@ -27,14 +27,21 @@ export function boardState({ store, refs, runtime = null, ref }) {
 
   const ticket = bySlot.ticket?.payload ?? null;
   const plan = bySlot.plan?.payload ?? null;
+  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SLOT-CLOBBER): the payload is spread FIRST and the fields the
+  // engine derives -- slot, cid, links, bytes, author -- are written after it. Spread last, a work_item
+  // carrying {slot: "item:PUBLIC"} (the validator does not refuse extra payload fields) was projected
+  // as occupying a slot it does not. An artifact's projected slot is its key without the "artifact:"
+  // prefix, the form its payload and every critique use; it is read from the tree, not the payload.
+  // BUG-BOARD-SELF-ACCEPT: an artifact carries its author, so acceptance can tell the maker's own run
+  // from an independent one on every ref, not only when judging an offer.
   const items = Object.entries(bySlot).filter(([s]) => s.startsWith("item:"))
-    .map(([slot, e]) => ({ slot, cid: e.cid, links: e.links, ...e.payload }));
+    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid, links: e.links }));
   const artifacts = Object.entries(bySlot).filter(([s]) => s.startsWith("artifact:"))
-    .map(([slot, e]) => ({ slot, cid: e.cid, bytes: e.links.bytes, ...e.payload }));
+    .map(([slot, e]) => ({ ...e.payload, slot: slot.slice("artifact:".length), cid: e.cid, bytes: e.links.bytes, author: e.author }));
   const decisions = Object.entries(bySlot).filter(([s]) => s.startsWith("decision:"))
-    .map(([slot, e]) => ({ slot, cid: e.cid, ...e.payload }));
+    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid }));
   const hypotheses = Object.entries(bySlot).filter(([s]) => s.startsWith("hypothesis:"))
-    .map(([slot, e]) => ({ slot, cid: e.cid, visibility: e.visibility, author: e.author, ...e.payload }));
+    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid, visibility: e.visibility, author: e.author }));
   const critiques = commit ? entriesOfKind(store, commit, "critique") : [];
   const evidence = commit ? ["repro", "search", "trace"].flatMap(k => entriesOfKind(store, commit, k)) : [];
 
@@ -50,9 +57,21 @@ export function boardState({ store, refs, runtime = null, ref }) {
     let at = null, parseWhy = null;
     try { at = refs.resolve(i.offer_ref); } catch (e) { parseWhy = String(e?.message ?? e); }
     const offered = (i.links?.offer ?? []).map(read);
+    const offeredArtifacts = offered.filter(e => e.kind === "artifact")
+      .map(e => ({ ...e.payload, cid: e.cid, bytes: e.links.bytes, author: e.author }));
+    // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OFFER-DRIFT): an offer names revisions, but integrating it
+    // merges the offer ref's CURRENT head. Every artifact slot where that head no longer carries what
+    // was offered -- an offered slot moved or removed, or an artifact the offer never named that differs
+    // from this ref's -- is drift, and an offer with drift is not integrable until it is offered again.
+    const atSlots = at ? treeSlots(store, at) : {};
+    const offeredCids = new Set(offeredArtifacts.map(a => a.cid));
+    const drifted = at ? [...new Set([
+      ...offeredArtifacts.filter(a => atSlots[`artifact:${a.slot}`] !== a.cid).map(a => `artifact:${a.slot}`),
+      ...Object.entries(atSlots).filter(([s, c]) => s.startsWith("artifact:") && !offeredCids.has(c) && slots[s] !== c).map(([s]) => s),
+    ])].sort() : [];
     return {
       item: i.key, ref: i.offer_ref, commit: at,
-      artifacts: offered.filter(e => e.kind === "artifact").map(e => ({ cid: e.cid, bytes: e.links.bytes, ...e.payload })),
+      artifacts: offeredArtifacts, drifted,
       why: at ? null : `item ${i.key} offers ${i.offer_ref}, which resolves to nothing${parseWhy ? ` (${parseWhy})` : ""}`,
     };
   });
@@ -78,7 +97,9 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
     : ["repro", "search", "trace"].flatMap(k => entriesOfKind(store, from, k));
   const artifacts = from === undefined ? state.artifacts
     : Object.entries(treeSlots(store, from)).filter(([s]) => s.startsWith("artifact:"))
-        .map(([slot, cid]) => { const e = store.get(cid); return { slot, cid, ...e.payload, author: e.author }; });
+        // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SLOT-CLOBBER): derived fields after the payload here too. Spread
+        // last, an artifact whose payload named another revision's cid borrowed that revision's passing run.
+        .map(([slot, cid]) => { const e = store.get(cid); return { ...e.payload, slot: slot.slice("artifact:".length), cid, author: e.author }; });
   const rows = state.ticket.acceptance.map(a => {
     if (a.type === "tests") {
       // A green run only counts if it CITES a revision in scope.
@@ -101,7 +122,10 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
         const maker = makerOf(target);
         if (!h.author) return false;
         if (h.author.mode === "controller" || h.author.vendor === "controller") return true;
-        return !maker || h.author.vendor !== maker.vendor;
+        // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SELF-ACCEPT): an artifact whose maker is unknown fails
+        // CLOSED. `!maker || ...` counted every seat's run as independent whenever the author was missing,
+        // which it always was on the shipping ref's projection.
+        return Boolean(maker) && h.author.vendor !== maker.vendor;
       };
       const pass = hits.find(h => h.payload.exit === 0 && independent(h));
       const selfPass = hits.find(h => h.payload.exit === 0 && !independent(h));
@@ -112,7 +136,9 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
         // a brief built for a checker has to be able to show the FAILURE, and its output.
         runs: hits.map(h => ({ cid: h.cid, exit: h.payload.exit, excerpt: h.links.excerpt ?? null })),
         why: pass ? `exit 0 recorded by ${shortCid(pass.cid)}, run against ${shortCid(pass.links.derived_from.find(d => targets.includes(d)))}`
-          : selfPass ? `exit 0 recorded by ${shortCid(selfPass.cid)}, but by the artifact's own author (${selfPass.author?.vendor ?? "unknown"}); the maker's green does not close the gate`
+          : selfPass ? (makerOf((selfPass.links.derived_from ?? []).find(d => targets.includes(d)))
+            ? `exit 0 recorded by ${shortCid(selfPass.cid)}, but by the artifact's own author (${selfPass.author?.vendor ?? "unknown"}); the maker's green does not close the gate`
+            : `exit 0 recorded by ${shortCid(selfPass.cid)}, but the artifact's author is unknown, so no seat's run can be shown independent of it`)
           : hits.length ? `ran with exit ${hits[0].payload.exit}`
           : targets.length === 0 ? `nothing in scope for \`${a.cmd}\` to have run against`
           : unbound.length ? `${unbound.length} run(s) of \`${a.cmd}\` on the board, none of which cites ${artifact ? shortCid(artifact.cid) : "an artifact in scope"}; a pass that names no revision is a pass on nothing`
@@ -248,6 +274,9 @@ export const TRIGGERS = [
     needs_lease: ["tree"], writes: ["artifact:*", "item:*"],
     when: ({ store, state }) => state.offers.flatMap(o => {
       if (!o.commit) return [];
+      // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OFFER-DRIFT): merge_from is the whole ref, so an offer whose
+      // ref has moved past the offered revision would integrate bytes nobody offered or reviewed.
+      if (o.drifted.length) return [{ drop: `${o.ref} has moved past the offered revision (${o.drifted.join(", ")}); offer it again` }];
       return o.artifacts.map(a => {
         const ap = approvalFor(store, o.commit, store.get(a.cid));
         const acc = acceptanceStatus({ store, state, artifact: a, from: o.commit });

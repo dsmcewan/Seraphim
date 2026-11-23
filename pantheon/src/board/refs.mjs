@@ -201,25 +201,37 @@ export function openRefs(root, { runtime = null, store = null, readOnly = false,
           const active = r => { const l = table[r]; return l && l.state === "active" && Date.parse(l.expires_at) > now ? l : null; };
           // Artifact slots are covered by the item that lists them. Read from the tree being LANDED, so
           // a raw caller cannot route around publish() -- both halves of the fence live here now.
+          //
+          // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-LEASE-FENCE): read from the landed tree ALONE, the cover
+          // was whatever the writer's own tree said. A seat listing another item's artifact under an item
+          // it had leased itself (sorted later, its cover replaced the holder's), or landing a tree with no
+          // items at all, moved a leased artifact. Covers now come from the tree being landed, the tree it
+          // replaces, and every board ref's head, and EVERY active lease that covers a changed slot must be
+          // the one presented: a write can present one lease, so a slot two leases cover is held, not shared.
           const covered = new Map();
           if (store) {
-            for (const [slot, cid] of Object.entries(treeSlots(store, next))) {
-              if (!slot.startsWith("item:")) continue;
-              const l = active(slot); if (!l) continue;
-              for (const a of store.get(cid)?.payload?.artifact_slots ?? []) covered.set(a, { resource: slot, l });
+            const heads = new Set([next, base, ...list().filter(r => r.name.startsWith("refs/board/")).map(r => r.cid)].filter(Boolean));
+            for (const head of heads) {
+              for (const [slot, cid] of Object.entries(treeSlots(store, head))) {
+                if (!slot.startsWith("item:")) continue;
+                const l = active(slot); if (!l) continue;
+                for (const a of store.get(cid)?.payload?.artifact_slots ?? []) {
+                  if (!covered.has(a)) covered.set(a, new Map());
+                  covered.get(a).set(slot, l);
+                }
+              }
             }
           }
           for (const slot of changedSlots) {
             const direct = active(slot);
-            const via = covered.get(slot);
-            if (!direct && !via) continue;
-            const resource = direct ? slot : via.resource, l = direct ?? via.l;
-            if (!lease || lease.resource !== resource) {
-              return { ok: false, code: "LEASE_REQUIRED",
-                why: `${slot} is ${direct ? "under" : `listed by ${resource}, which is under`} an active lease (held by ` +
-                  `${l.holder?.seat_id ?? "?"} at gen ${l.gen}); a write that moves it must present that lease. ` +
-                  `Omitting the lease is not a way around the fence.` };
-            }
+            const holders = [...(direct ? [[slot, direct, true]] : []), ...[...(covered.get(slot) ?? [])].map(([r, l]) => [r, l, false])];
+            const unmet = holders.find(([resource]) => !lease || lease.resource !== resource);
+            if (!unmet) continue;
+            const [resource, l, isDirect] = unmet;
+            return { ok: false, code: "LEASE_REQUIRED",
+              why: `${slot} is ${isDirect ? "under" : `listed by ${resource}, which is under`} an active lease (held by ` +
+                `${l.holder?.seat_id ?? "?"} at gen ${l.gen}); a write that moves it must present that lease. ` +
+                `Omitting the lease is not a way around the fence.` };
           }
         }
 

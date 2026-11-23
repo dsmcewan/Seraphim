@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "message": "ROADMAP-V12 offered for review at ba5d76a: the corrected legal crosswalk, a proposal for counsel and The Eye",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "ROADMAP-V12",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "candidate_commit": "ba5d76a3ef069bae8f44bd74efee7b6f2ea19d76",
+          "proposal": "proposals/roadmap-v1.2/CROSSWALK.md",
+          "sha256": "d0dd2a29db212befeafbbb86611a2585194f8ffd11ca2e4bfa5fa828c1b9640e",
+          "covers": "LA-1 to LA-4, LA-6 to LA-8, LA-14 to LA-18 of docs/legal-audits/2026-11-23-authority-audit.md: eight authority kinds and a separate applicability; the crosswalk corrected row by row; line-by-line corrections for lines 18 to 206; primary sources instead of the third-party guide and the law firm's newsletter; a regulatory authority and applicability section; counsel's five acceptance checks",
+          "limits": "every statement about a law is the outside-lab audit's reading, marked [counsel]; the statute text could not be read in this environment (HTTP 403); roadmap v1.1 is unchanged until The Eye adopts v1.2",
+          "reviewed_by": null
+        }
+      }
+    }
+  ]
+}

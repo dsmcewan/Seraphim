@@ -12,7 +12,7 @@
 // artifact moves only with an approving critique of that exact cid" would hold for merges and not
 // for the common case, which is the one that ships.
 import { parseRef } from "./refs.mjs";
-import { treeSlots, putTree, putCommit, changedSlots, entriesOfKind } from "./dag.mjs";
+import { treeSlots, putTree, putCommit, changedSlots } from "./dag.mjs";
 import { shortCid } from "./canon.mjs";
 
 import { POLICIES, DEFAULT_POLICY, policyFor } from "./policy.mjs";
@@ -67,11 +67,27 @@ export const mergeBase = (store, a, b) => mergeBases(store, a, b)[0] ?? null;
  * `artifactEntry` must be the real entry, not a stub carrying only `links.bytes`: the maker's vendor
  * is what the clause is about, and a stub silently made the check unenforceable.
  */
+/**
+ * SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the critiques that STAND for an artifact at a
+ * commit. Matching on the content digest alone, across history, let three things pass for an approval:
+ * an approval of another slot whose bytes happen to match, an approval its reviewer has since replaced
+ * (history keeps it; the tree does not), and a critique kept off the board. A standing critique is a
+ * reviewer's current head in this commit's tree, for this artifact's own slot, bound to these bytes,
+ * and visible on the board. approvalFor and integrate.mjs's reviewAck both read this one rule.
+ */
+export function standingCritiques(store, commit, artifactEntry) {
+  const target = artifactEntry?.links?.bytes, slot = artifactEntry?.payload?.slot;
+  if (!commit || !target || typeof slot !== "string") return [];
+  return Object.entries(treeSlots(store, commit))
+    .filter(([s]) => s.startsWith("critique:"))
+    .map(([, cid]) => ({ cid, ...store.get(cid) }))
+    .filter(c => c.kind === "critique" && c.payload?.target?.slot === slot && c.links?.target === target && c.visibility === "board");
+}
+
 export function approvalFor(store, fromCommit, artifactEntry) {
   const target = artifactEntry.links.bytes;
   const maker = artifactEntry.author?.vendor ?? null;
-  const critiques = entriesOfKind(store, fromCommit, "critique")
-    .filter(c => c.links.target === target);
+  const critiques = standingCritiques(store, fromCommit, artifactEntry);
   const approvals = critiques.filter(c => c.payload.verdict === "approve");
   const blocks = critiques.filter(c => c.payload.findings.some(f => f.severity === "block"));
   const crossLab = approvals.filter(c => c.author.vendor !== maker);
@@ -117,6 +133,14 @@ export function planMerge({ store, into, from, table = DEFAULT_POLICY, only = nu
     if (a === b) { decisions.push({ slot, policy, action: "unchanged" }); continue; }
     if (only && !only.some(p => slot === p || (p.endsWith(":") && slot.startsWith(p)))) {
       decisions.push({ slot, policy, action: "out-of-scope", why: `this merge carries ${only.join(", ")} only` });
+      continue;
+    }
+    // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OURS-POLICY): "ours" was declared for the root ticket and never
+    // implemented, so it fell through to take-theirs and any merge could replace the ticket. A slot under
+    // "ours" is never taken from the incoming side, whichever side moved; it changes only by a direct write
+    // to the ref that holds it.
+    if (policy === "ours") {
+      decisions.push({ slot, policy, action: "keep-ours", why: `ours: ${slot} is never taken from the incoming side` });
       continue;
     }
 

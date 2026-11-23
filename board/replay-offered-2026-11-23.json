@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "message": "EXP-REPLAY-TEST offered for review with its completion packet; VAL-REFLECT-2 re-pinned to efbc886",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EXP-REPLAY-TEST",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "from_reflection": "docs/reflections/2026-11-23-cycle-3.json, graph/replay-test",
+          "measure": "The rebuilt board equals the committed board, ticket for ticket.",
+          "candidate_commit": "739c10709434513bf5cca531fc91a529aa7e49ce",
+          "outcome": "kept",
+          "results": "docs/reflections/2026-11-23-cycle-3-experiments.md",
+          "validation": "VAL-REFLECT-2 item 7",
+          "reflection": "docs/reflections/2026-11-23-cycle-5.json (RF1, before review)",
+          "completion_packet": {
+            "commit_sha": "739c10709434513bf5cca531fc91a529aa7e49ce",
+            "tree_sha256": "315eca0eb9a069de34dfeca7880c9bcf6a0c6bd8445a2ffce9641aae6a57c4f5",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "scripts/board-replay.mjs": "sha256:b1c6c7363e0ffff19dc97e8c5f8d925384f0547b6bd6f7e0f11f59a1713fd35c",
+              "tests/board-replay.test.mjs": "sha256:cda76e9e505cfb353e5cfa3958a61c1dae92e2f361d68d8bb808d9f0dbd79f58"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "a rebuild after the base has moved",
+                "status": "NOT_ESTABLISHED",
+                "why": "the base has not moved since 0676e71; the rebuild is shown only for a base with nothing new on its side"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work"
+              }
+            ],
+            "tickets": [
+              "EXP-REPLAY-TEST"
+            ]
+          },
+          "reviewed_by": null
+        }
+      }
+    },
+    {
+      "key": "VAL-REFLECT-2",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-REFLECT-2.md",
+          "candidate_commit": "efbc886b353316835bf9fb2d1d98fa36bdcf74a6",
+          "repinned": "re-pinned 2026-11-23 to efbc886 after EXP-REPLAY-TEST (587c8fc)"
+        }
+      }
+    }
+  ]
+}

@@ -50,3 +50,12 @@ test("the test manifest names copied test files and tests that exist, each with 
   for (const e of manifest.exclusions) counts[e.reason] = (counts[e.reason] ?? 0) + 1;
   assert.deepEqual(counts, { "ophanim-root": 43, "needs-full-history": 2, "needs-antigravity-sdk": 1, "needs-telos": 12 });
 });
+
+// The Eye's final decision of 2026-11-23 (EYE-D-KG-RECORDS): OPHANIM's records stay in Seraphim, frozen. They are
+// copies the graph reads, never Seraphim's own records, so no ticket may record one as deliberately changed.
+const OPHANIM_RECORDS = ["status/ledger/", "docs/OPEN-LIMITATIONS.md", "docs/execution/", "ophanim/lessons/corrections.json"];
+test("OPHANIM's records stay frozen copies: all 107 are listed, and none is recorded as diverged", () => {
+  const isRecord = f => OPHANIM_RECORDS.some(r => (r.endsWith("/") ? f.startsWith(r) : f === r));
+  assert.equal(Object.keys(provenance.files).filter(isRecord).length, 107, "87 ledger files, the limitations list, 18 execution reports, the lessons registry");
+  assert.deepEqual(Object.keys(provenance.diverged ?? {}).filter(isRecord), [], "a frozen record was recorded as changed");
+});

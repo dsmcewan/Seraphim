@@ -54,7 +54,7 @@
       "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])"
     },
     "model_id": {
-      "description": "The provider's model identifier, as the provider names it (draft choice D3).",
+      "description": "The provider's model identifier, as the provider names it (D3 A). The router refuses a model_id that the signed allowlist does not list for this provider_lab (a router check, EYE-D-SCH1 D3 A).",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
     },
@@ -79,7 +79,7 @@
       "minimum": 0
     },
     "expires_ts_epoch": {
-      "description": "Expiry, integer Unix-epoch seconds; after issued_ts_epoch (verifier check, D5).",
+      "description": "Expiry, integer Unix-epoch seconds: after issued_ts_epoch (D5 A) and at most 86,400 s after it, so a key lives at most 24 hours (D6 B). Both are verifier checks; the router may issue shorter keys.",
       "type": "integer",
       "minimum": 1
     },
