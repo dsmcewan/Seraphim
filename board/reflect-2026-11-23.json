@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "message": "Self-reflection and builder teams offered for review; the dashboard is now built from the knowledge graph",
+  "tickets": [
+    {
+      "key": "REFLECT",
+      "title": "Self-reflection and specialized builder teams: what could we improve (with evidence), what alternatives could we try (each with a test)",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "e78f3f70f2bc622d20bdc7a554ce19027858f7b8",
+        "activation_authority": "NONE",
+        "files": {
+          "reflect/reflect.mjs": "707013e728d539fc35f75ccea81dcf95b1f569547efbffbe09d0bc3a0a69d116",
+          "reflect/README.md": "14f7225d345bacb4c9a2fd081a11532def3adc38768faf166236cce2f2a7c043",
+          "tests/reflect.test.mjs": "3e450e124205bd3b401b3f998be72a6575fbc09467a2f27963f8101bfa52a976",
+          "docs/reflections/2026-11-23.json": "7cccb9dd3b3148d99c28fe83390bbfdb49dfc35043edd3114d43088c344427a8"
+        },
+        "tests": "5/5; npm test 211/211; graph runner 335/335",
+        "mutations": "15 of 15 deliberate breaks turned the tests red",
+        "first_reflections": "6 teams, 11 improvements, 11 experiment proposals, 1 control-plane proposal (ownership/shared-cone)",
+        "open": "RF1-RF5; every team is the same builder seat today"
+      }
+    },
+    {
+      "key": "VAL-REFLECT",
+      "title": "Validate the reflection module and weigh the first reflections' evidence",
+      "roadmap": "coordination",
+      "seat": "Codex",
+      "state": "ready",
+      "evidence": {
+        "candidate_commit": "e78f3f70f2bc622d20bdc7a554ce19027858f7b8"
+      }
+    },
+    {
+      "key": "EYE-D-EXPERIMENTS",
+      "title": "Pick which of the 11 experiment proposals from the first reflections run (docs/reflections/2026-11-23.json)",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "reference": "node reflect/reflect.mjs check docs/reflections/2026-11-23.json"
+    }
+  ],
+  "updates": [
+    {
+      "key": "DASH-HORIZON",
+      "merge": {
+        "evidence": {
+          "commit": "9f58fc8",
+          "files": {
+            "scripts/build-dashboard.mjs": "e1e2d0fcdab07d2523d8a310e9bbab1df2f7183a73ffbdda6238682f34727c63",
+            "docs/dashboard/template.html": "27d98f9f217e1dc7b75ab54a8487977c33e9ce647fb4a6cb70d096bb4a05014a",
+            "tests/dashboard.test.mjs": "abc5d9220b99b2bd0ba0f7bede0226ee5ba8ff3df33999710e8d48231504cf14"
+          },
+          "published": "https://claude.ai/artifact/4fnDhzHVjvE29F8BAESSdP",
+          "built_from": "the knowledge graph, with a completeness check against the board; npm run dashboard",
+          "tests": "1/1 with 4 deliberate breaks; full suite 211/211 at e78f3f7",
+          "limit": "shows the board as of its last build"
+        }
+      }
+    }
+  ]
+}
