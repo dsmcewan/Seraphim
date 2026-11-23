@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "message": "DASH-HORIZON and KG-SERAPHIM: the depth-ceiling fix (a85aa76) noted for their reviewers",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "DASH-HORIZON",
+      "merge": {
+        "evidence": {
+          "built_from": "the knowledge graph, with a completeness check against the board; npm run dashboard",
+          "commit": "9f58fc8",
+          "files": {
+            "docs/dashboard/template.html": "27d98f9f217e1dc7b75ab54a8487977c33e9ce647fb4a6cb70d096bb4a05014a",
+            "scripts/build-dashboard.mjs": "e1e2d0fcdab07d2523d8a310e9bbab1df2f7183a73ffbdda6238682f34727c63",
+            "tests/dashboard.test.mjs": "abc5d9220b99b2bd0ba0f7bede0226ee5ba8ff3df33999710e8d48231504cf14"
+          },
+          "forecast": "shows blocking now, will block next, next in line, and waiting on something outside the board",
+          "limit": "shows the board as of its last build",
+          "published": "https://claude.ai/artifact/4fnDhzHVjvE29F8BAESSdP",
+          "rebuilt_on_write": true,
+          "tests": "1/1 with 4 deliberate breaks; full suite 211/211 at e78f3f7",
+          "fix_after_offer": "a85aa76c69efee0b003127d57a3eba9c439e6c32: the board's dependency chains outgrew the graph closure's depth ceiling (16); a85aa76 continues past it, and replaces a guard that tested coverage.complete, a field closure() never sets. scripts/build-dashboard.mjs gains downstream(); tests/dashboard.test.mjs checks it against an uncapped walk of the board store at caps 1, 2, 5 and 16."
+        }
+      }
+    },
+    {
+      "key": "KG-SERAPHIM",
+      "merge": {
+        "evidence": {
+          "copied_from": "OPHANIM main 4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c",
+          "correction": {
+            "fixed_by": "PR #2 (KG-HARDEN), merged as 54b9fd5 at head 0c4b8b6",
+            "found_by": "a Claude session in another container, which built the core-only import (session_01Kw7DEeotDa4xr3UWu8bqoP); confirmed in this session",
+            "what": "The original result (graph runner 288/288 without TELOS, 299/299 with) was taken with the container's global typescript 6.0.2 on NODE_PATH; Seraphim declared no typescript. With NODE_PATH unset the graph runner gave 238 pass, 50 fail, all from ophanim/graph/deps/parse.mjs. Three test-gate tests were also misclassified as needs-node24; they are ophanim-root."
+          },
+          "manifest": "graph/test-manifest.json",
+          "mutations": "4 of 4 deliberate breaks of the board source turned its tests red",
+          "readme": "graph/README.md",
+          "self_checks": [
+            {
+              "head": "3feea89c911e19e4ee610254d2517a0064d8d71f",
+              "how": "fresh git worktree of the head; NODE_PATH unset; npm ci --ignore-scripts; Node 22.23.5",
+              "kind": "builder self-check by Claude (not an independent validation)",
+              "results": {
+                "board": "be8fbf7cb801dc8fe881936334a67f7aa38190067fb054917f5034eeee423fce, 81 tickets, no undeclared categories",
+                "failed_cancelled_skipped": 0,
+                "models_json": "symlink to ../../../packages/model-client/models.json",
+                "typescript": "5.9.3, integrity equal to OPHANIM 4e5cdd2 lockfile",
+                "with_telos_0c9b539": "npm test 167/167, then graph runner 346/346 (46 left out)",
+                "without_telos": "npm test 167/167, then graph runner 335/335 (58 listed tests left out: 43 ophanim-root, 12 needs-telos, 2 needs-full-history, 1 needs-antigravity-sdk)"
+              }
+            }
+          ],
+          "tests": "graph runner: 299/299 with TELOS 0c9b539, 288/288 without; 58 listed tests left out by stated reason (40 OPHANIM-root, 12 needs-TELOS, 3 Node 24, 2 history, 1 SDK)",
+          "fix_after_offer": "a85aa76c69efee0b003127d57a3eba9c439e6c32: the board's dependency chains outgrew the graph closure's depth ceiling (16); a85aa76 continues past it, and replaces a guard that tested coverage.complete, a field closure() never sets. graph/cli.mjs reach() reported complete as null, always; it now reports whether anything was cut off (tests/graph-seraphim-board.test.mjs)."
+        }
+      }
+    }
+  ]
+}
