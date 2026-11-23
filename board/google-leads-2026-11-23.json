@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "message": "The Eye's decision EYE-D-GOOGLE-LEADS (Carbon leads big dispatches with up to 10 subagents, Neon small ones; the key is GOOGLE_API_KEY) and the plan GOV-CARBON-10",
+  "tickets": [
+    {
+      "key": "EYE-D-GOOGLE-LEADS",
+      "roadmap": "eye-decisions",
+      "state": "done",
+      "seat": "The Eye",
+      "title": "Which Google model leads a dispatch, and how many subagents a Carbon agent may run",
+      "decision": {
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-23",
+        "recorded_by": "Claude",
+        "packet": null,
+        "owner_words": "Carbon for big dispatches up to 10 subagents per Carbon Agent, Neon for smaller ones. Its the Google_Api key.",
+        "put_as": "Claude asked which model leads implementation; Claude suggested Carbon for larger dispatches (8 subagents then) and Neon for smaller",
+        "content": "A big dispatch is led by gemini-4-carbon with up to 10 Hydrogen subagents per Carbon agent; a smaller one by gemini-4-neon (4). This raises Carbon's ceiling from the owner's 2026-11-19 direction of 8 (pantheon/src/config/antigravity-sdk.json); GOV-CARBON-10 plans that change. The Google seats' key is GOOGLE_API_KEY.",
+        "starts": [
+          "GOV-CARBON-10"
+        ]
+      }
+    },
+    {
+      "key": "GOV-CARBON-10",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-D-GOOGLE-LEADS"
+      ],
+      "state": "ready",
+      "seat": "Google (implementer)",
+      "title": "Raise Carbon's subagent ceiling from 8 to 10 (EYE-D-GOOGLE-LEADS)",
+      "detail": "Planned by Claude, dispatched by Codex, implemented by Google, validated by Codex; Claude accepts or rejects after the validation. Needs the Google key before it can run (COORD-CARBON).",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google (Neon: a small dispatch)",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "Carbon admits up to 10 concurrently active Hydrogen subagents (The Eye, 2026-11-23); Neon stays at 4 and Hydrogen at 0",
+        "files": [
+          "pantheon/src/config/antigravity-sdk.json (subagents.ceilings and its basis)",
+          "pantheon/src/capability/runtimes.json (states the ceilings)",
+          "PROVENANCE.json (a diverged entry: both are copied OPHANIM files)",
+          "the tests that read the ceilings (pantheon/src/antigravity/subagents.mjs and config.mjs read them)"
+        ],
+        "write_cone": "the files above only; no other copied file",
+        "acceptance_tests_first": [
+          "a Carbon implementer is admitted a 10th live subagent and refused an 11th, with the refusal naming the ceiling",
+          "Neon still refuses a 5th, Hydrogen still delegates to none",
+          "PROVENANCE.json verifies, with each changed copied file in diverged, ticket GOV-CARBON-10"
+        ],
+        "measure": "the acceptance tests pass, and putting 8 back turns the first one red",
+        "not_established": [
+          "whether the Antigravity SDK runtime itself admits 10 live subagents under one parent; the ceilings were observed on SDK 0.1.24 and 10 has not been run",
+          "whether OPHANIM takes the same change upstream"
+        ],
+        "send_back": "a completion packet (node scripts/completion-packet.mjs build) naming GOV-CARBON-10"
+      }
+    }
+  ],
+  "updates": []
+}
