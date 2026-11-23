@@ -4,8 +4,8 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 
 | Brief | Board ticket | Commit | Covers |
 |---|---|---|---|
-| [VAL-SCH-V11.md](VAL-SCH-V11.md) | VAL-SCH-V11 | `28b2837` | The five roadmap v1.1 schema drafts |
-| [VAL-GATE.md](VAL-GATE.md) | VAL-GATE | `5784564` | The acceptance gate proposal |
+| [VAL-SCH-V11.md](VAL-SCH-V11.md) | VAL-SCH-V11 | `e9b7ae2` | The five roadmap v1.1 schema drafts |
+| [VAL-GATE.md](VAL-GATE.md) | VAL-GATE | `e9b7ae2` | The acceptance gate proposal |
 | [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `60ea6ad` | Seat powers, write-cones and the cross-lab review rule |
 | [VAL-KG.md](VAL-KG.md) | VAL-KG | `60ea6ad` | The knowledge graph copy, its board source and test runner |
 | [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `947b5d1` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
@@ -17,3 +17,5 @@ On 2026-11-23, after The Eye's decisions EYE-D-SCH5 A and EYE-D-SIGBYTES B, the 
 Later on 2026-11-23, after part 2 of EYE-D-SCH5, VAL-SCH-V11 and VAL-ALLOWLIST were re-pinned to `28b2837`. VAL-GATE stays at `5784564`, because the gate didn't change.
 
 VAL-ALLOWLIST was re-pinned again to `947b5d1` after the verifier gained its parsed-URL check.
+
+VAL-GATE and VAL-SCH-V11 were re-pinned to `e9b7ae2` after the day-cost experiments: the gate gained checkpoints, and the schema README gained open choice L9. The schema files themselves did not change.

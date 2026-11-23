@@ -1,14 +1,14 @@
 # Validation brief: VAL-SCH-V11 (the five v1.1 schema drafts, as revised for The Eye's decisions)
 
-**Board ticket:** VAL-SCH-V11. **Commit:** `28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A) and EYE-D-SIGBYTES B (`docs/decision-packets/`, recorded on the board).
+**Board ticket:** VAL-SCH-V11. **Commit:** `e9b7ae27ea402ae20318b348138988fcad2cd1ab`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A) and EYE-D-SIGBYTES B (`docs/decision-packets/`, recorded on the board).
 
-There are five Draft 2020-12 JSON Schemas, and `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers. **This brief replaces the ones written for `60ea6ad` and `5784564`.** If you already have results on `5784564`, they carry over for SCH-1, SCH-3 and SCH-4. In SCH-2, only `max_spend_micros`'s description changed. In SCH-5, only the R1, R4 and R7 changes are new. Those drafts were never validated, and every one of them has changed since. Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digests only (`schemas/drafts/VALIDATION.md`).
+There are five Draft 2020-12 JSON Schemas, and `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers. **This brief replaces the ones written for `60ea6ad`, `5784564` and `28b2837`.** The five schema files and `signed-bytes.mjs` are byte-identical to `28b2837`; only the README (open choice L9, and a note on two new checks) and the shared checker's users changed. If you already have results on `5784564`, they carry over for SCH-1, SCH-3 and SCH-4. In SCH-2, only `max_spend_micros`'s description changed. In SCH-5, only the R1, R4 and R7 changes are new. Those drafts were never validated, and every one of them has changed since. Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digests only (`schemas/drafts/VALIDATION.md`).
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c
+git checkout --detach e9b7ae27ea402ae20318b348138988fcad2cd1ab
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -22,7 +22,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | `schemas/drafts/ledger_line.v1.json` (SCH-3) | `8a494ad8e9140d9682c89a7cef2b8bb99d4c4a80515f07ef0c2a7beeab8d0b5d` |
 | `schemas/drafts/ab1405_report.v1.json` (SCH-4) | `65e06f48f470d7c237d71b055b633680d4c7f8523cf523bfa521287157cb3e60` |
 | `schemas/drafts/signed-bytes.mjs` (S1) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` |
-| `schemas/drafts/README.md` (choices and decisions) | `8c7fd45d28d215a449ef6e73b962f034c232d4770b0171210c2cb5a9fbf80cf3` |
+| `schemas/drafts/README.md` (choices and decisions) | `0d94823e8b56228bdd8597f79667edb86e235bdf9f1b023227cb9e9a7b2ad6c0` |
 | `tests/schemas.test.mjs` | `4048a3872364675c29707a36588a72a507742b847135ac0d5218d74ff2efd5fc` |
 | `tests/schemas-2-5.test.mjs` | `a06ac48e9f11ab304ea7b72debb5824e918dd94b34afa93db234499e35dfc392` |
 | `tests/signed-bytes.test.mjs` | `f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b` |
@@ -79,7 +79,9 @@ Before testing anything, check the files below against these SHA-256 digests (`s
    - Audit bundle: covered modes still require the four attestation values.
    - Ledger: lab and model are `null` together, and the genesis rule holds.
 8. **Part 2 as decided.** Try to get the domain grammar to admit two spellings of one domain. Try to get a VPC fallback through with no lineage order, or a lineage that isn't eligible. Say whether "unlisted means review only" is expressible and testable as written.
-9. **Open choices.** Are all choices the drafts still make where neither v1.1 nor a decision speaks listed in the README? That includes D7's form and R7 (fallback within `LOCAL_VPC`). Name any that's missing.
+9. **Two new standing checks.** `tests/schemas-ajv.test.mjs` compiles every schema under Ajv as a third implementation, and `tests/fuzz/schema-fuzz.mjs` compares the three on random mutations of valid records (`node tests/fuzz/schema-fuzz.mjs --cases 10000 --seed N`). The builder's runs gave no disagreement in 180,000 cases. Run it with seeds and mutations of your own, and say what kinds of record it can never generate.
+10. **L9, found while checking what the ledger can record.** No ledger line carries a cost. Confirm or refute that "cost per verified merge" has no source of record in the drafts.
+11. **Open choices.** Are all choices the drafts still make where neither v1.1 nor a decision speaks listed in the README? That includes D7's form and R7 (fallback within `LOCAL_VPC`). Name any that's missing.
 
 ## What to send back
 

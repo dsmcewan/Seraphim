@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "message": "Results of the five day-cost experiments; VAL-GATE and VAL-SCH-V11 re-pinned to e9b7ae2",
+  "tickets": [
+    {
+      "key": "EXPERIMENTS-DAY",
+      "title": "The five day-cost experiments from the first reflections: sequential A/B test, gate checkpoint, schema fuzzer, further A/B measures, live dashboard",
+      "roadmap": "coordination",
+      "state": "offered_review",
+      "offer_ref": "ccr-731cf5c5-fu8h7g",
+      "seat": "Claude",
+      "evidence": {
+        "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+        "results": "docs/reflections/2026-11-23-experiments.md",
+        "results_sha256": "13870a5f944d9e833f66c049ed3951f61f8ebd988c2d622fe2eb25a91fd8ad8f",
+        "kept": [
+          "seats/sequential-test",
+          "gate/anchored-log",
+          "schemas/differential-fuzz"
+        ],
+        "discarded": [
+          "graph/live-page: a published page can fetch only its own files"
+        ],
+        "investigated_by_builder": [
+          "seats/more-measures",
+          "graph/live-page"
+        ],
+        "found": "the ledger line records no cost and no confabulation event (L9); peeking at an A/B test triples false promotions; the fuzzer had a shared-object bug, fixed",
+        "files": {
+          "tests/fuzz/schema-fuzz.mjs": "613557247065b555990c065e74024a605c0c85e58bb6bb5dbba1ced46bee452e",
+          "tests/schema-fuzz.test.mjs": "c58be1b8905cefb9857711f345570bd9f20a0c72743ff5cfe024db0aac333954",
+          "tests/schemas-ajv.test.mjs": "5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4"
+        }
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-EXPERIMENTS",
+      "merge": {
+        "title": "Pick which of the 2 remaining experiment proposals run: research/claim-checker and research/specialist-model, both costed at days and both needing a model key",
+        "evidence": {
+          "done": "docs/reflections/2026-11-23-experiments.md"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-SCH3",
+      "merge": {
+        "also": "L9, found 2026-11-23: no ledger line carries a cost, so cost per verified merge has no source of record (schemas/drafts/README.md)"
+      }
+    },
+    {
+      "key": "ACCEPT-GATE",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "files": {
+            "proposals/acceptance-gate/gate.mjs": "00d72ede9b89022dd67bf25fb9e541cd82540553d7754163014104ebce559015",
+            "proposals/acceptance-gate/README.md": "56f147b58f287f3c6499d0f538e40f583cc5b9beaa2375386f5432dd76036643",
+            "tests/acceptance-gate.test.mjs": "f185adaa65f7c527ae4a6b2fbddeb5e4d832fe9f00011dabedc41dca0079fb2d"
+          },
+          "limits": "log lines unsigned; a checkpoint must be kept where the log's writer cannot rewrite it; accepted_ts_epoch is unsigned local time; no Eye key yet",
+          "mutations": "10 of 10 deliberate breaks turned the tests red",
+          "signing": "EYE-D-SIGBYTES B prefix (GATE-PREFIX)",
+          "tests": "14/14",
+          "checkpoints": "signed checkpoint of the log's length and last line; replay --checkpoint refuses a cut tail"
+        }
+      }
+    },
+    {
+      "key": "VAL-GATE",
+      "merge": {
+        "title": "Validate the acceptance-gate proposal at e9b7ae2: tree hash vs git, the signing prefix, checkpoints, refusals, log tampering, archive replay, interruption",
+        "evidence": {
+          "candidate_commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "gate_sha256": "00d72ede9b89022dd67bf25fb9e541cd82540553d7754163014104ebce559015",
+          "tests_sha256": "f185adaa65f7c527ae4a6b2fbddeb5e4d832fe9f00011dabedc41dca0079fb2d",
+          "brief": "docs/validation-briefs/VAL-GATE.md"
+        }
+      }
+    },
+    {
+      "key": "VAL-SCH-V11",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-SCH-V11.md",
+          "candidate_commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "carries_over_from": "5784564 for SCH-1, SCH-3, SCH-4 and the unchanged parts of SCH-2 and SCH-5",
+          "note": "schema files byte-identical to 28b2837; README gained L9"
+        }
+      }
+    },
+    {
+      "key": "SEAT-AB",
+      "merge": {
+        "evidence": {
+          "activation_authority": "NONE",
+          "commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab",
+          "files": {
+            "seats/ab.mjs": "6b7259d188a6bc6e49feba1c077c47cc0a49c538f50b8de4fc13eb09233577d6",
+            "seats/README.md": "d00436992148ba9a0979a385ca7208ead8340eec1490642cdf7ab6c7f0ae8c74",
+            "tests/seats-ab.test.mjs": "893f0dab9a3dc173b6b03182f5b49c900b3cb52e15a3afd0c71bd79fe711443c"
+          },
+          "mutations": "22 of 22 deliberate breaks turned the tests red",
+          "open": "AB1-AB5",
+          "tests": "8/8, one a seeded simulation",
+          "sequential": "decideSequential: looks fixed in advance, error split across them"
+        }
+      }
+    },
+    {
+      "key": "VAL-SEAT-AB",
+      "merge": {
+        "evidence": {
+          "candidate_commit": "e9b7ae27ea402ae20318b348138988fcad2cd1ab"
+        }
+      }
+    }
+  ]
+}

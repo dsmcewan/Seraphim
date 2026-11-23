@@ -1,19 +1,19 @@
 # Validation brief: VAL-GATE (the acceptance gate proposal)
 
-**Board ticket:** VAL-GATE. **Commit:** `5784564dfb2129eabbb9b11100eb498adbcb477a`. **Seat:** Codex.
+**Board ticket:** VAL-GATE. **Commit:** `e9b7ae27ea402ae20318b348138988fcad2cd1ab`. **Seat:** Codex.
 
 `proposals/acceptance-gate/` is an inert proposal with `activation_authority: NONE`. It accepts a candidate only when all of these hold:
 - the candidate's tree hash, re-derived from disk, matches a decision that says ACCEPT;
 - that decision is Ed25519-signed by the one pinned key;
 - the acceptance log verifies end to end.
 
-**This brief replaces the one written for `60ea6ad`.** Since then, under The Eye's decision EYE-D-SIGBYTES B (board ticket GATE-PREFIX), the decision is signed under the domain prefix `seraphim-sig-v1\n` + `seraphim.acceptance.decision/v1` + `\n`. A signature over the bare canonical bytes is refused.
+**This brief replaces the ones written for `60ea6ad` and `5784564`.** Since `5784564` the gate gained signed checkpoints (the reflection experiment `gate/anchored-log`); nothing else in it changed. Since then, under The Eye's decision EYE-D-SIGBYTES B (board ticket GATE-PREFIX), the decision is signed under the domain prefix `seraphim-sig-v1\n` + `seraphim.acceptance.decision/v1` + `\n`. A signature over the bare canonical bytes is refused.
 
 ## Start here
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 5784564dfb2129eabbb9b11100eb498adbcb477a
+git checkout --detach e9b7ae27ea402ae20318b348138988fcad2cd1ab
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -21,11 +21,11 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 
 | File | SHA-256 |
 |---|---|
-| `proposals/acceptance-gate/gate.mjs` | `87f8f039135558b721ad3ee4c951cd0ed3df4c09b21aaeb0fc278b330add7162` |
-| `proposals/acceptance-gate/README.md` | `cd826aacdbab7ed707d791791d6052f6670954f06afbcad85ed30de7ad43eab0` |
-| `tests/acceptance-gate.test.mjs` | `3c4bb9017d178ebe754051b3f114707f9526913ad44de0e731b31aa61c0b789b` |
+| `proposals/acceptance-gate/gate.mjs` | `00d72ede9b89022dd67bf25fb9e541cd82540553d7754163014104ebce559015` |
+| `proposals/acceptance-gate/README.md` | `56f147b58f287f3c6499d0f538e40f583cc5b9beaa2375386f5432dd76036643` |
+| `tests/acceptance-gate.test.mjs` | `f185adaa65f7c527ae4a6b2fbddeb5e4d832fe9f00011dabedc41dca0079fb2d` |
 
-**Builder's own run here (Node 22.23.5, git 2.43.0):** `node --test tests/acceptance-gate.test.mjs` gives 13/13. Earlier, ten deliberate breaks of `gate.mjs` each failed it (listed in the README). Now, dropping the prefix also fails it. This is not a validation.
+**Builder's own run here (Node 22.23.5, git 2.43.0):** `node --test tests/acceptance-gate.test.mjs` gives 14/14. Earlier, ten deliberate breaks of `gate.mjs` each failed it (listed in the README). Now, dropping the prefix also fails it. This is not a validation.
 
 ## What to test
 
@@ -56,7 +56,8 @@ Before testing anything, check the files below against these SHA-256 digests (`s
    - Acceptance and replay both refuse with `TORN_TAIL` until `recover` removes exactly that line.
    - A held lock refuses with `LOCKED`.
    - A candidate that changes between the two hashes refuses with `CANDIDATE_CHANGED`.
-5. **Limits.** The README states the gate's limits: lines are unsigned, `accepted_ts_epoch` is unsigned, and no Eye key exists until EYE-03. Are those limits complete and honest? Name any way to get a line accepted without the pinned key's ACCEPT over the exact tree.
+5. **Checkpoints.** `gate.mjs checkpoint` prints the log's length and last-line hash for The Eye to sign; `replay --checkpoint FILE` must refuse a log shorter than the checkpoint (`LOG_BEHIND_CHECKPOINT`) or different at that line (`CHECKPOINT_MISMATCH`), and must accept a log that has only grown. A checkpoint from another key, with an edited field, or signed without the `seraphim.acceptance.checkpoint/v1` prefix must be refused. Can a decision's signature be replayed as a checkpoint's, or the reverse?
+6. **Limits.** The README states the gate's limits: lines are unsigned, `accepted_ts_epoch` is unsigned, and no Eye key exists until EYE-03. Are those limits complete and honest? Name any way to get a line accepted without the pinned key's ACCEPT over the exact tree.
 
 ## What to send back
 
