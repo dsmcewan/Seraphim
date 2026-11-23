@@ -22,6 +22,33 @@ For each of OpenAI, Anthropic, Google and xAI: what does the knowledge graph rec
 | 2 | Researcher | Compare each recorded fact with the lab's own documentation. Mark each as confirmed, stale, contradicted or unverifiable. | The labs' public docs. Reachable from this environment: `developers.openai.com`, `docs.x.ai`, `ai.google.dev`, `aistudio.google.com`. **Anthropic's docs host is not on the allowed list**, so those facts would be unverifiable until it is added. |
 | 3 | Explorer | Resolve the contradictions and gaps the first two rounds leave. State what bears on EYE-02: which model ids each lab's roster entry could name. | Rounds 1 and 2 |
 
+## Fourth task: read the research on research (owner direction 2026-11-23)
+
+The owner asked that the team also search the sources below, which are the basis of `research/optimize.mjs`. I, the builder, read only search summaries of them. The team reads them in full and reports:
+- what each recommends for delegation, effort, verification and stopping;
+- which of those the team already does;
+- what should change.
+
+This is a **comparison across 7 subjects**, so under the effort rule it gets one specialist per source.
+
+**Blocked on more than the key.** Research sessions read repository paths only (`view_file`, `list_directory`, `search_directory`, `find_file`); they have no web tool. So the sources must first be fetched into the repository, as files with their digests. Their hosts (`www.anthropic.com`, `arxiv.org`, `dev.to`) are not on this environment's allowed list.
+
+### Sources
+
+- [Anthropic: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Why Do Multi-Agent LLM Systems Fail? (Cemri et al.)](https://arxiv.org/abs/2503.13657v2)
+- [LiveResearchBench](https://arxiv.org/html/2510.14240v4)
+- [Dr. Bench](https://arxiv.org/pdf/2510.02190)
+- [DREAM: Deep Research Evaluation with Agentic Metrics](https://arxiv.org/html/2602.18940v1)
+- [Not Worth Another Token: Marginal Value Estimation for Efficient Deep Research Agents](https://arxiv.org/pdf/2608.08389)
+- [DEV: I tried an Opus orchestrator and killed it](https://dev.to/shimo4228/i-tried-an-opus-orchestrator-and-killed-it-the-roi-of-multi-agent-systems-1f7g)
+
+## How the optimization rules apply to this run
+
+- Rounds 1 and 2 are comparisons across the four labs: at most 4 specialists each, one per lab (`planEffort`).
+- A repeated question over the same scope is refused before it is billed.
+- Each round reports its evidence per billed request. Round 3 runs only if round 2 leaves contradictions.
+
 ## Output
 
 One report per round in the team's seven-part form, with each finding tied to a source and version. The findings go onto the board. The Eye still names the roster's model ids; the research informs that choice and does not make it.
