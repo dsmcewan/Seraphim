@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "message": "EYE-03: the key ceremony packet for The Eye, and the plan EYE-SIGN-BYTES",
+  "tickets": [
+    {
+      "key": "EYE-SIGN-BYTES",
+      "roadmap": "coordination",
+      "depends": [
+        "EYE-03"
+      ],
+      "state": "blocked",
+      "reason": "waits on EYE-03 (no key to sign with yet); may be dispatched earlier at Codex's discretion",
+      "seat": "Google (implementer)",
+      "title": "Print the exact bytes The Eye signs, for the allowlist and the gate's decisions",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google (Neon: a small dispatch)",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "a command that writes, to a file, the exact bytes The Eye signs for a record: seraphim-sig-v1, the schema id and the canonical JSON (schemas/drafts/signed-bytes.mjs), so the file can be carried to the ceremony machine and signed with openssl pkeyutl -rawin",
+        "files": [
+          "proposals/router-allowlist/allowlist.mjs (a bytes command)",
+          "proposals/acceptance-gate/gate.mjs (a bytes command for a decision and a checkpoint)",
+          "tests for both"
+        ],
+        "write_cone": "the files above only",
+        "acceptance_tests_first": [
+          "the bytes the command writes for a record equal signedBytes(schema, record) exactly",
+          "a signature made by OpenSSL over those bytes, given as hex, passes allowlist.mjs check and the gate's verifyDecision; a signature over any other bytes fails",
+          "the command refuses a record that does not match its schema, writing nothing"
+        ],
+        "measure": "the tests pass, and writing the bytes without the domain line turns the second one red",
+        "not_established": [
+          "nothing about The Eye's device; the command runs on a networked machine and only its output file travels"
+        ],
+        "send_back": "a completion packet naming EYE-SIGN-BYTES"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-03",
+      "merge": {
+        "detail": "The Eye performs the ceremony alone, on dedicated offline hardware isolated from every machine running an agent. Packet: docs/decision-packets/EYE-03-key-ceremony.md (choices K1 device, K2 backup, K3 where the public key file goes; Claude recommends A, A and eye/root.trusted-key.json). Claude never handles the key; The Eye tells Claude the public key id, which Claude records.",
+        "evidence": {
+          "packet": "docs/decision-packets/EYE-03-key-ceremony.md",
+          "commands_tested": "steps 1 to 5 on OpenSSL 3.0.13 with a throwaway key, since deleted: the gate's loader accepts the key file and the id matches; an OpenSSL signature verifies in Node from its hex"
+        }
+      }
+    }
+  ]
+}
