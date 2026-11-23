@@ -1,0 +1,158 @@
+<title>Seraphim Horizon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one header with the A/B switch; A is the roadmap as rows of ticket chips, B is three columns of next moves by who must act. */
+:root{--bg:#f3f5f8;--panel:#ffffff;--line:#d6dce5;--fg:#17202e;--muted:#5b6778;--accent:#0f6e8c;
+--done:#1f8a55;--active:#2563c9;--review:#7a4fd0;--ready:#b86e00;--blocked:#8793a3;--cancel:#b9c1cc;
+--done-bg:#dff3e8;--active-bg:#dfe9fb;--review-bg:#ebe3fa;--ready-bg:#fbecd2;--blocked-bg:#e9edf2;--cancel-bg:#f0f2f5;
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--panel:#171e28;--line:#2a3442;--fg:#e6ebf2;--muted:#95a2b4;--accent:#5cc3e0;
+--done:#4fcb8b;--active:#7aa7ff;--review:#b497f5;--ready:#f0b04a;--blocked:#77849a;--cancel:#4b5666;
+--done-bg:#143424;--active-bg:#182a4d;--review-bg:#2a2148;--ready-bg:#3a2a0c;--blocked-bg:#1f2733;--cancel-bg:#1a212b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--panel:#171e28;--line:#2a3442;--fg:#e6ebf2;--muted:#95a2b4;--accent:#5cc3e0;
+--done:#4fcb8b;--active:#7aa7ff;--review:#b497f5;--ready:#f0b04a;--blocked:#77849a;--cancel:#4b5666;
+--done-bg:#143424;--active-bg:#182a4d;--review-bg:#2a2148;--ready-bg:#3a2a0c;--blocked-bg:#1f2733;--cancel-bg:#1a212b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.sub{color:var(--muted);margin:4px 0 0}
+.mono{font-family:var(--mono);font-size:12px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.switch button{font:500 13px var(--body);padding:8px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.switch button:focus-visible,.chip:focus-visible,.move:focus-visible,.close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.s-done{background:var(--done-bg);color:var(--done)}.s-active{background:var(--active-bg);color:var(--active)}.s-offered_review{background:var(--review-bg);color:var(--review)}
+.s-ready{background:var(--ready-bg);color:var(--ready)}.s-blocked{background:var(--blocked-bg);color:var(--blocked)}.s-cancelled{background:var(--cancel-bg);color:var(--blocked);text-decoration:line-through}
+.gate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.gate p{margin:0;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--blocked-bg);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .lab{min-width:0}.row .lab small{display:block;color:var(--muted);margin-top:2px}
+.row .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;align-content:flex-start}
+.chip{font:500 11.5px var(--mono);padding:4px 7px;border-radius:5px;border:1px solid transparent;cursor:pointer}
+.chip[aria-pressed="true"],.move[aria-pressed="true"]{border-color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h2{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:2px solid var(--fg)}
+.col h2 span{font:400 12px var(--body);color:var(--muted)}
+.move{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;color:var(--fg);font:inherit;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.move .k{font:500 12px var(--mono)}.move .t{grid-column:1/-1;color:var(--muted);font-size:13px}
+.move .n{font-variant-numeric:tabular-nums;font-weight:600}.move .n small{font-weight:400;color:var(--muted)}
+.empty{color:var(--muted);padding:8px 0}
+.detail{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.detail .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.detail h2{flex:1;min-width:0}
+.close{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+.detail dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
+.detail dt{color:var(--muted)}.detail dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.foot{color:var(--muted);font-size:12px}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:8px}.cols{grid-template-columns:1fr}.detail dl{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Seraphim Horizon</h1>
+      <p class="sub">The board from here to the February 2027 launch lock. <span class="mono" id="commit"></span></p>
+    </div>
+    <div class="switch" role="group" aria-label="View">
+      <button id="btn-horizon" type="button">A · Horizon</button>
+      <button id="btn-moves" type="button">B · Next moves</button>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="gate" id="gate"></div>
+  <div class="detail" id="detail" hidden></div>
+  <section id="view-horizon" class="rows"></section>
+  <section id="view-moves" hidden><div class="cols" id="cols"></div></section>
+  <p class="foot" id="foot">Built from the knowledge graph, which reads the board. It shows the board as it was when built; run <span class="mono">npm run dashboard</span> to rebuild. "Unblocks" counts every ticket downstream, however far.</p>
+</div>
+<script>
+const BOARD = __BOARD__;
+const CATS = [["frozen-schemas","Frozen schemas","Before Wave 1"],["wave-1","Wave 1","Router, identity, leases · days 1–14"],["wave-2","Wave 2","Policy airlock, escalation · days 15–30"],["wave-3","Wave 3","Risk framework, scorecards · days 31–50"],["wave-4","Wave 4","Audit engine, evidence vault · days 51–70"],["wave-5","Wave 5","Cross-organization, packaging · days 71–85"],["wave-6","Wave 6","Cold-disk qualification · days 86–95"],["eye-decisions","The Eye's decisions","Reserved for the owner"],["coordination","Coordination","Work held outside the repository"]];
+const STATES = [["done","Done"],["active","Active"],["offered_review","Awaiting review"],["ready","Ready to act on"],["blocked","Blocked"],["cancelled","Cancelled"]];
+const LABEL = Object.fromEntries(STATES);
+const T = BOARD.tickets, by = Object.fromEntries(T.map(t => [t.k, t]));
+const rev = {}; for (const t of T) for (const d of t.d) (rev[d] ??= []).push(t.k);
+const downstream = k => { const s = new Set, q = [k]; while (q.length) for (const n of rev[q.pop()] || []) if (!s.has(n)) { s.add(n); q.push(n); } return s; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let selected = null;
+
+document.getElementById("commit").textContent = "board " + BOARD.commit.slice(7, 19) + " · " + T.length + " tickets · built " + BOARD.built;
+const legend = document.getElementById("legend");
+for (const [s, name] of STATES) { const n = T.filter(t => t.s === s).length; if (n) legend.append(el("span", "pill s-" + s, n + " " + name.toLowerCase())); }
+
+// The gate: what still stands between now and the schema freeze, which every wave waits on.
+const freeze = by["SCH-FREEZE"], gate = document.getElementById("gate");
+if (freeze) {
+  const open = freeze.d.filter(k => by[k] && by[k].s !== "done"), closed = freeze.d.length - open.length;
+  gate.append(el("h2", "", "The gate every wave waits on: the schema freeze"));
+  gate.append(el("p", "", closed + " of " + freeze.d.length + " conditions are met. " + downstream("SCH-FREEZE").size + " tickets sit behind it."));
+  const bar = el("div", "bar"); const i = el("i"); i.style.width = (100 * closed / freeze.d.length) + "%"; i.style.background = "var(--done)"; bar.append(i); gate.append(bar);
+  const chips = el("div", "chips"); for (const k of open) chips.append(chip(by[k])); gate.append(chips);
+}
+
+function chip(t) { const b = el("button", "chip s-" + t.s, t.k); b.type = "button"; b.dataset.k = t.k; b.title = t.t; b.setAttribute("aria-pressed", String(selected === t.k)); b.onclick = () => show(t.k); return b; }
+
+const horizon = document.getElementById("view-horizon");
+for (const [id, name, note] of CATS) {
+  const ts = T.filter(t => t.r === id); if (!ts.length) continue;
+  const row = el("div", "row"), lab = el("div", "lab");
+  lab.append(el("h2", "", name), el("small", "", note));
+  const live = ts.filter(t => t.s !== "cancelled"), done = live.filter(t => t.s === "done").length, moving = live.filter(t => ["active", "offered_review", "ready"].includes(t.s)).length;
+  lab.append(el("div", "count", done + " done · " + moving + " in motion · " + (live.length - done - moving) + " blocked"));
+  const chips = el("div", "chips"); const order = STATES.map(s => s[0]);
+  for (const t of [...ts].sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s))) chips.append(chip(t));
+  row.append(lab, chips); horizon.append(row);
+}
+
+const who = t => /Eye/.test(t.seat) && !/Claude/.test(t.seat) ? "eye" : /Codex/.test(t.seat) ? "codex" : "other";
+const COLS = [["eye", "The Eye", "decisions only you can make"], ["codex", "Codex", "validations ready to run"], ["other", "Claude and others", "in motion or ready"]];
+const cols = document.getElementById("cols");
+for (const [id, name, note] of COLS) {
+  const col = el("div", "col"), h = el("h2", "", name); h.append(el("span", "", note)); col.append(h);
+  const moves = T.filter(t => who(t) === id && ["ready", "offered_review", "active"].includes(t.s)).map(t => [t, downstream(t.k).size]).sort((a, b) => b[1] - a[1] || a[0].k.localeCompare(b[0].k));
+  if (!moves.length) col.append(el("div", "empty", "Nothing waiting here."));
+  for (const [t, n] of moves) {
+    const b = el("button", "move"); b.type = "button"; b.dataset.k = t.k; b.setAttribute("aria-pressed", "false"); b.onclick = () => show(t.k);
+    const k = el("span", "k"); k.append(el("span", "pill s-" + t.s, t.k));
+    const num = el("span", "n", n ? String(n) : "–"); if (n) num.append(el("small", "", " unblocked"));
+    b.append(k, num, el("span", "t", t.t.length > 110 ? t.t.slice(0, 107) + "…" : t.t)); col.append(b);
+  }
+  cols.append(col);
+}
+
+function show(k) {
+  selected = selected === k ? null : k;
+  for (const b of document.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", String(b.dataset.k === selected));
+  const d = document.getElementById("detail"); d.replaceChildren(); d.hidden = !selected; if (!selected) return;
+  const t = by[k], top = el("div", "top"), x = el("button", "close", "Close"); x.type = "button"; x.onclick = () => show(k);
+  top.append(el("span", "pill s-" + t.s, LABEL[t.s]), el("h2", "", t.k), x); d.append(top, el("div", "", t.t));
+  const dl = el("dl"), add = (a, node) => { const dd = el("dd"); dd.append(node); dl.append(el("dt", "", a), dd); };
+  const list = ks => { const c = el("div", "chips"); for (const q of ks) c.append(by[q] ? chip(by[q]) : el("span", "pill s-blocked", q + " (not on the board)")); return c; };
+  if (t.seat) add("Seat", document.createTextNode(t.seat));
+  if (t.d.length) add("Waits on", list(t.d));
+  if (t.why) add("Why blocked", document.createTextNode(t.why));
+  const direct = rev[k] || [], all = downstream(k).size;
+  if (direct.length) add("Unblocks", list(direct));
+  if (all > direct.length) add("Downstream", document.createTextNode(all + " tickets in all"));
+  d.append(dl); d.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+function route() {
+  const v = location.hash === "#moves" ? "moves" : "horizon";
+  document.getElementById("view-horizon").hidden = v !== "horizon"; document.getElementById("view-moves").hidden = v !== "moves";
+  document.getElementById("btn-horizon").setAttribute("aria-pressed", String(v === "horizon")); document.getElementById("btn-moves").setAttribute("aria-pressed", String(v === "moves"));
+}
+document.getElementById("btn-horizon").onclick = () => { location.hash = "horizon"; };
+document.getElementById("btn-moves").onclick = () => { location.hash = "moves"; };
+if (BOARD.unresolved.length) document.getElementById("foot").append(" Named as a dependency but not on the board: " + BOARD.unresolved.join(", ") + ".");
+addEventListener("hashchange", route); route();
+</script>

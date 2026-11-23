@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// Build the Seraphim Horizon dashboard from the knowledge graph (Seraphim's own code).
+//
+//   node scripts/build-dashboard.mjs [--out FILE] [--check]
+//
+// ONE graph build answers everything: the tickets as the graph holds them (the board is one of its sources), their
+// dependencies, and which dependencies the board does not hold. Before writing, the build proves the page is COMPLETE:
+//   1. every ticket the board holds is in the graph, with the same state, and nothing else is;
+//   2. every dependency is a ticket or is listed as unresolved;
+//   3. for every ticket, the downstream count the page will show equals the graph's own transitive closure.
+// A failed check writes nothing and exits 1. --check builds nothing new: it says whether FILE is current.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { seraphimGraph } from "../graph/seraphim-graph.mjs";
+import { ticketId, SERAPHIM_BOARD_SOURCE } from "../graph/seraphim-board.mjs";
+import { closure } from "../packages/graph/traverse.mjs";
+import { openBoard } from "../pantheon/src/board/index.mjs";
+import { boardState } from "../pantheon/src/board/controller.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const TEMPLATE = join(ROOT, "docs/dashboard/template.html");
+export const DEFAULT_OUT = join(ROOT, "docs/dashboard/seraphim-horizon.html");
+
+/** The dashboard's data, from one graph. Throws COMPLETENESS when the graph and the board disagree. */
+export function collect({ boardItems }) {
+  const t0 = performance.now();
+  const g = seraphimGraph();
+  try {
+    const view = g.graph.view(), tickets = [], unresolved = [];
+    for (const id of view.subjects()) {
+      if (!id.startsWith("ophanim/work/ticket/")) continue;
+      const n = view.node(id);
+      if (!n?.assertions?.some(x => x.source?.id === SERAPHIM_BOARD_SOURCE)) continue;
+      const a = n.attributes ?? {};
+      if (a.unresolved) { unresolved.push(a.key); continue; }
+      tickets.push({ k: a.key, t: a.title ?? "", s: a.state, r: a.roadmap, seat: a.seat ?? "", d: a.depends_on ?? [], why: a.block_reason ?? "" });
+    }
+    tickets.sort((x, y) => (x.k < y.k ? -1 : 1)); unresolved.sort();
+    const problems = [], by = new Map(tickets.map(t => [t.k, t]));
+    // 1. The graph holds exactly the board's tickets, in the board's states.
+    for (const i of boardItems) { const t = by.get(i.key); if (!t) problems.push(`${i.key} is on the board but not in the graph`); else if (t.s !== i.state) problems.push(`${i.key} is ${i.state} on the board and ${t.s} in the graph`); }
+    const onBoard = new Set(boardItems.map(i => i.key));
+    for (const t of tickets) if (!onBoard.has(t.k)) problems.push(`${t.k} is in the graph but not on the board`);
+    // 2. Every dependency is a ticket or is listed as unresolved.
+    for (const t of tickets) for (const d of t.d) if (!by.has(d) && !unresolved.includes(d)) problems.push(`${t.k} waits on ${d}, which is neither a ticket nor listed as unresolved`);
+    // 3. The page's downstream counts equal the graph's closure, for every ticket.
+    const rev = new Map(); for (const t of tickets) for (const d of t.d) rev.set(d, [...(rev.get(d) ?? []), t.k]);
+    const pageCount = k => { const s = new Set(), q = [k]; while (q.length) for (const n of rev.get(q.pop()) ?? []) if (!s.has(n)) { s.add(n); q.push(n); } return s.size; };
+    for (const t of tickets) {
+      const r = closure(view, ticketId(t.k), { direction: "reverse", depth: 16, types: ["depends-on"] });
+      const graphCount = r.nodes.filter(n => n.id !== ticketId(t.k)).length;
+      if (r.coverage?.complete === false) problems.push(`${t.k}: the graph's closure is bounded, so its downstream count is not complete`);
+      else if (graphCount !== pageCount(t.k)) problems.push(`${t.k}: the page would show ${pageCount(t.k)} downstream, the graph says ${graphCount}`);
+    }
+    if (problems.length) throw Object.assign(Error(`COMPLETENESS: ${problems.length} problem(s)\n  ${problems.slice(0, 20).join("\n  ")}`), { problems });
+    const version = g.observed?.[SERAPHIM_BOARD_SOURCE]?.version ?? null;
+    return { data: { commit: `commit:${version}`, tickets, unresolved }, ms: Math.round(performance.now() - t0), checks: { tickets: tickets.length, dependencies: tickets.reduce((a, t) => a + t.d.length, 0), closures: tickets.length, unresolved: unresolved.length } };
+  } finally { g.close(); }
+}
+
+export const render = (data, built) => readFileSync(TEMPLATE, "utf8").replace("__BOARD__", () => JSON.stringify({ ...data, built }).replace(/</g, "\\u003c"));
+/** The data embedded in a built page, or null. */
+export function embedded(html) { const m = /^const BOARD = (\{.*\});$/m.exec(html); return m ? JSON.parse(m[1]) : null; }
+
+export function boardItems() {
+  const board = openBoard(join(ROOT, "board/store"));
+  return boardState({ ...board, ref: "refs/board/seraphim" }).items.map(i => ({ key: i.key, state: i.state }));
+}
+
+function main(argv) {
+  const out = argv.includes("--out") ? resolve(argv[argv.indexOf("--out") + 1]) : DEFAULT_OUT;
+  let r; try { r = collect({ boardItems: boardItems() }); } catch (e) { console.error(e.message); return 1; }
+  if (argv.includes("--check")) {
+    const have = existsSync(out) ? embedded(readFileSync(out, "utf8")) : null;
+    const { built, ...rest } = have ?? {};
+    const current = have !== null && JSON.stringify(rest) === JSON.stringify(r.data);
+    console.log(JSON.stringify({ current, file: out, board: r.data.commit, page: have?.commit ?? null, tickets: r.checks.tickets, page_tickets: have?.tickets?.length ?? null }));
+    return current ? 0 : 1;
+  }
+  writeFileSync(out, render(r.data, new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC"));
+  console.log(JSON.stringify({ written: out, board: r.data.commit, ...r.checks, complete: true, ms: r.ms }));
+  return 0;
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

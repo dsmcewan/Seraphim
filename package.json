@@ -9,7 +9,8 @@
     "test": "node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs",
     "board": "node scripts/board.mjs",
     "test:graph": "node scripts/test-graph.mjs",
-    "graph": "node graph/cli.mjs"
+    "graph": "node graph/cli.mjs",
+    "dashboard": "node scripts/build-dashboard.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"
