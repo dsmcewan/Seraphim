@@ -507,8 +507,8 @@
       "ticket": "KG-LEDGER-RACE"
     },
     "pantheon/src/board/controller.mjs": {
-      "sha256": "sha256:da3b9c5dd265db15e0366979ed5f70c65632490c24aa021eb8774d3d60393492",
-      "why": "Three of the six engine flaws in the local builder's report of 2026-11-23 (The Eye's decision EYE-D-ENGINE-FIX). BUG-BOARD-SLOT-CLOBBER: boardState's projections spread the payload last, so a work_item carrying {slot, cid, links} was projected as occupying a slot it does not; the payload now goes first and the derived fields after it. BUG-BOARD-SELF-ACCEPT: artifacts are projected with their author, and acceptanceStatus treats an unknown maker as not independent instead of counting every seat's run. BUG-BOARD-OFFER-DRIFT: each offer lists the artifact slots where its ref's head no longer carries what was offered (an offered slot moved or removed, or an artifact the offer never named), and the integrate trigger drops a drifted offer. Reproductions and deliberate breaks: tests/board-engine-fixes.test.mjs.",
+      "sha256": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+      "why": "Three of the six engine flaws in the local builder's report of 2026-11-23 (The Eye's decision EYE-D-ENGINE-FIX). BUG-BOARD-SLOT-CLOBBER: boardState's projections, and acceptanceStatus's list of a branch's artifacts, spread the payload last, so a work_item carrying {slot, cid, links} was projected as occupying a slot it does not, and an artifact naming another revision's cid borrowed that revision's passing run; the payload now goes first and the derived fields after it. BUG-BOARD-SELF-ACCEPT: artifacts are projected with their author, and acceptanceStatus treats an unknown maker as not independent instead of counting every seat's run. BUG-BOARD-OFFER-DRIFT: each offer lists the artifact slots where its ref's head no longer carries what was offered (an offered slot moved or removed, or an artifact the offer never named), and the integrate trigger drops a drifted offer. Reproductions and deliberate breaks: tests/board-engine-fixes.test.mjs.",
       "ticket": "EYE-D-ENGINE-FIX"
     },
     "pantheon/src/board/integrate.mjs": {

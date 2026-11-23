@@ -208,3 +208,17 @@ test("4.1: an entry's payload cannot overwrite the slot, cid or links the projec
   assert.equal(state.items.some(i => i.slot === "item:PUBLIC"), false, "no item claims a slot it does not occupy");
   assert.notDeepEqual(item.links, { offer: [] });
 }));
+
+test("4.1: on a branch, an artifact's payload cannot claim another revision's cid and borrow its passing run", () => withBoard(async board => {
+  const { wip, artifactCid } = await offered(board);
+  await publish({ ...board, ref: wip, author: CONTROLLER, msg: "the controller ran rev 1",
+    entries: [{ kind: "repro", payload: { cmd: TEST_CMD, exit: 0 }, blob: "ok\n", links: { derived_from: [artifactCid] } }] });
+  const state = boardState({ ...board, ref: REF });
+  assert.equal(acceptanceStatus({ store: board.store, state, from: board.refs.resolve(wip) }).ok, true, "rev 1, as tested");
+  const { slot } = board.store.get(artifactCid).payload;
+  const two = await publish({ ...board, ref: wip, author: worker, msg: "rev 2, naming rev 1's cid",
+    entries: [{ kind: "artifact", payload: { slot, path: slot, rev: 2, cid: artifactCid }, blob: "// never tested\n" }] });
+  assert.equal(two.ok, true, two.why);
+  const acc = acceptanceStatus({ store: board.store, state, from: board.refs.resolve(wip) });
+  assert.equal(acc.ok, false, "the branch carries rev 2, and nothing ran against rev 2");
+}));

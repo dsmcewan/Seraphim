@@ -97,7 +97,9 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
     : ["repro", "search", "trace"].flatMap(k => entriesOfKind(store, from, k));
   const artifacts = from === undefined ? state.artifacts
     : Object.entries(treeSlots(store, from)).filter(([s]) => s.startsWith("artifact:"))
-        .map(([slot, cid]) => { const e = store.get(cid); return { slot, cid, ...e.payload, author: e.author }; });
+        // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SLOT-CLOBBER): derived fields after the payload here too. Spread
+        // last, an artifact whose payload named another revision's cid borrowed that revision's passing run.
+        .map(([slot, cid]) => { const e = store.get(cid); return { ...e.payload, slot: slot.slice("artifact:".length), cid, author: e.author }; });
   const rows = state.ticket.acceptance.map(a => {
     if (a.type === "tests") {
       // A green run only counts if it CITES a revision in scope.
