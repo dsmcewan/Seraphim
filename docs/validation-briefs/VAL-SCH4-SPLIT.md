@@ -1,6 +1,8 @@
 # Validation brief: VAL-SCH4-SPLIT (SCH-4 restructured as audit_record.v1.json)
 
-**Board ticket:** VAL-SCH4-SPLIT. **Commit:** `f3d1b7fafea2f06e51de4f871a50c5e6e907aea8`. **Seat:** Codex.
+**Board ticket:** VAL-SCH4-SPLIT. **Commit:** `7381350f20550cc4bf5e5c0a72743550974d676e`. **Seat:** Codex.
+
+**Re-pinned 2026-11-23** from `f3d1b7f` after SCH-DATE-REAL (The Eye's decision EYE-D-DATES A): the date pattern now encodes the Gregorian calendar, and the schema is regenerated from its committed generator.
 
 **Source:**
 - The Eye's Final Decision EYE-D-LEGAL S1 (2026-11-23): restructure SCH-4 so that counsel reviews a concrete draft.
@@ -14,7 +16,7 @@
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach f3d1b7fafea2f06e51de4f871a50c5e6e907aea8
+git checkout --detach 7381350f20550cc4bf5e5c0a72743550974d676e
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -22,8 +24,8 @@ Before testing anything, check these files against these SHA-256 digests. If any
 
 | File | SHA-256 |
 |---|---|
-| `schemas/drafts/audit_record.v1.json` | `cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2` |
-| `schemas/drafts/README.md` (section "audit_record.v1.json") | `02a13f0559f05d9dfac1ed0a6afd8f8e3b6512319d6dc747de448f12cdfcd7be` |
+| `schemas/drafts/audit_record.v1.json` | `9ef69db6bd9d9f64cc7fc3ac61c62a3fe5e5ae5253d3a564a85eedf258286193` |
+| `schemas/drafts/README.md` (section "audit_record.v1.json") | `5da5587d344456b4350b80e8fcd1fd6635ef02f3a78da78fea297e323e84cf07` |
 | `tests/schemas-audit-record.test.mjs` (tests and the reference verifier) | `27fc5d34e29210f9d6854c3b9c8b98556be596f57c2800edecd403bfaaccc5bf` |
 | `schemas/drafts/signed-bytes.mjs` | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` |
 | `tests/lib/mini-schema.mjs` | `7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c` |
@@ -53,6 +55,7 @@ Before testing anything, check these files against these SHA-256 digests. If any
 7. **The signature.** Does `record_sig_ed25519` cover the whole record except itself, under this schema's `$id` (EYE-D-SIGBYTES B)? Is it kept apart from the signer's own `signer_sig_ed25519` on the compliance statement?
 8. **Agreement.** Run your own cases through the hand-written checker, Python jsonschema and Ajv. Report any disagreement.
 9. **What a schema cannot say.** Is there any rule in the README's "audit_record.v1.json" section that neither the schema nor the reference verifier enforces?
+10. **Dates (EYE-D-DATES A).** Does the date pattern admit exactly the real Gregorian dates from 0000-01-01 to 9999-12-31: each month's own length, and February 29 only in years divisible by 4 and, for a century, by 400? Check all three implementations.
 
 ## What to send back
 

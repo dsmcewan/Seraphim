@@ -9,7 +9,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-CONES.md](VAL-CONES.md) | VAL-CONES | `b3005ea` | Seat powers, write-cones and the cross-lab review rule |
 | [VAL-KG.md](VAL-KG.md) | VAL-KG | `b3005ea` | The knowledge graph copy, its board source and test runner, the ledger fix and the depth fix |
 | [VAL-ALLOWLIST.md](VAL-ALLOWLIST.md) | VAL-ALLOWLIST | `947b5d1` | The router allowlist schema, proposed roster and verifier (EYE-02 A) |
-| [VAL-SCH4-SPLIT.md](VAL-SCH4-SPLIT.md) | VAL-SCH4-SPLIT | `f3d1b7f` | SCH-4 restructured as `audit_record.v1.json` (EYE-D-LEGAL S1) |
+| [VAL-SCH4-SPLIT.md](VAL-SCH4-SPLIT.md) | VAL-SCH4-SPLIT | `7381350` | SCH-4 restructured as `audit_record.v1.json` (EYE-D-LEGAL S1) |
 | [VAL-ROSTER-XAI.md](VAL-ROSTER-XAI.md) | VAL-ROSTER-XAI | `10d6a91` | The roster amendment adding xAI (EYE-D-THIRD-LAB) |
 | [VAL-COACH.md](VAL-COACH.md) | VAL-COACH | `b3005ea` | The coach module (EYE-D-COACH C1 to C5 decided) |
 | [VAL-REFLECT.md](VAL-REFLECT.md) | VAL-REFLECT | `b3005ea` | The reflection module, the first reflections' evidence and the experiments' results |
@@ -17,7 +17,7 @@ Self-contained briefs, one for each board ticket ready for the Codex seat. Each 
 | [VAL-SEAT-AB.md](VAL-SEAT-AB.md) | VAL-SEAT-AB | `b3005ea` | The seat A/B module |
 | [VAL-RESEARCH-CHECKER.md](VAL-RESEARCH-CHECKER.md) | VAL-RESEARCH-CHECKER | `8fe96b4` | The claim checker (RO3) |
 | [VAL-ENGINE-FIX.md](VAL-ENGINE-FIX.md) | VAL-ENGINE-FIX | `eca4309` | The six board-engine fixes, each a recorded divergence (EYE-D-ENGINE-FIX) |
-| [VAL-REFLECT-2.md](VAL-REFLECT-2.md) | VAL-REFLECT-2 | `2d942b1` | The committed schema generator and the three kept experiments of reflection cycle 2 (EYE-D-REFLECT-2) |
+| [VAL-REFLECT-2.md](VAL-REFLECT-2.md) | VAL-REFLECT-2 | `7381350` | The committed schema generator and the three kept experiments of reflection cycle 2 (EYE-D-REFLECT-2) |
 
 Claude, the builder, wrote these briefs and does not validate its own work. Codex's held-out tests stay private.
 
@@ -40,3 +40,5 @@ VAL-REFLECT stays pinned to `b3005ea`. The second reflection cycle (2026-11-23) 
 VAL-RESEARCH-CHECKER was re-pinned to `8fe96b4` after IMP-EVAL-ANSWERS moved the evaluation set's answers into their own file. The checker module is unchanged.
 
 VAL-ROSTER-XAI was re-pinned to `10d6a91` after IMP-XAI-TERMS kept the cited xAI pages and corrected the README. `amend.mjs` and the entry are unchanged.
+
+VAL-SCH4-SPLIT and VAL-REFLECT-2 were re-pinned to `7381350` after SCH-DATE-REAL (EYE-D-DATES A) and EXP-PYTHON-GRAMMAR changed files both pin.

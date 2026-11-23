@@ -1,6 +1,8 @@
 # Validation brief: VAL-REFLECT-2 (the generator and the three experiments of reflection cycle 2)
 
-**Board ticket:** VAL-REFLECT-2. **Commit:** `2d942b10f54150ea18a68cad613cc6d3bfab6464`. **Seat:** Codex.
+**Board ticket:** VAL-REFLECT-2. **Commit:** `7381350f20550cc4bf5e5c0a72743550974d676e`. **Seat:** Codex.
+
+**Re-pinned 2026-11-23** from `2d942b1` after EXP-PYTHON-GRAMMAR (the grammar test also runs every string through Python's `re.search`) and SCH-DATE-REAL (real calendar dates).
 
 **Source:** The Eye's decision EYE-D-REFLECT-2 (2026-11-23, "Yes to all three"). It approved three experiments from reflection cycle 2, each kept or discarded on its stated measure, and three improvements that needed no decision. This brief covers:
 - IMP-AUDIT-GEN, the committed schema generator;
@@ -12,7 +14,7 @@ The other two improvements are validated under their own re-pinned briefs: IMP-E
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 2d942b10f54150ea18a68cad613cc6d3bfab6464
+git checkout --detach 7381350f20550cc4bf5e5c0a72743550974d676e
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -20,7 +22,7 @@ Before testing anything, check these files against these SHA-256 digests. If any
 
 | File | SHA-256 |
 |---|---|
-| `schemas/drafts/gen-audit-record.mjs` | `11ea7ebc1946ed60358d6dcd067ef84c050ef1605f11dac78ae918897ae966e5` |
+| `schemas/drafts/gen-audit-record.mjs` | `b8cd41b07da55a275f2e0d9967868af3de1a3eda9efb894833ac94f1b9254b78` |
 | `tests/schemas-audit-record-gen.test.mjs` | `3347b6b2908a166c2d2cc24b0af0e31d5f6e5ef2ce937744944dcb88bef48e49` |
 | `scripts/spread-lint.mjs` | `13ea45758935f64bd704fc158ab393a30c29d3cfb9d53befe64ea88ee1f623ef` |
 | `tests/board-spread-lint.test.mjs` | `0a06e6ea417b15bf3559c39529426c061bd6de48029094882a428ac8e9efab60` |
@@ -32,7 +34,8 @@ Before testing anything, check these files against these SHA-256 digests. If any
 | `tests/board-completion-packet.test.mjs` | `86ec4748ba0a6d6ec6a8dff242945f634c0a8e0a1f8ae474bebba81042ff73f3` |
 | `tests/board-offer-packet.test.mjs` | `6ec31168fe4f43593fc4034944f6c9b90f665047db4d65e52f85a028401eac9b` |
 | `tests/board-packet-repo.mjs` | `d9d6b0baa8ba61fde9446ad7d0517f30d2bcd5fd18cf0ca7b55a706cab3b6b3a` |
-| `tests/schemas-pattern-grammar.test.mjs` | `9b265aceabf99a17a79c021216a4a7c1e576006820d13694e99b7e83714c69ae` |
+| `tests/schemas-pattern-grammar.test.mjs` | `91a7f459a06ad8d06d31b6345bc2fec144881bfccd4ad9e237ec41b848d63105` |
+| `tests/cross/pattern_check.py` | `71bffecccd86a55a2ed4a8ed18125b8a2234b9235fa5ea963cfc625114d036a5` |
 | `docs/reflections/2026-11-23-cycle-2-experiments.md` | `22f17ee12cee419cae974aa3feebb1b0f0b6193d3086e5113d22fc60cbf9056e` |
 
 **Builder's own run** (Node 24.22.1 and 22.23.4, NODE_PATH unset). This is not a validation.
@@ -59,6 +62,7 @@ Before testing anything, check these files against these SHA-256 digests. If any
    - Is each grammar in `tests/schemas-pattern-grammar.test.mjs` the language its field's description and the drafts' README say it should admit?
    - Find a pattern change that keeps every generated string and near miss in agreement, and say whether the grammar or the generator missed it.
    - The date finding is open and is The Eye's decision. Report whether anything else in the drafts promises more than its pattern checks.
+6. **Python (EXP-PYTHON-GRAMMAR).** Does `tests/cross/pattern_check.py` apply a pattern as Python jsonschema does? Is there a pattern that JavaScript and Python both read the same wrong way, so that neither leg sees it?
 
 ## What to send back
 
