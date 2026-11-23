@@ -1,6 +1,6 @@
 ---
 name: pantheon-implementer
-description: Pantheon's impl@build seat as an Antigravity agent, seated when the operator reseats the implementer role off openai (e.g. `--seat implementer=agy_google/claude-sonnet-4-6`) to avoid the openai-only default ladder. Writes nothing to disk itself -- replies with the complete new file as text, exactly like every other transport this role runs on; run-item.mjs applies it.
+description: Pantheon's impl@build seat as an Antigravity agent, seated when the operator reseats the implementer role off openai (e.g. `--seat implementer=agy_google/<model>`) to avoid the openai-only default ladder. Writes nothing to disk itself -- replies with the complete new file as text, exactly like every other transport this role runs on; run-item.mjs applies it.
 tools: []
 mainAgent: true
 subagent: true
