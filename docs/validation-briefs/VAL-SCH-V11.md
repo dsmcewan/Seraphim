@@ -1,12 +1,15 @@
 # Validation brief: VAL-SCH-V11 (the five v1.1 schema drafts, as revised for The Eye's decisions)
 
-**Board ticket:** VAL-SCH-V11. **Commit:** `c9d81fda9a13c423d05db6c0c3aa694f731d0d83`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23 (`docs/decision-packets/`, recorded on the board):
+**Board ticket:** VAL-SCH-V11. **Commit:** `42f1f83bedc1a62782ad06fca0bf4ff99db77489`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23 (`docs/decision-packets/`, recorded on the board):
 - EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A);
 - EYE-D-SIGBYTES B;
 - EYE-D-SCH1 to EYE-D-SCH4, every item as its packet recommended;
 - EYE-D-A5: at least ten years from a signed issuance.
 
-There are five Draft 2020-12 JSON Schemas, plus two reference modules: `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers, and `schemas/drafts/merkle.mjs`, which builds a ledger line's Merkle root. **This brief replaces the ones written for `e9b7ae2` and `39116e7`.** SCH-REV-3 revised SCH-1 to SCH-4 for the second set of decisions. Since `39116e7` the schema files and modules are byte-identical. Only two files changed. `tests/schemas-2-5.test.mjs` gained the six glob escapes the local builder found against the pattern at `8106de8`, as refused cases, and a test of what the glob pattern means. The README records the finding.
+There are five Draft 2020-12 JSON Schemas, plus two reference modules: `schemas/drafts/signed-bytes.mjs`, which builds the bytes each signature covers, and `schemas/drafts/merkle.mjs`, which builds a ledger line's Merkle root. **This brief replaces the ones written for `e9b7ae2`, `39116e7` and `c9d81fd`.** SCH-REV-3 revised SCH-1 to SCH-4 for the second set of decisions. Since `39116e7` the schema files and modules are byte-identical. Only three files changed:
+- `tests/schemas-2-5.test.mjs` gained the six glob escapes the local builder found against the pattern at `8106de8`, as refused cases, and a test of what the glob pattern means.
+- `tests/merkle.test.mjs` gained a test that text is hashed exactly as written (`c9d81fd` to `42f1f83`).
+- The README records the glob finding, and makes two rules of the strict wire profile (S2 A) explicit: every reader on the path refuses a duplicated key, and nothing normalizes text or replaces invalid UTF-8.
 
 These files are byte-identical to `e9b7ae2`, so your results on them carry over:
 - SCH-5 (`model_route_policy.v1.json`);
@@ -26,7 +29,7 @@ Earlier validations, including your SCH-1 rounds 1 and 2, apply to the v1 digest
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach c9d81fda9a13c423d05db6c0c3aa694f731d0d83
+git checkout --detach 42f1f83bedc1a62782ad06fca0bf4ff99db77489
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -41,11 +44,11 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | `schemas/drafts/ab1405_report.v1.json` (SCH-4) | `e420b6b3cbe5249a8a070265d72f430395f0a8f27cc595e686f7413014f5216b` | changed |
 | `schemas/drafts/signed-bytes.mjs` (S1) | `81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5` | unchanged |
 | `schemas/drafts/merkle.mjs` (L2 A) | `c1603c87b4d426e4abfcba3a04b61c8c292574c148a26f42d0aede581543fd7b` | new |
-| `schemas/drafts/README.md` (choices and decisions) | `14cceb5b15f8e03be0482dee39c6d28ba7295fe18f68ffa7a5e64de4a2230be1` | changed |
+| `schemas/drafts/README.md` (choices and decisions) | `4186d1f1f3a39ab8bc5a20a8d44c9ccce6d60261f3079223ed1219cb8a8b4bae` | changed |
 | `tests/schemas.test.mjs` | `4f2372b805d1e2feead86f5a7eb68cc5e7981f0eb786f99dfcf9a0b86957644a` | changed |
 | `tests/schemas-2-5.test.mjs` | `0eaf771686bea899f7e46f5f387101250519621744f13a0a75e4dc7b96aa50f8` | changed |
 | `tests/signed-bytes.test.mjs` | `f3ed963d72d59bd1f9d359418f69d687f3374ecd430ae74c2b5dec9f644e655b` | unchanged |
-| `tests/merkle.test.mjs` | `fe4e0921217cd66b7497152e0f9f0ec44e89839d888fc5a00c97e76ddf382edc` | new |
+| `tests/merkle.test.mjs` | `9f0294cd88bcb4238e544452fc2145556e93c3ccd7dfaf5a405f133863782025` | new |
 | `tests/schemas-ajv.test.mjs` | `5b352b2899ada85bb5ff86d3f71bacfc40424368eb92d68aed5735d14124b3b4` | unchanged |
 | `tests/fuzz/schema-fuzz.mjs` | `5e154febde83b50bfc9d850ec9a770f688aa566d7d29461c1e6e91905a2acac1` | seeds changed |
 | `tests/lib/mini-schema.mjs` | `7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c` | unchanged |
@@ -53,7 +56,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 | `tests/cross/jcs_bytes.py` | `98b425d5f9e08d9541fff25779725b55eb555d4f400ca32bf0505f9940d4f0d3` | unchanged |
 | `tests/cross/merkle_check.py` | `61f751dd2e2be7ed91e78790394e9e871bcee8de955e4b998788e04d8087f5fc` | new |
 
-**Builder's own run here** (Node 24.22.1 and 22.23.4, Python jsonschema 4.26.0, NODE_PATH unset): the schema, signed-bytes, Merkle and Ajv test files give 47/47. `node tests/fuzz/schema-fuzz.mjs --cases 10000` found no disagreement in 60,000 cases. Twenty-two deliberate breaks of the new rules each turned the tests red; they are listed at the end of the README. The full `npm test` gives 231/231, then the graph runner 335/335. This is not a validation.
+**Builder's own run here** (Node 24.22.1 and 22.23.4, Python jsonschema 4.26.0, NODE_PATH unset): the schema, signed-bytes, Merkle and Ajv test files give 48/48. `node tests/fuzz/schema-fuzz.mjs --cases 10000` found no disagreement in 60,000 cases. Twenty-two deliberate breaks of the new rules each turned the tests red; they are listed at the end of the README. The full `npm test` gives 232/232, then the graph runner 337/337. This is not a validation.
 
 ## What The Eye decided, which the drafts must encode
 
@@ -122,6 +125,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 14. **L4 as decided.** Can any record carry one `null` and one string, or a mandate on an `EYE_DECISION`, or no mandate on another event? Do the two branches' event-kind lists cover every kind exactly once?
 15. **L2 as decided.** Check `merkle.mjs` against RFC 6962 section 2.1 and your own vectors. Can inclusion and consistency proofs be computed and verified from it as specified? Is "the full canonical bytes, signature included, of lines 0 to `seq_no − 1`" unambiguous?
 16. **A5 as decided.** Is "the earliest `REPORT_ISSUED` line naming the bundle's digest" well defined, given that the digest covers the whole canonical bundle, signature included? Check the reference `retention()` in `tests/schemas-2-5.test.mjs` against the README, including the clock-accuracy margin. Whether the rule meets the statute is counsel's question, not this validation's.
+17. **S2 A's two explicit rules, and repeatable roots.** Is the README's S2 row enough for two independent verifiers to compute the same Merkle root from the same ledger file? Check that `signed-bytes.mjs` and `merkle.mjs` never normalize text (`tests/merkle.test.mjs`, NFC against NFD), and look for any other way two readers could turn the same bytes into different canonical bytes, or different bytes into the same ones. The strict reader itself is STRICT-JSON's to build and validate, not this ticket's.
 
 ## What to send back
 
