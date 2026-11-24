@@ -31,15 +31,16 @@ Carbon (`gemini-4-carbon`) read the pile, searched the web with Google Search gr
 
 **The split mostly merges the survey's own groups.** Carbon saw them first: groups 1 and 6 became d1, 2 and 4 became d2, 3 became d3 and 5 became d4, with three projects moved (two memory projects into d1, Lean into d4). It is not independent evidence for that grouping.
 
-## What they have in common (Carbon's synthesis)
+## What they have in common (Carbon's synthesis, as revised after the adviser)
 
 Each pattern is Carbon's reading of its specialists' reports; the reports cite pages, but whether a pattern is stated on the projects' own pages or inferred across them was not separated by Carbon, so read each as **inference across cited observations**.
 
 1. **Frozen models in programmatic scaffolds** (all four): the working mechanism is a fixed foundation model wrapped in external code (search archives, memory and event stores, simulation schedulers, deterministic validators), not a new model.
 2. **Model-based evaluators fail in known ways** (all four): reward hacking, judge bias, hallucination amplification and adversarial bypass of LLM judges and self-controllers.
 3. **Sandboxing and permissions are often off by default, optional or escapable** (d1, d2, d4).
-4. **Headline claims outrun independent replication** (all four).
-5. **Long-horizon runs and many agents hit cost, latency and state-synchronization limits** (d1, d2, d3).
+4. **Long-horizon runs and many agents hit cost, latency and state-synchronization limits** (d1, d2, d3).
+
+Carbon's fifth pattern, "headline claims outrun independent replication", is moved out of this list: the adviser showed nothing in the project lists could falsify it, so it is a remark on the survey (whose claims were often ahead of what the projects' own pages show), not a property the domains share.
 
 Where they differ most: what is optimized (d1 searches over artifacts; d2 runs work; d3 simulates; d4 measures and constrains); whether they train weights (d1 and d3 do, d2 and d4 mostly do not); how open and vendor-neutral they are (d2 and d4 ship open-source cores, d4 often under government, CNCF or nonprofit governance); and how they represent state and time (d2 keeps durable, replayable histories).
 
@@ -57,7 +58,9 @@ The METR session (Claude) read 10 claims drawn at random (seed 20261124) from th
 
 The group's adversarial adviser (grok-4.7, xAI) was sent only the four domains' project names and the five patterns (`xai-split-request.txt`, listed in `xai-sends.md` row 7 before it went) and asked to argue against them. Its answer, unedited, is `xai-split-answer.md`. In short: the split is "a branding sort, not a technical partition"; pattern 1 is "the most clearly false", since AlphaFold, AlphaChip, Genie, Lean, Temporal, Cedar and Open Policy Agent are not frozen models in scaffolds; pattern 4 is the weakest, because nothing in the lists could falsify it; and a split by substrate (code-executing tool agents, search over code and prompts, trained specialists and world models, memory and retrieval, society simulations, non-model infrastructure and checkers) would show patterns 1, 3 and 5 concentrated in the agent clusters rather than common to all.
 
-**Read accordingly:** the five patterns are best taken as patterns of the code-executing and LLM-judged projects, not of all four domains. Carbon's own notes already called Temporal, Cedar, Open Policy Agent and Lean non-AI software, yet its patterns still counted them. The group's answers to each objection go in `docs/research/federation-study/adviser-responses.md` (the board's writer).
+**Read accordingly:** the remaining four patterns hold for a subset, the code-executing and search-over-code agents, not across the four domains. Carbon's own notes already called Temporal, Cedar, Open Policy Agent and Lean non-AI software, yet its patterns still counted them. The group's answers to each objection are in `docs/research/federation-study/adviser-responses.md`, round 4 (the board's writer): the branding-sort, misfile and pattern 2, 4 and 5 objections accepted; pattern 1 accepted except for the Darwin Gödel Machine, whose pattern concerns whether weights change, not what is edited; pattern 3 accepted in part (Voyager runs generated code, and an evaluation harness can load untrusted task code); the substrate split kept as a hypothesis, not adopted.
+
+**The pile study is closed as research** (RES-PILE).
 
 ## Not done here
 
