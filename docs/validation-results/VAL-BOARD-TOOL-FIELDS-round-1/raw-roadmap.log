@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: init creates the board once and preserves it after
+ok 1 - init creates the board once and preserves it after
+  ---
+  duration_ms: 1827.698112
+  type: 'test'
+  ...
+# Subtest: a ticket with a declared category is added under it
+ok 2 - a ticket with a declared category is added under it
+  ---
+  duration_ms: 824.790062
+  type: 'test'
+  ...
+# Subtest: an undeclared or missing category is refused and the head does not move
+ok 3 - an undeclared or missing category is refused and the head does not move
+  ---
+  duration_ms: 1639.770414
+  type: 'test'
+  ...
+# Subtest: an empty roadmap refuses every ticket
+ok 4 - an empty roadmap refuses every ticket
+  ---
+  duration_ms: 581.955963
+  type: 'test'
+  ...
+# Subtest: dependencies must exist, and a dependent ticket starts blocked
+ok 5 - dependencies must exist, and a dependent ticket starts blocked
+  ---
+  duration_ms: 2448.633532
+  type: 'test'
+  ...
+# Subtest: update supersedes the item; moving to an undeclared category is refused
+ok 6 - update supersedes the item; moving to an undeclared category is refused
+  ---
+  duration_ms: 2217.1928
+  type: 'test'
+  ...
+# Subtest: a category removed from the roadmap is reported, not hidden
+ok 7 - a category removed from the roadmap is reported, not hidden
+  ---
+  duration_ms: 1188.810119
+  type: 'test'
+  ...
+# Subtest: a malformed roadmap file is refused
+ok 8 - a malformed roadmap file is refused
+  ---
+  duration_ms: 360.545749
+  type: 'test'
+  ...
+# Subtest: import adds every ticket in one commit, or none when any is invalid
+ok 9 - import adds every ticket in one commit, or none when any is invalid
+  ---
+  duration_ms: 2052.006092
+  type: 'test'
+  ...
+# Subtest: import updates existing tickets in the same commit, under the same checks, all or nothing
+ok 10 - import updates existing tickets in the same commit, under the same checks, all or nothing
+  ---
+  duration_ms: 7209.523235
+  type: 'test'
+  ...
+# Subtest: the committed roadmap tickets all name declared categories and existing dependencies
+ok 11 - the committed roadmap tickets all name declared categories and existing dependencies
+  ---
+  duration_ms: 1.190135
+  type: 'test'
+  ...
+# Subtest: import refuses a new ticket that names a field the engine or this tool sets, and writes nothing
+ok 12 - import refuses a new ticket that names a field the engine or this tool sets, and writes nothing
+  ---
+  duration_ms: 8376.209249
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28840.672381

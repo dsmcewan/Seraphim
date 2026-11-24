@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "message": "Codex round 1 on VAL-BOARD-TOOL-FIELDS (PASS on 1, 2, 4; item 3 FAIL for the init route, read as outside a seat's reach), VAL-REFLECT (items 1 to 5 FAIL) and VAL-KG (items 4 to 9 PASS, 1 to 3 FAIL); REFLECT-FIX-1 and KG-MANIFEST-FIX-1",
+  "tickets": [
+    {
+      "key": "REFLECT-FIX-1",
+      "roadmap": "wave-1",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-QUORUM"
+      ],
+      "reason": "no Google implementer route exists yet (EYE-D-QUORUM Q5, and the Eye's choice between A, B and C); the fixes are small and wait for it",
+      "title": "Reflection module: recognise a control-plane path however it is spelled, keep non-Latin observations apart when merging, and leave copied files unowned",
+      "detail": "From VAL-REFLECT round 1 (docs/validation-results/VAL-REFLECT-round-1/report.md, Codex, 2026-11-24; scoped suite 35 of 35, held-out probes private). THE BOARD'S WRITER REPRODUCED the item 5 gap: `covers` compares path strings, so `controller/x.mjs` is a control-plane path and `./controller/x.mjs` and `./router/allowlist.json` are not; an improvement that touches a control-plane file under a different spelling is classed PROPOSAL and not CONTROL_PLANE_PROPOSAL. Items from Codex's report, not reproduced: (4) observations written entirely in non-Latin script (Codex used Japanese) normalise to an empty key, so two unrelated observations merge into one improvement credited to both members; (1) `teamOf` assigns the 44 copied (PROVENANCE-listed) paths under scripts/ to the graph team, including scripts/test-gates/check.mjs, where copied files should belong to no team. NOT FIXED, WITH THE REASON: items 2 and 3 (the validators accept a generic exhortation as evidence and as an alternative's test) ask a structural validator to judge free text; a check that stops them would be a heuristic that rejects honest text, and no vacuous reflection has been accepted. They are left open and go on the open list with the revisit event 'a reflection with vacuous evidence is accepted and acted on'. Items 6 and 7 are NOT_ESTABLISHED (several cited commits record the builder's account rather than the observation; the 5.8% figure replays as 5.73%). Pinned files change, so VAL-REFLECT is re-pinned for round 2.",
+      "exit_check": "The three fixes below are tests that failed first; npm test passes; a completion packet is built; Codex validates round 2.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "reflect/reflect.mjs treats every spelling of a control-plane path as the control plane, keeps non-Latin observations distinct, and owns no copied file.",
+        "write_cone": [
+          "reflect/reflect.mjs",
+          "reflect/README.md",
+          "tests/reflect.test.mjs"
+        ],
+        "tests_first": [
+          "a reflection touching './controller/x.mjs', 'controller//x.mjs' and './router/allowlist.json' is classed CONTROL_PLANE_PROPOSAL; an absolute path or one that escapes the repository with '..' is refused",
+          "two valid reflections with distinct observations written entirely in Japanese stay two improvements",
+          "teamOf returns no team for a path listed in PROVENANCE.json"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates round 2",
+        "planned_by": "Claude (board writer)",
+        "planned_on": "2026-11-24"
+      },
+      "requested": {
+        "by": "VAL-REFLECT round 1 by Codex",
+        "after": "EYE-D-SEATS: Claude plans, Google implements, Codex validates; Claude accepts or rejects",
+        "reading": "The module stays inert; nothing here calls a model."
+      }
+    },
+    {
+      "key": "KG-MANIFEST-FIX-1",
+      "roadmap": "wave-1",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-QUORUM"
+      ],
+      "reason": "no Google implementer route exists yet (EYE-D-QUORUM Q5, and the Eye's choice between A, B and C); the fixes are small and wait for it",
+      "title": "Graph test manifest: run the six tests tagged ophanim-root that pass in Seraphim, and say in the brief and the README that the copy is byte for byte except the recorded divergences",
+      "detail": "From VAL-KG round 1 (docs/validation-results/VAL-KG-round-1/report.md, Codex, 2026-11-24; all 17 pinned digests matched). ITEMS 2 AND 3: of the 43 tests the manifest tags `ophanim-root` and the runner therefore omits, six pass in Seraphim even without TELOS (Codex's raw log, docs/validation-results/VAL-KG-round-1/raw.log, lists them; one is 'bounded in nodes, depth and bytes' in ophanim/graph/graph-context.test.mjs). The manifest's exclusions are broader than the facts, and the runner's output does not say so. THE FIX: re-tag the six so the runner runs them, and make the runner print the count of tests it omits and why, per tag. The file is Seraphim's own (PROVENANCE.json seraphim_own), not a copied one. ITEM 1 IS THE BRIEF'S AND THE README'S WORDING, not a defect: 459 of 466 recorded paths match OPHANIM byte for byte and the other seven are exactly the entries in `diverged`, which The Eye's EYE-D-ENGINE-FIX authorised and which are recorded with their tickets; the brief and the README say 'byte for byte' without 'except the recorded divergences'. Not established: the SDK-specific exclusion (Seraphim stops at a missing bridge script; upstream stops at the sandbox's bwrap restriction). Two files failed in both direct graph-runner attempts (pantheon/tests/capability-metrics.test.mjs and scripts/test-gates/check.test.mjs), which Codex attributes to the sandbox's bwrap restriction; not a finding against the copy. Pinned files change, so VAL-KG is re-pinned for round 2.",
+      "exit_check": "The re-tagged tests run and pass in npm test's graph step; the runner prints omitted counts per tag; the README and the brief say 'except the recorded divergences'; a completion packet is built; Codex validates round 2.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "graph/test-manifest.json excludes only what cannot run here, and the runner says what it left out.",
+        "write_cone": [
+          "graph/test-manifest.json",
+          "scripts/test-graph.mjs",
+          "graph/README.md",
+          "tests/graph-copy.test.mjs"
+        ],
+        "tests_first": [
+          "the six tests Codex found runnable are selected by the runner and pass",
+          "the runner's output names the number omitted under each tag",
+          "a test that fails if a test tagged as needing TELOS or full history in the manifest is run and passes without it (so a stale tag is caught)"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates round 2",
+        "planned_by": "Claude (board writer)",
+        "planned_on": "2026-11-24"
+      },
+      "requested": {
+        "by": "VAL-KG round 1 by Codex",
+        "after": "EYE-D-SEATS: Claude plans, Google implements, Codex validates; Claude accepts or rejects",
+        "reading": "Seraphim's own files only; nothing copied from OPHANIM is changed."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "VAL-BOARD-TOOL-FIELDS",
+      "merge": {
+        "state": "done",
+        "results": [
+          {
+            "round": 1,
+            "result": "PASS on items 1, 2 and 4; item 3 FAIL for one route",
+            "run_on": "2026-11-24",
+            "tested_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "verdicts": {
+              "1": "PASS",
+              "2": "PASS",
+              "3": "FAIL",
+              "4": "PASS"
+            },
+            "repository_tests": "the roadmap suite passed 12 of 12 with file-backed subprocess I/O; the full suite is NOT_ESTABLISHED in the sandbox (EPERM on pipe-based spawn, a missing TELOS checkout for the graph retry)",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "item_3": "add, update and a nested import merge kept slot, cid and links under the engine's control. The init route can set `links` on a new ticket through a custom seed pointed to by SERAPHIM_BOARD_SEED.",
+            "not_established": "full-suite success and network-dependent checks (no network)",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-BOARD-TOOL-FIELDS-round-1/report.md",
+                "sha256": "b6b2408b56ae2d5fc59588693e58f2bdaeac9c477354f5f8f0bd1635159c50cc"
+              },
+              "raw_logs": {
+                "raw-held-out.log": {
+                  "path": "docs/validation-results/VAL-BOARD-TOOL-FIELDS-round-1/raw-held-out.log",
+                  "sha256": "1d5db1744d38d6befaa27a15021faca3593523e554d02c4fffbe07d63c4bc40e"
+                },
+                "raw-roadmap.log": {
+                  "path": "docs/validation-results/VAL-BOARD-TOOL-FIELDS-round-1/raw-roadmap.log",
+                  "sha256": "029be79c272ef0897a461c2d541074515d0720ec225fcbd4403777923413441e"
+                }
+              },
+              "held_out_scripts": {
+                "held-out.py": {
+                  "sha256": "b0e4395425f668b5b1e0dc8909da64764221e15079e564add853c0f215875a87",
+                  "bytes": 5260,
+                  "kept": "private to Codex"
+                }
+              },
+              "event_log": {
+                "sha256": "43dcf3cc24c757fe284173a521d59ca0461b1499843ad88900a527f68397c01b",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "1620b3b13074973ca05bcbf7d7df4bc9699dd052c754bf638cd16d375bd8a0dc",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is 561c59b6063c132befe3122c2a3c0c8ed35d342198bdce6c342bdcfed9f0ddc6"
+              }
+            },
+            "checked_by_the_board_writer": "both pinned digests from disk match the brief at the pin and at HEAD; the reported raw-output hashes match the committed logs; item 3 not reproduced by the board's writer"
+          }
+        ],
+        "validation_note": "The reserved fields are refused on the import route, on update, and in every committed import (115 files, 229 new-ticket rows). The board's writer reads item 3 as outside what a seat can do: `init` builds a new store from a seed named in an environment variable, so whoever can set that variable and re-initialise already controls the store, and the finding is recorded and not fixed. The reading and the acceptance are The Eye's (EYE-D-CLAUDE-WORK A): the board's writer's recommendation is to accept with that limit noted."
+      }
+    },
+    {
+      "key": "VAL-REFLECT",
+      "merge": {
+        "state": "blocked",
+        "block": {
+          "reason": "round 1: items 1 to 5 FAIL, items 6 and 7 NOT_ESTABLISHED; the fixes are REFLECT-FIX-1 (blocked on the Google implementer route), then a round 2 on a re-pinned brief"
+        },
+        "depends_on": [
+          "REFLECT-FIX-1"
+        ],
+        "results": [
+          {
+            "round": 1,
+            "result": "items 1 to 5 FAIL; items 6 and 7 NOT_ESTABLISHED",
+            "run_on": "2026-11-24",
+            "tested_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "verdicts": {
+              "1": "FAIL",
+              "2": "FAIL",
+              "3": "FAIL",
+              "4": "FAIL",
+              "5": "FAIL",
+              "6": "NOT_ESTABLISHED",
+              "7": "NOT_ESTABLISHED"
+            },
+            "repository_tests": "the scoped suite passed 35 of 35 with file-backed child-process I/O; the full npm test and its fallback did not complete in the sandbox",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "not_established": "item 6 (several cited commits record the builder's account, not the observation) and item 7 (the exact reported 5.8% replays as 5.73%; the 1,161-case corpus replays as 1,153; the ownership variants were not replayed); network-dependent checks",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-REFLECT-round-1/report.md",
+                "sha256": "20a05eb5e81dcd622e3ce0322e3956c83c47ed67093e9f9c86a564d9951cf9f4"
+              },
+              "raw_logs": {
+                "raw.log": {
+                  "path": "docs/validation-results/VAL-REFLECT-round-1/raw.log",
+                  "sha256": "02fde32dd44f4855cc0423b4bee4b3be5a4edaefa224d4470768f36f949d5e88"
+                }
+              },
+              "held_out_scripts": {
+                "held-out.mjs": {
+                  "sha256": "5d9933e2b6bfaacf6e66f52611d168e65c3af424d80bf840c2b880e7d0c7f4c9",
+                  "bytes": 4113,
+                  "kept": "private to Codex"
+                }
+              },
+              "event_log": {
+                "sha256": "5fad438a846869e12fa26e4b2979dd8464567f5e1f05fd99b16ceba2406e2122",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "4d089102b80b18ce40724c27a4528334a2c5511d9b5995931ceec8ffe6c4edd0",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is 043ce5c752ae084798521cbdd3d345689fab05cb910513e8f0e4883f1f4941f0"
+              }
+            },
+            "checked_by_the_board_writer": "the five pinned digests from disk match the brief at the pin and at HEAD; the reported raw-log hash matches the committed log; item 5 reproduced (`./controller/x.mjs` and `./router/allowlist.json` are not recognised as control-plane paths); the others not reproduced"
+          }
+        ],
+        "validation_note": "The board's writer does not accept the reflection module yet. Item 5 is a real gap in a control-plane check, reproduced. Items 4 and 1 are small and are in REFLECT-FIX-1. Items 2 and 3 ask a structural validator to judge free text and are left open on purpose; the brief's questions are reworded for round 2. The module stays inert."
+      }
+    },
+    {
+      "key": "VAL-KG",
+      "merge": {
+        "state": "blocked",
+        "block": {
+          "reason": "round 1: items 1, 2 and 3 FAIL; the fix is KG-MANIFEST-FIX-1 (blocked on the Google implementer route) and a corrected brief, then a round 2"
+        },
+        "depends_on": [
+          "KG-MANIFEST-FIX-1"
+        ],
+        "results": [
+          {
+            "round": 1,
+            "result": "PASS on items 4 to 9; FAIL on items 1, 2 and 3",
+            "run_on": "2026-11-24",
+            "tested_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "verdicts": {
+              "1": "FAIL",
+              "2": "FAIL",
+              "3": "FAIL",
+              "4": "PASS",
+              "5": "PASS",
+              "6": "PASS",
+              "7": "PASS",
+              "8": "PASS",
+              "9": "PASS"
+            },
+            "repository_tests": "the unmodified npm test did not give a clean result in the sandbox; with a scratch file-backed I/O preload both direct graph-runner attempts finished 50 of 52 files (the two failures, pantheon/tests/capability-metrics.test.mjs and scripts/test-gates/check.test.mjs, fail on the sandbox's bwrap restriction)",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "not_established": "the SDK-specific exclusion; whether the unmodified npm test passes outside the sandbox",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-KG-round-1/report.md",
+                "sha256": "3362879398f4236840081aea641a18dda4bddd02d89370d2e9dabb4f46dbd1b2"
+              },
+              "raw_logs": {
+                "raw.log": {
+                  "path": "docs/validation-results/VAL-KG-round-1/raw.log",
+                  "sha256": "9298cb57c6edfd20357be61ec570ee6af5175c2a0963fba4a91161de89677c10"
+                }
+              },
+              "held_out_scripts": {
+                "held.mjs": {
+                  "sha256": "b1999280a02e32ef7de2a9174391d3995858697371a697c9f5c4b86fcce55736",
+                  "bytes": 5681,
+                  "kept": "private to Codex"
+                },
+                "cli-check.py": {
+                  "sha256": "03ca811213659fc136024cd2eddaf4eac3141d9fc7fe9cdca3ed95899a0f7025",
+                  "bytes": 1242,
+                  "kept": "private to Codex"
+                }
+              },
+              "event_log": {
+                "sha256": "9c42d5a26d1f6cd05b25f9623659fd6a40c1a8f69f43fae95bac8919ed5974b7",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "f8b194d42cbf84aafd251b0f699e9ebee7cff8fd15d0feacaf9ba58535623ba3",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is dd3dc1fa2d0f590e2cfc89ce1c0bcef1d4535ea6239663788bda3fee3992db14"
+              }
+            },
+            "checked_by_the_board_writer": "the 17 pinned digests from disk match the brief at the pin and at HEAD; the reported raw-output hash matches the committed log; no tracked changes; the findings are Codex's and were not reproduced by the board's writer"
+          }
+        ],
+        "validation_note": "The board's writer does not accept the graph copy yet. Item 1 fails the brief's literal 'byte for byte': 459 of 466 paths match and the seven that differ are exactly the recorded, authorised divergences (EYE-D-ENGINE-FIX), so the brief and README wording is what changes. Items 2 and 3 are one real gap in Seraphim's own test manifest: six runnable tests are tagged as excluded. Items 4 to 9 pass. The graph stays read-only."
+      }
+    }
+  ]
+}

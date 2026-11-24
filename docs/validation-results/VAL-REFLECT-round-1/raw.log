@@ -1,0 +1,1374 @@
+
+--- environment ---
+{"paths":886,"owned":8}
+64c0e0a6768cee359151a99d27a4bf2e5841f8fa
+v22.23.4
+4.26.0
+
+--- pins ---
+525236a37cd52830962775740e1c359988db89685a99fb69ad4dcbb1cb4e251b  reflect/reflect.mjs
+c7b2725811af2bf6bc9644f5e2435e57bba8e76f8274d36dd1d73016d0c3af29  reflect/README.md
+261c50e4d4e4c42633e9ffa31d399bad87584200a87b96cf52d3044d92d8385e  tests/reflect.test.mjs
+7cccb9dd3b3148d99c28fe83390bbfdb49dfc35043edd3114d43088c344427a8  docs/reflections/2026-11-23.json
+13870a5f944d9e833f66c049ed3951f61f8ebd988c2d622fe2eb25a91fd8ad8f  docs/reflections/2026-11-23-experiments.md
+
+--- held-out ---
+teams {"own":1186,"copied":466,"missing":[],"copiedAssigned":["scripts/pentest/harness.mjs","scripts/test-gates/TOOLKIT.md","scripts/test-gates/affected-runners.mjs","scripts/test-gates/check.mjs","scripts/test-gates/check.test.mjs","scripts/test-gates/events-reporter.mjs","scripts/test-gates/feed.mjs","scripts/test-gates/fixtures/live/bwrap-skip.fixture.mjs","scripts/test-gates/fixtures/live/describe-throws.fixture.mjs","scripts/test-gates/fixtures/live/exit0-sync.fixture.mjs","scripts/test-gates/fixtures/live/exit1.fixture.mjs","scripts/test-gates/fixtures/live/exits.fixture.mjs","scripts/test-gates/fixtures/live/hang-handle.fixture.mjs","scripts/test-gates/fixtures/live/hang-test.fixture.mjs","scripts/test-gates/fixtures/live/killed.fixture.mjs","scripts/test-gates/fixtures/live/no-tests.fixture.mjs","scripts/test-gates/fixtures/live/open-handle.fixture.mjs","scripts/test-gates/fixtures/live/pass.fixture.mjs","scripts/test-gates/fixtures/live/timeout.fixture.mjs","scripts/test-gates/fixtures/live/timer-throw.fixture.mjs","scripts/test-gates/fixtures/node22-cancelled.spec.log","scripts/test-gates/fixtures/node22-cancelled.tap.log","scripts/test-gates/fixtures/node24-file-cancelled.spec.log","scripts/test-gates/fixtures/node24-timeout.spec.log","scripts/test-gates/fixtures/npm-test-node24-pass.spec.log","scripts/test-gates/fixtures/toolkit-flaky.fixture.mjs","scripts/test-gates/fixtures/toolkit-race-a.fixture.mjs","scripts/test-gates/fixtures/toolkit-race-b.fixture.mjs","scripts/test-gates/fixtures/toolkit-repo.mjs","scripts/test-gates/fixtures/toolkit-stable.fixture.mjs","scripts/test-gates/lint-tests.mjs","scripts/test-gates/lint-tests.test.mjs","scripts/test-gates/manifest-reach.mjs","scripts/test-gates/parse-log.mjs","scripts/test-gates/reach.mjs","scripts/test-gates/real-bwrap-suites.json","scripts/test-gates/real-bwrap.mjs","scripts/test-gates/stress.mjs","scripts/test-gates/suites.mjs","scripts/test-gates/toolkit-affected.test.mjs","scripts/test-gates/toolkit-feed.test.mjs","scripts/test-gates/toolkit-manifest.test.mjs","scripts/test-gates/toolkit-reach.test.mjs","scripts/test-gates/toolkit-stress.test.mjs","scripts/test-gates/toolkit.mutate.mjs"]}
+improvement valid 0
+improvement mood 1
+improvement missing 1
+improvement vagueEvidence 0
+alternative missing id 1
+alternative missing kind 1
+alternative missing approach 1
+alternative missing why 1
+alternative missing test 1
+alternative missing cost 1
+alternative missing paths 1
+alternative value test 0
+alternative value cost 1
+alternative value kind 1
+alternative value paths 1
+bounds 3 [ 0, 0, 0 ]
+bounds 4 [ 0, 1, 1 ]
+bounds 5 [ 0, 1, 1 ]
+bounds 6 [ 1, 1, 1 ]
+merge [ [ 'a', 'b' ] ] 6
+routing [
+  [ 'hours', 'research team (research/optimize.mjs)', 'NONE' ],
+  [
+    'a day',
+    'seat A/B test (seats/ab.mjs): matched live pairs, judged by another lab; the incumbent is kept unless the lead is established',
+    'NONE'
+  ],
+  [
+    'days',
+    'spike: a throwaway build, kept or discarded on the stated measure',
+    'NONE'
+  ]
+]
+control controller/a CONTROL_PLANE_PROPOSAL
+control telos/a CONTROL_PLANE_PROPOSAL
+control src/router/a CONTROL_PLANE_PROPOSAL
+control router/allowlist.json CONTROL_PLANE_PROPOSAL
+control OWNERSHIP.json CONTROL_PLANE_PROPOSAL
+control schemas/frozen/a CONTROL_PLANE_PROPOSAL
+control ./controller/a PROPOSAL
+control ./OWNERSHIP.json PROPOSAL
+merge unrelated non-Latin observations 1
+
+--- cli ---
+[
+  {
+    "team": "schemas",
+    "work": "SCH-REV-1 and SCH-REV-2",
+    "valid": true,
+    "errors": [],
+    "sha256": "49881a3d5404d103db409ac64a5fa14dd4d6d3b7ba522073c9a5d05de2655f2b",
+    "experiments": [
+      {
+        "id": "schemas/ajv",
+        "team": "schemas",
+        "work": "SCH-REV-1 and SCH-REV-2",
+        "kind": "approach",
+        "approach": "Use Ajv as the Node checker in place of the hand-written mini-schema.",
+        "measure": "Identical verdicts to mini-schema and Python jsonschema on every existing case, with no keyword silently ignored.",
+        "cost": "hours",
+        "paths": [
+          "tests/lib/mini-schema.mjs",
+          "package.json"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      },
+      {
+        "id": "schemas/differential-fuzz",
+        "team": "schemas",
+        "work": "SCH-REV-1 and SCH-REV-2",
+        "kind": "research",
+        "approach": "Generate random records and compare the Node and Python verdicts, instead of hand-written input matrices.",
+        "measure": "Disagreements found per 10,000 generated records, against the number the hand-written matrix finds.",
+        "cost": "a day",
+        "paths": [
+          "tests/"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "research team (research/optimize.mjs)",
+        "effort": {
+          "kind": "investigation",
+          "max_specialists": 8
+        }
+      }
+    ]
+  },
+  {
+    "team": "gate",
+    "work": "GATE-PREFIX",
+    "valid": true,
+    "errors": [],
+    "sha256": "0b6d0a5fd570fd4dee1a48484db58b94e41558617355a5ba7291e4a95e7ca7d0",
+    "experiments": [
+      {
+        "id": "gate/anchored-log",
+        "team": "gate",
+        "work": "GATE-PREFIX",
+        "kind": "approach",
+        "approach": "Sign a checkpoint of the log's head with The Eye's key at intervals.",
+        "measure": "A log with its last lines removed passes replay today and is refused with a checkpoint.",
+        "cost": "a day",
+        "paths": [
+          "proposals/acceptance-gate/gate.mjs"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      }
+    ]
+  },
+  {
+    "team": "ownership",
+    "work": "POWERS-CONES and ALLOWLIST-DRAFT",
+    "valid": true,
+    "errors": [],
+    "sha256": "fde33fa3897e12348bac89d151fb04c0b0de77ae183c92fe0889c6a3daf85e3d",
+    "experiments": [
+      {
+        "id": "ownership/parsed-url",
+        "team": "ownership",
+        "work": "POWERS-CONES and ALLOWLIST-DRAFT",
+        "kind": "approach",
+        "approach": "Have the allowlist verifier parse each base_url with the platform's URL parser and compare the normalized form with the text.",
+        "measure": "Every URL the pattern refuses is still refused, and any URL whose parsed form differs from its text is refused.",
+        "cost": "hours",
+        "paths": [
+          "proposals/router-allowlist/allowlist.mjs"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      },
+      {
+        "id": "ownership/shared-cone",
+        "team": "ownership",
+        "work": "POWERS-CONES and ALLOWLIST-DRAFT",
+        "kind": "approach",
+        "approach": "Add an explicit shared cone for tests/, scripts/ and board/ to the ownership file (open question O1).",
+        "measure": "Every repository path is owned by a seat or The Eye, and no model seat can write the control plane.",
+        "cost": "hours",
+        "paths": [
+          "OWNERSHIP.json"
+        ],
+        "activation_authority": "NONE",
+        "classification": "CONTROL_PLANE_PROPOSAL",
+        "control_plane_paths": [
+          "OWNERSHIP.json"
+        ],
+        "needs": "The Eye, and review by two labs other than the proposer's",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      }
+    ]
+  },
+  {
+    "team": "graph",
+    "work": "DASH-HORIZON",
+    "valid": true,
+    "errors": [],
+    "sha256": "70b2937e7d2ff592ff6f22b06314301545bc8c830a9ff9aaa2557994d6b8d55b",
+    "experiments": [
+      {
+        "id": "graph/rebuild-on-write",
+        "team": "graph",
+        "work": "DASH-HORIZON",
+        "kind": "approach",
+        "approach": "Rebuild the dashboard whenever the board tool writes.",
+        "measure": "After any board import, build-dashboard --check reports current.",
+        "cost": "hours",
+        "paths": [
+          "scripts/board.mjs",
+          "scripts/build-dashboard.mjs"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      },
+      {
+        "id": "graph/live-page",
+        "team": "graph",
+        "work": "DASH-HORIZON",
+        "kind": "research",
+        "approach": "Have the page read the board when it is opened, instead of embedding a copy.",
+        "measure": "The page shows a ticket added after it was published.",
+        "cost": "a day",
+        "paths": [
+          "docs/dashboard/"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "research team (research/optimize.mjs)",
+        "effort": {
+          "kind": "investigation",
+          "max_specialists": 8
+        }
+      }
+    ]
+  },
+  {
+    "team": "research",
+    "work": "RESEARCH-OPT",
+    "valid": true,
+    "errors": [],
+    "sha256": "94bc2a79b1eda0d14e6c2f445ea794b54d60965273adf37d740825a9d80d4959",
+    "experiments": [
+      {
+        "id": "research/claim-checker",
+        "team": "research",
+        "work": "RESEARCH-OPT",
+        "kind": "research",
+        "approach": "Design the second seat that checks each key finding against its cited source (RESEARCH-CHECKER).",
+        "measure": "Citation integrity on 20 findings with 5 planted unsupported claims: the checker lists all 5.",
+        "cost": "days",
+        "paths": [
+          "research/"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "research team (research/optimize.mjs)",
+        "effort": {
+          "kind": "investigation",
+          "max_specialists": 8
+        }
+      },
+      {
+        "id": "research/specialist-model",
+        "team": "research",
+        "work": "RESEARCH-OPT",
+        "kind": "model",
+        "approach": "Try another model as the research specialist.",
+        "measure": "A seat A/B test on matched research questions, judged by another lab.",
+        "cost": "days",
+        "paths": [],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "seat A/B test (seats/ab.mjs): matched live pairs, judged by another lab; the incumbent is kept unless the lead is established"
+      }
+    ]
+  },
+  {
+    "team": "seats",
+    "work": "COACH and SEAT-AB",
+    "valid": true,
+    "errors": [],
+    "sha256": "d8c2de9dc601c50afa982d6d5382ed9cff692dd46769e2f02d39c553180b589d",
+    "experiments": [
+      {
+        "id": "seats/sequential-test",
+        "team": "seats",
+        "work": "COACH and SEAT-AB",
+        "kind": "approach",
+        "approach": "Use a sequential test with a stopping rule fixed in advance, so an A/B test can end early without inflating false promotions.",
+        "measure": "With equal arms and a look after every 10 pairs, a simulation promotes the challenger in at most 5% of runs.",
+        "cost": "a day",
+        "paths": [
+          "seats/ab.mjs"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "spike: a throwaway build, kept or discarded on the stated measure"
+      },
+      {
+        "id": "seats/more-measures",
+        "team": "seats",
+        "work": "COACH and SEAT-AB",
+        "kind": "research",
+        "approach": "Find which further measures should decide an A/B test besides first-pass gate survival.",
+        "measure": "Each proposed measure is shown to be recordable from the ledger line as drafted.",
+        "cost": "a day",
+        "paths": [
+          "seats/"
+        ],
+        "activation_authority": "NONE",
+        "classification": "PROPOSAL",
+        "runs_as": "research team (research/optimize.mjs)",
+        "effort": {
+          "kind": "investigation",
+          "max_specialists": 8
+        }
+      }
+    ]
+  }
+]
+
+--- scoped ---
+TAP version 13
+# Subtest: tree hash equals git write-tree in a SHA-256 repository
+ok 1 - tree hash equals git write-tree in a SHA-256 repository
+  ---
+  duration_ms: 6360.071083
+  type: 'test'
+  ...
+# Subtest: tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+ok 2 - tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+  ---
+  duration_ms: 2980.120237
+  type: 'test'
+  ...
+# Subtest: a special file is refused, and a missing candidate is refused
+ok 3 - a special file is refused, and a missing candidate is refused
+  ---
+  duration_ms: 32.070909
+  type: 'test'
+  ...
+# Subtest: accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+ok 4 - accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+  ---
+  duration_ms: 932.23179
+  type: 'test'
+  ...
+# Subtest: every refusal stops acceptance and leaves the log byte-identical
+ok 5 - every refusal stops acceptance and leaves the log byte-identical
+  ---
+  duration_ms: 180.424866
+  type: 'test'
+  ...
+# Subtest: a candidate that changes during the check is refused
+ok 6 - a candidate that changes during the check is refused
+  ---
+  duration_ms: 3.642203
+  type: 'test'
+  ...
+# Subtest: the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+ok 7 - the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+  ---
+  duration_ms: 4040.355112
+  type: 'test'
+  ...
+# Subtest: archive replay re-derives every accepted tree; a missing or altered archive copy fails
+ok 8 - archive replay re-derives every accepted tree; a missing or altered archive copy fails
+  ---
+  duration_ms: 706.159444
+  type: 'test'
+  ...
+# Subtest: interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+ok 9 - interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+  ---
+  duration_ms: 1096.616739
+  type: 'test'
+  ...
+# Subtest: interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+ok 10 - interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+  ---
+  duration_ms: 51.545311
+  type: 'test'
+  ...
+# Subtest: CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+ok 11 - CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+  ---
+  duration_ms: 1587.80884
+  type: 'test'
+  ...
+# Subtest: signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+ok 12 - signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+  ---
+  duration_ms: 4.913423
+  type: 'test'
+  ...
+# Subtest: canonical form: sorted keys, no whitespace, only safe integers
+ok 13 - canonical form: sorted keys, no whitespace, only safe integers
+  ---
+  duration_ms: 0.430255
+  type: 'test'
+  ...
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+ok 14 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 1339.799756
+  type: 'test'
+  ...
+# Subtest: every repository path that was built tonight belongs to exactly one specialist team
+ok 15 - every repository path that was built tonight belongs to exactly one specialist team
+  ---
+  duration_ms: 16.633144
+  type: 'test'
+  ...
+# Subtest: an improvement needs evidence from the work, and an alternative needs a test: a mood is refused
+ok 16 - an improvement needs evidence from the work, and an alternative needs a test: a mood is refused
+  ---
+  duration_ms: 1.863522
+  type: 'test'
+  ...
+# Subtest: alternatives become experiment proposals: cheapest first, routed by kind, never activated, control-plane ones marked
+ok 17 - alternatives become experiment proposals: cheapest first, routed by kind, never activated, control-plane ones marked
+  ---
+  duration_ms: 0.92604
+  type: 'test'
+  ...
+# Subtest: several members' reflections merge: the same point counts once and names who raised it
+ok 18 - several members' reflections merge: the same point counts once and names who raised it
+  ---
+  duration_ms: 0.471875
+  type: 'test'
+  ...
+# Subtest: tonight's recorded reflections are valid, one per team, and the CLI agrees
+ok 19 - tonight's recorded reflections are valid, one per team, and the CLI agrees
+  ---
+  duration_ms: 396.183025
+  type: 'test'
+  ...
+# Subtest: the second cycle of 2026-11-23 (the afternoon's work) is recorded, valid, and the CLI agrees
+ok 20 - the second cycle of 2026-11-23 (the afternoon's work) is recorded, valid, and the CLI agrees
+  ---
+  duration_ms: 142.901455
+  type: 'test'
+  ...
+# Subtest: the third cycle of 2026-11-23 (EYE-D-REFLECT-2's delivery, reflected before review under RF1) is recorded and valid
+ok 21 - the third cycle of 2026-11-23 (EYE-D-REFLECT-2's delivery, reflected before review under RF1) is recorded and valid
+  ---
+  duration_ms: 269.154547
+  type: 'test'
+  ...
+# Subtest: the fourth cycle of 2026-11-23 (SCH-DATE-REAL and EXP-PYTHON-GRAMMAR, before review under RF1) is recorded and valid
+ok 22 - the fourth cycle of 2026-11-23 (SCH-DATE-REAL and EXP-PYTHON-GRAMMAR, before review under RF1) is recorded and valid
+  ---
+  duration_ms: 169.699068
+  type: 'test'
+  ...
+# Subtest: the fifth cycle of 2026-11-23 (EXP-REPLAY-TEST, before review under RF1) is recorded and valid
+ok 23 - the fifth cycle of 2026-11-23 (EXP-REPLAY-TEST, before review under RF1) is recorded and valid
+  ---
+  duration_ms: 110.283678
+  type: 'test'
+  ...
+# Subtest: three implementations agree on 600 mutated records per schema, and the same seed gives the same cases
+ok 24 - three implementations agree on 600 mutated records per schema, and the same seed gives the same cases
+  ---
+  duration_ms: 8311.074519
+  type: 'test'
+  ...
+# Subtest: the fuzzer is not blind: with the 8d69c55 anchor bug planted, it finds Python accepting what Node refuses
+ok 25 - the fuzzer is not blind: with the 8d69c55 anchor bug planted, it finds Python accepting what Node refuses
+  ---
+  duration_ms: 12981.301294
+  type: 'test'
+  ...
+# Subtest: every schema compiles under Ajv in strict mode
+ok 26 - every schema compiles under Ajv in strict mode
+  ---
+  duration_ms: 429.753399
+  type: 'test'
+  ...
+# Subtest: Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+ok 27 - Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+  ---
+  duration_ms: 66.28849
+  type: 'test'
+  ...
+# Subtest: the sign test is exact
+ok 28 - the sign test is exact
+  ---
+  duration_ms: 0.37308
+  type: 'test'
+  ...
+# Subtest: a challenger is promoted only on an established lead; everything else keeps the incumbent
+ok 29 - a challenger is promoted only on an established lead; everything else keeps the incumbent
+  ---
+  duration_ms: 13.474089
+  type: 'test'
+  ...
+# Subtest: cost never promotes: a far cheaper challenger with no lead stays the challenger
+ok 30 - cost never promotes: a far cheaper challenger with no lead stays the challenger
+  ---
+  duration_ms: 4.603099
+  type: 'test'
+  ...
+# Subtest: only matched, live, honestly served, independently judged trials count
+ok 31 - only matched, live, honestly served, independently judged trials count
+  ---
+  duration_ms: 1.226731
+  type: 'test'
+  ...
+# Subtest: not_established is not a pass, and is counted on its own
+ok 32 - not_established is not a pass, and is counted on its own
+  ---
+  duration_ms: 0.272679
+  type: 'test'
+  ...
+# Subtest: inputs and run order
+ok 33 - inputs and run order
+  ---
+  duration_ms: 8.437709
+  type: 'test'
+  ...
+# Subtest: a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+ok 34 - a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+  ---
+  duration_ms: 12.813324
+  type: 'test'
+  ...
+# Subtest: in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+ok 35 - in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+  ---
+  duration_ms: 424.4503
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43261.512297
+
+--- evidence ---
+**Board ticket:** VAL-SCH-V11. **Commit:** `60ea6add0e35b7b3db29028d80ef11a35009a1d0`. **Seat:** Codex. **Source:** roadmap v1.1, section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`).
+**Board ticket:** VAL-SCH-V11. **Commit:** `5784564dfb2129eabbb9b11100eb498adbcb477a`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 option A and EYE-D-SIGBYTES option B (`docs/decision-packets/`, recorded on the board).
+**Board ticket:** VAL-SCH-V11. **Commit:** `28b28372ed7d1a0cc71ac8c7f1632cb1b7deed0c`. **Seat:** Codex. **Source:** roadmap v1.1 section 4 (`docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md`), plus The Eye's decisions of 2026-11-23: EYE-D-SCH5 (R2 A, then R1 C, R3 A, R4 C, R6 A and R7 A) and EYE-D-SIGBYTES B (`docs/decision-packets/`, recorded on the board).
+94
+97
+commit 60ea6add0e35b7b3db29028d80ef11a35009a1d0
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 22 23:43:08 2026 +0000
+
+    Board: KG-SERAPHIM correction and a clean-install self-check at 3feea89
+    
+    KG-SERAPHIM's original result (graph runner 288/288, 299/299 with TELOS)
+    relied on the container's global typescript 6.0.2 via NODE_PATH; with it
+    unset the runner gave 238 pass, 50 fail, and three tests were misfiled as
+    needs-node24. Found by another Claude session, confirmed here, fixed by
+    PR #2 (KG-HARDEN, merged as 54b9fd5). The ticket now says so.
+    
+    It also records a builder self-check (not an independent validation) of
+    head 3feea89 from a fresh worktree, NODE_PATH unset, after npm ci, on
+    Node 22.23.5: typescript 5.9.3 with OPHANIM's integrity, the models.json
+    symlink intact, npm test 167/167 then the graph runner 335/335 without
+    TELOS and 346/346 with TELOS at 0c9b539, nothing failed, cancelled or
+    skipped. KG-HARDEN is untouched.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65
+
+commit 7f82fe86295b399fb24ad3fe530e1b1d44c4fa44
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Nov 23 01:45:52 2026 +0000
+
+    ALLOWLIST-DRAFT: router/allowlist.json schema and proposed initial roster (EYE-02 A)
+    
+    proposals/router-allowlist/ (activation_authority NONE) contains:
+    - the RouterAllowlist v1 schema;
+    - the proposed version-1 roster: OpenAI, Anthropic and Google, no VPC,
+      quorum 2, every lab pending The Eye's zero-retention attestation
+      and model ids;
+    - the verifier and CLI: lab, endpoint, checkpoint and digest
+      uniqueness, the quorum for a signed roster (each lab or VPC lineage
+      counted once), the Ed25519 signature over the EYE-D-SIGBYTES B bytes,
+      and amendments chained by digest.
+    
+    The tests found one real gap, fixed here: the URL path pattern admitted
+    a .. segment. 16 deliberate breaks each turned the tests red.
+    npm test 184/184; graph runner 335/335.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65
+commit 5784564dfb2129eabbb9b11100eb498adbcb477a
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Nov 23 01:18:29 2026 +0000
+
+    SCH-REV-1 and GATE-PREFIX: apply The Eye's decisions EYE-D-SCH5 A and EYE-D-SIGBYTES B
+    
+    Schemas:
+    - SCH-1 gains base_weight_lineage, which must be a string on LOCAL_VPC.
+    - SCH-5 gains eligible_vpc_lineages, with four allOf rules: inside
+      LOCAL_VPC, a distinct base-weight lineage counts as distinct.
+    - circuit_breaker_fail_rate becomes the integer
+      circuit_breaker_fail_rate_ppm.
+    - compliance_statement_sig becomes compliance_statement_sig_ed25519.
+    - prev_line_sha256 now covers the previous line's signature.
+    - Each signed draft names its signature field and signed bytes in an
+      x-seraphim-signature annotation.
+    - schemas/drafts/signed-bytes.mjs builds the bytes:
+      seraphim-sig-v1, then the $id, then JCS without the signature field.
+      Integers only.
+    - A Python construction (tests/cross/jcs_bytes.py) gives the same bytes.
+    
+    The gate signs its decision under the same prefix. A signature over the
+    bare canonical bytes is now refused.
+    
+    mini-schema implements allOf and contains. 13 deliberate breaks of the
+    new schema rules, and one of the gate prefix, each turned the tests red.
+    
+    Results: npm test 175/175; graph runner 335/335, and 346/346 with
+    TELOS at 0c9b539.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65
+- **The open questions disagree.** `OWNERSHIP.proposed.json` `open` has O1–O6, O8 and O9. The README lists O1–O7. The README's O7 (that the gate proposal belongs under `proposals/self-repair/`) is missing from the JSON, and the README lacks O8 and O9.
+- **The README's test count is stale.** It says `tests/ownership.test.mjs` has 10 tests and lists 8 deliberate breaks. The file now has 12 tests, and 4 v1.1 breaks were added.
+| S2 | A number written `1.0` on the wire | Open, found while building S1. JavaScript reads `1.0` as the integer 1 and signs `1`. Python reads it as a float, which is refused. JSON Schema 2020-12 counts `1.0` as an integer. A verifier should refuse any number token with a fraction or exponent before parsing, so that every implementation reads the same bytes; `signed-bytes.mjs` works on parsed values and cannot see the token. |
+| RO2 | The 80% threshold | A starting value, with no run data behind it. Rule 3's yield figures are what would tune it. |
+| RO5 | A blind evaluation set | Not built. About 20 questions scored against a rubric would be the way to tune RO2. |
+9:    - planEffort: a fact gets no specialists, a comparison one per subject,
+12:      is refused before its session starts. Different subjects are never
+42:+test("the effort rule: a fact gets none, a comparison one per subject, an investigation the ceiling; never above the ceiling", () => {
+43:+  assert.deepEqual(KINDS, ["fact", "comparison", "investigation"]);
+45:+  const c = planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 });
+46:+  assert.equal(c.max_specialists, 4); assert.equal(c.capped_by_ceiling, false); assert.match(c.brief, /one specialist per subject \(4 in all\)/);
+48:+  const capped = planEffort({ kind: "comparison", subjects: ["a", "b", "c", "d", "e"], ceiling: 4 });
+50:+  assert.equal(planEffort({ kind: "comparison", subjects: LABS, ceiling: 0 }).max_specialists, 0, "a Hydrogen coordinator delegates to none");
+51:+  for (const bad of [{ kind: "survey", ceiling: 8 }, { kind: "comparison", subjects: ["one"], ceiling: 8 }, { kind: "comparison", subjects: ["a", "a"], ceiling: 8 }, { kind: "fact", ceiling: -1 }, { kind: "fact", ceiling: 2.5 }]) {
+60:+  assert.equal(overlapRefusal(anthropic, [a], { subjects: LABS }), null, "another lab is another question");
+61:+  assert.equal(overlapRefusal(anthropic, [a], { threshold: 0.6 }).code, "DUPLICATE_DELEGATION", "without subjects, only wording tells them apart");
+62:+  assert.equal(overlapRefusal({ ...a, id: "rn-b" }, [a], { subjects: LABS }).code, "DUPLICATE_DELEGATION", "the same lab twice");
+64:+  assert.equal(overlapRefusal(long("Google"), [long("xAI")], { subjects: LABS }), null, "92% the same words, but another lab");
+65:+  assert.equal(overlapRefusal(long("Google"), [long("xAI")]).code, "DUPLICATE_DELEGATION", "the same pair with no subjects declared");
+94:+  const plan = planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 });
+15:    - marginalStop: advice to stop after a billed round that added nothing;
+35:+import { planEffort, overlapRefusal, scopesOverlap, guardRunNode, yieldOf, KINDS, marginalStop, servedModelMismatches, citationIntegrity, TOOL_CALLS, PRACTICE } from "../research/optimize.mjs";
+51:+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), coord, 80);
+52:+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), spec, 80);
+53:+  await run(planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }), spec, 6);
+56:+  const brief = planEffort({ kind: "comparison", subjects: LABS, ceiling: 8 }).brief;
+61:+test("yield per token, marginal stop, and which model answered", () => {
+67:+  assert.deepEqual(marginalStop(y), { stop: true, round: 2, why: "round 2 billed 5 request(s) and added 0 new piece(s) of evidence" });
+68:+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 5, 1, ["four"])])).stop, false);
+69:+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 5, 1, ["four"])]), { min_new_pieces: 2 }).stop, true);
+70:+  assert.equal(marginalStop(yieldOf([two[0]])).stop, false, "one round is nothing to compare");
+71:+  assert.equal(marginalStop(yieldOf([node("s1", 1, 4, 100, [])])).stop, false, "a first round that found nothing is not a reason to stop: nothing has been tried twice");
+72:+  assert.equal(marginalStop(yieldOf([two[0], node("s2", 2, 0, 0, [])])).stop, false, "a round that billed nothing is not evidence of low value");
+73:+  assert.throws(() => marginalStop(y, { min_new_pieces: 0 }), /MARGINAL_INPUT/);
+Dashboard: build it from the knowledge graph, proved complete against the board
+
+npm run dashboard builds docs/dashboard/seraphim-horizon.html from one
+graph build (about 2.8 s). Before writing, it checks that:
+- the graph holds exactly the board's tickets, in the board's states;
+- every dependency is a ticket or is listed as unresolved;
+- every ticket's downstream count equals the graph's own closure.
+A failed check writes nothing. --check says whether the page is current.
+
+The hand-made snapshot was 3 tickets behind (94 of 97); the rebuilt page
+has all 97. tests/dashboard.test.mjs passes, and 4 deliberate breaks of
+the checks each failed it. The full npm test run was stopped before it
+finished, so it is not claimed here.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65
+
+Add seat A/B testing and the Seraphim Horizon dashboard
+
+seats/ab.mjs (activation_authority NONE) decides whether a challenger
+model replaces a seat's incumbent, from trial records:
+- matched pairs only, live only, served model checked, judged by
+  another lab;
+- first-pass gate survival is the measure; cost never promotes;
+- promotion needs 20 matched pairs, the challenger ahead, and an exact
+  two-sided sign test at p <= 0.05; otherwise the incumbent is kept.
+6 tests; 17 deliberate breaks each turned them red. One break showed
+the interval condition never changed a verdict, so it is reported and
+no longer part of the decision.
+
+docs/dashboard/seraphim-horizon.html: the board in two views to
+compare (the roadmap horizon, and next moves ranked by what they
+unblock).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kw7DEgtWapCG2nnXXWNX65
+
+896
+
+--- ajv-historical ---
+TAP version 13
+# Subtest: the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+ok 1 - the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+  ---
+  duration_ms: 11.151759
+  type: 'test'
+  ...
+# Subtest: the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+ok 2 - the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+  ---
+  duration_ms: 173.762338
+  type: 'test'
+  ...
+# Subtest: a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+ok 3 - a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+  ---
+  duration_ms: 12.837099
+  type: 'test'
+  ...
+# Subtest: everything that could widen dispatch is refused
+ok 4 - everything that could widen dispatch is refused
+  ---
+  duration_ms: 24.025046
+  type: 'test'
+  ...
+# Subtest: a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+ok 5 - a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+  ---
+  duration_ms: 3.00369
+  type: 'test'
+  ...
+# Subtest: an amendment chains to the exact signed version it replaces
+ok 6 - an amendment chains to the exact signed version it replaces
+  ---
+  duration_ms: 5.275314
+  type: 'test'
+  ...
+# Subtest: a leading or trailing line ending on any patterned value is refused, at every depth
+ok 7 - a leading or trailing line ending on any patterned value is refused, at every depth
+  ---
+  duration_ms: 28.988888
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and the Node checker agree on every schema case
+ok 8 - Python jsonschema and the Node checker agree on every schema case
+  ---
+  duration_ms: 317.444646
+  type: 'test'
+  ...
+# Subtest: the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+ok 9 - the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+  ---
+  duration_ms: 1413.967756
+  type: 'test'
+  ...
+# Subtest: the five v1.1 drafts are present and anchored at both ends at every depth
+ok 10 - the five v1.1 drafts are present and anchored at both ends at every depth
+  ---
+  duration_ms: 9.390239
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 11 - model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 95.517819
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: each missing field and an unknown field are refused
+ok 12 - model_route_policy.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 7.145626
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 13 - model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 32.017427
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 14 - mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 63.294564
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: each missing field and an unknown field are refused
+ok 15 - mandate_envelope.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 2.462931
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 16 - mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 17.06684
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 17 - ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 44.440588
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: each missing field and an unknown field are refused
+ok 18 - ledger_line.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 3.513086
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 19 - ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 18.372397
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 20 - ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 45.306774
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: each missing field and an unknown field are refused
+ok 21 - ab1405_report.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 4.161165
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 22 - ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 10.470263
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+ok 23 - DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+  ---
+  duration_ms: 16.357314
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+ok 24 - DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+  ---
+  duration_ms: 3.932989
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+ok 25 - DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+  ---
+  duration_ms: 2.506466
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: field rules, route policy id included
+ok 26 - SignedMandateEnvelope: field rules, route policy id included
+  ---
+  duration_ms: 4.521395
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+ok 27 - LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+  ---
+  duration_ms: 3.724872
+  type: 'test'
+  ...
+# Subtest: AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+ok 28 - AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+  ---
+  duration_ms: 4.811391
+  type: 'test'
+  ...
+# Subtest: SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+ok 29 - SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+  ---
+  duration_ms: 884.755393
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+ok 30 - AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.243982
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+ok 31 - AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+  ---
+  duration_ms: 45.510874
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each malformed field is refused by name
+ok 32 - AgentIdentityChain: each malformed field is refused by name
+  ---
+  duration_ms: 4.915377
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+ok 33 - AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+  ---
+  duration_ms: 1.555819
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+ok 34 - AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+  ---
+  duration_ms: 0.305671
+  type: 'test'
+  ...
+# Subtest: every draft pattern is anchored at both ends the same way in every validator
+ok 35 - every draft pattern is anchored at both ends the same way in every validator
+  ---
+  duration_ms: 1.103347
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+ok 36 - AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+  ---
+  duration_ms: 3.819212
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+ok 37 - AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+  ---
+  duration_ms: 231.441655
+  type: 'test'
+  ...
+# Subtest: mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+ok 38 - mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+  ---
+  duration_ms: 0.690637
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4105.425555
+AJV COUNTS {"at verifyAllowlist (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/proposals/router-allowlist/allowlist.mjs:40:18)":[18,31,0],"at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/router-allowlist.test.mjs:181:22)":[10,0,0],"at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/router-allowlist.test.mjs:183:52)":[0,120,0],"at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/router-allowlist.test.mjs:214:51)":[6,73,0],"at verifyRoute (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas-2-5.test.mjs:76:30)":[17,122,0],"at verifyMandate (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas-2-5.test.mjs:79:32)":[3,129,0],"at verifyLine (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas-2-5.test.mjs:81:29)":[16,129,0],"at verifyAudit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas-2-5.test.mjs:84:26)":[4,65,0],"at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas-2-5.test.mjs:257:53)":[9,221,0],"at verify (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/947b5d1/tests/schemas.test.mjs:36:25)":[20,160,0]}
+
+--- ajv-totals ---
+[103, 1050, 0]
+
+--- day-tests ---
+SIM {"equalPlanned":{"rate":0.008166666666666666,"pairs":99.72333333333333},"equalPeek":{"rate":0.05733333333333333,"pairs":97.01833333333333},"big":{"rate":0.9685,"pairs":53.94},"small":{"rate":0.14166666666666666,"pairs":95.86666666666666},"equalFinal":{"rate":0.019,"pairs":100},"smallFinal":{"rate":0.2675,"pairs":100}}
+TAP version 13
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+ok 1 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 2198.049552
+  type: 'test'
+  ...
+# Subtest: in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+ok 2 - in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+  ---
+  duration_ms: 901.842612
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3266.371372
+
+--- fuzz ---
+seed 1
+schemas/drafts/agent_identity_chain.v1.json: 10000 cases, 1101 valid, 8899 invalid, 0 disagreement(s)
+schemas/drafts/model_route_policy.v1.json: 10000 cases, 1030 valid, 8970 invalid, 0 disagreement(s)
+schemas/drafts/mandate_envelope.v1.json: 10000 cases, 2566 valid, 7434 invalid, 0 disagreement(s)
+schemas/drafts/ledger_line.v1.json: 10000 cases, 1363 valid, 8637 invalid, 0 disagreement(s)
+schemas/drafts/ab1405_report.v1.json: 10000 cases, 2040 valid, 7960 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1258 valid, 8742 invalid, 0 disagreement(s)
+total disagreements: 0
+seed 2
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at Object.writeFileSync (node:fs:2430:20)
+    at cp.spawnSync (/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/file-io.cjs:10:6)
+    at fuzz (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/tests/fuzz/schema-fuzz.mjs:98:31)
+    at file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/tests/fuzz/schema-fuzz.mjs:111:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v22.23.4
+seed 3
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at Object.writeFileSync (node:fs:2430:20)
+    at cp.spawnSync (/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/file-io.cjs:10:6)
+    at fuzz (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/tests/fuzz/schema-fuzz.mjs:98:31)
+    at file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/tests/fuzz/schema-fuzz.mjs:111:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v22.23.4
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at Object.writeFileSync (node:fs:2430:20)
+    at cp.spawnSync (/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/file-io.cjs:10:6)
+    at fuzz (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/tests/fuzz/schema-fuzz.mjs:98:31)
+    at file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/.codex-validation/e9b7ae2/[eval1]:6:25
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v22.23.4
+
+--- fuzz-retry ---
+seed 2
+schemas/drafts/agent_identity_chain.v1.json: 10000 cases, 1064 valid, 8936 invalid, 0 disagreement(s)
+schemas/drafts/model_route_policy.v1.json: 10000 cases, 963 valid, 9037 invalid, 0 disagreement(s)
+schemas/drafts/mandate_envelope.v1.json: 10000 cases, 2719 valid, 7281 invalid, 0 disagreement(s)
+schemas/drafts/ledger_line.v1.json: 10000 cases, 1442 valid, 8558 invalid, 0 disagreement(s)
+schemas/drafts/ab1405_report.v1.json: 10000 cases, 2000 valid, 8000 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1268 valid, 8732 invalid, 0 disagreement(s)
+total disagreements: 0
+seed 3
+schemas/drafts/agent_identity_chain.v1.json: 10000 cases, 1047 valid, 8953 invalid, 0 disagreement(s)
+schemas/drafts/model_route_policy.v1.json: 10000 cases, 992 valid, 9008 invalid, 0 disagreement(s)
+schemas/drafts/mandate_envelope.v1.json: 10000 cases, 2636 valid, 7364 invalid, 0 disagreement(s)
+schemas/drafts/ledger_line.v1.json: 10000 cases, 1420 valid, 8580 invalid, 0 disagreement(s)
+schemas/drafts/ab1405_report.v1.json: 10000 cases, 1934 valid, 8066 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1308 valid, 8692 invalid, 0 disagreement(s)
+total disagreements: 0
+Historical planted control 59 [ 'false,false,true' ]
+
+--- npm ---
+
+> test
+> node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs
+
+TAP version 13
+# Subtest: pantheon/tests/board-budget-binding.test.mjs
+ok 1 - pantheon/tests/board-budget-binding.test.mjs
+  ---
+  duration_ms: 2297.056451
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-cas.test.mjs
+ok 2 - pantheon/tests/board-cas.test.mjs
+  ---
+  duration_ms: 2281.451632
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-controller.test.mjs
+ok 3 - pantheon/tests/board-controller.test.mjs
+  ---
+  duration_ms: 18287.781868
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-fencing.test.mjs
+ok 4 - pantheon/tests/board-fencing.test.mjs
+  ---
+  duration_ms: 3349.155507
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-lock-domain.test.mjs
+ok 5 - pantheon/tests/board-lock-domain.test.mjs
+  ---
+  duration_ms: 1651.772279
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge-spend.test.mjs
+ok 6 - pantheon/tests/board-merge-spend.test.mjs
+  ---
+  duration_ms: 289.527445
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge.test.mjs
+ok 7 - pantheon/tests/board-merge.test.mjs
+  ---
+  duration_ms: 9217.568713
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-project-records.test.mjs
+ok 8 - pantheon/tests/board-project-records.test.mjs
+  ---
+  duration_ms: 1822.89873
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-refs.test.mjs
+not ok 9 - pantheon/tests/board-refs.test.mjs
+  ---
+  duration_ms: 8110.064276
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/pantheon/tests/board-refs.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: pantheon/tests/board-schema.test.mjs
+ok 10 - pantheon/tests/board-schema.test.mjs
+  ---
+  duration_ms: 124.276732
+  type: 'test'
+  ...
+# Subtest: tests/acceptance-gate.test.mjs
+not ok 11 - tests/acceptance-gate.test.mjs
+  ---
+  duration_ms: 2883.764328
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/tests/acceptance-gate.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-completion-packet.test.mjs
+not ok 12 - tests/board-completion-packet.test.mjs
+  ---
+  duration_ms: 804.505771
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/tests/board-completion-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-engine-fixes.test.mjs
+ok 13 - tests/board-engine-fixes.test.mjs
+  ---
+  duration_ms: 8934.581341
+  type: 'test'
+  ...
+# Subtest: tests/board-offer-packet.test.mjs
+not ok 14 - tests/board-offer-packet.test.mjs
+  ---
+  duration_ms: 317.050891
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-reflect-r1/tests/board-offer-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+
+--- full-fallback ---
+TAP version 13
+# Subtest: a forged spend row is reported, never counted, and cannot exhaust the budget
+ok 1 - a forged spend row is reported, never counted, and cannot exhaust the budget
+  ---
+  duration_ms: 212.349815
+  type: 'test'
+  ...
+# Subtest: real spend still exhausts the budget and blocks spending triggers
+ok 2 - real spend still exhausts the budget and blocks spending triggers
+  ---
+  duration_ms: 45.165713
+  type: 'test'
+  ...
+# Subtest: key order does not change the bytes
+ok 3 - key order does not change the bytes
+  ---
+  duration_ms: 6.337908
+  type: 'test'
+  ...
+# Subtest: the three ways a casual canonicalizer creates collisions are all refused
+ok 4 - the three ways a casual canonicalizer creates collisions are all refused
+  ---
+  duration_ms: 0.655877
+  type: 'test'
+  ...
+# Subtest: the codec is bound into the digest, so relabelling a node is not free
+ok 5 - the codec is bound into the digest, so relabelling a node is not free
+  ---
+  duration_ms: 0.253454
+  type: 'test'
+  ...
+# Subtest: put is idempotent: two seats writing the same patch produce one object
+ok 6 - put is idempotent: two seats writing the same patch produce one object
+  ---
+  duration_ms: 46.917501
+  type: 'test'
+  ...
+# Subtest: a node may not cite a cid that is not in the store, so a cycle cannot form
+ok 7 - a node may not cite a cid that is not in the store, so a cycle cannot form
+  ---
+  duration_ms: 5.994861
+  type: 'test'
+  ...
+# Subtest: an object edited in place no longer serves under its own name
+ok 8 - an object edited in place no longer serves under its own name
+  ---
+  duration_ms: 8.549138
+  type: 'test'
+  ...
+# Subtest: linksOf finds cids wherever the schema puts them, not only in a links field
+ok 9 - linksOf finds cids wherever the schema puts them, not only in a links field
+  ---
+  duration_ms: 0.463567
+  type: 'test'
+  ...
+# Subtest: reachable is bounded, because an unbounded walk is how a projection becomes the whole history
+ok 10 - reachable is bounded, because an unbounded walk is how a projection becomes the whole history
+  ---
+  duration_ms: 118.544537
+  type: 'test'
+  ...
+# Subtest: the trigger table is well formed
+ok 11 - the trigger table is well formed
+  ---
+  duration_ms: 8.95165
+  type: 'test'
+  ...
+# Subtest: the status ladder walks intake -> planning -> executing, each rung saying why
+ok 12 - the status ladder walks intake -> planning -> executing, each rung saying why
+  ---
+  duration_ms: 210.878844
+  type: 'test'
+  ...
+# Subtest: an item whose dependency is unfinished is not ready, and a board with none is stuck
+ok 13 - an item whose dependency is unfinished is not ready, and a board with none is stuck
+  ---
+  duration_ms: 1029.958578
+  type: 'test'
+  ...
+# Subtest: discuss is never a peer of work
+ok 14 - discuss is never a peer of work
+  ---
+  duration_ms: 187.99922
+  type: 'test'
+  ...
+# Subtest: a free seat is not a reason to discuss: during planning there is nothing to discuss either
+ok 15 - a free seat is not a reason to discuss: during planning there is nothing to discuss either
+  ---
+  duration_ms: 284.990134
+  type: 'test'
+  ...
+# Subtest: discuss becomes eligible only when the board is stuck AND something is open
+ok 16 - discuss becomes eligible only when the board is stuck AND something is open
+  ---
+  duration_ms: 763.004273
+  type: 'test'
+  ...
+# Subtest: integrate does not fire on an approval alone: the acceptance command must have been run
+ok 17 - integrate does not fire on an approval alone: the acceptance command must have been run
+  ---
+  duration_ms: 1083.132634
+  type: 'test'
+  ...
+# Subtest: a pass recorded against another revision is not a pass on this one
+ok 18 - a pass recorded against another revision is not a pass on this one
+  ---
+  duration_ms: 323.227067
+  type: 'test'
+  ...
+# Subtest: integrate fires when the approval AND the green run both bind to the current bytes
+ok 19 - integrate fires when the approval AND the green run both bind to the current bytes
+  ---
+  duration_ms: 684.558904
+  type: 'test'
+  ...
+# Subtest: a red run is not a pass, and the exit code is reported
+ok 20 - a red run is not a pass, and the exit code is reported
+  ---
+  duration_ms: 240.761049
+  type: 'test'
+  ...
+# Subtest: a second revision on the branch makes the offer stale until it is reviewed again
+ok 21 - a second revision on the branch makes the offer stale until it is reviewed again
+  ---
+  duration_ms: 411.615955
+  type: 'test'
+  ...
+# Subtest: the critique trigger compares cids, not revision numbers
+ok 22 - the critique trigger compares cids, not revision numbers
+  ---
+  duration_ms: 237.480734
+  type: 'test'
+  ...
+# Subtest: a budget cap that drops coverage says so; it never reads as an empty queue
+ok 23 - a budget cap that drops coverage says so; it never reads as an empty queue
+  ---
+  duration_ms: 85.785987
+  type: 'test'
+  ...
+# Subtest: max drops eligible work loudly rather than silently
+ok 24 - max drops eligible work loudly rather than silently
+  ---
+  duration_ms: 277.196971
+  type: 'test'
+  ...
+# Subtest: two scheduled invocations never claim the same resource
+ok 25 - two scheduled invocations never claim the same resource
+  ---
+  duration_ms: 116.39353
+  type: 'test'
+  ...
+# Subtest: the schedule states its own basis, so pool spreading is never read as a capability claim
+ok 26 - the schedule states its own basis, so pool spreading is never read as a capability claim
+  ---
+  duration_ms: 43.550756
+  type: 'test'
+  ...
+# Subtest: the board says intake is not its to schedule, rather than reporting an empty queue
+ok 27 - the board says intake is not its to schedule, rather than reporting an empty queue
+  ---
+  duration_ms: 55.332658
+  type: 'test'
+  ...
+# Subtest: synthesize needs forks that carry a CLAIM, not merely isolated refs
+ok 28 - synthesize needs forks that carry a CLAIM, not merely isolated refs
+  ---
+  duration_ms: 407.522884
+  type: 'test'
+  ...
+# Subtest: the hypothesis flag is on the fork OBJECT, never inferred from the commit message
+ok 29 - the hypothesis flag is on the fork OBJECT, never inferred from the commit message
+  ---
+  duration_ms: 161.534603
+  type: 'test'
+  ...
+# Subtest: a schema violation from a seat is a typed refusal, not a crash
+ok 30 - a schema violation from a seat is a typed refusal, not a crash
+  ---
+  duration_ms: 95.076655
+  type: 'test'
+  ...
+# Subtest: a seat writing a directly-leased slot without the lease is refused: fencing is not opt-in
+ok 31 - a seat writing a directly-leased slot without the lease is refused: fencing is not opt-in
+  ---
+  duration_ms: 269.22398
+  type: 'test'
+  ...
+# Subtest: a seat writing an artifact slot covered by a leased item without the lease is refused; the holder with it is not
+ok 32 - a seat writing an artifact slot covered by a leased item without the lease is refused; the holder with it is not
+  ---
+  duration_ms: 219.061543
+  type: 'test'
+  ...
+# Subtest: SHIP_ONLY is enforced at the ref: a raw swap of a bound-review slot onto a board ref is refused
+ok 33 - SHIP_ONLY is enforced at the ref: a raw swap of a bound-review slot onto a board ref is refused
+  ---
+  duration_ms: 144.03068
+  type: 'test'
+  ...
+# Subtest: the ship-only set is judged against the DEFAULT policy table, never a caller's
+ok 34 - the ship-only set is judged against the DEFAULT policy table, never a caller's
+  ---
+  duration_ms: 0.252621
+  type: 'test'
+  ...
+# Subtest: refs.swap measures the changed slots itself; a caller's changedSlots:[] lands nothing it should not
+ok 35 - refs.swap measures the changed slots itself; a caller's changedSlots:[] lands nothing it should not
+  ---
+  duration_ms: 1212.069194
+  type: 'test'
+  ...
+# Subtest: an entry with no payload, or a null entry, is a typed refusal and not a TypeError
+ok 36 - an entry with no payload, or a null entry, is a typed refusal and not a TypeError
+  ---
+  duration_ms: 69.891304
+  type: 'test'
+  ...
+# Subtest: a board ref cannot be created by branching from a seat's wip
+ok 37 - a board ref cannot be created by branching from a seat's wip
+  ---
+  duration_ms: 206.305647
+  type: 'test'
+  ...

@@ -1,0 +1,5 @@
+1 PASS: six typed values, six null values, no store changes on refusal, nested values preserved
+2 PASS: four merge refusals and valid/invalid cases for the other three
+3 add/update/import merge: engine-managed values verified
+3 FAIL: init with a custom seed preserves a supplied work-item lineage link
+4 PASS: 118 tracked JSON documents, 115 imports, 229 new ticket rows
