@@ -32,9 +32,11 @@ const schema = {
   "x-seraphim-signature": { field: "record_sig_ed25519", algorithm: "Ed25519", signed_bytes: "UTF-8 of \"seraphim-sig-v1\\n\" + \"seraphim:schemas/audit_record.v1.json\" + \"\\n\" + RFC 8785 (JCS) canonical JSON of the record without record_sig_ed25519; every number an integer (EYE-D-SIGBYTES B)" },
   type: "object",
   additionalProperties: false,
-  required: ["record_id", "engagement_type", "evaluated_models", "evidence_cas_digests", "authority_records", "findings", "limitations_and_not_established", "issued_ts_epoch", "retention", "covered_audit", "ivo_assessment", "internal_review", "record_sig_ed25519"],
+  required: ["record_id", "engagement_id", "contracting_entity_id", "engagement_type", "evaluated_models", "evidence_cas_digests", "authority_records", "findings", "limitations_and_not_established", "issued_ts_epoch", "retention", "covered_audit", "ivo_assessment", "internal_review", "record_sig_ed25519"],
   properties: {
     record_id: { description: "This record's identifier.", ...ID },
+    engagement_id: { description: "The opaque engagement reference.", ...ID },
+    contracting_entity_id: { description: "The provider's contracting legal entity identifier.", ...ID },
     engagement_type: { description: "Which engagement record this is; exactly the matching block below is an object, the other two are null (LA-5).", type: "string", enum: ["THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT", "INTERNAL_GOVERNANCE"] },
     evaluated_models: { description: "Every model evaluated (A9).", type: "array", minItems: 1, maxItems: 256, items: obj(["provider_lab", "model_id", "config_sha256"], {
       provider_lab: { type: "string", enum: ["OPENAI", "ANTHROPIC", "GOOGLE", "XAI", "LOCAL_VPC"] },

@@ -13,8 +13,12 @@ import { auditRecordSchemaText } from "../schemas/drafts/gen-audit-record.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCHEMA = join(ROOT, "schemas/drafts/audit_record.v1.json"), GEN = join(ROOT, "schemas/drafts/gen-audit-record.mjs");
 
-test("the committed generator gives the committed schema, byte for byte", () => {
-  assert.equal(auditRecordSchemaText(), readFileSync(SCHEMA, "utf8"));
+test("the generator reproduces audit_record.v1.json byte for byte", () => {
+  const text = auditRecordSchemaText();
+  const parsed = JSON.parse(text);
+  assert.ok(parsed.required.includes("engagement_id"), "generator schema required must include engagement_id");
+  assert.ok(parsed.required.includes("contracting_entity_id"), "generator schema required must include contracting_entity_id");
+  assert.equal(text, readFileSync(SCHEMA, "utf8"));
 });
 
 test("--check passes on the committed schema and fails on one edited by hand, naming the file", () => {

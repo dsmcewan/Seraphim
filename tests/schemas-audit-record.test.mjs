@@ -39,7 +39,10 @@ const IVO = () => ({ ivo_name: "Example IVO", designation_status: "APPLICATION_P
 const INTERNAL = () => ({ reviewer: "Example internal team", statutory_audit: false });
 const BLOCK = { THIRD_PARTY_COVERED_AUDIT: ["covered_audit", COVERED], SB813_IVO_ASSESSMENT: ["ivo_assessment", IVO], INTERNAL_GOVERNANCE: ["internal_review", INTERNAL] };
 const record = (type = "THIRD_PARTY_COVERED_AUDIT") => ({
-  record_id: "rec-2027-001", engagement_type: type,
+  record_id: "rec-2027-001",
+  engagement_id: "eng-2027-001",
+  contracting_entity_id: "entity-2027-001",
+  engagement_type: type,
   evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
   evidence_cas_digests: [h("b"), h("c")],
   authority_records: [
@@ -103,6 +106,108 @@ const patterns = (s, at = "$") => !s || typeof s !== "object" ? [] : [
 const objects = (s, at = "$") => !s || typeof s !== "object" ? [] : [
   ...([].concat(s.type ?? []).includes("object") && s.properties ? [[at, s]] : []),
   ...Object.entries(s).flatMap(([k, v]) => (Array.isArray(v) ? v.flatMap((x, n) => objects(x, `${at}.${k}[${n}]`)) : objects(v, `${at}.${k}`)))];
+
+const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });
+const Ajv = createRequire(import.meta.url)("ajv/dist/2020").default;
+const ajvCompiler = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true });
+ajvCompiler.addKeyword("x-seraphim-signature");
+const { $id: schemaId, ...schemaWithoutId } = SCHEMA;
+const ajvValidate = ajvCompiler.compile(schemaWithoutId);
+
+function validateRecordImplementations(r) {
+  const mini = valid(r);
+  const ajvRes = Boolean(ajvValidate(r));
+  let pyRes = null;
+  if (PY.status === 0) {
+    const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/jsonschema_check.py"), join(ROOT, FILE)], {
+      input: JSON.stringify([{ name: "r", record: r }]),
+      encoding: "utf8",
+      maxBuffer: 64 << 20,
+    });
+    if (run.status === 0) {
+      pyRes = Boolean(JSON.parse(run.stdout).r);
+    } else {
+      throw new Error(`Python check failed: ${run.stderr}`);
+    }
+  }
+  return { mini, ajv: ajvRes, py: pyRes };
+}
+
+function assertValidRecord(r) {
+  const res = validateRecordImplementations(r);
+  assert.equal(res.mini, true, "mini-schema should accept valid record");
+  assert.equal(res.ajv, true, "Ajv should accept valid record");
+  if (PY.status === 0) {
+    assert.equal(res.py, true, "Python jsonschema should accept valid record");
+  } else {
+    console.log("VISIBLY SKIPPED: Python jsonschema comparison (python3 jsonschema is not installed)");
+  }
+}
+
+function assertRefusedRecord(r, msg = "") {
+  const res = validateRecordImplementations(r);
+  assert.equal(res.mini, false, `mini-schema should refuse: ${msg}`);
+  assert.equal(res.ajv, false, `Ajv should refuse: ${msg}`);
+  if (PY.status === 0) {
+    assert.equal(res.py, false, `Python jsonschema should refuse: ${msg}`);
+  } else {
+    console.log("VISIBLY SKIPPED: Python jsonschema comparison (python3 jsonschema is not installed)");
+  }
+}
+
+test("a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)", () => {
+  const good = record();
+  assertValidRecord(good);
+  const bad = clone(good);
+  delete bad.engagement_id;
+  assert.ok(bad.contracting_entity_id !== undefined, "contracting_entity_id must remain intact");
+  assertRefusedRecord(bad, "missing engagement_id");
+});
+
+test("the same for contracting_entity_id", () => {
+  const good = record();
+  assertValidRecord(good);
+  const bad = clone(good);
+  delete bad.contracting_entity_id;
+  assert.ok(bad.engagement_id !== undefined, "engagement_id must remain intact");
+  assertRefusedRecord(bad, "missing contracting_entity_id");
+});
+
+test("a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern", () => {
+  const good = record();
+  assertValidRecord(good);
+  const invalidValues = [
+    "eng id",             // space
+    "-invalid-lead",      // leading punctuation
+    ".invalid-lead",      // leading punctuation
+    "a".repeat(129),      // over 128 characters
+  ];
+  for (const field of ["engagement_id", "contracting_entity_id"]) {
+    for (const val of invalidValues) {
+      const bad = clone(good);
+      bad[field] = val;
+      assertRefusedRecord(bad, `${field} with invalid value`);
+    }
+  }
+});
+
+test("an unknown extra field is still refused (additionalProperties false)", () => {
+  const good = record();
+  assertValidRecord(good);
+  const bad = clone(good);
+  bad.unknown_extra_field = "unexpected";
+  assertRefusedRecord(bad, "unknown extra field");
+});
+
+test("changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)", () => {
+  const rec1 = record();
+  const rec2 = { ...clone(rec1), engagement_id: "eng-2027-002" };
+  assertValidRecord(rec1);
+  assertValidRecord(rec2);
+  const bytes1 = signedBytes(SCHEMA, rec1);
+  const bytes2 = signedBytes(SCHEMA, rec2);
+  assert.ok(!Buffer.from(bytes1).equals(Buffer.from(bytes2)), "changing engagement_id must change signed bytes");
+});
 
 test("the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation", () => {
   const ps = patterns(SCHEMA);
@@ -195,7 +300,6 @@ test("the signature covers the whole record except itself, under this schema's $
   assert.equal(verify(null, signedBytes(SCHEMA, edited), k.publicKey, Buffer.from(sig, "hex")), false, "editing the compliance statement breaks the record signature");
 });
 
-const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });
 test("Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each", { skip: PY.status !== 0 ? "python3 jsonschema is not installed" : false }, () => {
   const cases = [];
   for (const t of TYPES) {
@@ -210,10 +314,8 @@ test("Python jsonschema and Ajv agree with the hand-written checker on every rec
   const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/jsonschema_check.py"), join(ROOT, FILE)], { input: JSON.stringify(cases.map(([name, record]) => ({ name, record }))), encoding: "utf8", maxBuffer: 64 << 20 });
   assert.equal(run.status, 0, run.stderr);
   const py = JSON.parse(run.stdout);
-  const Ajv = createRequire(import.meta.url)("ajv/dist/2020").default;
-  const ajv = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true }); ajv.addKeyword("x-seraphim-signature");
-  const { $id, ...rest } = SCHEMA; const ajvValid = ajv.compile(rest);
+  const ajvValidLocal = ajvCompiler.compile(schemaWithoutId);
   let invalid = 0;
-  for (const [name, r] of cases) { const mini = valid(r); assert.equal(py[name], mini, `python: ${name}`); assert.equal(ajvValid(r), mini, `ajv: ${name}`); if (!mini) invalid++; }
+  for (const [name, r] of cases) { const mini = valid(r); assert.equal(py[name], mini, `python: ${name}`); assert.equal(ajvValidLocal(r), mini, `ajv: ${name}`); if (!mini) invalid++; }
   assert.ok(invalid > 200 && invalid < cases.length, `${invalid} of ${cases.length} invalid`);
 });

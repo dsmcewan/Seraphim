@@ -26,7 +26,7 @@ const approved = { ...proposed, task_domains: ["code.build"], labs: proposed.lab
 function auditRecordSeeds() {
   const auth = (authority_id, authority_kind, more = {}) => ({ authority_id, citation: "example clause", source_version: "example version", authority_kind, applicability: "CONDITIONAL",
     applicability_basis: "Example determination.", effective_date: "2027-01-01", operative_date: null, exceptions_checked: true, verification_status: "NOT_ESTABLISHED", established_by: null, ...more });
-  const base = (type, block, more = {}) => ({ record_id: "rec-2027-001", engagement_type: type, evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
+  const base = (type, block, more = {}) => ({ record_id: "rec-2027-001", engagement_id: "eng-2027-001", contracting_entity_id: "entity-2027-001", engagement_type: type, evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
     evidence_cas_digests: [h("b"), h("c")],
     authority_records: [auth("CA_AB_1405", "ENACTED_FUTURE", { operative_date: "2029-01-01" }), auth("SERAPHIM_CROSS_LAB", "SERAPHIM_VOLUNTARY", { applicability: "APPLIES", verification_status: "ESTABLISHED", established_by: "The Eye" })],
     findings: [{ finding_id: "f1", finding_kind: "CONTROL_RESULT", authority_ids: ["SERAPHIM_CROSS_LAB"], status: "ESTABLISHED", statement: "Held.", evidence_cas_digests: [h("b")] },

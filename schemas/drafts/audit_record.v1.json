@@ -12,6 +12,8 @@
   "additionalProperties": false,
   "required": [
     "record_id",
+    "engagement_id",
+    "contracting_entity_id",
     "engagement_type",
     "evaluated_models",
     "evidence_cas_digests",
@@ -28,6 +30,16 @@
   "properties": {
     "record_id": {
       "description": "This record's identifier.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "engagement_id": {
+      "description": "The opaque engagement reference.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+    },
+    "contracting_entity_id": {
+      "description": "The provider's contracting legal entity identifier.",
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
     },
