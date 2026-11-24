@@ -1,0 +1,16 @@
+{
+ "task": "e9b7ae27",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "1b7b294c01c6108c12ea42237e74c432c0859cfd187c8da2745c225cc554ed8e",
+ "served_model": "grok-4.7",
+ "input_tokens": 39062,
+ "output_tokens": 40,
+ "seconds": 399.9,
+ "answer": "The acceptance-gate tests require checkpoint verification that the current gate does not implement, and the seat tests require a sequential A/B reader. I'll inspect the repo and those gaps, then implement both.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X..X\n\nFailed tests:\n\n\u2716 tests/acceptance-gate.test.mjs (43.590578ms)\n  'test failed'\n\u2716 tests/seats-ab.test.mjs (38.594395ms)\n  'test failed'\n"
+}
