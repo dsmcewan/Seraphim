@@ -1,0 +1,8 @@
+{
+ "task": "309b85b5",
+ "vendor": "google",
+ "model": "gemini-4-carbon",
+ "run": 0,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "error": "ConnectionResetError(104, 'Connection reset by peer')"
+}
