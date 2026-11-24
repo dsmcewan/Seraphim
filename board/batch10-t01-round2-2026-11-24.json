@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "SHARED-CHECKER-FIX round 2 dispatch returned (EYE-D-BATCH10 slot 1): the seat stopped at its 40-call cap and wrote no file; 40 of 240 spent; one more dispatch of this ticket under the owner's B",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "slot": "1 of 10 (EYE-D-BATCH10)",
+            "claimed": "2026-11-24 about 19:20 UTC, when the dispatch recipe was handed to the session titled Ophanim to run",
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger), --max-model-calls 40 per dispatch, metered_gemini_failover off, no automatic retries",
+            "attempts": [
+              {
+                "round": 2,
+                "dispatch_files": {
+                  "brief.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/brief.md",
+                    "sha256": "67f34ccf1b84979c57598ba955b45ce2d8a9e56fd868c5640a9ef4374dc48965"
+                  },
+                  "note.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/note.md",
+                    "sha256": "d8f7efedf521bd2596913d50f86c1e44c6e261e6ae654bf0e0cccd48a17ca939"
+                  },
+                  "run.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/run.sh",
+                    "sha256": "45994e563a4593e36ac6d73d9a48898485471f75e12c566ecace57ad6640fdb5"
+                  }
+                },
+                "host": "session_01Kw7DEgfgugmpuv2MKQch3e (the one permitted retry of the host; the first host failed at init, no call made)",
+                "ran": "2026-11-24 19:34 to 19:43 UTC, run.sh once, unchanged, in the host's foreground shell",
+                "result": "returned: no candidate",
+                "seat": "stop_reason StopReason.MAX_MODEL_CALLS_EXCEEDED, 27 tool calls, 266.6 s, 1,336,298 tokens; wrote no file; no branch batch10/SHARED-CHECKER-FIX, no commit, no draft PR",
+                "spend": "40 of 240 (ledger 40 rows, gateway admitted 40, outcomes 40 forwarded, token totals agree; one further request for another model refused by the gateway, never sent or charged)",
+                "checks": "ticket tests 5 of 5 (tests already present at the base; the new test file was never written); npm test 295 of 296 on Node 22 and on Node 24, the one failure the board replay test because the host's clone lacked history; the 10,000-case fuzz did not run (host shell killed as it started, cause not established)",
+                "receipts": "docs/batch10/ticket-01-round-2/MANIFEST.md (every file with its sha256, all equal to the host's)",
+                "gate": "not met: nothing to validate",
+                "cause": "the brief told the seat to run the full npm test; the seat spent its calls reading, running it and polling it. View and search tools returned under 40 characters on 8 of 8 uses",
+                "held_register": "B10-6 to B10-11 (docs/batch10/register.md)"
+              }
+            ],
+            "status": "round 2 returned; the owner (B, about 19:55 UTC) allowed one more dispatch of this ticket under the same slot and the same 240 cap; round 3 recipe in preparation"
+          }
+        }
+      }
+    }
+  ]
+}

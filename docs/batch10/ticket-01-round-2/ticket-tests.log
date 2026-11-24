@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: each signed draft names its signature field; the identity chain carries none
+ok 1 - each signed draft names its signature field; the identity chain carries none
+  ---
+  duration_ms: 1.948935
+  type: 'test'
+  ...
+# Subtest: the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+ok 2 - the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+  ---
+  duration_ms: 1.683189
+  type: 'test'
+  ...
+# Subtest: only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+ok 3 - only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+  ---
+  duration_ms: 0.571502
+  type: 'test'
+  ...
+# Subtest: a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+ok 4 - a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+  ---
+  duration_ms: 2.794128
+  type: 'test'
+  ...
+# Subtest: a second, Python construction of the bytes agrees on every case
+ok 5 - a second, Python construction of the bytes agrees on every case
+  ---
+  duration_ms: 26.554735
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.721041
