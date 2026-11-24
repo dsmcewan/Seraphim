@@ -1,0 +1,3 @@
+Prepared the SHARED-CHECKER-FIX dispatch in `.codex-dispatch/brief.md`, `.codex-dispatch/run.sh`, and `.codex-dispatch/note.md`. Verified that the brief copies the required board fields verbatim and that the script passes `bash -n`. Google was not run, and no tracked files changed.
+
+**NOT_ESTABLISHED:** The launcher has no Neon implementer role. The script uses `fact-checker` as a fallback. Live proxy and model access, completion within eight requests, and the fallback’s ability to implement, commit, and return a completion packet remain unverified. The write-cone audit reports Git-visible changes after the run. The ticket also leaves behavior of external canonicalizer consumers open.
