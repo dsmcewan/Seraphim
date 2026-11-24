@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "message": "FED-1-SCREEN re-offered for review after the adviser's round 2 and three source re-reads, with a new completion packet; reflection cycle 7 recorded for the three sessions with its eleven experiment proposals",
+  "tickets": [
+    {
+      "key": "REFLECT-CYCLE-7",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "state": "done",
+      "title": "Reflection cycle 7: the three sessions each reflect on their own work (The Eye: 'Everybody have a reflection cycle')",
+      "detail": "The Eye's words, relayed by the METR session and not checked against its transcript: 'Everybody have a reflection cycle.' Each session wrote one reflection in the seraphim.reflection/v1 format on its own work of 2026-11-24, and all three validate under node reflect/reflect.mjs check with no errors. The planning and METR files are copied byte for byte from their branches. Each reflection is self-report and unreviewed by another lab. Eleven experiment proposals result, none touching the control plane; each carries activation_authority NONE and waits for a pick (RF2). The ones the group can run now without a build are trouble-first-screen (research, a day) and the three re-reads already done; most of the rest are builds, which wait for the Google implementer route (EYE-D-QUORUM Q5, which the first experiment did not establish).",
+      "evidence": {
+        "reflections": {
+          "board": {
+            "file": "docs/reflections/2026-11-24-cycle-7-board.json",
+            "sha256": "a6bdc80298f86e9fbb5798b161fcdacf83ab65aeb0d1ab8abfc6b1541722fd87"
+          },
+          "planning": {
+            "file": "docs/reflections/2026-11-24-cycle-7-planning.json",
+            "sha256": "fff112b863e8ac56246b50c79798a304490d99e98e3a825e2e42638faee28a75"
+          },
+          "metr": {
+            "file": "docs/reflections/2026-11-24-cycle-7-metr.json",
+            "sha256": "e0e48120859593f9b2300e3d06753457cd727210dcb5963afa9bbebcd154381b"
+          }
+        },
+        "source_commits": {
+          "planning": "0b3791a on the planning branch (ccr-731cf5c5-fu8h7g)",
+          "metr": "6d65a47 on the METR branch (ccr-2d71b5c6-kl00ey)"
+        },
+        "validator": "node reflect/reflect.mjs check, run on all three: valid true, errors none",
+        "counts": {
+          "improvements": {
+            "board": 12,
+            "planning": 6,
+            "metr": 5
+          },
+          "alternatives": {
+            "board": 5,
+            "planning": 3,
+            "metr": 3
+          }
+        },
+        "experiments": [
+          "graph/import-prints-commit-list (board, approach, hours)",
+          "research/other-lab-rereads-fence-claims (board, research, hours)",
+          "research/trouble-first-screen (board, research, a day)",
+          "seats/codex-writes-host-runs-route (board, approach, hours)",
+          "seats/own-google-launcher (board, approach, a day)",
+          "graph/rule-violation-count (planning, approach, hours)",
+          "seats/seat-smoke-command (planning, approach, hours)",
+          "graph/message-labels (planning, approach, hours)",
+          "research/clean-rebuild-subset (metr, approach, hours)",
+          "research/harder-task-set (metr, research, a day)",
+          "research/inspect-port (metr, approach, a day)"
+        ],
+        "note": "clean-rebuild-subset re-runs three models and spends the owner's paid API calls, so it is not the group's to start.",
+        "reviewed_by": null
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "FED-1-SCREEN",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "source": "docs/research/federation-study/source-list.md",
+          "screen": "docs/research/federation-study/screen.md",
+          "screen_sha256": "b21c04c8d216d5e3da262af6ab4730a140e84adf6687608ff96c6e3635abc3a0",
+          "candidate_commit": "38ea2be156b2013d94a589de73637a820e7aaf2f",
+          "completion_packet": {
+            "commit_sha": "38ea2be156b2013d94a589de73637a820e7aaf2f",
+            "tree_sha256": "efe05ccfa4685a3b43b1c2d5625c8756a36532a03a40bbbcbc7ced538d034d16",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "docs/research/federation-study/adviser-responses.md": "sha256:e3320f90c533c53cff15f9ee8042a5f8e8991cc3bfaeaf0973486c490edf902d",
+              "docs/research/federation-study/helper-notes/h1-dgm-shinka.md": "sha256:57bb2dbf834d7daeebc14f2c902e98a9d803d09f8f4e162197f97da9e1081794",
+              "docs/research/federation-study/helper-notes/h2-paperclip-openhands.md": "sha256:5b8e5b2f5afbf67650df9b20ef91c812b12d13955671df7dde191ea03139795f",
+              "docs/research/federation-study/helper-notes/h3-inspect-dspy.md": "sha256:8abd0b3fdaf37e82651012a1f6abbe0771ae195f68e0d84adde5783b497b3203",
+              "docs/research/federation-study/helper-notes/h4-graphiti-hyperon.md": "sha256:98bdc408b537b752506a1884eb4d28132096b54bf08d5f9195511b09220bb937",
+              "docs/research/federation-study/helper-notes/h5-sid-lean.md": "sha256:be25f0d13ec91d8536db242a6bf8c1cfe14498fd90db202a5c1060c8878ceda5",
+              "docs/research/federation-study/helper-notes/h6-agentdojo-temporal.md": "sha256:ca8ad3892f12e8ad0b124e3302f0b1cdf303a569de3eae6ca55416ae05be2bb0",
+              "docs/research/federation-study/helper-notes/h7-cedar-opa.md": "sha256:1329d30f1629e460ba80b4472b78eaef5124fe34c862ed75130919551a4e8bd8",
+              "docs/research/federation-study/helper-notes/v1-verify.md": "sha256:ed58c918705b536bb0fec5a2e9355b92d81855124da099cba8cf26cc6565c8be",
+              "docs/research/federation-study/helper-notes/v2-verify.md": "sha256:254cdac46586ab31e38b6af5cef84bac5c126fb218d84e5704d9d9c49cbd6c69",
+              "docs/research/federation-study/helper-notes/v3-verify.md": "sha256:3232c238c2616953eaad14e6ba679e8c9cca050788fa446c1f28490fb030ff41",
+              "docs/research/federation-study/helper-notes/v4-verify.md": "sha256:f173d14cee039e1446046e00a11ca7e25ccc7f3014026f9282164fe161195a33",
+              "docs/research/federation-study/helper-notes/v5a-paperclip.md": "sha256:744d1ab97ab1a3526d930a475bfde7847e879527f1218c5e76f90fde0e14abde",
+              "docs/research/federation-study/helper-notes/v5b-inspect.md": "sha256:ff80205cf1033e109b7d6bdee71b2fed36cc360fc0b4db1125636e00bd3b83d9",
+              "docs/research/federation-study/helper-notes/v5c-shinka-sid-dgm.md": "sha256:a6596acc6b767837af1c8aa94e6b3d3a826f2f3d2c379c14720fb237ef835d37",
+              "docs/research/federation-study/screen.md": "sha256:b21c04c8d216d5e3da262af6ab4730a140e84adf6687608ff96c6e3635abc3a0",
+              "docs/research/federation-study/source-list.md": "sha256:5b963974dda8646709b1f58c58fa959ca5b1cdfa95db39754b43f7dfc747d764"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "the screen's verdicts as validated findings",
+                "status": "NOT_ESTABLISHED",
+                "why": "one lab's reading by Claude helpers on a smaller tier, re-read by three further helper rounds on the claims it leans on most, and argued against twice by xAI's adviser (argument, not evidence); no other lab has read it as a reviewer"
+              },
+              {
+                "item": "repository file trees and commit history on github.com",
+                "status": "NOT_ESTABLISHED",
+                "why": "github.com web pages, the API and the archive routes are refused to this session; Project Sid's file tree could not be listed, and such facts are summarised or read through raw files"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work: FED-2-STUDY reads it, and Codex validates a sample"
+              }
+            ],
+            "tickets": [
+              "FED-1-SCREEN"
+            ]
+          },
+          "reviewed_by": null,
+          "first_readers": "seven read-only helpers on a smaller Claude tier, fourteen projects, done 2026-11-24",
+          "second_readers": "four helpers re-fetched claims from primary sources: ten projects, 21 items (14 confirmed as written, 5 with a wording or precision fix, 2 corrected); four added projects, 16 claims (one reading reversed: AgentDojo's error rows count as attack successes)",
+          "third_readers": "three helpers re-read from source what xAI's adviser called load-bearing and thin: Paperclip's current permission paths (self-edit, default grants and CEO powers confirmed, hire approval off by default), Inspect's log layer (no integrity digest or signature, mutable, author unauthenticated), ShinkaEvolve's evaluator (plain subprocess, inherited environment, a timeout exists), the DGM container, Project Sid's tree (could not be listed)",
+          "adviser": "xAI's grok-4.7 argued against the direction (round 1) and the screen (round 2) as an unrouted adviser run; its objections and the group's answers are in docs/research/federation-study/adviser-responses.md; what was sent is in xai-sends.md",
+          "revised": "the screen was revised after the adviser's round 2: finding 2 narrowed to six projects, finding 4 gained the unmatched troubles, the Graphiti row follows the engine, the order was replaced (QD-FED-ORDER)",
+          "reach": "github.com web pages, the API and the archive routes are refused to this session; Project Sid's tree is not listed",
+          "not_established": "Codex's validation sample; any reading by another lab as a reviewer; the other 29 unranked projects, Dioptra and the provenance systems among them",
+          "reviews": [
+            "FED-2-STUDY"
+          ]
+        }
+      }
+    }
+  ]
+}
