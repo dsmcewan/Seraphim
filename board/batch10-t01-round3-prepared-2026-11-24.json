@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "message": "SHARED-CHECKER-FIX round 3 dispatch recipe committed (EYE-D-BATCH10 slot 1, the owner's one retry): seat runs only named tests, sources inside the brief, scripts detached; not dispatched",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "attempts": [
+              {
+                "cause": "the brief told the seat to run the full npm test; the seat spent its calls reading, running it and polling it. View and search tools returned under 40 characters on 8 of 8 uses",
+                "checks": "ticket tests 5 of 5 (tests already present at the base; the new test file was never written); npm test 295 of 296 on Node 22 and on Node 24, the one failure the board replay test because the host's clone lacked history; the 10,000-case fuzz did not run (host shell killed as it started, cause not established)",
+                "dispatch_files": {
+                  "brief.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/brief.md",
+                    "sha256": "67f34ccf1b84979c57598ba955b45ce2d8a9e56fd868c5640a9ef4374dc48965"
+                  },
+                  "note.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/note.md",
+                    "sha256": "d8f7efedf521bd2596913d50f86c1e44c6e261e6ae654bf0e0cccd48a17ca939"
+                  },
+                  "run.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/run.sh",
+                    "sha256": "45994e563a4593e36ac6d73d9a48898485471f75e12c566ecace57ad6640fdb5"
+                  }
+                },
+                "gate": "not met: nothing to validate",
+                "held_register": "B10-6 to B10-11 (docs/batch10/register.md)",
+                "host": "session_01Kw7DEgfgugmpuv2MKQch3e (the one permitted retry of the host; the first host failed at init, no call made)",
+                "ran": "2026-11-24 19:34 to 19:43 UTC, run.sh once, unchanged, in the host's foreground shell",
+                "receipts": "docs/batch10/ticket-01-round-2/MANIFEST.md (every file with its sha256, all equal to the host's)",
+                "result": "returned: no candidate",
+                "round": 2,
+                "seat": "stop_reason StopReason.MAX_MODEL_CALLS_EXCEEDED, 27 tool calls, 266.6 s, 1,336,298 tokens; wrote no file; no branch batch10/SHARED-CHECKER-FIX, no commit, no draft PR",
+                "spend": "40 of 240 (ledger 40 rows, gateway admitted 40, outcomes 40 forwarded, token totals agree; one further request for another model refused by the gateway, never sent or charged)"
+              },
+              {
+                "round": 3,
+                "dispatch_files": {
+                  "brief.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/brief.md",
+                    "sha256": "3053131ee2394c56f6079ac9d418752d5eca9190f5ea6cb79c808b814ef86042"
+                  },
+                  "note.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/note.md",
+                    "sha256": "99de82a8a36c9cc82f4798d4a17d03bf965e1a7f34695aa2031e1680978792df"
+                  },
+                  "run-seat.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/run-seat.sh",
+                    "sha256": "d9e55e635d03ec2b06997b23ae673f5f0b0e4aa0e1ee29fd8162ad83b4981fec"
+                  },
+                  "run-checks.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/run-checks.sh",
+                    "sha256": "14ce0bb833bfefc38ae83ce614db0e7c3afaf520da212a1724b33f49e58dc5f5"
+                  },
+                  "pack-receipts.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/pack-receipts.sh",
+                    "sha256": "d2837bc0233134253aef5fbc0af69081db65304575cab92f79e187b5f2f442b2"
+                  }
+                },
+                "prepared_by": "Codex (dispatcher), two runs: the recipe, then six changes the board's writer asked for after reading all five files; the board's writer checked the embedded sources and the ticket text against the base commit and the board (equal), ran bash -n on the three scripts, and read every line of the scripts",
+                "authority": "the owner's word 'B' (about 19:55 UTC, 2026-11-24): one more dispatch of this ticket, same slot, same 240 cap",
+                "changes_from_round_2": "the seat runs only the named test files (no npm test, no polling, no background process); the four source files and the ticket text are inside the brief (no read calls); the seat commits with explicit git identity flags; scripts split in three (seat, checks, pack), each run detached with a .done marker; step 0 unshallows the clone and checks three commits before any model call; the full suites and the 10,000-case fuzz run on the host in parallel with a 600 s timeout each; the ledger and git evidence travel inside the receipts archive",
+                "caps": "40 model calls for this dispatch (--max-model-calls 40), --gemini-api-primary 240 over the one ledger (which already counts 40), metered failover off, seat time limit 420 s",
+                "result": "prepared, not yet dispatched"
+              }
+            ],
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger), --max-model-calls 40 per dispatch, metered_gemini_failover off, no automatic retries",
+            "claimed": "2026-11-24 about 19:20 UTC, when the dispatch recipe was handed to the session titled Ophanim to run",
+            "slot": "1 of 10 (EYE-D-BATCH10)",
+            "status": "round 3 recipe committed; not dispatched; it waits for the board writer to send the commit to the session titled Ophanim and say go"
+          }
+        }
+      }
+    }
+  ]
+}
