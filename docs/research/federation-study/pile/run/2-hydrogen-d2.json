@@ -1,0 +1,617 @@
+{
+ "id": "2-hydrogen-d2",
+ "asked": "gemini-4-hydrogen",
+ "served": "gemini-4-hydrogen",
+ "seconds": 328,
+ "request_sha256": "0608ad8f5555b535cdedb68ce9411bd9ecd1d8d348ce7a05a1feacc6674c1b84",
+ "prompt_chars": 3263,
+ "usage": {
+  "promptTokenCount": 927,
+  "candidatesTokenCount": 31909,
+  "totalTokenCount": 49146,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 927
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 31909
+   }
+  ],
+  "thoughtsTokenCount": 16310,
+  "serviceTier": "standard"
+ },
+ "search_queries": [
+  "\"Letta\" \"TerminalBench\" OR \"Terminal-Bench\" score \"Letta Code\" OR \"PostgreSQL\" persistence",
+  "site:github.com/FoundationAgents/MetaGPT memory OR environment OR incremental OR sandbox OR state",
+  "\"CAMEL-AI\" \"Workforce\" OR \"LongtermAgentMemory\" OR \"CodeExecutionToolkit\" sandbox OR human-in-the-loop",
+  "site:microsoft.github.io/graphrag OR site:github.com/microsoft/graphrag \"incremental\" OR \"DRIFT\" OR \"LazyGraphRAG\" OR \"FastGraphRAG\"",
+  "\"software-agent-sdk\" OpenHands EventLog Condenser ConfirmationPolicy StuckDetector",
+  "\"OpenHands\" AI agent runtime state persistence sandbox github",
+  "site:github.com/agiresearch/AIOS scheduler OR access control OR context manager OR memory manager OR storage",
+  "\"Hermes Agent\" NousResearch OR github AI agent",
+  "\"Letta\" MemGPT state persistence memory architecture benchmarks DMR",
+  "site:docs.openclaw.ai memory OR gateway OR approvals OR cron OR heartbeat",
+  "\"OpenClaw\" AI agent github OR docs security OR sandbox",
+  "\"Letta\" \"sleep-time\" OR \"Letta Filesystem\" \"74.0%\" LoCoMo \"TerminalBench\" OR \"pgvector\" OR sandbox",
+  "site:docs.temporal.io \"agent\" OR \"AI\" memory state replay \"Continue-As-New\" approval",
+  "site:github.com/HKUDS/LightRAG \"incremental\" OR \"delete\" OR \"GraphRAG-Bench\" OR \"token\" OR \"storage\"",
+  "\"LightRAG\" HKUDS incremental graph indexing benchmarks github paper",
+  "site:github.com/paperclipai/paperclip architecture OR budget OR heartbeat OR postgres OR approval",
+  "\"Microsoft GraphRAG\" \"38.6%\" OR \"64.4%\" OR \"Leiden\" \"Parquet\" \"LazyGraphRAG\" \"0.1%\"",
+  "site:github.com/getzep/graphiti \"valid_at\" OR \"invalid_at\" Neo4j FalkorDB provenance OR episodes",
+  "\"MetaGPT\" architecture state persistence github paper",
+  "site:github.com/NousResearch/hermes-agent memory OR skills OR sandbox OR security OR approval",
+  "\"Graphiti\" \"bi-temporal\" \"expired_at\" \"valid_at\" \"94.8%\" \"LongMemEval\" \"71.2%\" OR \"18.5%\"",
+  "\"camel-ai\" \"LongtermAgentMemory\" \"ChatHistoryMemory\" \"QdrantStorage\" OR \"Neo4j\" OR \"Workforce\" \"failure\"",
+  "\"Temporal\" durable execution AI agent workflow github docs",
+  "\"GraphRAG\" Microsoft indexing cost GraphRAG-Bench github paper",
+  "\"Temporal\" \"50,000 events\" OR \"Continue-As-New\" OR \"event history\" throughput latency production scale",
+  "\"AIOS\" LLM agent operating system Rutgers github paper",
+  "\"OpenCog Hyperon\" AtomSpace MeTTa github docs",
+  "\"GraphRAG-Bench\" LightRAG GraphRAG accuracy latency cost table",
+  "\"OWL\" \"camel-ai\" GAIA benchmark score",
+  "\"trueagi-io/hyperon-experimental\" OR \"Distributed AtomSpace\" persistence OR MORK OR Rust OR performance OR benchmark",
+  "\"OpenCog Hyperon\" \"MORK\" OR \"PeTTa\" benchmark performance OR \"BioAtomSpace\"",
+  "\"OpenClaw\" \"CVE-2026\" OR \"ClawHub\" malicious skills audit",
+  "\"NousResearch/hermes-agent\" \"delegate_task\" OR \"subagent\" OR \"TerminalBench\" OR \"budget\" OR \"cost\"",
+  "\"camel-ai\" \"LongtermAgentMemory\" OR \"Workforce\" \"CodeExecutionToolkit\" docker e2b jupyter",
+  "\"OpenHands\" \"SWE-Bench Verified\" \"77\" OR \"cost\" OR \"LLMSummarizingCondenser\" OR \"Daytona\"",
+  "\"Paperclip\" \"budget_policies\" OR \"80%\" OR \"100%\" OR \"budget\" \"pause\" OR \"sandbox\" github",
+  "\"paperclipai/paperclip\" \"sandbox\" OR \"budget_policies\" OR \"heartbeat_runs\" OR \"postgresql\"",
+  "\"Paperclip\" AI agent orchestration github OR docs",
+  "\"OpenHands\" \"ConfirmationPolicy\" OR \"LLMSecurityAnalyzer\" OR \"StuckDetector\" OR \"Action Execution Server\"",
+  "\"Graphiti\" Zep temporal knowledge graph DMR LongMemEval github",
+  "\"AIOS\" \"Access Control\" OR \"Privilege\" \"Context Manager\" \"FIFO\" \"Round Robin\" \"2.1\" arXiv",
+  "\"NousResearch/hermes-agent\" \"MEMORY.md\" OR \"SQLite\" OR \"FTS5\" OR \"delegate\" OR \"Honcho\" OR \"TerminalBench\"",
+  "\"LightRAG\" \"incremental\" \"EMNLP 2025\" OR \"GraphRAG-Bench\" \"100,832\" OR \"45.09\" OR \"62.59\"",
+  "\"MetaGPT\" \"HumanEval\" \"MBPP\" \"85.9\" OR \"87.7\" OR \"serialize\" OR \"recover\" OR \"MessageQueue\"",
+  "\"CAMEL-AI\" OWL OR workforce OR state persistence github"
+ ],
+ "grounding": [
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbZQD_5Y9BFxM0J4yfyrs8lAjQXk6IemIlxtyLwr7Po5DET7MbN9u5sklD2gWISsodZnfcGVf8czJKPdLlecEbpmwVpHDxWssuWZb1ibJlA5Re3xZ031bwMQ9etEdq1TwLXWmfin3kXAkPl9LATHeU4RMOf6SRVcY4Zd18wfa_b_4ly9xJIG1q",
+   "title": "deepwiki.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKStxzyj-cVMlpqQwSy1yKTDo5f1ZWA1bIOFlAedDgAKZGAQyguAROwoSXVnBr4UU25S30geuqkd0OcMQdCOdWUoJPI0IikFsxuHrIo6a2_7kYxdkw4qvisoSAcznZvy02gGJM0rBKayiWMWEJvz4DnT3qHeAWR5KIu7UNnfnpU-wFLJuxgr0q7ZFMhmMQGHoAbWY_bWA=",
+   "title": "dev.to"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGS-u_avogfkf82F3-BGL_-wJZ1iqXn3UuI_I9ZoZbf4BKixcDsYQdOeTPnrqIE_Fuk0svPw5lqtjhEZChr31RO6TjRNr5FySJPpKJOG3MtqaVVxPvdepeHMAHal1P_",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8gosGFUB8h4db6oGzn-zYwG4AmLmHn3NJjuQGzroYasTBD1RQOqh3xQc6zBEfsYIDO9TKHrPnDXxL2Ae7-KZ2Rnq-uE84CBIj4mMBXiyATVeb8LXHjgnpeyhjMThJGTm_zUYN",
+   "title": "contabo.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERfJmffmqz_IDqDFFBsmeyoEqmdkxA3IqwXML3DUHrHuEGWC2HY08pZ5xJZHtSGC-0i4CuZ7mOTlXpCLyWAVKOjSbqbmaSUmyudi2Q75nHobmxOguAspfmVB8ukUY7E0Vejdvt6l8NmbkcVzF8Oag8aAj_w4iqzkCKV-M8v1TrZ3dcjpsoPK83qw2NDBL3yjTo5yxc3G4=",
+   "title": "dev.to"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRpiz7X4W2mAIbw5PK--HgxjCuSv2-j-6XTD1GAxTgMspIkyAe-7qjPZCge5N83rkW6EjcP9c04Qr74qGakbh0GYp8RZvruakXNAv4Ab6GY0siWfqrk8ZiV0y00TBM3bczbLlvO6b6e9baTOgizUe1-TwD1A==",
+   "title": "paperclip.ing"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGttuqeruFDzOmEwsBKQ_ZTKFB72Y2NPQmykHqfwM-rC0aStsPQxowcKR54-U29ypPNf6C2_jYuLVI-6txPAhQ5e7mKTNTpYpdz3niNurXz8pBQ2KVrdDNPE6jEowbqogJy_VMh8ssNHFsX4sI8mvyTp4TjsG1eG9l9PJf-T-QgPyaie7xPpg==",
+   "title": "pasqualepillitteri.it"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuXoPgPdf5gO328CFI5WAERJ70kN-2wOwFzkS5TocCw9vNVK1w9oBGmSG-rfa5mrG_DcUQDt0e3hJIQ74Lds-ddCSVhk6clABw-O7ktgzTc7DYAO0sHg==",
+   "title": "paperclip.ing"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDXMuB3kwOA_nYYNY6Hq7UvPBWDkiXQI2wnwZKqwVgWBGixMu5Vnv72PMx6XxisGiO2kZtoa2W1wROzHLAc8ev1o75gvdbOWom1p6NwD5akNAsNJ79PjgRxWpn7gGn68s=",
+   "title": "youtube.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQKf1moK0YHQzRv7KQLi36Qlqnzd_v_9B6RU2S6k0I8ogWCohkMIqVRjObLdi8Dt5Jn2ZChnrt6lBQS0fPbPl64ABlM8PQW_IGEeh3YHAI1OUfrC9gOdVfEqng_fQjSxZRc4nbujwEfpgqDg==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsUDaCO7ZB5UL4ayfx7f0Q5HAokozlQbjyWBNhzAEMTfwBW1XNq-9S5mP1dGBD580C26AP46NePR6f7xEP3mr4D44y2FnHuSQU7cPlyrn-_r0NBkdmTn0FDT1diEmOi_JXOa8OkeVHgGZQ",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVuEhCFDWl9Iw9vxp3Nl50ivYkQsZJKOb6zxzLkByK7Mhi-1D-cgsc4kD_brGFqDag6F9YZ0hgGiZ3D8Fd_1Sjm1D0KB_ASEf7igCLWaWxiDEmIm9pckXnmp-pQZj1UoM9XknuG6wnhoFZcw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4lsKEx9J0TtxRGre_Gbi771iHDu26QmKAtYRzBRz10Hyc3TmS5a7jC6SuKJPi2JKotmBClYVNXo0AlvsdozhcWsCfV3TJ856s-BvhuHKA_cUTEH8zRXo0jfcR1-39603sGXdHh1idNmf1Nw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHzblX9Koh76DkYwJEcp3NF_on_MtZzdnQ32jL_Muc5oxv81_VZUajlvQyUA3d8N-IIHoj9YVH4ttypqdRBGTqo1Nno3MSz8QORzMuez_KEqnORomVLvoD1jd8T6fQmonCfQvlYOMcycVE0dH_XlBHDbU0ejGLggDKvorr9pqQ7ec=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0IxI1rp_PfLj0KfjHS1g88YeGkdA1cISvD65ZoHq0QLX0hNLa3CwPVIVFsh3o3bc9K_kNaoxEiqChWpqEVGmx_pGFOrI5Vs8mqbOAzWptDf1-cfIukbUW_w==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJRjMMuVbGfXDSSNyS-YqZG4zUtmW0lSOolWiGExx2kbHlA1EYraxEiBHnq9S6lxZuZjLivR-hsqJc8OC112Gdhn57uo-tRN7MCzvFoYOH2FhV7kfexcDTh2isNpMsPayQbywAj03i5KT3jimQz2EC9lImMfwvhAng",
+   "title": "cubxxw.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyb5NmvGU5rwylmh5iasvrgIvsytBcTYyBGZxgIS9cgL6S5HPOOa4Qm_fFQkb-AcQfccVB5Hkfhqer0CNT8jXWPSqNMdTrKYvgK3I2IxsTzHy3zW3S48wEnGb5VgJovOx8G_aadfAR-azjwZtwc-qBEtBp82ExIsSwqEAS0dqw8PW1U2E1Dr_ZLcLDE8HnS1MdoTr5I5D23aMR7kK8JhSNirMM1ZLzzbUVhg==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFojHvCfVOgdslEwTHmWn0v0Dzp0UVKfxNeERbVd1zl6qm_WC-eeok0j5iXVDRPa1oW5kRwHCBgUp2xvIpSb-nX24M580ESJT91Oe-tcmtVrcdHwqx1BkhhfCdArzvOdkj5bL1w-XSMXgOpY2q5s5Cx",
+   "title": "openhands.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGenBwRKjhQtXPRPwL9GiZOgomOCXGnBTSpPBhOe_XczzXQ-eJteNGsx0vQln-mwr1M2Rb7QV23cZlitH2-sv-k_1B1-L4QxjZYcC5OEECNzioPNSZEukMRZvUW-cu8CAfpd8kEkSCPVpAOGYb0ury-mUzMRBzGsNixAHvi3FT8XAikaMhuUus5ix1Sj50EsVs=",
+   "title": "daytona.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFW-Fh2hYAkajZcOpbvDn8Zf4vsrI08Qp3tq4ClemkwScu6E_1U0RgW2rCuXjjmyBSKmqSg2bC385AvYTOajvQbHMHpVre_-nqwo1zUzWdd-xdEWOxflJUokCJORBgikFYe7M3eVsQtBb3NR8kJA9pTlSP4JR-Mc6JXdIxQpA==",
+   "title": "openhands.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsO4-gqw9Dn-YW4msgUDcGZRBz3n9cIMGJjRmYw2ItpaId4O7mwJ-PmvdC-hEDHPN-1_7TzmwZUupfexx9S7ZPWTFhj0VpLMZht3In5PP3api5YgZJZ4Wqt0S9pieVYr50Zr7H",
+   "title": "openhands.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFfkOc3kGoItQXE0nFF7b1z3Tbe9k4symL8AmQCWfgUSIHQKvHImiT_9g_5CN-idjV3MaZJutCHOBkZOZwQQP4YC5UJxveST9CqfUKEWybvJHA-BjDQEywrOBLDNr3gFmxfy_qdbchyLt_SUHDJgw24JpDAD76wEVOHQBQmrk=",
+   "title": "dev.to"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsemHdxNixhZ-ooQjYCEPKGKQMn-u9SoHeHA4FZgoVExKDBPgQMBw184JeKdVFMfJrvSRGZMHE_JbdtB1Jb5l61TZNdWOkoTFC9taFnVafYGFdPRjf18o9fdtQVNPn1I3KKPD_fGUn_cJja3ciOaHj3n7m5NMqvUVFhzLRLBQ=",
+   "title": "dev.to"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjiP-Ke7I0jlhxTwbqiWzfX-4IOewn4IsnRDr_wOsRWGdUda3Q_VcJj18m3D_XQ6q_HGmoqobSjMrxyjOE-ULLEylwH-rhgtnO9ThxsRw=",
+   "title": "swebench.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNcJZucvuKbDlaVDmyw1DA_0IlvA-gso0Ic4CkTZUBs8DsB0IoxPwm-CzYd3xJGEoH9oWyMJVazOlAEN3WIa-H1u9jtv4E_Ar_S4bWmP6iWVZ_72xPquMv2eRP8KIgObzLWXkkib7cAKWMiv6cEAp3NDbP",
+   "title": "openhands.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyLl42X4Eub6ZbW4Qn-CkT5tn0MmRjQFnf7eE8MMXkLHk-BvU53u6PJbVJG8dVeKskjRKr3hYbFHqYo-F4XZ0xUkoH3lm7LjA9vyTzxMHJcRJKgj8vRw8IFdqfL6CYd0ybKMi3AHUQc7a1ujloRefaReDdLiZnOsYyRDoBN0v-dMetGlrtg2ZmS0W8fU_HrhLE-v0_MDXv",
+   "title": "reddit.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPaaDWzPeF2pIWvLmrcus3Ueqyy4qSdbbVsrMIlaehpykIFX6izSq714X0BYovNQXECxzVxHaFLth4cNNq1YePeDks5F7hpyIaZhKLO9FaTht6ia8VHSkxeQ==",
+   "title": "openclaw.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsLlNLo5bAUKm2PL0dFnOTiWsFp31dijkCIS2Boj_R4iIlQK4iQkdYctUlCDv84BhIfG_i5OP1d6V5sB645PxFfx8Lu0pAU9Z1Shkx8qQEXflptW_O-LVGJIDO33AlCjhazEXI-haDsJzYwxvh6yBH",
+   "title": "openclaw.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0rWzt99Yowhd-yp4t1DlezX6hoPMQEVCbbyFKGHzeXKtIV73hiOEcWmkUWz4QFcPQXfxdb-zLIdJNhvKCQ5EhZrPiXxjFK4GHAI0blGII-prT5TjsGw==",
+   "title": "openclaw.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9ywKoy2wNOyrcNSGW7DFBxYxYsxyRN4nO4i4Dp_A0FuRgxxh3XLwaxsN-nXAozzEaqgjz7K7-0joQPzWhIIsbtw0RrzSgLLcb-gHbkMA8QwUf88XtK-aiNstBCU37fh0a",
+   "title": "openclaw.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPmuDW2zXnvPT0jaoHL0HAisZZJKkIp4FLZlrbtDGq6tO1jXc-ji0C4qjHym4ikZSoXPiWUmUrUkVS4aNDCBxC3i9-yOOEFUoY5kAwpqQ1IdftUauAc6iYy9_wcv0YBXtWYMg=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_SMlEFThlCiYJX7nQFFglRJBquemfXObwP_nKsLYWBA2foCudgU-Ffw89sv3NAppVcQhxZ56t6pBI6TpTujIpQrvN6aLzNbU0Kif3O7U6ZpUjDlNDWJb7zB7ymg==",
+   "title": "openclaw.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqDtTt4kshNaC8lRRYptDdhUTBGsTUI9cECnQV9PeNkuxavWehZoh9ZipvbtECCzUtI3530OrabZvu79lDA8X4UIoLWSppmverRV79E0-o9tU60BqUDIM5Hw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvdMOv5sQHxIdbdRUG8IQbKtQ8i5JuqjJ43B-LGMhZcbu6Y03RIhemyaYy9sqcJD5Ynaofp2jE-0GFIcXjS71UCEKJtC-0GNUKH57NrBnpbsQUMIA7NoLMFOaWusiYxaRmBeSAKsbdjrPzpZmI_n6pRIhkFAmNM-Zidz1nx2mmEzeQ4__t90oz2DtOuteTKiFuXMCtsmLdERtLZTU=",
+   "title": "aviatrix.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9jmbzzSE9plDwb_5RV9s0IP9ropZwooJnWkAzu6Np0nyFWWyH4QIldcKQXQ4T6NiQlmbxMuFkjfyLUanQz0JlsG1s7MlI0183BnkhJWpKfwY-dMmhDb-apgAEHFjlkdXWZTuPtClPefWPYquP-7SfoXz1oqW0TwTi",
+   "title": "snyk.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-TxwTZqJCoubY8O9NEcLfKPVCo3WiNpySaIbDJQ48pxMTFuTpTh7nQWxcNqnatzzG5xYKz-VsIShnclevIWOYtlopOW0B4e3mxlEFI2MT0QdpmmRfn896h_CmOxxr4n4IdEuvBpdaLpDcT8r71RQpT2UtBtSZJIK5v46Vd-UAXR_gSg4VQF4QlYrX3Aq0mkZ4mE37BGvj",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiptnoNrcTiS98V3etdPGqCUmodTXybj2bJrVTZiGOIdBv4K6wvcIz0NKN0JYWDlWSAnWZKYmJVhSRc3_UK1Wv_T6N7o_U96gReWayLB--Nm7NqKEglia7ShAeYOl2TW8V8r9U9ph1VMTZhcG52pAQayiBv0-uozUg0hr-EBXKnvc-OhP_MrQ3NPsp",
+   "title": "intraview.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIcfCH-u2_35woR6ZHcmPzKenyJJKzLRgQ5GwGgv13yGYoQYM-5xWAvWehUSDse5DRJnklJPUnwpBMCXKW_CAr1Ob6wImjl2hxoXsyvGcKnSq3lSuk5ZHfh4TVOUHSBO0vIVNEqQ0xpg6N8uNFh7j5Tb4BSTL8VvsYBOTN1ooChwWZ6vkujWCD5GoVTd06ylwM",
+   "title": "mem0.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2gQth0AIrtM9POhTaHia3IDydMM1cvUpVurHKvBDIaF8RBG50CM7ArMOIIpNybjyvAbXDVzjKuDbWBsuvjWNMQrxx0N05roHav2OoPbRVLwNQHa1Q44PZ_QWYWy2Cz5z5",
+   "title": "agenticindex.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVo71rQvRCDIto5ZgFLGxDiM_88vjbf5J48P8m8HBlM3SujXMAmdB8TmPDZb71LylBlcoYpPD5-t7Y2ZAxEm1DxZWJ7JacqvAEeM0bthcNtkReiNjo11n-i6YiqHMONWGX52DVFzHpT4XYts7mMhUdN798-yhgv8ZSIv9AeBrk4CgKRxq_lOBiyrQGdqHv_RjP7dX6k5AYWfJJ",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpcS5U7hZ5gufR-_Aw4RKyhgiea2UTfJLADeocTQzqNY197VU1kDjp_uAGHGPIlPa2fu6i8Xa3djpcDUbCa3cgBFyOPdkR61BOcwN_bNxSNsqLDKN5Dh3h96C8_bmW-qUbEC0a1OJ8gk4WtZMRGzM=",
+   "title": "nousresearch.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiA3gprWNgz1zmy12xI-Sk4WSgII49ke1yE0t1Puq2IcJmW4HNJ9-6B4K2Wwu3EjD1dZY2ls6pTZpnaIDb_pAURHQpNpSs0Mi-CVQfDBIVB2JbDjTSzZJVejI_-LH1ZNk6HCyZkgotg3txfWVfIWsC2n1na3_D8FLdDivL4w78jZx_AMG1p2RqIyrfw8PzIepw8rzsI91ius9a_PnwWF8OUTmxtL4SjiRYtNj-dcmpKkXzmBJc4auHMGk=",
+   "title": "marktechpost.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXdu25BuRmf1pArci76KVscjm2HHElVHpI8caLKPNlzqNHp81lSQ9PEOu9hmlXBDxQiX9zPoxQs6Ru6Hv96DHBvqi_0LYSvSxDpUPlYkk5vy_9Q1geII0IDD4t9u-QduW1JeTmZKgPlCdGvnNy7A==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQwYgp7PWW_gNMmkW2y7bfO4nA6X2q1JDzEKYp2l5UUX-qxYUO0hSMaGGJ78AYUpU3uyeABy2art4N1WOb0Gd-dgNNhtMORoSGTWM1G7Va1-GEeZJs6lhg6NVtM-amrkhW8dPmVER19gwk-7XQw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyNf0_09knhwvhhtEDZuyECkJhQVKj17EtBYnSzpx8V8qGYFMbCGv3_j-nmykEReJMZhXHJdFmw7vZYkeHd9C4giSt89AWm4BlZc2i8lVTwiFrnHxtwcs1V3vGL0jLfXQG0a1YzRJHizA0M71Gc9hNwOhF0HsXqnX7PBR6s_mVe684JL5K73kCxzjaJq8xb3k=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXtDbvgnqfat9FbDkR7wxlfjU15ZgknqEioVl_E1p3uP_l9esOVvopQSIXXmIb5zn1pJCCE7bCIq46CI8Pze8InAN_NT4gTuH_Glx83zRuHD21AJa94PLG5GY0eFcf4-xAWCUg",
+   "title": "aipotluck.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUFz7VgzIuN7T8roV3zWQ_wZjAbyxkfuunmfKTRbq8vKgX0P8MZ4uD8IWO7IxJq4KKBQJLYP7Z7F8ZVJIfPTD8Oi1niIyj0CQqks-BEKKCrqFqii5--0DB3WoGwfa0FGW6XU5cvVTRDhEkO_EwAAc=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES3a6CsbTQbbIT6vRRJjlRGghPuRUe1UMzE8Dh6vIHbSu_odAtin5GgEP-RjWlNCK8n8wTDDgX_mcIURdWcTuGgu_x23dYk2afcSROCh5M7rpnyLsSARIX1V9lyi2mJj7YvrmqhXwmd3LTHIuR0QE=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF8d2vDgmnT56V1l3E_vo2f52v0TNlJL7HFU4WKhSCV-C8Zfp_YPrypxhTAKHxUZex08oRPqDAjP58yiefmHoPKuZLOfk-UiuVUtVSw6sQcfy35wZn6B1OkCgUB63s_A==",
+   "title": "preuve.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5dhgSat0dpqIbaPpwWRkHT-OwugC3FN6PjgB50njufnPwqOz2M2lZ4wirE8l4w-JtrsSTSr6Lw6x2dFHSFwLQLUu82uaPMallrdCnDrSNU7cedmSFE_C7j_xQn76D_taRbZqAczYvbU4_sTPu0-W5dvvq_DztSU4OIrpFweslVABvlNygfbSA28vfMoHr-xOdPSqe0_KM49lvNTEIvCG-9CEiva38zZvZkwZUIYytav8QYe6CIYFhUhzWOVwBnlCfPuob43asjKAeLF9lCmNuj46K0xu918nOpFq5HGySLJgYMQlUddVU9e21RSbVc5FnCMpkawkZjp-eSsGl5keTacGt5tLXU5mhvJqn7JTu",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENNQOJ3g9zaBThXqIX6ziW9T_1RkvBElXT4bSq5D8d2Amx_0nVKcNhyLIK0Wv8XcRbgFkyI8LHx7EzfnS-6WNuapvL5iRI-xgKmuQXgY2c55-PqBp5UHvs14e3h-PK1BJsdfYPkkW7sPx5iaJ1X3j_aw0FNVO3_Q==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGK-MEXvr3a40cyiFVUxEqJPrAipofkjMCccENP7ybGklfa29fx-8ByInKF4ldAoLk_WnT0GeKFAB136Wu0X8lX64Ns-OljyN122Kv2pmlCGbllFSySOgqCzoE=",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2F193D_g9vEnL6moEodI6k784DeUVR09B8leNNW947ylTSV5biVJGnIrUMK6_A_qiSbTDWFt2b7uB54lPyERmTRXF7sT7JHeoHGcdtGkmi1EGTRwgcS63-A==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtBr6aPDBuIr-hhGYlFhQyLROu7J3W4tadGhupYm_j_stW06dh1WsZMkHLkCsHQOSLyd4-w6z8V42QuvLDeDB-MNo5qGOLTSYhBxpZFWeD20DUCTTHiPUMDR1NZdJXkbrQ0ZKQnZHw71NlgPNC",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzZOk_uAjUg_52hQzG_6La2EHur82t54R0NxJrSWn4AHpS2f2sQwUTEyTTupSlIBGmSJJFLfc6UEPI6VrJi-Q_u8JLy-BtkCZbvZoyVLtubMXNsEEircpNEO17s7rUnhUJiFYNdGD9xZ2vqkTs",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMQ46sSAbRTfm2edkXkvaUd0_aRe-mLCcIukK77AjcO36xRiAKRVkuLusftBuyH3CkdkMTSsYVDH7OHmiEOyJOQ03lHkH9tY3a04YKWggUtrY4pCrRphqChw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVVp-rdVCl92dmTPNZzZx6twaq0pXk-U0EdkY8V73tWNDEcfgkh-x4Iz4kkqyUyUlBLUVRug-TLvi5TYL_c9-M4gjpahmj_vRJf-OBoyzf22e83onZcjoJdhBuqX9s9g8=",
+   "title": "mit.edu"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoxufKooyY7n9RzDtbOToJVWbEABH0c4O6TxUPbQQq2wUpywzViSwT5iqt7Hkz4Lq35yRG4SifD2X5MwDzhpZHvC0ByYNUsRyW1UnhZAGtjM5FIJINk0BXVo2a3Ns=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsxdw2pmCpLSLtnuKYJJXC4mxVpYX8vK9Ig21CnpC_KUZ-2WhZR89CPcFqAPMBTBFFZK088fO7Pq1mMS98ASE1GrvyMqFWsPyzL7Xtw5eWgrR41rM7umps6w==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElVe4tJVyapYZjLzMYWLZ1535fWe7lQQaPLJlC3QGDeIitb-r6GoBVh1MIdzKZU7LPhzngUPB6j0FrxvzD2ZAZtck1hWHJlU_QIgbvh1L4igjp",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBX2ZNTx6bGf2LLj281jMMBrfKfuEoZyvy6uF3SQTPZ2ekBv4FSASxDs42xO8cu4wclpYsJ7jeZy7l8e5LqjYUwZkjiSn7iUiQdu1W-BKRKUBMsJoihDZQE-pcVh4FokgKWA==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtAD8Lu-W_UU1el8GJNI_RAnubgXoYK_xj2ygNqY3vRXwFgJsGZqE5iUEon4x8WSf0EDgVOSfW34X4VxpTigr6zxEb1j8MXyWgUO85ItGw813JpLxLhucisY29nQ==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGolECOlEw4TQ4zlv_yuk4Zh9FmXqDuuU8mqf2MnJtJkh0dXeMo1yNGOY6CuBHMJPXAbKnaxwT8RUMXYRCUsW0GDTROGq2ZCHdXlC-l6_Mf9N2Zn7TAhTQ",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdk7QiC82A6gES6F7wfsfxcGCdgvvhRYuWOm8xxQt633kNU4CebcMKA1n96nPwFQEai3z2zTfDhG1IkIvRHWRWWPRVQL6B7gV4A_lu1ai4GJI8dm31E-8ITQ==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0Y1_vLxqk2JVDmW8_o7WsBcKPup2zt2J6knGL1msCQpaxAjb0lKKKoCaBM8fTUOdpwdzVEWJVAMrpMBoiZ8EB3206w8EezVnlOb34ze7FB3cZJUtp",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBbFzFPj6HFjPDak9T8SzKmuwYKcMpiFMySMdpT7_skfd3RWKKokTi_uuTbepYeMdN7AsJ7nhJBgelQjZXoEMDWXq3Zpj1upjhD91-pfMGFW6oXxSGsg==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYOeYU9yqqD1O5qnNNi75Q5L0VJG-RQTvAr6jypEnBsLWB2ts3DspWnAfrqR3850SF8EVAWGEmzk53zF7m3PUGHCPAOYnbcuSHI5AXBxQCihG-iGciK7CgUJWESrDQi3Pgarp6uLHwBaBO421NA4hkltig8Va1jR_XyIMf8PexEcJQLPSc_YaCq3cXVn7JmcA=",
+   "title": "zhaoweiguo.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGuujqzpBLbEecnaPw8cromeFWtHdELfxFGDpp9E9Wh8RqLsJlgXOv4hBQB8rUgmD6YIJToGmaanlPczVRU6FQbrxFzOUzgys-fCVATEnHpNRJL9YCA_pZmLhvipaD7lA=",
+   "title": "youtube.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcvTvc6O4EhpXWDsbYpkxbJ9xmMYct-aBUB0mzepcgKqObIc3G9jUxJ6pZu-Bh5v4Q-eetrr6iq0zZeu2eGzFKw292QMZJU9UEQhM4-MhxzcCLHU1YX9fmufafnfU2BSAYybTgyb7t4GMMVwieH4s=",
+   "title": "promptquorum.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENvo4bue5C534qddyh1mc_LlvOG6n8LNcVJoRCqCVqIvzWvCIZjEk5c91oUBMqe5wvKY5aT_qu1TMwnesYHo_aiGlEHc_SdJULzOCIISVoj2Dc-OuD8Vu62PjoKqN0CnsObgNoWMrCyA==",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwV8J64XG-a-vqo_RPGC8DaV6aTtIVKO8uMVqOWnesbUPv4-i3VQl2RzNja5-mXszM1-UAMd0oR1VMQNavPhtTOLpJJyOxmvWgBMWY6sdzeWC9zpPGmuujKlagGCPJ9fkd1C6K7g==",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLwFady_7wpTFnQjWktwTJlPIIVIxosqgwnfOFimT9gbWwWEoNsyAKPX_qveBTMyqlu3oxa955Z_gpKH92o04RsOBS3cEkiM10aOC0mFSCjQ==",
+   "title": "eigent.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVMdodVrHDQ8DIKxAEFDnoYWYfOfsShJl7m97HOIKFHYFpWqFzA-yYMyf6WjvxaTV5OQUGBbxYnA0HVLdreFmbh27JHMsbOCGKAmmy8SkvIxTGrrIsFCX38YWb4E1lOFGQvd4=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJg5FkYpbFFgmWKdUxiSOe9koTCwnbzuBovLL3clssWHKVcbh1YaGNKbaUkqnkDmda93LVMhreXHWq3ktaftB96n8zUFZy8UiE1CWDrKmDQo5lS8pHZK-eU03hjd9gI8yaAAyuPYb-bC2Jm8_SM72HjyBmMQ9ewAO8G2M=",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECzGqnmWW5ExGWrPNi8798pf4ewyHlVRRGuQ0_JIdfJqR-NhXpEaD4jmhbL4I6GrHgM3IUzbPIO3VRBtEigz-rlK-EVewmOZ5iOGUK-o643w4-cvIPHbC1i5vromBlLkFVxh6Oygg2Ssk8mAt4cSy1m8VeJAbWTA==",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyx6wF1mxBJVSseukXLJYrwR_JCfu1B9NBXGjUBc5wUwUvynLkwNZ30Kfz0QqkSItKHFsEs4W3e732DgXzvY91bt7znP5chuDiB1SKipc3d90tBLLNXoj-TBSwZ87yElLYVuZxLbu5MzRNhUoDkQsdWzLs67knquVa_KnCWNAjLg0=",
+   "title": "deepwiki.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9ozI-tIq1aIvWK0UsTNbroE4A-BWn-kmiNz4bbFQbHPoJ-wX_cQc-aoK5r3behSORxCuNyr_AxqS9qnBPe7xETaPxpmtqWAWDFlMi4r0_2qmNk-3c",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFBNJjuKBH315GR8QJ1wduvIey63xJzgmXlCdiLouvBXSUQAOGteKIyGlrI3-B_CIXdjADs_b1oM16PEkUNPshmWGceIYPkZM4eeoqYs3Il-wPLIcYiu9RymKbZ1sCQomm-nT_MmOLrybpwM3fpphx0UJTScqc-w==",
+   "title": "substack.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFv2LQZjZzsbZUhxhV56VWjG_eJu3yS-ylY9raNdBFJI-AML0_wCRt52zxnaHEDVFQldr3l5_cQpj6lIBekbAILL8xn4YtkCE57EztFKx-_jlaRSiETlQ==",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAc44jvPeE7_2TBK5N6mVAAaWj4MowHr5GHRyXhkMnE-KzF-JXewY-fwUmLVtUolg0f7lzv997y6hydJtEhVjjNCr2p-GoBXvsd3bHcdmm3MW0qak2qjmpdfeW9-TPqEx4YExZJvHX9yRRT119GsTO8HD5bxwUfm9IghK9Toq0BLehBgUbJfbBn1HCp6RB9ci6Bf9y",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuqDIYDLmfWlHHr6sEHkoVH31Kmv_vvOja-wt77bp6GWD4BEtCkacTnD2FFpuDT__CqV92EeJNStEC3KEXrklUzu8Stc_cFvDMA7Y7cKP-hMngI7DgChOc851x6DnkHGu-rD2Ra9d0jGbuzkt8nhj26Mv-W29UYg==",
+   "title": "temporal.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOeHLQdmperLJmq2FP9KBQ69t1Vaedv_3NHXPVl7gZ15oVwVg2ImVt_53MW-mijmr7QHUbY_xZxDhZq12Hyr-CVY1Fbrq0vH4134OV1cp_-CUoJ1-mD64eNT9HRZFcBvtf9jtIBoWj8QNLDjU1C93P",
+   "title": "temporal.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhns0YIX2QQ4UFykAFobLINdxrdNb74G3A6-EKvixqm9oLG65oiP8BIRkDzzQea2kQ_llDo5V3Z8bc9aw99xc5Yqj1TKed3lmG4vyYL5Xj0gBAERLwXQrjaf4IBi8HwAKb98rTbqYO079XT0_lAEKnUvxH",
+   "title": "temporal.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHenkR0uee3ClxMm90HP9sm3Qs1j6FRmaZOefQTPC_f_Xxra83Pj2tNtpdmPdW4Dwp66927TyQnRaXjgL7PUgItnJHzdhlgVhpUO_KikVrCDsMse8Tt2bWuYJ07Jr2WE4zWbPlY25UJfRb9uANY1S9JY6Kq5RA=",
+   "title": "pydantic.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDU8rx85C4R-t3CMU6Xmfb8lhODJPuTlXfVTcdgD6LX_3RyqVbI8hLneT4CDPig9CwIdfCoYf6pVpIkQC0yyBgbuIabHZzi6-gBSzbJ5bQ0FMzjGty23D9SmxfLbRBbCsbsUKE6UdCgV09DQ2lHR2M",
+   "title": "temporal.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEa6IyeVs1Y6n1LgnPtHdQA0EndsbfuATeJ-ENbKAkXhnFZqCIqrGs5hqg6rtVppu7iVSMT9bsUayVbNamtktrDlAehsSyDu_3_DEJs6tOuXIAy2lPV1kGjUaRH3gUu0UIuv_6G1fzy7r4BWRXN",
+   "title": "temporal.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt5dDoN3g5MmkWkn0sO2qX_uO6oORhM1wcQetg2pBg0lGq2fYNqCqSbid0JwLOf3zsrCvEAU0Wwz4hJJFE0VKhayE-9HG1KAcgusEUHod1F5Ea-oHea_JsnIpxp8-132B4vMlf8rKAy-OFv-es8W7Rv1T-mJao535eUUqJgW-RZM-erW4sJwRXaLmW2y1Y3bc3iZWTG-qyIxxIoQURZO30j-ISFAt-9yyA0AQpOf4cysz5XEjbdQ==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfONYNPICEI0dXHFr5a4qgNFIH_Wq6NU8tNZbSYQJUvc9_7y2r3Rzfk4FEB0NOlLW7mJ9PAYiTrfZ23seBrg3FCQUlyyQDMfXdifXpBs8c92qw2wlJbuWX0MTnNtrNjRErGKk5jdvk3E-UEMlwS6AVwQBYaXySLqZcd2EP",
+   "title": "heygen.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwILo3j-bocbKxF_m_WvYVdGN1lCMF7YhxjY-Tqm8IvjM3rVRl-miElhotBKdhrffr5UxP9WKu1Z_B6PF9sr1BpZec0GZ_WBDVFMDVZRNfM-7i2E7og3tMlM4C2CczlE7fFeSNj7XqOZIPkQHLA2f-scn5BPmaTFNfHczuSRBGeJoNCJx3TGlG0Swiq-RJyzF-vJXO-PM=",
+   "title": "hpe.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0NpZc3ZHzqo-nN_nVBz0t7XCW-mgiz9i95yizwzpgTzR7F-aBINfDJ8rOC-7K8kQFBx9gRkzcm4yR88RrxdpBm1ed2eyK4IMZv0nQmyROc_ZkvJRVavaW3B8u4ZtVs805WBusjtXhig==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhHkwOGu2QPlPTAX7i4VRxbK7j6NMyrvHuRWtO1HwwGCuzZjbRh0UDEQXVtmjdSAfVrDU6N_HkmXrSnBcWR71kHAidzHGALtUOnYJn1gQ=",
+   "title": "hyperon.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMJlexzy3ca7_452Iue3a5TDDdGjFmgFHla0sxp4IIJ93njKSQv-0g9gXHWQqQtcBRhHWtwbyPW2M5quqwHQL-GipmnA9MPBceEth2NYE2PLgrac4q2m7EXOTvHbM-TsghkOngBVzTvDZdlhTHJgP1ntLrnolTsdG689Z_s8WamHjqITvN",
+   "title": "singularitynet.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhjgUgemjk-6nwG0cFXYej9-uHmecUJP5m8mpYVJBcsgNpDcroMvb3aun8IhlKsKaFc5oyNB6jQ93VhAsX2-H48Y7EH9xXNlidVC5rEOv-xN7elHrM-Q==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKzJl4x6ML0eT4sjS3FmwYrMbVJtDY0G75Q2ixQWNcTHT964ltestKfl2wYGyJeVc8jn_77nyNQOxN0P2fPp4cHHSH2hPTyTpmNBeieAYPWL3sVxRwE9G2-a11C66OUEjJCK-HvdZ9cEglABITLlw9wOSGQWDUYtvOuLntjIOzRcLYdLRsXW8t4oEbYKnq7DK0BHTB9uwLvnrRGskfqjpVW2SSUzLE",
+   "title": "singularitynet.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcmJs9zEkhUup2iX5GKaHLFVTX-1sg2eL_D2UwTPZoq_uFPEdURaMkHp1XQJTbpFVD3cZXOX-Jk2D5Q-2ZDlGUsOTGi76y5sC3AH60f-fNzJsw6TUGOWSq7zhWcwkAE0xh0sDAo5E4_p34yGBdMt4mHeue9I1ePmh1N8MGarezv7EYnH9yk5DK4tOURmsCUqSXiClCpo54N-WYBq4Oq6w=",
+   "title": "singularitynet.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9noV_YDCnMLcHGwgcFISWh4RoVLEdqUWw4DZ9wYAVc8AwUnUVOUxTOuXZ7gzVM5hJf7av0OlpK63zyJhrGaF3A382FoT8Vks8ttSM8ffXJT--J9Y6rrKp-mwvemARFIqG_PkhvbQwsXlwaH7Io5r1LYVfeLxbzAlxBf_rL0rms2PFT6yfNDqKISnExVPWjQrN-s8k",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjJ2ClBT4BR-Pi9v-LxuK11pHFYxCZi6O47bgrCZwT7y6uxbK76EF1yD4Yspm25Mi-C1CNM5Sx6yy-5CPl0BM0GPNem3rsC0--VVL4kD8kvvT5CWmzEpNZ-py8QmaIgNjyo-Q0ZemJcRsBf5civs4yZs7pkGr9k11DnKzGAg_OXePzzYIu31rX1-2so9srtGoeZq8j_OqafQ==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCJP8yfCnd0i4qrzmqD9FDGE6fJuEmSW9C2cYG6X5sHX5PociIeBhd_PYMRfEvFD6BFdOxwnTRM2bi9Kr_mI4AbU6J7VARAxA73ZQbWIrclvyGZSS7KQOZegorCp0sfnpHK3WvUhL2CR8altjCa16pq3f93A==",
+   "title": "mnemoverse.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXmU94be4gxfX_0bp4Xm3CPm7Y5wJ464fD8wGfFrq3Zp3k976d8jy8F-p5FCZ9MGKLnK6i_ves5tRGMC3hi2phreLCQMhcMaSao0pc3zKfaRc2o02to2geyw1EkMXVhFtkldlKUxJyPkTaBAMpOUU7pAMAl9H-wShrfDdjK5m99EL-XR4sw-od_ug=",
+   "title": "particula.tech"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHECfV8Glh56D-fTY2NHL07Xn-4mqUfIwHKTOX8PN_He6bbnPngXcgc8lqx3QVpxso4oPBh4UITt7kx7PqxZqG6KZXNM9xbOfXVQBE0dCLYRaU72cPeUrTg",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEX9fudGhlNOZI7pMlakJ5E2yzpXF2KEH35AQxSYxVS1j4ciYRj9ubuobg-BiDihkVbfVqnvxaT-0joRpx5g1X6YdjLUSjnD8S01gYcPlv_kQMOiParS-LnGXTXZhwS183iOL_KjndGGutxOUwGSwRwiAuHv09UPMJ34GiKL0RxvqxiwFzv6iJvXu2978-qI53shs4PHLQ=",
+   "title": "automem.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBNJc481hLqvoFMrRTPE2xi4iergMR9HRzEw5aiHWiFp8SWo-y7WHyj2tyN_RGyiy7lp66kNHo6hH8_9KAqXMj2OLccZqJmIdnYkq2j3DVNJfFTXiFZv7zaqTl44WJrxBP5kuXAdA9CM8NU0awtRKXpW6TjAsiknaL2GTXWZTGMNZZEAD4BZlYEdOBUtog07hcEoNiqQOShA==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBwY1Wz6sxcPbFlTLbhzFLmCPOkLXMZSuZWfVxYLQvyctlRJbT5PK-uarUi0QmWsWuDj0cNc9O6xZrGaF93ti8SCBfgdCJyjL8xHP43CEE-HNh3pcBe09Yy2zZ_SQmtSLL7VeGZzmx3-yxXJ4U7YZN89ZCfZGs3WqzAFg9CcoqvhcoK92Lx30Vf23eirQ1ka26IN6gphl7-6jal4CpzW-BC6RaG6tNLmUVQuzJ",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs3lK2vLlqEQHGYJn82QgMzg4Z4dYQV0Bxbb05FN0NSNlo2iVBvl1_-ug6-Gjv_c15-zW0OXKx3rmpg0qjWy6NXfb-x-Y_KeWdz_mAmA29C6DZzmbShzLcM36R2BsRxgDtlPNE5uTme3Jv5TcTdmd9A_a6D2_1tSaPAxrbyExMoFH_sis=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVMu6_5Lb0-aqkFp3yXSdGPtdzn2X8DlyeToCab0iZBU-th31s9gHSjacWvyYrVkXZCtaBZ1Ftz2Cl5lDfKF2RupjXzc9a4crxuGuYLhtXVQFga_uXD7Z1sfUynzYV7CroGM4bk2KqZyId42UlPvVOfJRkrmwF_-8Tlwalf6Vz3YWRIReev8M=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4Z3R1vgCW0IPPfw-Fv79kmgbd4xXKjFraW_S0W0Ff5hlVgTwrc6Xpy7cUTlaQGpJJV8XtxslMzL0dwAvr2HBLG26hysxz2K6yahhWouIAU_V6G36_1343Jl-xwIk8Av6JkTKw5C31gXL1RbXwef5SmQ==",
+   "title": "cognee.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEi310kb3gfX7m6OI-0Qo7afqWgcOKk3Zwtx-EcY1SEuXfyVt3wwoXSqOfXL8PBhr4BE68YlrI1Cs9dsuzPvt7Er8y0TVITTKlxaHBmvcdTzuNcMZFwU4pH9bQXLEA16vVdCk0=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEb-moKq4MXwN2ll1F6oh1wdAAFmnBgivwMnrmdsFxOveZ9Eu_xUc0jdVh8x6le7XO-8_oSXm8M5UDh_jIFRPdy6S59OXbg2gyeK4lu5qRbn9nbNe5U0GX6iH3p9IYJHcvdIVMxmrqd0GDi5OWibzqwN05alSeSYcLZKj5qH3tJv7T7WjAV-oT-siA9_y5pXQQTID-kh4Y=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPuZjjSv7oqJuEQHdbMCsp4iS8pC5lNj81yJ_6VZTGxqYAbcyUrEqPRHwVS4aLKJbbqva1ySwjF14MA78S4SzYKhM8ghJX37IN3EhoCDFy-EcR4Vmcl2qSmxqojoz5g2TB9yNIZx0=",
+   "title": "mastra.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcO6HhQic-SnG7zjzyVtVntJYYF9Hbem6CIO_yvnNpXakDaR6re2Kjbtoceyq1Tgtvb-FWeUgzbGr_C2VRwF-bEReAlhtmcxLNosj8-k6AzUf_FDAuIinoXfRZkSJNQkltXTexPGDg1wanPGjpQkTG",
+   "title": "getzep.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGPqvXYYI0tYqO5f-3ryustu6UJltKqXtZj1p01GAFYZcaiUZ-5t_2ACmnQHblrs_WApmPKwP5vQTkoGWNgYu479t6G5thExTixA2GM7nyCJyk-wWCGfhrX-TuJKZOU9Pe2JTVlQXrgaMlOYHYFGfKOO9wbuusWmAvTIoB_5Nr9qaaDLV9pNYgATAs=",
+   "title": "digitalapplied.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIMxAX15U-Plpx7jRqlXR6JnHs6EFrOz0zslrm724J6Di6SRdlfmfGmXZHBgAMUVIIcCc0y1Yu2sveS9b-GyGnJwa5C5qodmZQA9FiqxIumA3WidbrORJio1QznCGRwZIgy4k=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoVAkQ4b1bVVV1wHSX8QT5r4zzNqH8byl8AEH8R8pBUBkrFxJIhX3OExpUmtbw35yKlquZLfrWZ0esPI6zjBAxOU48sfFuPGyjgvaecLtJif3IebNLSWrNwsfN-Ojxb_u_LA_eqa6Ovb0=",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfCcs8F4LmnaTAGK_WqFwRzLwEi0i3kAzW0097TlIR8hbLAaFpa96UWne5Cs8hoChJEsKqqQcmXLUKCLbsh8ENGGuFWiJpQDy4IfLHRwgg8PhAUvKi6n57wBGZLUq4v8hJWdhv-QBvaxfaPcFGGQ==",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAIRD-gpdGbXo0tzm91_9KZqK65hvIwWi_V-vzyfp7jx_PN-0r07JZbolcOfzzehV2pirE2TS5d7EcHj9_WYL9fWDjlvkIV_-NUCdZ6eVSz7nyKPHBInG_IvYyGn-_53ScZ0z-Yg==",
+   "title": "scaler.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBzWnCx2ZO-d91VHNrq3lO4MUc5TbFi4Uf-v_x3jiAT4OcGXtEye7nx79JdtqOwjCbw_AHhu6whN_kcSHggDAFGHf4Yiy7X0fenkMH8saCvS0D3520kW9GmKloW3ytoPkwbHnCfhzBAaNv",
+   "title": "neuronetworkguide.xyz"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHC1dRAeMivRoX8uDPfKacXlrSAm7_pNoRhayCq_oAwtb3d_HREK0HyDAxOXSDEdkxnLar-9gcHsvw_MV6FU6vU_QvflbBMVJ0WZQ_5KxjI7eZm8ezd_ZEUm6mbsVQWTPBIMz7rs0fjv7CO-rEG0bmocrdSMz9g0xjvH0OQSxWVLKeRGW3SNQ==",
+   "title": "conceptualise.de"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHraHYqpNNTd2F-Y_evEbXnwEK_KWIMo_mlPocdvAtn9Q48HOzTqPi2nPEW5hgUgdVw6XIoXh8n-w_YNhdrdBVUjyy63PG1KJvNCQXnZEoXT76OjnEoQ8TwNjOWaO_Ikwfw_Xr6eL8XEtOTE3umKHgfaejEg7hb-rej-8V9EbPygmODJszL7rkopuZxGAJsVhnJhkoS6TS4bB3E9VlkuBBEC0z5XMptDLsSAOZFZPUucfoowq3uoRfLwGjC_IDZLLsRxnuCOyi7Bi2D6r0FUYkXnbRXRLebEXw5Wn50G42qGSYBfPHvwquJ",
+   "title": "norg.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvR3q4apSJUaiiEIXdfoi1LA-s6zv7CXfXdx_Ltg6DtiQ5EH63s9nTJHyWS2Li2L0TbULuOaI4XvQhxZB8yip37-PaphszIOHwN-WW6dTzjZTJixC1hOWIs2pT1o2wSO-gk6OWL9y2",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgKBl71yo815PLcTIDPO4QW8ykVjRjYOW3r48uW8-hOZFOTI6-L5VixsmkBp44XPV1JGJ1QP3YficeTNSBXiEtXkkFoaJGE96dvwkaW0KySw9kxmsiSTNY_Stw3T0I-Jc789ijVkVa_RAUdt8=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuUoLWZnBDMYP8uOL2uoezklSYLEiocc0xJCSZy2jMzc5H-kIzYJg9_XgDPUxAggfz5qdsxPr7ix6rfK0eh-slztShD0Oe33g7O2HjqqpealCUvrhsAKSlTDMvgHJitH-4oYukGck=",
+   "title": "mnemoverse.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8xmq9putcvEe-LlLQck3gzQanFr6IneWGytrazLtwxCQ9S27Wi4HdOYUgVtbRGn2G7EsfFpW9L-7P6Uz7paWOeqed32MFM-JHRDtkhdVLEB18HovMD2w5fl0RSiEb39Zi2KvR2efAjllfwThtDfIASqWR4LhHhwe3FEz6PpS9i1JO0YU3EZSrq_3OMAhx9mAdWSdl0De3wlqX3Z6vAV9Ma05Xp5rWZY9FD9PV5WOs1lMb7t9fEJ1oSjt1oA==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdRGvGeA3POgIFVNv_QNBJrjoljcoLuhhdUa_S2Mmy_15SH-APo6VEts7eAvFGJZ__7P5OzoUiOWO9QIe5VFvkSW6tEJSk7EbRSXjL8pd0bDiDMKAW07DiI4C2e69fcg_Q",
+   "title": "falkordb.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHghnpOucBy4ezG4quxZyVnsC0zlern1pP8hDkhDLK_JIXDjDy_KoYQaNQ0L4Fx_yPo2ah44IKz7qPwesJsVjV2gMNjsqnxm81cToJlB0pznz_Y7KjnpNAepGAKK2fmzILRu2Fjp8mfJ3wnidy1kEmHDsnHRYnr-erDphqp3qpPq0lY7gpsVg==",
+   "title": "conceptualise.de"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3v4hzeTjRjZlPk9N6LE8LkMxyOQebfMgO4eaUgVHEgRJrzkrks16cRgUeeQoQ6wOBje8nqEc4jKbgQO5aKQnkv4QX3TUtKilEruR8vfuTsIixxSzfSSIceGmBsNtbMpsI9Q==",
+   "title": "falkordb.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOhUZCQE8BXjApv-Jj3Tlb_pD3VCgd1ciMiCOVLGMOI64FbNmL-1XaZ9JbGhTgFpIk1GoHBj_xvhmqgLvoWJobPSZ9JiPWELEYx1nRL6H9WbOViNJjkLfS2CA1",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWmX2EmFUdGhVFkzLQnTgeBRKnU_m_KT2seU8-SOC_LslRCytpoGLEFfGWZtra92xVudLj21jQ6DSfCqQBk6a_OngTsH_PiH4kwe3Ex0uo7UtzVwfsIXK17wnYo9wR78-VpRh4LXiLunOre8mxGsV1k4rodjUKebCc0T7n",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2YDED6_DcvFGFz2ElFPzbAWaxk1kQNQJ3O5EslzOwG32dj8vczaCN2WG1yrDECXbKqMEcLSMVKlEVArLwZlLrZka-1VhE6zPvYK5N1OCEmT-KqypuQyOHCvaZlCgZaKH2AuGbDWAXK8uAYTjRMCu9zR5qs7D1ziQHhbmjLE27VjEYHeIXMnes",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlo8KodqNtrNEg_sVDwBE0zSUYcqeeAe__LchoXgkwez4EuiYVyDKYcTyrZtlikZ4T7nSBnabAct18Mym4SKsTQH-zC-JISBbJwiYR0tWQd7hSxFkCJKanXKbFDccatU4cbA==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4aOJQs1OES1t-VJq9XHeit928bwpq7haMj4V0lTwRDbPspNP_kJLUv-Kidgn6e6XVXsF452wA8dgb4K25nUhe1HRJ941GueVffvTeh6i3mxG1XZuf99Mq1GFzEHuzeq4=",
+   "title": "openreview.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_Gj2vqahUS_FB99P6Z9Xxa29f1e3pgZHC6pBkFNvLikIwVvQhWk-7Kk-UKzFT3lVXvwUzH6VzPpVbO6wZyNQIRWILWCaDXfvyzYXANvPJfmK9NZcmjoCngbTTznr00NikLsU=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5CNXaR8e-IUo-_1DWGbW6kGGQqtWK99gMmIowjEKMC94W1P6Dcfp_3J9jeNQn_WVRm3JgTheknG2nAf8JgJf2IkEdDHUeeNh2_FVw0zqkoYrx_Jdnh0tTHM4doIogQj5E-1-gpMr-hYbrSt-frHX7zJudmr4Ua9dpYJqh",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_62v4A_OluljacZwvty1GCn29g8kObUQJ0Vt-0y6ccJkaTuNnLYA_uIMG4AY7BNxAeb714H0Y0vX6M4WrtK_rEAigoiR-b3D3afehgqt8ApAfLO17zl_GJJAC5MVUKXmm_L4=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoS8_RSy9j0bRGGy2_jJ7RiUI2TlO8PnW1l3v8WLnZSpYM9zaVBjiVpV45L2KzfRu-jvXOoO9O2loQhgXcoRXan_ZBVUZ6qfjjJqZ5Wpgb7yqrwoN9kA_AW9bHNJ0W",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG16ZKA4mEVI6EzQEtHXYaU06i3edbEzvviwtDkpwpMhaI_4a7r37YS50DVTd_PRODXBEJkUZBV8LYWXbpYO6YD_7fInlf8i_Tggs_faGZEd37HsGBt1DfXHgLv3n8io-lI29bXzf5XKjAF7KcMh68=",
+   "title": "github.com"
+  }
+ ],
+ "text": "```json\n{\n  \"observations\": [\n    {\n      \"text\": \"Paperclip implements a Node.js and React multi-company control plane backed by PostgreSQL (or embedded PGlite) storing companies, agents, issues, heartbeat_runs, heartbeat_run_events, budget_policies, costs, approvals, and activity_log tables.\",\n      \"project\": \"Paperclip\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbZQD_5Y9BFxM0J4yfyrs8lAjQXk6IemIlxtyLwr7Po5DET7MbN9u5sklD2gWISsodZnfcGVf8czJKPdLlecEbpmwVpHDxWssuWZb1ibJlA5Re3xZ031bwMQ9etEdq1TwLXWmfin3kXAkPl9LATHeU4RMOf6SRVcY4Zd18wfa_b_4ly9xJIG1q\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKStxzyj-cVMlpqQwSy1yKTDo5f1ZWA1bIOFlAedDgAKZGAQyguAROwoSXVnBr4UU25S30geuqkd0OcMQdCOdWUoJPI0IikFsxuHrIo6a2_7kYxdkw4qvisoSAcznZvy02gGJM0rBKayiWMWEJvz4DnT3qHeAWR5KIu7UNnfnpU-wFLJuxgr0q7ZFMhmMQGHoAbWY_bWA=\"\n      ]\n    },\n    {\n      \"text\": \"Paperclip delegates work across an org chart via scheduled or wake-on-demand heartbeats that invoke external adapter packages (such as Claude Code, Codex, Cursor, OpenClaw, Gemini CLI, and Hermes).\",\n      \"project\": \"Paperclip\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGS-u_avogfkf82F3-BGL_-wJZ1iqXn3UuI_I9ZoZbf4BKixcDsYQdOeTPnrqIE_Fuk0svPw5lqtjhEZChr31RO6TjRNr5FySJPpKJOG3MtqaVVxPvdepeHMAHal1P_\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8gosGFUB8h4db6oGzn-zYwG4AmLmHn3NJjuQGzroYasTBD1RQOqh3xQc6zBEfsYIDO9TKHrPnDXxL2Ae7-KZ2Rnq-uE84CBIj4mMBXiyATVeb8LXHjgnpeyhjMThJGTm_zUYN\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERfJmffmqz_IDqDFFBsmeyoEqmdkxA3IqwXML3DUHrHuEGWC2HY08pZ5xJZHtSGC-0i4CuZ7mOTlXpCLyWAVKOjSbqbmaSUmyudi2Q75nHobmxOguAspfmVB8ukUY7E0Vejdvt6l8NmbkcVzF8Oag8aAj_w4iqzkCKV-M8v1TrZ3dcjpsoPK83qw2NDBL3yjTo5yxc3G4=\"\n      ]\n    },\n    {\n      \"text\": \"Paperclip enforces board-level human approvals for hires, strategy, and task review stages, and tracks adapter-reported spend against budget_policies to warn at 80% and pause new heartbeats at 100%, though flat-rate subscriptions are not counted and a $0 budget disables the cap.\",\n      \"project\": \"Paperclip\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRpiz7X4W2mAIbw5PK--HgxjCuSv2-j-6XTD1GAxTgMspIkyAe-7qjPZCge5N83rkW6EjcP9c04Qr74qGakbh0GYp8RZvruakXNAv4Ab6GY0siWfqrk8ZiV0y00TBM3bczbLlvO6b6e9baTOgizUe1-TwD1A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGttuqeruFDzOmEwsBKQ_ZTKFB72Y2NPQmykHqfwM-rC0aStsPQxowcKR54-U29ypPNf6C2_jYuLVI-6txPAhQ5e7mKTNTpYpdz3niNurXz8pBQ2KVrdDNPE6jEowbqogJy_VMh8ssNHFsX4sI8mvyTp4TjsG1eG9l9PJf-T-QgPyaie7xPpg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuXoPgPdf5gO328CFI5WAERJ70kN-2wOwFzkS5TocCw9vNVK1w9oBGmSG-rfa5mrG_DcUQDt0e3hJIQ74Lds-ddCSVhk6clABw-O7ktgzTc7DYAO0sHg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDXMuB3kwOA_nYYNY6Hq7UvPBWDkiXQI2wnwZKqwVgWBGixMu5Vnv72PMx6XxisGiO2kZtoa2W1wROzHLAc8ev1o75gvdbOWom1p6NwD5akNAsNJ79PjgRxWpn7gGn68s=\"\n      ]\n    },\n    {\n      \"text\": \"Paperclip runs adapters unattended without runtime permission prompts by default (passing --dangerously-skip-permissions to Claude Code), relying on optional plugin sandbox providers where a docker exec callback bridge exhibited a fixed 10s non-retryable 504 timeout.\",\n      \"project\": \"Paperclip\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRpiz7X4W2mAIbw5PK--HgxjCuSv2-j-6XTD1GAxTgMspIkyAe-7qjPZCge5N83rkW6EjcP9c04Qr74qGakbh0GYp8RZvruakXNAv4Ab6GY0siWfqrk8ZiV0y00TBM3bczbLlvO6b6e9baTOgizUe1-TwD1A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQKf1moK0YHQzRv7KQLi36Qlqnzd_v_9B6RU2S6k0I8ogWCohkMIqVRjObLdi8Dt5Jn2ZChnrt6lBQS0fPbPl64ABlM8PQW_IGEeh3YHAI1OUfrC9gOdVfEqng_fQjSxZRc4nbujwEfpgqDg==\"\n      ]\n    },\n    {\n      \"text\": \"Paperclip GitHub issues document major operational reliability and cost flaws: polling heartbeats wake full LLMs on empty inboxes (#3401), embedded Postgres shutdown races in-flight heartbeat_runs updates causing terminal state loss (#17037), and unbounded context_snapshot growth saturates the Node event loop (#15543).\",\n      \"project\": \"Paperclip\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsUDaCO7ZB5UL4ayfx7f0Q5HAokozlQbjyWBNhzAEMTfwBW1XNq-9S5mP1dGBD580C26AP46NePR6f7xEP3mr4D44y2FnHuSQU7cPlyrn-_r0NBkdmTn0FDT1diEmOi_JXOa8OkeVHgGZQ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVuEhCFDWl9Iw9vxp3Nl50ivYkQsZJKOb6zxzLkByK7Mhi-1D-cgsc4kD_brGFqDag6F9YZ0hgGiZ3D8Fd_1Sjm1D0KB_ASEf7igCLWaWxiDEmIm9pckXnmp-pQZj1UoM9XknuG6wnhoFZcw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4lsKEx9J0TtxRGre_Gbi771iHDu26QmKAtYRzBRz10Hyc3TmS5a7jC6SuKJPi2JKotmBClYVNXo0AlvsdozhcWsCfV3TJ856s-BvhuHKA_cUTEH8zRXo0jfcR1-39603sGXdHh1idNmf1Nw==\"\n      ]\n    },\n    {\n      \"text\": \"OpenHands V1 separates the TypeScript/Node Agent Canvas UI from the Python Software Agent SDK, persisting conversations as an append-only JSON EventLog paired with a mutable base_state.json snapshot read by a stateless frozen-config Agent.\",\n      \"project\": \"OpenHands\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHzblX9Koh76DkYwJEcp3NF_on_MtZzdnQ32jL_Muc5oxv81_VZUajlvQyUA3d8N-IIHoj9YVH4ttypqdRBGTqo1Nno3MSz8QORzMuez_KEqnORomVLvoD1jd8T6fQmonCfQvlYOMcycVE0dH_XlBHDbU0ejGLggDKvorr9pqQ7ec=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0IxI1rp_PfLj0KfjHS1g88YeGkdA1cISvD65ZoHq0QLX0hNLa3CwPVIVFsh3o3bc9K_kNaoxEiqChWpqEVGmx_pGFOrI5Vs8mqbOAzWptDf1-cfIukbUW_w==\"\n      ]\n    },\n    {\n      \"text\": \"While OpenHands event sourcing supports deterministic internal replay, a crash between an external API side effect completing and its ObservationEvent being written leaves an unresolved action-observation boundary that cannot be safely closed by the EventLog alone.\",\n      \"project\": \"OpenHands\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJRjMMuVbGfXDSSNyS-YqZG4zUtmW0lSOolWiGExx2kbHlA1EYraxEiBHnq9S6lxZuZjLivR-hsqJc8OC112Gdhn57uo-tRN7MCzvFoYOH2FhV7kfexcDTh2isNpMsPayQbywAj03i5KT3jimQz2EC9lImMfwvhAng\"\n      ]\n    },\n    {\n      \"text\": \"OpenHands manages long contexts via stateless Condensers (default LLMSummarizingCondenser) that append Condensation events without deleting history and cut API costs up to 2x with no performance drop, while StuckDetector halts loops across 5 repetition patterns within a 20-event window.\",\n      \"project\": \"OpenHands\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH0IxI1rp_PfLj0KfjHS1g88YeGkdA1cISvD65ZoHq0QLX0hNLa3CwPVIVFsh3o3bc9K_kNaoxEiqChWpqEVGmx_pGFOrI5Vs8mqbOAzWptDf1-cfIukbUW_w==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHzblX9Koh76DkYwJEcp3NF_on_MtZzdnQ32jL_Muc5oxv81_VZUajlvQyUA3d8N-IIHoj9YVH4ttypqdRBGTqo1Nno3MSz8QORzMuez_KEqnORomVLvoD1jd8T6fQmonCfQvlYOMcycVE0dH_XlBHDbU0ejGLggDKvorr9pqQ7ec=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyb5NmvGU5rwylmh5iasvrgIvsytBcTYyBGZxgIS9cgL6S5HPOOa4Qm_fFQkb-AcQfccVB5Hkfhqer0CNT8jXWPSqNMdTrKYvgK3I2IxsTzHy3zW3S48wEnGb5VgJovOx8G_aadfAR-azjwZtwc-qBEtBp82ExIsSwqEAS0dqw8PW1U2E1Dr_ZLcLDE8HnS1MdoTr5I5D23aMR7kK8JhSNirMM1ZLzzbUVhg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFojHvCfVOgdslEwTHmWn0v0Dzp0UVKfxNeERbVd1zl6qm_WC-eeok0j5iXVDRPa1oW5kRwHCBgUp2xvIpSb-nX24M580ESJT91Oe-tcmtVrcdHwqx1BkhhfCdArzvOdkj5bL1w-XSMXgOpY2q5s5Cx\"\n      ]\n    },\n    {\n      \"text\": \"OpenHands executes actions inside isolated Docker or Daytona sandboxes via a REST FastAPI Action Execution Server (tmux bash, IPython, Playwright, file editor), gating agent actions with SecurityAnalyzers (Pattern, PolicyRail, LLMSecurityAnalyzer) and ConfirmationPolicy (ConfirmRisky), though direct execute_tool() calls bypass these checks.\",\n      \"project\": \"OpenHands\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGenBwRKjhQtXPRPwL9GiZOgomOCXGnBTSpPBhOe_XczzXQ-eJteNGsx0vQln-mwr1M2Rb7QV23cZlitH2-sv-k_1B1-L4QxjZYcC5OEECNzioPNSZEukMRZvUW-cu8CAfpd8kEkSCPVpAOGYb0ury-mUzMRBzGsNixAHvi3FT8XAikaMhuUus5ix1Sj50EsVs=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFW-Fh2hYAkajZcOpbvDn8Zf4vsrI08Qp3tq4ClemkwScu6E_1U0RgW2rCuXjjmyBSKmqSg2bC385AvYTOajvQbHMHpVre_-nqwo1zUzWdd-xdEWOxflJUokCJORBgikFYe7M3eVsQtBb3NR8kJA9pTlSP4JR-Mc6JXdIxQpA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsO4-gqw9Dn-YW4msgUDcGZRBz3n9cIMGJjRmYw2ItpaId4O7mwJ-PmvdC-hEDHPN-1_7TzmwZUupfexx9S7ZPWTFhj0VpLMZht3In5PP3api5YgZJZ4Wqt0S9pieVYr50Zr7H\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFfkOc3kGoItQXE0nFF7b1z3Tbe9k4symL8AmQCWfgUSIHQKvHImiT_9g_5CN-idjV3MaZJutCHOBkZOZwQQP4YC5UJxveST9CqfUKEWybvJHA-BjDQEywrOBLDNr3gFmxfy_qdbchyLt_SUHDJgw24JpDAD76wEVOHQBQmrk=\"\n      ]\n    },\n    {\n      \"text\": \"OpenHands scores ~77% on SWE-Bench Verified with Claude Sonnet 4.5, 71.8% on the SWE-bench leaderboard, and 70.0% at $1.77/task on a 100-task Claude Opus 4.5 comparison, and publishes the multi-category OpenHands Index.\",\n      \"project\": \"OpenHands\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsemHdxNixhZ-ooQjYCEPKGKQMn-u9SoHeHA4FZgoVExKDBPgQMBw184JeKdVFMfJrvSRGZMHE_JbdtB1Jb5l61TZNdWOkoTFC9taFnVafYGFdPRjf18o9fdtQVNPn1I3KKPD_fGUn_cJja3ciOaHj3n7m5NMqvUVFhzLRLBQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjiP-Ke7I0jlhxTwbqiWzfX-4IOewn4IsnRDr_wOsRWGdUda3Q_VcJj18m3D_XQ6q_HGmoqobSjMrxyjOE-ULLEylwH-rhgtnO9ThxsRw=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNcJZucvuKbDlaVDmyw1DA_0IlvA-gso0Ic4CkTZUBs8DsB0IoxPwm-CzYd3xJGEoH9oWyMJVazOlAEN3WIa-H1u9jtv4E_Ar_S4bWmP6iWVZ_72xPquMv2eRP8KIgObzLWXkkib7cAKWMiv6cEAp3NDbP\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyLl42X4Eub6ZbW4Qn-CkT5tn0MmRjQFnf7eE8MMXkLHk-BvU53u6PJbVJG8dVeKskjRKr3hYbFHqYo-F4XZ0xUkoH3lm7LjA9vyTzxMHJcRJKgj8vRw8IFdqfL6CYd0ybKMi3AHUQc7a1ujloRefaReDdLiZnOsYyRDoBN0v-dMetGlrtg2ZmS0W8fU_HrhLE-v0_MDXv\"\n      ]\n    },\n    {\n      \"text\": \"OpenClaw runs an always-on local Node.js Gateway (WebSocket RPC, HTTP APIs, Control UI, messaging channels) backed by a shared SQLite state database storing cron automation jobs, run history, and memory dreaming promotion sweeps.\",\n      \"project\": \"OpenClaw\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPaaDWzPeF2pIWvLmrcus3Ueqyy4qSdbbVsrMIlaehpykIFX6izSq714X0BYovNQXECxzVxHaFLth4cNNq1YePeDks5F7hpyIaZhKLO9FaTht6ia8VHSkxeQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsLlNLo5bAUKm2PL0dFnOTiWsFp31dijkCIS2Boj_R4iIlQK4iQkdYctUlCDv84BhIfG_i5OP1d6V5sB645PxFfx8Lu0pAU9Z1Shkx8qQEXflptW_O-LVGJIDO33AlCjhazEXI-haDsJzYwxvh6yBH\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0rWzt99Yowhd-yp4t1DlezX6hoPMQEVCbbyFKGHzeXKtIV73hiOEcWmkUWz4QFcPQXfxdb-zLIdJNhvKCQ5EhZrPiXxjFK4GHAI0blGII-prT5TjsGw==\"\n      ]\n    },\n    {\n      \"text\": \"OpenClaw tool sandboxing (Docker, Podman, SSH, OpenShell, or Crabbox) is off by default, the Gateway always stays on the host, and exec approvals use snapshot-hash compare-and-set in SQLite while explicitly denying multi-tenant isolation.\",\n      \"project\": \"OpenClaw\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9ywKoy2wNOyrcNSGW7DFBxYxYsxyRN4nO4i4Dp_A0FuRgxxh3XLwaxsN-nXAozzEaqgjz7K7-0joQPzWhIIsbtw0RrzSgLLcb-gHbkMA8QwUf88XtK-aiNstBCU37fh0a\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPmuDW2zXnvPT0jaoHL0HAisZZJKkIp4FLZlrbtDGq6tO1jXc-ji0C4qjHym4ikZSoXPiWUmUrUkVS4aNDCBxC3i9-yOOEFUoY5kAwpqQ1IdftUauAc6iYy9_wcv0YBXtWYMg=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_SMlEFThlCiYJX7nQFFglRJBquemfXObwP_nKsLYWBA2foCudgU-Ffw89sv3NAppVcQhxZ56t6pBI6TpTujIpQrvN6aLzNbU0Kif3O7U6ZpUjDlNDWJb7zB7ymg==\"\n      ]\n    },\n    {\n      \"text\": \"Security audits of OpenClaw document 470 advisories (including a 3-advisory unauthenticated RCE kill chain and lexical exec-allowlist bypasses), CVE-2026-25253 (CVSS 8.8 one-click RCE exploited in the wild), 1,100+ ClawHavoc infostealer skills on ClawHub, and 36.82% flawed / 13.4% critical skills in Snyk's 3,984-skill ToxicSkills scan.\",\n      \"project\": \"OpenClaw\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqDtTt4kshNaC8lRRYptDdhUTBGsTUI9cECnQV9PeNkuxavWehZoh9ZipvbtECCzUtI3530OrabZvu79lDA8X4UIoLWSppmverRV79E0-o9tU60BqUDIM5Hw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvdMOv5sQHxIdbdRUG8IQbKtQ8i5JuqjJ43B-LGMhZcbu6Y03RIhemyaYy9sqcJD5Ynaofp2jE-0GFIcXjS71UCEKJtC-0GNUKH57NrBnpbsQUMIA7NoLMFOaWusiYxaRmBeSAKsbdjrPzpZmI_n6pRIhkFAmNM-Zidz1nx2mmEzeQ4__t90oz2DtOuteTKiFuXMCtsmLdERtLZTU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9jmbzzSE9plDwb_5RV9s0IP9ropZwooJnWkAzu6Np0nyFWWyH4QIldcKQXQ4T6NiQlmbxMuFkjfyLUanQz0JlsG1s7MlI0183BnkhJWpKfwY-dMmhDb-apgAEHFjlkdXWZTuPtClPefWPYquP-7SfoXz1oqW0TwTi\"\n      ]\n    },\n    {\n      \"text\": \"Hermes Agent persists sessions in SQLite (~/.hermes/state.db) with FTS5 full-text search (session_search), bounded MEMORY.md/USER.md files, auto-generated SKILL.md skills refined by a Curator review fork, and an optional external MemoryProvider plugin (Honcho or Mem0).\",\n      \"project\": \"Hermes Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-TxwTZqJCoubY8O9NEcLfKPVCo3WiNpySaIbDJQ48pxMTFuTpTh7nQWxcNqnatzzG5xYKz-VsIShnclevIWOYtlopOW0B4e3mxlEFI2MT0QdpmmRfn896h_CmOxxr4n4IdEuvBpdaLpDcT8r71RQpT2UtBtSZJIK5v46Vd-UAXR_gSg4VQF4QlYrX3Aq0mkZ4mE37BGvj\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiptnoNrcTiS98V3etdPGqCUmodTXybj2bJrVTZiGOIdBv4K6wvcIz0NKN0JYWDlWSAnWZKYmJVhSRc3_UK1Wv_T6N7o_U96gReWayLB--Nm7NqKEglia7ShAeYOl2TW8V8r9U9ph1VMTZhcG52pAQayiBv0-uozUg0hr-EBXKnvc-OhP_MrQ3NPsp\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIcfCH-u2_35woR6ZHcmPzKenyJJKzLRgQ5GwGgv13yGYoQYM-5xWAvWehUSDse5DRJnklJPUnwpBMCXKW_CAr1Ob6wImjl2hxoXsyvGcKnSq3lSuk5ZHfh4TVOUHSBO0vIVNEqQ0xpg6N8uNFh7j5Tb4BSTL8VvsYBOTN1ooChwWZ6vkujWCD5GoVTd06ylwM\"\n      ]\n    },\n    {\n      \"text\": \"Hermes Agent's delegate_task tool spawns isolated child AIAgent instances (up to 10 concurrent by default, supporting asynchronous non-blocking execution and SQLite Kanban task dependencies) with separate terminal sessions and optional model/profile routing.\",\n      \"project\": \"Hermes Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2gQth0AIrtM9POhTaHia3IDydMM1cvUpVurHKvBDIaF8RBG50CM7ArMOIIpNybjyvAbXDVzjKuDbWBsuvjWNMQrxx0N05roHav2OoPbRVLwNQHa1Q44PZ_QWYWy2Cz5z5\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVo71rQvRCDIto5ZgFLGxDiM_88vjbf5J48P8m8HBlM3SujXMAmdB8TmPDZb71LylBlcoYpPD5-t7Y2ZAxEm1DxZWJ7JacqvAEeM0bthcNtkReiNjo11n-i6YiqHMONWGX52DVFzHpT4XYts7mMhUdN798-yhgv8ZSIv9AeBrk4CgKRxq_lOBiyrQGdqHv_RjP7dX6k5AYWfJJ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpcS5U7hZ5gufR-_Aw4RKyhgiea2UTfJLADeocTQzqNY197VU1kDjp_uAGHGPIlPa2fu6i8Xa3djpcDUbCa3cgBFyOPdkR61BOcwN_bNxSNsqLDKN5Dh3h96C8_bmW-qUbEC0a1OJ8gk4WtZMRGzM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiA3gprWNgz1zmy12xI-Sk4WSgII49ke1yE0t1Puq2IcJmW4HNJ9-6B4K2Wwu3EjD1dZY2ls6pTZpnaIDb_pAURHQpNpSs0Mi-CVQfDBIVB2JbDjTSzZJVejI_-LH1ZNk6HCyZkgotg3txfWVfIWsC2n1na3_D8FLdDivL4w78jZx_AMG1p2RqIyrfw8PzIepw8rzsI91ius9a_PnwWF8OUTmxtL4SjiRYtNj-dcmpKkXzmBJc4auHMGk=\"\n      ]\n    },\n    {\n      \"text\": \"Although Hermes Agent documents 8 security layers (approvals.mode, dangerous command patterns, write denylists, regex skill threat checks, Docker/Modal/Singularity containers), audit #7826 found default local mode runs unsandboxed bash -c on the host, read_file lacks a read denylist, container backends unconditionally skipped approval checks, and issue #4146 exposed sandboxed Python calling host terminal() via RPC.\",\n      \"project\": \"Hermes Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXdu25BuRmf1pArci76KVscjm2HHElVHpI8caLKPNlzqNHp81lSQ9PEOu9hmlXBDxQiX9zPoxQs6Ru6Hv96DHBvqi_0LYSvSxDpUPlYkk5vy_9Q1geII0IDD4t9u-QduW1JeTmZKgPlCdGvnNy7A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQwYgp7PWW_gNMmkW2y7bfO4nA6X2q1JDzEKYp2l5UUX-qxYUO0hSMaGGJ78AYUpU3uyeABy2art4N1WOb0Gd-dgNNhtMORoSGTWM1G7Va1-GEeZJs6lhg6NVtM-amrkhW8dPmVER19gwk-7XQw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyNf0_09knhwvhhtEDZuyECkJhQVKj17EtBYnSzpx8V8qGYFMbCGv3_j-nmykEReJMZhXHJdFmw7vZYkeHd9C4giSt89AWm4BlZc2i8lVTwiFrnHxtwcs1V3vGL0jLfXQG0a1YzRJHizA0M71Gc9hNwOhF0HsXqnX7PBR6s_mVe684JL5K73kCxzjaJq8xb3k=\"\n      ]\n    },\n    {\n      \"text\": \"Hermes Agent leads OpenRouter inference token volume in productivity and coding categories and costs ~$17–30/month on budget models versus ~$251/month on Claude Sonnet 5.5 in community reports, while write-approval UX bugs (#47941, #44963) and lack of standardized memory/coding benchmark evaluations remain.\",\n      \"project\": \"Hermes Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXtDbvgnqfat9FbDkR7wxlfjU15ZgknqEioVl_E1p3uP_l9esOVvopQSIXXmIb5zn1pJCCE7bCIq46CI8Pze8InAN_NT4gTuH_Glx83zRuHD21AJa94PLG5GY0eFcf4-xAWCUg\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUFz7VgzIuN7T8roV3zWQ_wZjAbyxkfuunmfKTRbq8vKgX0P8MZ4uD8IWO7IxJq4KKBQJLYP7Z7F8ZVJIfPTD8Oi1niIyj0CQqks-BEKKCrqFqii5--0DB3WoGwfa0FGW6XU5cvVTRDhEkO_EwAAc=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQES3a6CsbTQbbIT6vRRJjlRGghPuRUe1UMzE8Dh6vIHbSu_odAtin5GgEP-RjWlNCK8n8wTDDgX_mcIURdWcTuGgu_x23dYk2afcSROCh5M7rpnyLsSARIX1V9lyi2mJj7YvrmqhXwmd3LTHIuR0QE=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF8d2vDgmnT56V1l3E_vo2f52v0TNlJL7HFU4WKhSCV-C8Zfp_YPrypxhTAKHxUZex08oRPqDAjP58yiefmHoPKuZLOfk-UiuVUtVSw6sQcfy35wZn6B1OkCgUB63s_A==\"\n      ]\n    },\n    {\n      \"text\": \"MetaGPT encodes software company SOPs ('Code = SOP(Team)') into Role, Action, Memory, RoleContext (self.rc.state), and Environment classes communicating via schema-enforced pub-sub messages in Python.\",\n      \"project\": \"MetaGPT\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5dhgSat0dpqIbaPpwWRkHT-OwugC3FN6PjgB50njufnPwqOz2M2lZ4wirE8l4w-JtrsSTSr6Lw6x2dFHSFwLQLUu82uaPMallrdCnDrSNU7cedmSFE_C7j_xQn76D_taRbZqAczYvbU4_sTPu0-W5dvvq_DztSU4OIrpFweslVABvlNygfbSA28vfMoHr-xOdPSqe0_KM49lvNTEIvCG-9CEiva38zZvZkwZUIYytav8QYe6CIYFhUhzWOVwBnlCfPuob43asjKAeLF9lCmNuj46K0xu918nOpFq5HGySLJgYMQlUddVU9e21RSbVc5FnCMpkawkZjp-eSsGl5keTacGt5tLXU5mhvJqn7JTu\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENNQOJ3g9zaBThXqIX6ziW9T_1RkvBElXT4bSq5D8d2Amx_0nVKcNhyLIK0Wv8XcRbgFkyI8LHx7EzfnS-6WNuapvL5iRI-xgKmuQXgY2c55-PqBp5UHvs14e3h-PK1BJsdfYPkkW7sPx5iaJ1X3j_aw0FNVO3_Q==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGK-MEXvr3a40cyiFVUxEqJPrAipofkjMCccENP7ybGklfa29fx-8ByInKF4ldAoLk_WnT0GeKFAB136Wu0X8lX64Ns-OljyN122Kv2pmlCGbllFSySOgqCzoE=\"\n      ]\n    },\n    {\n      \"text\": \"MetaGPT keeps workflow state in in-memory Python objects without a durable crash-recovery state machine, exhibited async race bugs during concurrent Environment.run role fan-out on shared Memory.add, and runs generated code directly on the host via exec() and subprocess.run(shell=True) without sandboxing (#1956).\",\n      \"project\": \"MetaGPT\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2F193D_g9vEnL6moEodI6k784DeUVR09B8leNNW947ylTSV5biVJGnIrUMK6_A_qiSbTDWFt2b7uB54lPyERmTRXF7sT7JHeoHGcdtGkmi1EGTRwgcS63-A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtBr6aPDBuIr-hhGYlFhQyLROu7J3W4tadGhupYm_j_stW06dh1WsZMkHLkCsHQOSLyd4-w6z8V42QuvLDeDB-MNo5qGOLTSYhBxpZFWeD20DUCTTHiPUMDR1NZdJXkbrQ0ZKQnZHw71NlgPNC\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzZOk_uAjUg_52hQzG_6La2EHur82t54R0NxJrSWn4AHpS2f2sQwUTEyTTupSlIBGmSJJFLfc6UEPI6VrJi-Q_u8JLy-BtkCZbvZoyVLtubMXNsEEircpNEO17s7rUnhUJiFYNdGD9xZ2vqkTs\"\n      ]\n    },\n    {\n      \"text\": \"In its ICLR 2024 paper with GPT-4, MetaGPT achieved 85.9% Pass@1 on HumanEval, 87.7% Pass@1 on MBPP (+5.4pp from executable feedback), 46.67% on SWE-lite, and higher multi-file executability than ChatDev and AutoGPT on SoftwareDev.\",\n      \"project\": \"MetaGPT\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMQ46sSAbRTfm2edkXkvaUd0_aRe-mLCcIukK77AjcO36xRiAKRVkuLusftBuyH3CkdkMTSsYVDH7OHmiEOyJOQ03lHkH9tY3a04YKWggUtrY4pCrRphqChw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVVp-rdVCl92dmTPNZzZx6twaq0pXk-U0EdkY8V73tWNDEcfgkh-x4Iz4kkqyUyUlBLUVRug-TLvi5TYL_c9-M4gjpahmj_vRJf-OBoyzf22e83onZcjoJdhBuqX9s9g8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoxufKooyY7n9RzDtbOToJVWbEABH0c4O6TxUPbQQq2wUpywzViSwT5iqt7Hkz4Lq35yRG4SifD2X5MwDzhpZHvC0ByYNUsRyW1UnhZAGtjM5FIJINk0BXVo2a3Ns=\"\n      ]\n    },\n    {\n      \"text\": \"AIOS isolates an OS-style Python Kernel (LLM Core, Scheduler, Context/Memory/Storage/Tool/Access Managers) from the Cerebrum SDK, using FIFO or Round-Robin syscall scheduling, ContextManager beam-search/text snapshots for mid-inference suspension, and LSFS semantic file storage with file locks and Redis/vector memory.\",\n      \"project\": \"AIOS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsxdw2pmCpLSLtnuKYJJXC4mxVpYX8vK9Ig21CnpC_KUZ-2WhZR89CPcFqAPMBTBFFZK088fO7Pq1mMS98ASE1GrvyMqFWsPyzL7Xtw5eWgrR41rM7umps6w==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElVe4tJVyapYZjLzMYWLZ1535fWe7lQQaPLJlC3QGDeIitb-r6GoBVh1MIdzKZU7LPhzngUPB6j0FrxvzD2ZAZtck1hWHJlU_QIgbvh1L4igjp\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBX2ZNTx6bGf2LLj281jMMBrfKfuEoZyvy6uF3SQTPZ2ekBv4FSASxDs42xO8cu4wclpYsJ7jeZy7l8e5LqjYUwZkjiSn7iUiQdu1W-BKRKUBMsJoihDZQE-pcVh4FokgKWA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtAD8Lu-W_UU1el8GJNI_RAnubgXoYK_xj2ygNqY3vRXwFgJsGZqE5iUEon4x8WSf0EDgVOSfW34X4VxpTigr6zxEb1j8MXyWgUO85ItGw813JpLxLhucisY29nQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGolECOlEw4TQ4zlv_yuk4Zh9FmXqDuuU8mqf2MnJtJkh0dXeMo1yNGOY6CuBHMJPXAbKnaxwT8RUMXYRCUsW0GDTROGq2ZCHdXlC-l6_Mf9N2Zn7TAhTQ\"\n      ]\n    },\n    {\n      \"text\": \"AIOS governs cross-agent data access through an AccessManager privilege-group hashmap plus user confirmation for irreversible actions, sandboxes computer-use tools via a VM Controller and MCP Server, and maintains an early placeholder Rust scaffold (aios-rs) without feature parity.\",\n      \"project\": \"AIOS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdk7QiC82A6gES6F7wfsfxcGCdgvvhRYuWOm8xxQt633kNU4CebcMKA1n96nPwFQEai3z2zTfDhG1IkIvRHWRWWPRVQL6B7gV4A_lu1ai4GJI8dm31E-8ITQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0Y1_vLxqk2JVDmW8_o7WsBcKPup2zt2J6knGL1msCQpaxAjb0lKKKoCaBM8fTUOdpwdzVEWJVAMrpMBoiZ8EB3206w8EezVnlOb34ze7FB3cZJUtp\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtAD8Lu-W_UU1el8GJNI_RAnubgXoYK_xj2ygNqY3vRXwFgJsGZqE5iUEon4x8WSf0EDgVOSfW34X4VxpTigr6zxEb1j8MXyWgUO85ItGw813JpLxLhucisY29nQ==\"\n      ]\n    },\n    {\n      \"text\": \"In its COLM 2025 evaluation across HumanEval, MINT, GAIA, and SWE-Bench-Lite (250–2,000 concurrent threads on a single LLM), AIOS achieved up to 2.1x faster execution with FIFO giving shortest total runtime and Round-Robin improving p90 latency.\",\n      \"project\": \"AIOS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBbFzFPj6HFjPDak9T8SzKmuwYKcMpiFMySMdpT7_skfd3RWKKokTi_uuTbepYeMdN7AsJ7nhJBgelQjZXoEMDWXq3Zpj1upjhD91-pfMGFW6oXxSGsg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0Y1_vLxqk2JVDmW8_o7WsBcKPup2zt2J6knGL1msCQpaxAjb0lKKKoCaBM8fTUOdpwdzVEWJVAMrpMBoiZ8EB3206w8EezVnlOb34ze7FB3cZJUtp\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYOeYU9yqqD1O5qnNNi75Q5L0VJG-RQTvAr6jypEnBsLWB2ts3DspWnAfrqR3850SF8EVAWGEmzk53zF7m3PUGHCPAOYnbcuSHI5AXBxQCihG-iGciK7CgUJWESrDQi3Pgarp6uLHwBaBO421NA4hkltig8Va1jR_XyIMf8PexEcJQLPSc_YaCq3cXVn7JmcA=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGuujqzpBLbEecnaPw8cromeFWtHdELfxFGDpp9E9Wh8RqLsJlgXOv4hBQB8rUgmD6YIJToGmaanlPczVRU6FQbrxFzOUzgys-fCVATEnHpNRJL9YCA_pZmLhvipaD7lA=\"\n      ]\n    },\n    {\n      \"text\": \"CAMEL-AI implements role-playing agent societies and a parallel Workforce coordinator/worker engine (backing Eigent and OWL) alongside ChatHistoryMemory, VectorDBMemory, LongtermAgentMemory, RAG retrievers, and MCP tool servers.\",\n      \"project\": \"CAMEL-AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcvTvc6O4EhpXWDsbYpkxbJ9xmMYct-aBUB0mzepcgKqObIc3G9jUxJ6pZu-Bh5v4Q-eetrr6iq0zZeu2eGzFKw292QMZJU9UEQhM4-MhxzcCLHU1YX9fmufafnfU2BSAYybTgyb7t4GMMVwieH4s=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENvo4bue5C534qddyh1mc_LlvOG6n8LNcVJoRCqCVqIvzWvCIZjEk5c91oUBMqe5wvKY5aT_qu1TMwnesYHo_aiGlEHc_SdJULzOCIISVoj2Dc-OuD8Vu62PjoKqN0CnsObgNoWMrCyA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwV8J64XG-a-vqo_RPGC8DaV6aTtIVKO8uMVqOWnesbUPv4-i3VQl2RzNja5-mXszM1-UAMd0oR1VMQNavPhtTOLpJJyOxmvWgBMWY6sdzeWC9zpPGmuujKlagGCPJ9fkd1C6K7g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLwFady_7wpTFnQjWktwTJlPIIVIxosqgwnfOFimT9gbWwWEoNsyAKPX_qveBTMyqlu3oxa955Z_gpKH92o04RsOBS3cEkiM10aOC0mFSCjQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVMdodVrHDQ8DIKxAEFDnoYWYfOfsShJl7m97HOIKFHYFpWqFzA-yYMyf6WjvxaTV5OQUGBbxYnA0HVLdreFmbh27JHMsbOCGKAmmy8SkvIxTGrrIsFCX38YWb4E1lOFGQvd4=\"\n      ]\n    },\n    {\n      \"text\": \"CAMEL-AI provides human-in-the-loop oversight via HumanToolkit and HumanLayer integrations, while its CodeExecutionToolkit defaults to local subprocess execution unless explicitly configured for InternalPythonInterpreter (import whitelist), Jupyter, Docker, E2B, or Microsandbox.\",\n      \"project\": \"CAMEL-AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwV8J64XG-a-vqo_RPGC8DaV6aTtIVKO8uMVqOWnesbUPv4-i3VQl2RzNja5-mXszM1-UAMd0oR1VMQNavPhtTOLpJJyOxmvWgBMWY6sdzeWC9zpPGmuujKlagGCPJ9fkd1C6K7g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJg5FkYpbFFgmWKdUxiSOe9koTCwnbzuBovLL3clssWHKVcbh1YaGNKbaUkqnkDmda93LVMhreXHWq3ktaftB96n8zUFZy8UiE1CWDrKmDQo5lS8pHZK-eU03hjd9gI8yaAAyuPYb-bC2Jm8_SM72HjyBmMQ9ewAO8G2M=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECzGqnmWW5ExGWrPNi8798pf4ewyHlVRRGuQ0_JIdfJqR-NhXpEaD4jmhbL4I6GrHgM3IUzbPIO3VRBtEigz-rlK-EVewmOZ5iOGUK-o643w4-cvIPHbC1i5vromBlLkFVxh6Oygg2Ssk8mAt4cSy1m8VeJAbWTA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyx6wF1mxBJVSseukXLJYrwR_JCfu1B9NBXGjUBc5wUwUvynLkwNZ30Kfz0QqkSItKHFsEs4W3e732DgXzvY91bt7znP5chuDiB1SKipc3d90tBLLNXoj-TBSwZ87yElLYVuZxLbu5MzRNhUoDkQsdWzLs67knquVa_KnCWNAjLg0=\"\n      ]\n    },\n    {\n      \"text\": \"CAMEL-AI's OWL framework (NeurIPS 2025) adds RL-trained hierarchical planning over Workforce and scored 58.18% at release and 69.09% (repo) / 69.70% (paper) on GAIA validation, though independent testing flagged missing test-set scores and real-world browser automation failures.\",\n      \"project\": \"CAMEL-AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9ozI-tIq1aIvWK0UsTNbroE4A-BWn-kmiNz4bbFQbHPoJ-wX_cQc-aoK5r3behSORxCuNyr_AxqS9qnBPe7xETaPxpmtqWAWDFlMi4r0_2qmNk-3c\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFBNJjuKBH315GR8QJ1wduvIey63xJzgmXlCdiLouvBXSUQAOGteKIyGlrI3-B_CIXdjADs_b1oM16PEkUNPshmWGceIYPkZM4eeoqYs3Il-wPLIcYiu9RymKbZ1sCQomm-nT_MmOLrybpwM3fpphx0UJTScqc-w==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFv2LQZjZzsbZUhxhV56VWjG_eJu3yS-ylY9raNdBFJI-AML0_wCRt52zxnaHEDVFQldr3l5_cQpj6lIBekbAILL8xn4YtkCE57EztFKx-_jlaRSiETlQ==\"\n      ]\n    },\n    {\n      \"text\": \"Temporal provides deterministic replay-based Durable Execution beneath AI SDKs (OpenAI Agents SDK, Google ADK, Pydantic AI, LangGraph, Deep Agents, Strands), running agent loops in Workflows backed by append-only Event History while executing LLM, MCP, and sandbox tool calls as retried Activities.\",\n      \"project\": \"Temporal\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAc44jvPeE7_2TBK5N6mVAAaWj4MowHr5GHRyXhkMnE-KzF-JXewY-fwUmLVtUolg0f7lzv997y6hydJtEhVjjNCr2p-GoBXvsd3bHcdmm3MW0qak2qjmpdfeW9-TPqEx4YExZJvHX9yRRT119GsTO8HD5bxwUfm9IghK9Toq0BLehBgUbJfbBn1HCp6RB9ci6Bf9y\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuqDIYDLmfWlHHr6sEHkoVH31Kmv_vvOja-wt77bp6GWD4BEtCkacTnD2FFpuDT__CqV92EeJNStEC3KEXrklUzu8Stc_cFvDMA7Y7cKP-hMngI7DgChOc851x6DnkHGu-rD2Ra9d0jGbuzkt8nhj26Mv-W29UYg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOeHLQdmperLJmq2FP9KBQ69t1Vaedv_3NHXPVl7gZ15oVwVg2ImVt_53MW-mijmr7QHUbY_xZxDhZq12Hyr-CVY1Fbrq0vH4134OV1cp_-CUoJ1-mD64eNT9HRZFcBvtf9jtIBoWj8QNLDjU1C93P\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhns0YIX2QQ4UFykAFobLINdxrdNb74G3A6-EKvixqm9oLG65oiP8BIRkDzzQea2kQ_llDo5V3Z8bc9aw99xc5Yqj1TKed3lmG4vyYL5Xj0gBAERLwXQrjaf4IBi8HwAKb98rTbqYO079XT0_lAEKnUvxH\"\n      ]\n    },\n    {\n      \"text\": \"Temporal enables zero-compute durable human-in-the-loop pauses via workflow.wait_condition() with Signals and Updates, supports client-executed callback tools in Agent Kit and Monty Python sandboxing with Pydantic AI, and enforces a 51,200-event / 50 MB history cap requiring Continue-As-New state handoffs.\",\n      \"project\": \"Temporal\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAc44jvPeE7_2TBK5N6mVAAaWj4MowHr5GHRyXhkMnE-KzF-JXewY-fwUmLVtUolg0f7lzv997y6hydJtEhVjjNCr2p-GoBXvsd3bHcdmm3MW0qak2qjmpdfeW9-TPqEx4YExZJvHX9yRRT119GsTO8HD5bxwUfm9IghK9Toq0BLehBgUbJfbBn1HCp6RB9ci6Bf9y\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHenkR0uee3ClxMm90HP9sm3Qs1j6FRmaZOefQTPC_f_Xxra83Pj2tNtpdmPdW4Dwp66927TyQnRaXjgL7PUgItnJHzdhlgVhpUO_KikVrCDsMse8Tt2bWuYJ07Jr2WE4zWbPlY25UJfRb9uANY1S9JY6Kq5RA=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGDU8rx85C4R-t3CMU6Xmfb8lhODJPuTlXfVTcdgD6LX_3RyqVbI8hLneT4CDPig9CwIdfCoYf6pVpIkQC0yyBgbuIabHZzi6-gBSzbJ5bQ0FMzjGty23D9SmxfLbRBbCsbsUKE6UdCgV09DQ2lHR2M\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEa6IyeVs1Y6n1LgnPtHdQA0EndsbfuATeJ-ENbKAkXhnFZqCIqrGs5hqg6rtVppu7iVSMT9bsUayVbNamtktrDlAehsSyDu_3_DEJs6tOuXIAy2lPV1kGjUaRH3gUu0UIuv_6G1fzy7r4BWRXN\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt5dDoN3g5MmkWkn0sO2qX_uO6oORhM1wcQetg2pBg0lGq2fYNqCqSbid0JwLOf3zsrCvEAU0Wwz4hJJFE0VKhayE-9HG1KAcgusEUHod1F5Ea-oHea_JsnIpxp8-132B4vMlf8rKAy-OFv-es8W7Rv1T-mJao535eUUqJgW-RZM-erW4sJwRXaLmW2y1Y3bc3iZWTG-qyIxxIoQURZO30j-ISFAt-9yyA0AQpOf4cysz5XEjbdQ==\"\n      ]\n    },\n    {\n      \"text\": \"Temporal runs production AI orchestration at scale (such as HeyGen coordinating ~90 distinct AI video, TTS, and GPU rendering activity types with failure compensation), trading millisecond-scale per-step persistence overhead and fixed build-time numHistoryShards.\",\n      \"project\": \"Temporal\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt5dDoN3g5MmkWkn0sO2qX_uO6oORhM1wcQetg2pBg0lGq2fYNqCqSbid0JwLOf3zsrCvEAU0Wwz4hJJFE0VKhayE-9HG1KAcgusEUHod1F5Ea-oHea_JsnIpxp8-132B4vMlf8rKAy-OFv-es8W7Rv1T-mJao535eUUqJgW-RZM-erW4sJwRXaLmW2y1Y3bc3iZWTG-qyIxxIoQURZO30j-ISFAt-9yyA0AQpOf4cysz5XEjbdQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfONYNPICEI0dXHFr5a4qgNFIH_Wq6NU8tNZbSYQJUvc9_7y2r3Rzfk4FEB0NOlLW7mJ9PAYiTrfZ23seBrg3FCQUlyyQDMfXdifXpBs8c92qw2wlJbuWX0MTnNtrNjRErGKk5jdvk3E-UEMlwS6AVwQBYaXySLqZcd2EP\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGwILo3j-bocbKxF_m_WvYVdGN1lCMF7YhxjY-Tqm8IvjM3rVRl-miElhotBKdhrffr5UxP9WKu1Z_B6PF9sr1BpZec0GZ_WBDVFMDVZRNfM-7i2E7og3tMlM4C2CczlE7fFeSNj7XqOZIPkQHLA2f-scn5BPmaTFNfHczuSRBGeJoNCJx3TGlG0Swiq-RJyzF-vJXO-PM=\"\n      ]\n    },\n    {\n      \"text\": \"OpenCog Hyperon is a pre-alpha neuro-symbolic AGI framework centered on the Rust-implemented MeTTa language interpreter (hyperon-experimental), an in-RAM AtomSpace metagraph carrying probabilistic truth values and confidence levels, and Distributed AtomSpace (DAS) persistence over MongoDB and Redis.\",\n      \"project\": \"OpenCog Hyperon\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0NpZc3ZHzqo-nN_nVBz0t7XCW-mgiz9i95yizwzpgTzR7F-aBINfDJ8rOC-7K8kQFBx9gRkzcm4yR88RrxdpBm1ed2eyK4IMZv0nQmyROc_ZkvJRVavaW3B8u4ZtVs805WBusjtXhig==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhHkwOGu2QPlPTAX7i4VRxbK7j6NMyrvHuRWtO1HwwGCuzZjbRh0UDEQXVtmjdSAfVrDU6N_HkmXrSnBcWR71kHAidzHGALtUOnYJn1gQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMJlexzy3ca7_452Iue3a5TDDdGjFmgFHla0sxp4IIJ93njKSQv-0g9gXHWQqQtcBRhHWtwbyPW2M5quqwHQL-GipmnA9MPBceEth2NYE2PLgrac4q2m7EXOTvHbM-TsghkOngBVzTvDZdlhTHJgP1ntLrnolTsdG689Z_s8WamHjqITvN\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhjgUgemjk-6nwG0cFXYej9-uHmecUJP5m8mpYVJBcsgNpDcroMvb3aun8IhlKsKaFc5oyNB6jQ93VhAsX2-H48Y7EH9xXNlidVC5rEOv-xN7elHrM-Q==\"\n      ]\n    },\n    {\n      \"text\": \"Hyperon's ecosystem includes alternative compilers and engines—MORK (a multi-threaded zipper-based reduction VM that demonstrated loading 1 billion MeTTa atoms), PeTTa (MeTTa-to-Prolog), and Rholang Atomspace—and has been tested on BioAtomSpace longevity genomics, without built-in agent budget caps, HITL approvals, or standardized LLM-agent benchmarks.\",\n      \"project\": \"OpenCog Hyperon\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKzJl4x6ML0eT4sjS3FmwYrMbVJtDY0G75Q2ixQWNcTHT964ltestKfl2wYGyJeVc8jn_77nyNQOxN0P2fPp4cHHSH2hPTyTpmNBeieAYPWL3sVxRwE9G2-a11C66OUEjJCK-HvdZ9cEglABITLlw9wOSGQWDUYtvOuLntjIOzRcLYdLRsXW8t4oEbYKnq7DK0BHTB9uwLvnrRGskfqjpVW2SSUzLE\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhHkwOGu2QPlPTAX7i4VRxbK7j6NMyrvHuRWtO1HwwGCuzZjbRh0UDEQXVtmjdSAfVrDU6N_HkmXrSnBcWR71kHAidzHGALtUOnYJn1gQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhjgUgemjk-6nwG0cFXYej9-uHmecUJP5m8mpYVJBcsgNpDcroMvb3aun8IhlKsKaFc5oyNB6jQ93VhAsX2-H48Y7EH9xXNlidVC5rEOv-xN7elHrM-Q==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcmJs9zEkhUup2iX5GKaHLFVTX-1sg2eL_D2UwTPZoq_uFPEdURaMkHp1XQJTbpFVD3cZXOX-Jk2D5Q-2ZDlGUsOTGi76y5sC3AH60f-fNzJsw6TUGOWSq7zhWcwkAE0xh0sDAo5E4_p34yGBdMt4mHeue9I1ePmh1N8MGarezv7EYnH9yk5DK4tOURmsCUqSXiClCpo54N-WYBq4Oq6w=\"\n      ]\n    },\n    {\n      \"text\": \"Letta (formerly MemGPT) models agent memory as OS tiers—in-context Core Memory blocks edited by the LLM via tools like core_memory_replace, searchable Recall Memory (SQLite/PostgreSQL), and Archival vector storage (pgvector)—while Letta V1 deprecated heartbeats/send_message, added async sleep-time 'dreaming' consolidation, and Letta Code pivoted toward versioned local files.\",\n      \"project\": \"Letta\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9noV_YDCnMLcHGwgcFISWh4RoVLEdqUWw4DZ9wYAVc8AwUnUVOUxTOuXZ7gzVM5hJf7av0OlpK63zyJhrGaF3A382FoT8Vks8ttSM8ffXJT--J9Y6rrKp-mwvemARFIqG_PkhvbQwsXlwaH7Io5r1LYVfeLxbzAlxBf_rL0rms2PFT6yfNDqKISnExVPWjQrN-s8k\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjJ2ClBT4BR-Pi9v-LxuK11pHFYxCZi6O47bgrCZwT7y6uxbK76EF1yD4Yspm25Mi-C1CNM5Sx6yy-5CPl0BM0GPNem3rsC0--VVL4kD8kvvT5CWmzEpNZ-py8QmaIgNjyo-Q0ZemJcRsBf5civs4yZs7pkGr9k11DnKzGAg_OXePzzYIu31rX1-2so9srtGoeZq8j_OqafQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCJP8yfCnd0i4qrzmqD9FDGE6fJuEmSW9C2cYG6X5sHX5PociIeBhd_PYMRfEvFD6BFdOxwnTRM2bi9Kr_mI4AbU6J7VARAxA73ZQbWIrclvyGZSS7KQOZegorCp0sfnpHK3WvUhL2CR8altjCa16pq3f93A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXmU94be4gxfX_0bp4Xm3CPm7Y5wJ464fD8wGfFrq3Zp3k976d8jy8F-p5FCZ9MGKLnK6i_ves5tRGMC3hi2phreLCQMhcMaSao0pc3zKfaRc2o02to2geyw1EkMXVhFtkldlKUxJyPkTaBAMpOUU7pAMAl9H-wShrfDdjK5m99EL-XR4sw-od_ug=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHECfV8Glh56D-fTY2NHL07Xn-4mqUfIwHKTOX8PN_He6bbnPngXcgc8lqx3QVpxso4oPBh4UITt7kx7PqxZqG6KZXNM9xbOfXVQBE0dCLYRaU72cPeUrTg\"\n      ]\n    },\n    {\n      \"text\": \"Because Letta relies on the LLM as its own memory controller, a hallucinating model can corrupt Core Memory and the platform has no built-in contradiction detection; on benchmarks, Letta Code hit 59.1% on Terminal-Bench 2.0 (Claude Opus 4.5) and Letta Filesystem scored 74.0% on LoCoMo (gpt-4o-mini), with no standardized LongMemEval score published.\",\n      \"project\": \"Letta\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEX9fudGhlNOZI7pMlakJ5E2yzpXF2KEH35AQxSYxVS1j4ciYRj9ubuobg-BiDihkVbfVqnvxaT-0joRpx5g1X6YdjLUSjnD8S01gYcPlv_kQMOiParS-LnGXTXZhwS183iOL_KjndGGutxOUwGSwRwiAuHv09UPMJ34GiKL0RxvqxiwFzv6iJvXu2978-qI53shs4PHLQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjJ2ClBT4BR-Pi9v-LxuK11pHFYxCZi6O47bgrCZwT7y6uxbK76EF1yD4Yspm25Mi-C1CNM5Sx6yy-5CPl0BM0GPNem3rsC0--VVL4kD8kvvT5CWmzEpNZ-py8QmaIgNjyo-Q0ZemJcRsBf5civs4yZs7pkGr9k11DnKzGAg_OXePzzYIu31rX1-2so9srtGoeZq8j_OqafQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBNJc481hLqvoFMrRTPE2xi4iergMR9HRzEw5aiHWiFp8SWo-y7WHyj2tyN_RGyiy7lp66kNHo6hH8_9KAqXMj2OLccZqJmIdnYkq2j3DVNJfFTXiFZv7zaqTl44WJrxBP5kuXAdA9CM8NU0awtRKXpW6TjAsiknaL2GTXWZTGMNZZEAD4BZlYEdOBUtog07hcEoNiqQOShA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBwY1Wz6sxcPbFlTLbhzFLmCPOkLXMZSuZWfVxYLQvyctlRJbT5PK-uarUi0QmWsWuDj0cNc9O6xZrGaF93ti8SCBfgdCJyjL8xHP43CEE-HNh3pcBe09Yy2zZ_SQmtSLL7VeGZzmx3-yxXJ4U7YZN89ZCfZGs3WqzAFg9CcoqvhcoK92Lx30Vf23eirQ1ka26IN6gphl7-6jal4CpzW-BC6RaG6tNLmUVQuzJ\"\n      ]\n    },\n    {\n      \"text\": \"Graphiti (Zep's open-source engine) constructs a three-tier temporal knowledge graph (episodes, semantic entities, communities) on Neo4j, FalkorDB, Neptune, or Kuzu, encoding bi-temporal validity (valid_at/invalid_at) and transaction (created_at/expired_at) timestamps on every EntityEdge with episode UUID provenance.\",\n      \"project\": \"Graphiti\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9noV_YDCnMLcHGwgcFISWh4RoVLEdqUWw4DZ9wYAVc8AwUnUVOUxTOuXZ7gzVM5hJf7av0OlpK63zyJhrGaF3A382FoT8Vks8ttSM8ffXJT--J9Y6rrKp-mwvemARFIqG_PkhvbQwsXlwaH7Io5r1LYVfeLxbzAlxBf_rL0rms2PFT6yfNDqKISnExVPWjQrN-s8k\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs3lK2vLlqEQHGYJn82QgMzg4Z4dYQV0Bxbb05FN0NSNlo2iVBvl1_-ug6-Gjv_c15-zW0OXKx3rmpg0qjWy6NXfb-x-Y_KeWdz_mAmA29C6DZzmbShzLcM36R2BsRxgDtlPNE5uTme3Jv5TcTdmd9A_a6D2_1tSaPAxrbyExMoFH_sis=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVMu6_5Lb0-aqkFp3yXSdGPtdzn2X8DlyeToCab0iZBU-th31s9gHSjacWvyYrVkXZCtaBZ1Ftz2Cl5lDfKF2RupjXzc9a4crxuGuYLhtXVQFga_uXD7Z1sfUynzYV7CroGM4bk2KqZyId42UlPvVOfJRkrmwF_-8Tlwalf6Vz3YWRIReev8M=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4Z3R1vgCW0IPPfw-Fv79kmgbd4xXKjFraW_S0W0Ff5hlVgTwrc6Xpy7cUTlaQGpJJV8XtxslMzL0dwAvr2HBLG26hysxz2K6yahhWouIAU_V6G36_1343Jl-xwIk8Av6JkTKw5C31gXL1RbXwef5SmQ==\"\n      ]\n    },\n    {\n      \"text\": \"Graphiti resolves contradictions non-destructively by stamping invalid_at/expired_at on superseded edges and fuses semantic, BM25, and graph search, though SearchFilters defaults to returning invalidated facts unless callers filter, only Neo4j runs real transaction() during ingestion, and whole-graph invalidation caused spurious 16.1% fact retirement in issue #1728.\",\n      \"project\": \"Graphiti\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEi310kb3gfX7m6OI-0Qo7afqWgcOKk3Zwtx-EcY1SEuXfyVt3wwoXSqOfXL8PBhr4BE68YlrI1Cs9dsuzPvt7Er8y0TVITTKlxaHBmvcdTzuNcMZFwU4pH9bQXLEA16vVdCk0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs3lK2vLlqEQHGYJn82QgMzg4Z4dYQV0Bxbb05FN0NSNlo2iVBvl1_-ug6-Gjv_c15-zW0OXKx3rmpg0qjWy6NXfb-x-Y_KeWdz_mAmA29C6DZzmbShzLcM36R2BsRxgDtlPNE5uTme3Jv5TcTdmd9A_a6D2_1tSaPAxrbyExMoFH_sis=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEb-moKq4MXwN2ll1F6oh1wdAAFmnBgivwMnrmdsFxOveZ9Eu_xUc0jdVh8x6le7XO-8_oSXm8M5UDh_jIFRPdy6S59OXbg2gyeK4lu5qRbn9nbNe5U0GX6iH3p9IYJHcvdIVMxmrqd0GDi5OWibzqwN05alSeSYcLZKj5qH3tJv7T7WjAV-oT-siA9_y5pXQQTID-kh4Y=\"\n      ]\n    },\n    {\n      \"text\": \"In Zep's paper (arXiv:2501.13956), Graphiti achieved 94.8% on DMR (vs MemGPT's 93.4%) and 71.2% on LongMemEval with gpt-4o (up to +18.5% accuracy and 90% latency drop from 28.9s to 2.58s using <2% tokens and <200ms retrieval), though reviewers note vendor self-grading and FalkorDB edge-UUID persistence bugs (#1001).\",\n      \"project\": \"Graphiti\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEX9fudGhlNOZI7pMlakJ5E2yzpXF2KEH35AQxSYxVS1j4ciYRj9ubuobg-BiDihkVbfVqnvxaT-0joRpx5g1X6YdjLUSjnD8S01gYcPlv_kQMOiParS-LnGXTXZhwS183iOL_KjndGGutxOUwGSwRwiAuHv09UPMJ34GiKL0RxvqxiwFzv6iJvXu2978-qI53shs4PHLQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPuZjjSv7oqJuEQHdbMCsp4iS8pC5lNj81yJ_6VZTGxqYAbcyUrEqPRHwVS4aLKJbbqva1ySwjF14MA78S4SzYKhM8ghJX37IN3EhoCDFy-EcR4Vmcl2qSmxqojoz5g2TB9yNIZx0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcO6HhQic-SnG7zjzyVtVntJYYF9Hbem6CIO_yvnNpXakDaR6re2Kjbtoceyq1Tgtvb-FWeUgzbGr_C2VRwF-bEReAlhtmcxLNosj8-k6AzUf_FDAuIinoXfRZkSJNQkltXTexPGDg1wanPGjpQkTG\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGPqvXYYI0tYqO5f-3ryustu6UJltKqXtZj1p01GAFYZcaiUZ-5t_2ACmnQHblrs_WApmPKwP5vQTkoGWNgYu479t6G5thExTixA2GM7nyCJyk-wWCGfhrX-TuJKZOU9Pe2JTVlQXrgaMlOYHYFGfKOO9wbuusWmAvTIoB_5Nr9qaaDLV9pNYgATAs=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIMxAX15U-Plpx7jRqlXR6JnHs6EFrOz0zslrm724J6Di6SRdlfmfGmXZHBgAMUVIIcCc0y1Yu2sveS9b-GyGnJwa5C5qodmZQA9FiqxIumA3WidbrORJio1QznCGRwZIgy4k=\"\n      ]\n    },\n    {\n      \"text\": \"Microsoft GraphRAG is a batch RAG indexing pipeline (not an agent runtime) that extracts entities/relations via LLMs, detects hierarchical Leiden communities, writes community reports into Parquet files, and queries via Local, Global, DRIFT, Basic, FastGraphRAG (NLP extraction), or LazyGraphRAG modes.\",\n      \"project\": \"GraphRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoVAkQ4b1bVVV1wHSX8QT5r4zzNqH8byl8AEH8R8pBUBkrFxJIhX3OExpUmtbw35yKlquZLfrWZ0esPI6zjBAxOU48sfFuPGyjgvaecLtJif3IebNLSWrNwsfN-Ojxb_u_LA_eqa6Ovb0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfCcs8F4LmnaTAGK_WqFwRzLwEi0i3kAzW0097TlIR8hbLAaFpa96UWne5Cs8hoChJEsKqqQcmXLUKCLbsh8ENGGuFWiJpQDy4IfLHRwgg8PhAUvKi6n57wBGZLUq4v8hJWdhv-QBvaxfaPcFGGQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAIRD-gpdGbXo0tzm91_9KZqK65hvIwWi_V-vzyfp7jx_PN-0r07JZbolcOfzzehV2pirE2TS5d7EcHj9_WYL9fWDjlvkIV_-NUCdZ6eVSz7nyKPHBInG_IvYyGn-_53ScZ0z-Yg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBzWnCx2ZO-d91VHNrq3lO4MUc5TbFi4Uf-v_x3jiAT4OcGXtEye7nx79JdtqOwjCbw_AHhu6whN_kcSHggDAFGHf4Yiy7X0fenkMH8saCvS0D3520kW9GmKloW3ytoPkwbHnCfhzBAaNv\"\n      ]\n    },\n    {\n      \"text\": \"GraphRAG lacks temporal fact invalidation, suffers incremental-update bugs leaving stale relationship_ids (#2627) and silent extraction format drift (#2574), and incurs 3–5x vector RAG indexing cost (~75% graph extraction; 115.5M indexing tokens vs HippoRAG2's 9.2M), while LazyGraphRAG claims 0.1% indexing cost.\",\n      \"project\": \"GraphRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHC1dRAeMivRoX8uDPfKacXlrSAm7_pNoRhayCq_oAwtb3d_HREK0HyDAxOXSDEdkxnLar-9gcHsvw_MV6FU6vU_QvflbBMVJ0WZQ_5KxjI7eZm8ezd_ZEUm6mbsVQWTPBIMz7rs0fjv7CO-rEG0bmocrdSMz9g0xjvH0OQSxWVLKeRGW3SNQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHraHYqpNNTd2F-Y_evEbXnwEK_KWIMo_mlPocdvAtn9Q48HOzTqPi2nPEW5hgUgdVw6XIoXh8n-w_YNhdrdBVUjyy63PG1KJvNCQXnZEoXT76OjnEoQ8TwNjOWaO_Ikwfw_Xr6eL8XEtOTE3umKHgfaejEg7hb-rej-8V9EbPygmODJszL7rkopuZxGAJsVhnJhkoS6TS4bB3E9VlkuBBEC0z5XMptDLsSAOZFZPUucfoowq3uoRfLwGjC_IDZLLsRxnuCOyi7Bi2D6r0FUYkXnbRXRLebEXw5Wn50G42qGSYBfPHvwquJ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvR3q4apSJUaiiEIXdfoi1LA-s6zv7CXfXdx_Ltg6DtiQ5EH63s9nTJHyWS2Li2L0TbULuOaI4XvQhxZB8yip37-PaphszIOHwN-WW6dTzjZTJixC1hOWIs2pT1o2wSO-gk6OWL9y2\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgKBl71yo815PLcTIDPO4QW8ykVjRjYOW3r48uW8-hOZFOTI6-L5VixsmkBp44XPV1JGJ1QP3YficeTNSBXiEtXkkFoaJGE96dvwkaW0KySw9kxmsiSTNY_Stw3T0I-Jc789ijVkVa_RAUdt8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuUoLWZnBDMYP8uOL2uoezklSYLEiocc0xJCSZy2jMzc5H-kIzYJg9_XgDPUxAggfz5qdsxPr7ix6rfK0eh-slztShD0Oe33g7O2HjqqpealCUvrhsAKSlTDMvgHJitH-4oYukGck=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAIRD-gpdGbXo0tzm91_9KZqK65hvIwWi_V-vzyfp7jx_PN-0r07JZbolcOfzzehV2pirE2TS5d7EcHj9_WYL9fWDjlvkIV_-NUCdZ6eVSz7nyKPHBInG_IvYyGn-_53ScZ0z-Yg==\"\n      ]\n    },\n    {\n      \"text\": \"On GraphRAG-Bench (ICLR 2026), MS-GraphRAG (local) scored 48.05% overall (50.93% Novel, 45.16% Medical) and global scored 44.52% Novel / 28.56% Medical—trailing Vector RAG with reranking (55.39%)—and dropped 13.4% below vanilla RAG on Natural Questions (-16.6% on time-sensitive queries) while consuming ~331,375 query tokens on Novel global queries, winning mainly on Novel summaries (64.4% vs 51.3%).\",\n      \"project\": \"GraphRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8xmq9putcvEe-LlLQck3gzQanFr6IneWGytrazLtwxCQ9S27Wi4HdOYUgVtbRGn2G7EsfFpW9L-7P6Uz7paWOeqed32MFM-JHRDtkhdVLEB18HovMD2w5fl0RSiEb39Zi2KvR2efAjllfwThtDfIASqWR4LhHhwe3FEz6PpS9i1JO0YU3EZSrq_3OMAhx9mAdWSdl0De3wlqX3Z6vAV9Ma05Xp5rWZY9FD9PV5WOs1lMb7t9fEJ1oSjt1oA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdRGvGeA3POgIFVNv_QNBJrjoljcoLuhhdUa_S2Mmy_15SH-APo6VEts7eAvFGJZ__7P5OzoUiOWO9QIe5VFvkSW6tEJSk7EbRSXjL8pd0bDiDMKAW07DiI4C2e69fcg_Q\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuUoLWZnBDMYP8uOL2uoezklSYLEiocc0xJCSZy2jMzc5H-kIzYJg9_XgDPUxAggfz5qdsxPr7ix6rfK0eh-slztShD0Oe33g7O2HjqqpealCUvrhsAKSlTDMvgHJitH-4oYukGck=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHghnpOucBy4ezG4quxZyVnsC0zlern1pP8hDkhDLK_JIXDjDy_KoYQaNQ0L4Fx_yPo2ah44IKz7qPwesJsVjV2gMNjsqnxm81cToJlB0pznz_Y7KjnpNAepGAKK2fmzILRu2Fjp8mfJ3wnidy1kEmHDsnHRYnr-erDphqp3qpPq0lY7gpsVg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3v4hzeTjRjZlPk9N6LE8LkMxyOQebfMgO4eaUgVHEgRJrzkrks16cRgUeeQoQ6wOBje8nqEc4jKbgQO5aKQnkv4QX3TUtKilEruR8vfuTsIixxSzfSSIceGmBsNtbMpsI9Q==\"\n      ]\n    },\n    {\n      \"text\": \"LightRAG skips Leiden community summaries and stores LLM-extracted entities and relations across pluggable KV (JsonKVStorage/Postgres), Vector (NanoVectorDBStorage/pgvector), and Graph (NetworkXStorage/Neo4j/Postgres) stores, serving dual-level (entity + theme) hybrid/mix retrieval with query caching and token budgets.\",\n      \"project\": \"LightRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOhUZCQE8BXjApv-Jj3Tlb_pD3VCgd1ciMiCOVLGMOI64FbNmL-1XaZ9JbGhTgFpIk1GoHBj_xvhmqgLvoWJobPSZ9JiPWELEYx1nRL6H9WbOViNJjkLfS2CA1\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWmX2EmFUdGhVFkzLQnTgeBRKnU_m_KT2seU8-SOC_LslRCytpoGLEFfGWZtra92xVudLj21jQ6DSfCqQBk6a_OngTsH_PiH4kwe3Ex0uo7UtzVwfsIXK17wnYo9wR78-VpRh4LXiLunOre8mxGsV1k4rodjUKebCc0T7n\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE2YDED6_DcvFGFz2ElFPzbAWaxk1kQNQJ3O5EslzOwG32dj8vczaCN2WG1yrDECXbKqMEcLSMVKlEVArLwZlLrZka-1VhE6zPvYK5N1OCEmT-KqypuQyOHCvaZlCgZaKH2AuGbDWAXK8uAYTjRMCu9zR5qs7D1ziQHhbmjLE27VjEYHeIXMnes\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlo8KodqNtrNEg_sVDwBE0zSUYcqeeAe__LchoXgkwez4EuiYVyDKYcTyrZtlikZ4T7nSBnabAct18Mym4SKsTQH-zC-JISBbJwiYR0tWQd7hSxFkCJKanXKbFDccatU4cbA==\"\n      ]\n    },\n    {\n      \"text\": \"LightRAG cuts incremental indexing time by 40–60% over GraphRAG without full rebuilds, but lacks bi-temporal fact invalidation and has exhibited deletion reliability bugs including Neo4j CypherSyntaxError with persistent stale LLM cache (#2442), N-times rebuild_kg() loops during batch delete (#2765), and stale relation rows on crash.\",\n      \"project\": \"LightRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4aOJQs1OES1t-VJq9XHeit928bwpq7haMj4V0lTwRDbPspNP_kJLUv-Kidgn6e6XVXsF452wA8dgb4K25nUhe1HRJ941GueVffvTeh6i3mxG1XZuf99Mq1GFzEHuzeq4=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_Gj2vqahUS_FB99P6Z9Xxa29f1e3pgZHC6pBkFNvLikIwVvQhWk-7Kk-UKzFT3lVXvwUzH6VzPpVbO6wZyNQIRWILWCaDXfvyzYXANvPJfmK9NZcmjoCngbTTznr00NikLsU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5CNXaR8e-IUo-_1DWGbW6kGGQqtWK99gMmIowjEKMC94W1P6Dcfp_3J9jeNQn_WVRm3JgTheknG2nAf8JgJf2IkEdDHUeeNh2_FVw0zqkoYrx_Jdnh0tTHM4doIogQj5E-1-gpMr-hYbrSt-frHX7zJudmr4Ua9dpYJqh\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_62v4A_OluljacZwvty1GCn29g8kObUQJ0Vt-0y6ccJkaTuNnLYA_uIMG4AY7BNxAeb714H0Y0vX6M4WrtK_rEAigoiR-b3D3afehgqt8ApAfLO17zl_GJJAC5MVUKXmm_L4=\"\n      ]\n    },\n    {\n      \"text\": \"LightRAG averaged 11.2s query time vs GraphRAG's 23.6s in EMNLP 2025/OpenReview tests and scored 53.84% overall on GraphRAG-Bench (45.09% Novel, 62.59% Medical), beating MS-GraphRAG (48.05%) on Medical but trailing Vector RAG with reranking (55.39%) while consuming 100,832 query tokens on Novel (vs 879 for vanilla RAG).\",\n      \"project\": \"LightRAG\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4aOJQs1OES1t-VJq9XHeit928bwpq7haMj4V0lTwRDbPspNP_kJLUv-Kidgn6e6XVXsF452wA8dgb4K25nUhe1HRJ941GueVffvTeh6i3mxG1XZuf99Mq1GFzEHuzeq4=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdRGvGeA3POgIFVNv_QNBJrjoljcoLuhhdUa_S2Mmy_15SH-APo6VEts7eAvFGJZ__7P5OzoUiOWO9QIe5VFvkSW6tEJSk7EbRSXjL8pd0bDiDMKAW07DiI4C2e69fcg_Q\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuUoLWZnBDMYP8uOL2uoezklSYLEiocc0xJCSZy2jMzc5H-kIzYJg9_XgDPUxAggfz5qdsxPr7ix6rfK0eh-slztShD0Oe33g7O2HjqqpealCUvrhsAKSlTDMvgHJitH-4oYukGck=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoS8_RSy9j0bRGGy2_jJ7RiUI2TlO8PnW1l3v8WLnZSpYM9zaVBjiVpV45L2KzfRu-jvXOoO9O2loQhgXcoRXan_ZBVUZ6qfjjJqZ5Wpgb7yqrwoN9kA_AW9bHNJ0W\"\n      ]\n    }\n  ],\n  \"survey_errors\": [\n    {\n      \"project\": \"Temporal\",\n      \"claim\": \"Included in a domain of AI cognitive/memory architectures, graph-retrieval engines, and skill-equipping agent platforms.\",\n      \"finding\": \"Temporal is a general-purpose distributed Durable Execution engine (Workflows, Activities, Event History, Signals, Continue-As-New) that provides crash-recoverable execution beneath AI SDKs rather than implementing cognitive memory, skill libraries, or knowledge-graph indexing.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG16ZKA4mEVI6EzQEtHXYaU06i3edbEzvviwtDkpwpMhaI_4a7r37YS50DVTd_PRODXBEJkUZBV8LYWXbpYO6YD_7fInlf8i_Tggs_faGZEd37HsGBt1DfXHgLv3n8io-lI29bXzf5XKjAF7KcMh68=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuqDIYDLmfWlHHr6sEHkoVH31Kmv_vvOja-wt77bp6GWD4BEtCkacTnD2FFpuDT__CqV92EeJNStEC3KEXrklUzu8Stc_cFvDMA7Y7cKP-hMngI7DgChOc851x6DnkHGu-rD2Ra9d0jGbuzkt8nhj26Mv-W29UYg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEa6IyeVs1Y6n1LgnPtHdQA0EndsbfuATeJ-ENbKAkXhnFZqCIqrGs5hqg6rtVppu7iVSMT9bsUayVbNamtktrDlAehsSyDu_3_DEJs6tOuXIAy2lPV1kGjUaRH3gUu0UIuv_6G1fzy7r4BWRXN\"\n      ]\n    },\n    {\n      \"project\": \"GraphRAG\",\n      \"claim\": \"Grouped as a stateful runtime/knowledge substrate providing temporal or relational knowledge for long-running agents.\",\n      \"finding\": \"Microsoft GraphRAG is a batch document-indexing and RAG query pipeline (not an agent runtime or scheduler), lacks native temporal fact invalidation, leaves stale relationship_ids on incremental updates (#2627), and underperforms Vector RAG + reranker overall on GraphRAG-Bench (48.05% vs 55.39%) and on time-sensitive queries (-16.6%).\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8xmq9putcvEe-LlLQck3gzQanFr6IneWGytrazLtwxCQ9S27Wi4HdOYUgVtbRGn2G7EsfFpW9L-7P6Uz7paWOeqed32MFM-JHRDtkhdVLEB18HovMD2w5fl0RSiEb39Zi2KvR2efAjllfwThtDfIASqWR4LhHhwe3FEz6PpS9i1JO0YU3EZSrq_3OMAhx9mAdWSdl0De3wlqX3Z6vAV9Ma05Xp5rWZY9FD9PV5WOs1lMb7t9fEJ1oSjt1oA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvR3q4apSJUaiiEIXdfoi1LA-s6zv7CXfXdx_Ltg6DtiQ5EH63s9nTJHyWS2Li2L0TbULuOaI4XvQhxZB8yip37-PaphszIOHwN-WW6dTzjZTJixC1hOWIs2pT1o2wSO-gk6OWL9y2\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAIRD-gpdGbXo0tzm91_9KZqK65hvIwWi_V-vzyfp7jx_PN-0r07JZbolcOfzzehV2pirE2TS5d7EcHj9_WYL9fWDjlvkIV_-NUCdZ6eVSz7nyKPHBInG_IvYyGn-_53ScZ0z-Yg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoS8_RSy9j0bRGGy2_jJ7RiUI2TlO8PnW1l3v8WLnZSpYM9zaVBjiVpV45L2KzfRu-jvXOoO9O2loQhgXcoRXan_ZBVUZ6qfjjJqZ5Wpgb7yqrwoN9kA_AW9bHNJ0W\"\n      ]\n    },\n    {\n      \"project\": \"LightRAG\",\n      \"claim\": \"Grouped with stateful agent runtimes and temporal knowledge engines coordinating long-running workflows.\",\n      \"finding\": \"LightRAG is a document RAG indexing and retrieval library (not an agent runtime/orchestrator), lacks bi-temporal fact invalidation, and exhibits deletion/cache consistency bugs (#2442, #2765) while trailing Vector RAG + reranking overall on GraphRAG-Bench (53.84% vs 55.39%).\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOhUZCQE8BXjApv-Jj3Tlb_pD3VCgd1ciMiCOVLGMOI64FbNmL-1XaZ9JbGhTgFpIk1GoHBj_xvhmqgLvoWJobPSZ9JiPWELEYx1nRL6H9WbOViNJjkLfS2CA1\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_Gj2vqahUS_FB99P6Z9Xxa29f1e3pgZHC6pBkFNvLikIwVvQhWk-7Kk-UKzFT3lVXvwUzH6VzPpVbO6wZyNQIRWILWCaDXfvyzYXANvPJfmK9NZcmjoCngbTTznr00NikLsU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_62v4A_OluljacZwvty1GCn29g8kObUQJ0Vt-0y6ccJkaTuNnLYA_uIMG4AY7BNxAeb714H0Y0vX6M4WrtK_rEAigoiR-b3D3afehgqt8ApAfLO17zl_GJJAC5MVUKXmm_L4=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoS8_RSy9j0bRGGy2_jJ7RiUI2TlO8PnW1l3v8WLnZSpYM9zaVBjiVpV45L2KzfRu-jvXOoO9O2loQhgXcoRXan_ZBVUZ6qfjjJqZ5Wpgb7yqrwoN9kA_AW9bHNJ0W\"\n      ]\n    },\n    {\n      \"project\": \"MetaGPT\",\n      \"claim\": \"Described under stateful agent runtimes that persist and coordinate long-running software workflows.\",\n      \"finding\": \"MetaGPT stores RoleContext and Memory in in-memory Python objects without a durable crash-recovery state machine, suffered async race conditions on Memory.add during concurrent fan-out, and runs generated code unsandboxed on the host via exec()/subprocess.run(shell=True).\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2F193D_g9vEnL6moEodI6k784DeUVR09B8leNNW947ylTSV5biVJGnIrUMK6_A_qiSbTDWFt2b7uB54lPyERmTRXF7sT7JHeoHGcdtGkmi1EGTRwgcS63-A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtBr6aPDBuIr-hhGYlFhQyLROu7J3W4tadGhupYm_j_stW06dh1WsZMkHLkCsHQOSLyd4-w6z8V42QuvLDeDB-MNo5qGOLTSYhBxpZFWeD20DUCTTHiPUMDR1NZdJXkbrQ0ZKQnZHw71NlgPNC\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzZOk_uAjUg_52hQzG_6La2EHur82t54R0NxJrSWn4AHpS2f2sQwUTEyTTupSlIBGmSJJFLfc6UEPI6VrJi-Q_u8JLy-BtkCZbvZoyVLtubMXNsEEircpNEO17s7rUnhUJiFYNdGD9xZ2vqkTs\"\n      ]\n    },\n    {\n      \"project\": \"OpenCog Hyperon\",\n      \"claim\": \"Framed as coordinating long-running agents across real-world software and business workflows.\",\n      \"finding\": \"OpenCog Hyperon is an active pre-alpha AGI research framework (MeTTa, AtomSpace, DAS, MORK) focused on symbolic/probabilistic reasoning and BioAtomSpace R&D, lacking enterprise business-workflow deployment audits, LLM budget controls, or tool sandboxing.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0NpZc3ZHzqo-nN_nVBz0t7XCW-mgiz9i95yizwzpgTzR7F-aBINfDJ8rOC-7K8kQFBx9gRkzcm4yR88RrxdpBm1ed2eyK4IMZv0nQmyROc_ZkvJRVavaW3B8u4ZtVs805WBusjtXhig==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKzJl4x6ML0eT4sjS3FmwYrMbVJtDY0G75Q2ixQWNcTHT964ltestKfl2wYGyJeVc8jn_77nyNQOxN0P2fPp4cHHSH2hPTyTpmNBeieAYPWL3sVxRwE9G2-a11C66OUEjJCK-HvdZ9cEglABITLlw9wOSGQWDUYtvOuLntjIOzRcLYdLRsXW8t4oEbYKnq7DK0BHTB9uwLvnrRGskfqjpVW2SSUzLE\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcmJs9zEkhUup2iX5GKaHLFVTX-1sg2eL_D2UwTPZoq_uFPEdURaMkHp1XQJTbpFVD3cZXOX-Jk2D5Q-2ZDlGUsOTGi76y5sC3AH60f-fNzJsw6TUGOWSq7zhWcwkAE0xh0sDAo5E4_p34yGBdMt4mHeue9I1ePmh1N8MGarezv7EYnH9yk5DK4tOURmsCUqSXiClCpo54N-WYBq4Oq6w=\"\n      ]\n    },\n    {\n      \"project\": \"AIOS\",\n      \"claim\": \"Positioned alongside production execution platforms for real-world software and business workflows.\",\n      \"finding\": \"AIOS is an academic prototype (Rutgers COLM 2025) evaluated on concurrent LLM-request benchmarks rather than real-world enterprise workflows, and its performance-oriented Rust rewrite (aios-rs) remains a minimal non-parity placeholder scaffold.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBbFzFPj6HFjPDak9T8SzKmuwYKcMpiFMySMdpT7_skfd3RWKKokTi_uuTbepYeMdN7AsJ7nhJBgelQjZXoEMDWXq3Zpj1upjhD91-pfMGFW6oXxSGsg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdk7QiC82A6gES6F7wfsfxcGCdgvvhRYuWOm8xxQt633kNU4CebcMKA1n96nPwFQEai3z2zTfDhG1IkIvRHWRWWPRVQL6B7gV4A_lu1ai4GJI8dm31E-8ITQ==\"\n      ]\n    },\n    {\n      \"project\": \"OpenClaw\",\n      \"claim\": \"Implies governed, skill-equipped execution for long-running workflows.\",\n      \"finding\": \"OpenClaw disables tool sandboxing by default, has 470 documented security advisories (including CVE-2026-25253 one-click RCE and lexical exec-allowlist bypasses), and suffered widespread supply-chain compromise on ClawHub (1,100+ ClawHavoc infostealers; 13.4% critical flaws in Snyk's ToxicSkills audit).\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9ywKoy2wNOyrcNSGW7DFBxYxYsxyRN4nO4i4Dp_A0FuRgxxh3XLwaxsN-nXAozzEaqgjz7K7-0joQPzWhIIsbtw0RrzSgLLcb-gHbkMA8QwUf88XtK-aiNstBCU37fh0a\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqDtTt4kshNaC8lRRYptDdhUTBGsTUI9cECnQV9PeNkuxavWehZoh9ZipvbtECCzUtI3530OrabZvu79lDA8X4UIoLWSppmverRV79E0-o9tU60BqUDIM5Hw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvdMOv5sQHxIdbdRUG8IQbKtQ8i5JuqjJ43B-LGMhZcbu6Y03RIhemyaYy9sqcJD5Ynaofp2jE-0GFIcXjS71UCEKJtC-0GNUKH57NrBnpbsQUMIA7NoLMFOaWusiYxaRmBeSAKsbdjrPzpZmI_n6pRIhkFAmNM-Zidz1nx2mmEzeQ4__t90oz2DtOuteTKiFuXMCtsmLdERtLZTU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9jmbzzSE9plDwb_5RV9s0IP9ropZwooJnWkAzu6Np0nyFWWyH4QIldcKQXQ4T6NiQlmbxMuFkjfyLUanQz0JlsG1s7MlI0183BnkhJWpKfwY-dMmhDb-apgAEHFjlkdXWZTuPtClPefWPYquP-7SfoXz1oqW0TwTi\"\n      ]\n    },\n    {\n      \"project\": \"Hermes Agent\",\n      \"claim\": \"Implies governed, reliable self-improving skill execution across workflows.\",\n      \"finding\": \"Independent security audit #7826 found default local execution runs unsandboxed bash -c on the host with no file-read denylist and unconditional approval bypasses in container modes, issue #4146 exposed sandboxed code calling host terminal() via RPC, and no standardized agent benchmarks substantiate its self-improvement claims.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHXdu25BuRmf1pArci76KVscjm2HHElVHpI8caLKPNlzqNHp81lSQ9PEOu9hmlXBDxQiX9zPoxQs6Ru6Hv96DHBvqi_0LYSvSxDpUPlYkk5vy_9Q1geII0IDD4t9u-QduW1JeTmZKgPlCdGvnNy7A==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQwYgp7PWW_gNMmkW2y7bfO4nA6X2q1JDzEKYp2l5UUX-qxYUO0hSMaGGJ78AYUpU3uyeABy2art4N1WOb0Gd-dgNNhtMORoSGTWM1G7Va1-GEeZJs6lhg6NVtM-amrkhW8dPmVER19gwk-7XQw==\"\n      ]\n    }\n  ],\n  \"unresolved\": [\n    \"No independently reproduced, same-model/same-judge head-to-head LongMemEval, LoCoMo, or DMR benchmark suite covers Letta, Graphiti, and Hermes Agent together (vendors grade their own benchmarks and Letta lacks a standardized LongMemEval score).\",\n    \"Standardized agentic benchmark scores (e.g., SWE-bench, LongMemEval, DMR) and audited enterprise production reliability/throughput numbers were not found for Paperclip, Hermes Agent, AIOS, or OpenCog Hyperon.\",\n    \"CAMEL-AI OWL's GAIA test-set score (as distinct from validation) and measured production throughput/failure-recovery metrics for MetaGPT and CAMEL-AI Workforce could not be verified from primary sources.\",\n    \"Full open-source availability and independent GraphRAG-Bench accuracy/latency measurements for Microsoft's LazyGraphRAG inside microsoft/graphrag remain unresolved amid delayed integration (Issue #1490) and community reports of 22-minute cold-query setups (Discussion #2061).\"\n  ]\n}\n```"
+}

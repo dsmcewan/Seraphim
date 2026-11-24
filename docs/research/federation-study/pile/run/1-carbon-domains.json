@@ -1,0 +1,449 @@
+{
+ "id": "1-carbon-domains",
+ "asked": "gemini-4-carbon",
+ "served": "gemini-4-carbon",
+ "seconds": 292,
+ "request_sha256": "252f49cea96d76f9f8c5c061cb20a0ed02b755fc7d048673533dc476ef4bb824",
+ "prompt_chars": 13272,
+ "usage": {
+  "promptTokenCount": 2530,
+  "candidatesTokenCount": 4231,
+  "totalTokenCount": 19577,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2530
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4231
+   }
+  ],
+  "thoughtsTokenCount": 12816,
+  "serviceTier": "standard"
+ },
+ "search_queries": [
+  "\"Hermes Agent\" AI skills",
+  "\"AlphaProof\" \"Lean\" DeepMind formal proofs",
+  "\"ShinkaEvolve\" OR \"OpenEvolve\" AI",
+  "\"Darwin Gödel Machine\" AI Sakana",
+  "\"Paperclip\" AI agent company budgets hierarchy",
+  "\"Graphiti\" temporal knowledge graph Zep",
+  "\"DeepEval\" \"Promptfoo\" AI evaluation",
+  "\"Agent Laboratory\" AI research",
+  "\"The AI Scientist v2\" Sakana",
+  "\"DSPy\" Stanford language model pipelines",
+  "\"AlphaFold\" DeepMind molecular structure prediction",
+  "\"AgentSociety\" LLM simulation",
+  "\"OASIS\" CAMEL-AI social simulation",
+  "\"AIDE\" machine learning agent Weco",
+  "\"AlphaChip\" DeepMind chip design controversy OR reinforcement learning",
+  "\"GEPA\" prompt evolution AI",
+  "\"OpenClaw\" AI agent",
+  "\"Kosmos\" autonomous scientific AI",
+  "\"Virtual Lab\" AI scientists Stanford OR Zou",
+  "\"CAMEL-AI\" agent society framework",
+  "\"MetaGPT\" software company agents",
+  "\"AlphaEvolve\" DeepMind",
+  "\"Generative Agents\" Smallville Stanford",
+  "\"AIOS\" LLM agent operating system",
+  "\"AgentDojo\" prompt injection agents",
+  "\"Letta\" MemGPT stateful agents memory",
+  "\"Project Sid\" 1000 agents GitHub Altera",
+  "\"Inspect AI\" UK AISI evaluations",
+  "\"Cedar\" policy language AWS \"Open Policy Agent\"",
+  "\"OpenHands\" \"Claude Code\" \"Codex\" \"Gemini\"",
+  "\"NIST Dioptra\" AI",
+  "\"GraphRAG\" Microsoft \"LightRAG\" HKUDS",
+  "\"METR\" \"Vivaria\" \"Inspect\"",
+  "\"Genie\" Google DeepMind generative world model",
+  "\"AI Town\" Convex virtual community",
+  "\"Sakana RSI Lab\" OR \"Sakana\" \"RSI\"",
+  "\"Voyager\" Minecraft LLM agent skills",
+  "\"Temporal\" durable execution workflow",
+  "\"AlphaProof\" DeepMind IMO 2024 Lean",
+  "\"OpenCog Hyperon\" AGI symbolic neural",
+  "\"Lean\" theorem prover \"Lean FRO\" formal verification"
+ ],
+ "grounding": [
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHkz4a5tLPkQXyzF1U-vrm9TZhOi9G5ovQkDoOXH8Ky6J2q5NnrkcEGu7oEXsV-FcAOr8KEkNOLVS4WdV6UAo2Lm8PQBQD9h-az7jLCWf_QtEv-en2kfw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOcE-12-2QakU9Zhmjog5_vT4Zs_yRN94HP_GqLm8TQsoY_3S9Yx5--mje9ZVk80ogmDbiwgVTEvUDyr8oihZjOQhV2naAwvE3sajSQ4v4n2hYYXOhWQ==",
+   "title": "sakana.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTbuP3BfppZqyjwK5Z0yjfzNfOvPjwyqI0RVKMFzA1MTG5viLKS1lt8S_xfz75Jcajf0h-_U_8Mt_8kEOAnTu9Oa8XI4otqxHOvPr4ow==",
+   "title": "sakana.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZ_U_OKfMlwKVOf4mXvfXL5mGH56JBY8Yv2YWxLjT3M_Y9M5LdtRdW8cT04sUeCDnn6O3Cg4j9CLSsc_tA_5LcUjJ2HFYpo3yuHtSo7ZrWAcH_vsvm",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdyxEwoZ-hWpcUrosQeKleAGzFRQF3CuOcBuu5Ch-_kNkn941BxkENuWzmyJF1rmCfAZjHWIoMJy98lIm3OpFl-7wuQnfZPNblnO6VMjBqXNzSSMqh",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHASV7ehLpk7CBKPhP8hYPkvFbOqqsqJNZQVs77HU0E0WFxa17p6YHbNl_msgYWoMZh_18-dOZ7_1U4zLLftbz4udxGuDxZNF0sifiN8JL_iksPt58lsYyly8UAW6JCJQ==",
+   "title": "nih.gov"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQErOY7nmQ3yn8eVvLPHXp_fj-xWDWNWDsKFh8KZT8Uc_WyAXo5SDvoWgsBIsSH8k8Yn2tstucA3U389t31PIl4RyVzGYEC81k253dxBQrlH5j-It4QjfPcAFA0zwi89pjGEp2Lf2AfUCnOdm69mXvRg4nnxoJA3xtzZXqjPB4D-u1mp0l91-e_di-qkR_dd_Fq4KngVPA==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQPtOal3hPe7HaAfgUK5vxEJX5WvCnU-bDY-5ug8UNJD5jxaExhtejIdpK2vTXzmcyBjY_dGXcjyQZ6B4dQ3PEPdLUJImpps6ONfMjMFWz0zDk-gvuHw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9RkFRVQegAEGWjlbJlg-kkIHLWd86OCrUrRTh63UjN1Cv3lRyNfG2Z3jXqP7KaiO4yUWGDjKDgmAd99ObaEI0dE080pnimWJCFTsTjCcqmnT0IPJ-5USbVEo2iJkqXM4I",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_WPR3HMfqg8IJzM8Df3uDsw75HSRxTmpXu-frrGt50EXdTXtHEsldfD3iTgnRLRFFtwlqRjJnqeQ0uCW-zFIX09mQ3w0h1UA_Hvqv1SPqfb-bO-AC_WeDV35TvUr7RkF8yvs-s4hwXCiNZyviDBePJcRNK6XMtK1MJ2dwwI04vj3UoG6L12vuAzx8uEwbmrQSQdwUCXuj3AT163pHAvs=",
+   "title": "deepmind.google"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9Wm3fNi_oV49JI6IEW7Sbll7Jbo7NJ_6J_xUnuuEKcRJLkxlyCvYwrhqE56y67cmR9tgUJuNJ-_h119KPRcFCUoOPAo4rA_8Zhyr0wnfJXo-E1j4qNR3YFUbGLpcTL3DTltB0LBOwUxEEbI5shIr6c9VAvddbiC8nWgIIPIUyFGYVt4jwz2otCXjYKEpjXGI26dcP4UJBEbtIu1TIF8Di58LPPw0cTg==",
+   "title": "stanford.edu"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFg0bFUwI8fziJKITHk9pWDcEXFceUwAGy_s6pR-dNmx4TugiHL9xzPE3ySFNky1Melj00A8n3f9OW46P54JzUpXHUJjq3zZcECOmvA6khPAv_6vwxbGxVuauiNaRg=",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRhagDla1rtOVDDO0ZmfFQ_YSIvWbWwcDm5ZW10F0zuLY--kFAlegkmFpYNii2YfEp_IqDs7QI6WoUshb2_E01TXkCLaShJWulql4puTTnNXOaG7bxDT11aRe5XKNNTqw=",
+   "title": "deepmind.google"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMI3775dGDqTg6qa3UxLOqL6cU4gdzrNrO8-YXr5bYDZqaS7xqoegsk1apSHQEhVTv1DTKUaxmQya8atEd3nK8pcIUBqYwsqxQuxU9fFcoYEqfeOC0pWe8a20ts-2coDugnqmnoyiXG8o_MkUKKSWWUWNq",
+   "title": "natureasia.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwBlihtOWHTYjyh9qcA9UnRMrsR6y9Ic1EY7rrY_4rSnJpqZ2gZ83zViJN5Rhdcvj_UMxwAj4sWHhgHAXhyN3yKWSb0eGIrFhYvOaLIQ-tQAasLatF87bjJqbf3OWx0sipqhj6yMFiIr4MRNC7Scj9XyGNrzX5HBsONg==",
+   "title": "substack.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnSSchtEsxepGp2pxCpEAsN8ABOM-tKhKb2Co9uCAFgUNzOkPA4oyOU5N8VBjAOgDO9MC13tJruR6arUgQ_usM9OQ-ZaK5Qi8aF3BmvTZu2rnYEtwBBfWFDw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_q6Nlryr3pU50dCXA0gATzI89CQffG4K3TMbr6ktETc1GA6K4_rE4QaloPnsziosTL9GxKFkZ2lpiKOryB1MmUrYai-iCDiUwDmIA69r38Nw5yw-okABkh0yU3YgvSjNHt0V5zLK1t8JtqhpuIVDv5Wpbx7__lXLKFE8la7255lty5-8lop9ONpdKFHajgMB707zcq5PA",
+   "title": "researchgate.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHusElyjyW4cPiFF5hnEtz62eZA6p-WpN3QLEZdMMbnlHaFkD7mBH_hZfP1XkHYf0tJHFtDYz-5vP2wy7TbxXRAMPBgzQgqmLhuK3XFqDd69atWZ8wxd8z6tnEjG57vaPfr47nu4trL",
+   "title": "sakana.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoK-C0zxOkQ7rDvBS9sGSsRT6siwXp5n9Pi5qYl8ohirsRJChJnD_9vcBUv-sOsOIqlT7fgf-MwYj1z8OPv5-OmlTtJHrTBDDWEM89penYYkWJU4K3wg==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-Sem7D6cCwvLnH2mzkuhXqCD9n3WJKwGVMrIsukSEV-5RwBrFWVIB7dyToAYQc8LrPEaAz7Yk_U5qnt001c7oGSeg8Ma7bVygOFk4wsA6Fjs8PxdX_QnxDgoQf9M=",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHK_ugJ3oq4nCBfoD6PrGwQQI_f8UI6AGqqfHstkpIlG6cveKRGOwoA9TeLN60txsOcYYXLBYim1c6l5mN7BqIgX9HMAuj5WDcD7PwW9xOTL2YUnn4BZIekI5RaeepS8_mXo7XFGPMAHyaYYF6Iu7Vr-ioiUA==",
+   "title": "webvise.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGgiM74qadepluiOL9tVYYBJ0aAI_lRjkecdJ4mt5Xr_ij2befqVxiSr_u83V5OSHahddcLybkORdSlfQkuYPuDaSkIeS6m2I5CAoH4JEpYtGKJri_MC7hLRgI",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD1E08F6j9ECI7bzsbS3Cz3D0eSVRVyymQO-lctBpw1EMS9117rzz3fk_c-jlvS_UsJ-mmtJSowvrKHJTr05G67ETrctSH87sg8w56llEVviCM",
+   "title": "hermes-agent.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtWVYEW85g3Vg2gjdI6qLVpbaizyzVUIsB11v4eSqHC6J9rS8RaqHuZrvzyMaQHwYHE4rntIMYZdS5VtxTcZp_PCJSxwn9d8X1Wgu4i6HDFw-Ynqijf334W6PRW7O2g_7pSQ==",
+   "title": "aiagentslist.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFkPi_eJnidz3CFbjFtpED0wWbXRIheu6mg1tzXuLZ4b40_Bje0DOr0nSWuCp651cfzgs427p_MnLee1k7DTU345bevz6IbyxHLfGkpdjmhZ6xxN2YVtw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCJ_FcY68V0r7iL-55mqbvKfSh3TaSkdzCtwvWef34uemjmxMqgLXR6tWUWUaeCvfc3kGMYtHHPAa7jX1ugavu_ccOzy0Y_saQlJ5ChMRkSMRDILsxfQD_6R4ut-62y5c=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyLJ475ccXEAnbnwdqvEAWGHMHhMqoMiPaHeYUHdyBoRddG-7KTQ5tmzTPNeE3n1iOdPvt6LnLTvJ03MbZ9BdfiOMOT_PbeQgQPc_lkWL1ykjYA0if",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHB5c0jsPmkM2enlJHvAp-Im7a467eiNzyXWkZseu4UUa4rAfthRlTMgICcBt9KxFRM0CDlS7dee8HoPcf3JFGlmqU2XtLACw3_IC3QVOpG36iVBOJ_yajY5uYhdQ==",
+   "title": "aipotluck.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFWbRtR2o2RGfPhdazjWC_R7qRQag9Lm4SJUA-s_AmN0gYmQAqVrsc0adDM-BfU-6QYbhfIDFh764CNCHE22zUe1sMkHh92vjUo0ueMyudRCCb8M6_NiNwhFnD9oNofwtAQoNcViwC4vBgBjNw1O-eZx8H6aUqQWeVxw==",
+   "title": "pydantic.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxiljjvw5zl-S4Too-P2TmenLJSNjJdx5OgdWgFHuB7UlGKnZtbGnVjCm-I7cq6BG94Bg8KAwoYgmHMT2KfT4Z3uXe9eng9DmOoSMBZFQomz8kz82Xgd_hBDq44bX_fMQt2vdiAE5FZxfuY6S7",
+   "title": "superintelligence.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYcv90zt8ZGPv76vDOytkNgusWgBdHgJEk4XRHF-x0o9dakIFF1iukEoLeGZbdSRtUT34AT8c7_724F8GAAGgVyzq0FB_Lv-B7Q93HcRWaNiaI66eQsfR5ok2ZQ4bl0k2IEXd7gOOPltGliDkOTB-zNKCdZjju0w-c96yppCiOWd8wInpmzVbGCEULUJLsVgAaHV3AdqmDbdY-fT_TM1utAeC7NA==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHevudrBptyjDJ-YDvI8vEuIe8FFu6T37ku7COE00Smb-8doRLNf-dUnf6W1y0ivAGpTCR8FCnbJW19PAvVPtnId8m2ukcYvy8x0IXnXwxFWF9-UJGHCJm7XSUjsmpcgjVwdx0WQJsbI--JekdaqdbV",
+   "title": "typegraph.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQ7JjPrC4zRh8VZmnBecciWVLRX72quU8R1f2m1ID3YBv0nQ-lYbiylx6fTFMghcYyns7CWDGgfHRkYrG3A3ZbsLLHzRkHbQXUHSseFp8lepIJLV3M6gn91eJ7bwoTKSalQWGbdFPZ6V0wY4a4qxStLRRQCMFo6Tii-Q==",
+   "title": "nousresearch.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6kFHNVIUTvhsNrtvDCX985miYR-RBHAmrcsxeygPsFNzGeP0Z-0Lkjie1wHS3OHeNYHTdzugy8T6AVurn4L6b6wmGAAY0FtZT4VZGg9gqz2nhNp4bSfErf66s67Rf",
+   "title": "huggingface.co"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSOxUl24G01BjVv4tYBSQm8ElCd5XYF6P90yi78jkp1p8nB9AUAbXJ3SCqs1b2CDu4zuIEkENDfQK6cTMR0hgMN9bCJnWAAe0bZ47WQ6U1J4xaft4B2snF7eo03S_SGXhAIw==",
+   "title": "deepwiki.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEu72f5yg2cNwrazeC_x4CZ7YI0WTXNgeCPFQ4uTfqwi4KO6hcsKTo9TXguFFsw-nlf-8-Lk6n7RJ7ZEadoz29xw7S3flZmKt1tCPQrkggTjYsxd1o6",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE30rIneNte-2h2l3yeT943GOMYn2UkK2wpwwpkAIUf0qtB5mvqEqtzU06_ct9KRJWvw41yUrvr4TtHAO4vq7X9ajsrF5Qv8ebixMFSMvv2gVcpJaHmPlrArjcD4yzYuL2re0yyu4m3wlbm9Vbz3A==",
+   "title": "promptquorum.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeZUKJIwmtoGxd6V6CSQITnsVWzmvw08o03TqvpuCQtMlIbH9jCqb1BgcJ0b0wRYsUf4TBM5LU5aNaN2nkFhpqM2uNOcwZ1yeiO-927v09Gb0ihGOaFrpdAf7hmxvNRQhCqMpzmJwH515NcN6H5vcP_zgb5A1PPi58N0cFk2toj74PtdjaF4dQOjXexjNm5Y2jTcRh1oiG",
+   "title": "pipecode.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFPe-fDMnDvuU0RlXIDD-8uSFcZe4BC3oV7JuxKcHVpu-qUlDe37dkPVxhO3fcDlvaHdCooChT-9TqV54OBGeEilLQRrFCU37M9rQA4S_jXC9f37P3CO2aYemo4Z7sKCaxskFnKcDIU7yM=",
+   "title": "singularitynet.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGq1cBGXN64K6lT_6Zv5yDRIZxq4wYUWYVQhRGhnaIDpvBj5XrnkB1psrm4QTGkGBpVu3oJTnlRhWTumkFqx9KJkzvuDWzRRKQDNeQSJh15v5-Q2JjIBH6MtyFU2lBJBEE=",
+   "title": "plur.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEScrYzf50e4ELIQfjvXWY0es3bzwFP0EdKwGyQggRyKvbjbC9WmiykWJkW1XXo0EsY_eiQ9sRtflZBMN4gGHzlbIylbr-bOd86bAl4wGt3y8hnPX6HCwuzhj05jn9mwPT5La1c5hmSGPyXO0oBnCycF9pw2MMANpqmaMYtT18n",
+   "title": "menuagentic.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhydx6SECfF25c4ZSCUtHIcxbkxL3svRANab6NOEfhsRO9TMuKFTcbpmO6Lfegn-CFl4TmUL4dPHnj39GvcuwjBu_SOh1gwn9v11sx1MJeLh_WKMGy9aDqkewpSBZ_",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHC71IJM61SaxJA38ipd6QU077ggTfijDADe_gEGvO6XLYzielJ1NOGscUknp8H0fljId2FKHPv5uvKM0zoWcDAaAscGjGYS_bwk5zU-1pjDTSuK3w5Bw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFj8fErhAPW8C5MwBdRsGQt6dpLfvTBIkMZS-68q7JQq29U25Zwz8tVU7AVD9CQlxGQ9kejf7Yz3WBQ1UnPomALAiWU05TzAqXHuJ8a7OW21tcPcW3UFFg=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKRerFxIahokxU6phHYCo7PJR7Ymiuh-8c16sA3hfSMxRfAdDgQvC_2tNWMlmUDPjodGQBc2vKclFCJTHjMQrSqrFKOU8hF51tPm0J_FH0lZEvcOEr9Q==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpKxDywFopamht5dcr6PfVzzIaVgwrqDXXwRewNhG3ENGGZ5JlqZX55cp3CTvQQHgKYJ6IZ-NGqfAI8V8jnrjThp1b_3mn8St7cXn3vC-jyUKkFLQrVuhsZsI=",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0WKa9kNaq60wVwz3myWEUZQRD1OqNvVOmWY6mWuKlCLqDzCMP3lmPgugTxYmMSOouz59ZtfHpMY8rFAW1ZlTqhGyWFk8fPJ-4Jm4anhfmrwfSGg==",
+   "title": "minedojo.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiVjycoGPRuKEEeEMRqVALos_lSYhXzZwXgq5krESqfBF_uxjuHXV9vKQtgFKUJC_hdUZ-LvxbyE73Ko8wtKyLS_ncmI1uNZilOhAVQgIhdcl6vJYDmixgM0g1RUfTYhS1MVM9R4cw",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYZTVNFROlbNrfa36zAF4MZE11j6R0Lu2PB6AhQMkSsSGvvRhPtwP7zvCOZblnBw_GXDQMHHVv_GlZzj248or20WUmNzu2PUBye4zG62WWt6DSy7zvBIN5_1kEo7DHJaRR",
+   "title": "youtube.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc8JXzYKzDYGUO3xYUJkDHm-e_yECKUc4t5K54vtaoxzhHYLuLFL3ceLByEM8udTSduirwTogbeXrEonNi0wukovdCodrSm9UdaNzUELZfJ_Ib4XT7w9U62-OEJw==",
+   "title": "hal.science"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEm9KmHwHbG5FlVQ9rXuS3EX_d4rgLB-1qZKgFoZoaLfCo_Pgi4chW2JAbhQOpwBpWKsHV7Cy7FCXvCJrRcDE0jfy3mh2J_sbGZTAfEWp7c_wuNuRsJFVsgn4N0wuD4pYniuJn22OcBKcgsohijWsS_m3xKY7XMIf8yFLrtupo=",
+   "title": "daily.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNF1qEj7kuSvS7vdVSUD-GwZllLyu9aS6uO1ptkC-9qEvIQtT_GXR1wZxE6JWve-ft11IN5aC0lODXEaDW0grWwnI4ET4r4uCpwE85Pd4RAyidYkZ6B4nVd67a",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGttY4esC484EtEkqRmRVLlsls2M3EAexPX2ugw7YXb3c1QvNWU-dMPzVV5UrbYL2ShGroWjANPbvptB_cYIoVXXc0LiN7KwpaQTjoVcSMdJbjCgdQzqJIYWmi7",
+   "title": "datacamp.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3sWYh0cQLVu2dIBJ9I6mx4jG-PEH7uTJMTN9rQaaB4knyuoAMDkgEOrG5fhtaOmVYgj9kXcwvnGuMx1nHAwQUhnhuS78Zm5aoxiFjh6bTt5qe5SozS866N299PF2UDYFoabAAAx7M35NaGHemlGt74L9D_GH_kyVhP7ufonsoQyYgNF6X",
+   "title": "goremy.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdOraz0BS6N_q8n-f5utidnpQZ566qs0UoXr6reiq4j9b7Fq0aLfgeqID18yrO2zAwV-_eHm5potvjJRxsbFYX047PfgNZ5Cl8HNLZCf0S_KgrKevDBL_GMyjCLtWPDLZdK8yMXS02g-e32ii_rf6N5BekUdWMhobb23Ghwcr0uloDPZuWlyA=",
+   "title": "techcrunch.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUYk9_DHqRfsGwZRQU3rEPobsly-TW771GTRronl_lp92mnceKSLu2AD7pLhKY4wX9UIL--iKxzHZ-e8jJH33Grjg3-v4sBGQe-ANKAehO_Wk=",
+   "title": "aisi.org.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOuRzSc0YpMsnHGHzAhSj_38qKGpWvRhTMORdzH-uSS-1TEY_2EGixa_2vQLxt7k6lHmaa2GnVreuLeEIvVH-M6ccTZQYIxnzwrsSpQahBj1yknhHO",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFk64WjlL3qoho4JsrYpSR2u1FpYvWBsI-LfZ4uCtBI1TkMuAcDn4t0cR0Xa8NnRlNgczVXO9TJ4GIiuSwiKPzvp_iswa78IEltAhv3rGywHZH39DwUQGqprzWvfXuPcxlEHYnfGx7Q3BDjxDmX3MFULdtRahZLxxbQJbqnvCvOoyaBUA27WuGWLoHkrjXPKsq9cRQXgobHw4HCxA==",
+   "title": "amazon.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBX2pAtzEmIHGz-23LoufruKMIWfXLMF5ldHrdqiWu9VtkrQAyqoY7vf3zyiQa2QT40xSOW0ceI4VSw3rSxWfo5uCucnMcTNdbFnvBtwWrqqjOAIEse15pUQsusU_Zx55j03m0YlaS_Wc=",
+   "title": "osohq.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSg7RggbgXE1a5Gq65eX2eqiBTTm2EjDZoc3K_Rykm5qDigFvjJ3sKZ1sY6RPtwyScX6fE3LsUmVoOgInelmp8glEoMBArWT9Y2p18q8a2jDkHUDD5KctKglDkTECQrKY-",
+   "title": "genai.qa"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFusjRg8xuC_Oamg5yyElTea0g-kuqFxyZ1mcIPd7nhyPtjTNdFEFAfeOtO4EUEPQ89zZcoeViKVL8z4TA6F0Dp9-hJ9HKsT2LXDwmqKOnt5yls8xepRTXtcu7kKIvdyfwMztB8nPCmY2DX",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHf5eXKhjLJy_wtmxDxpOGc0V7wdD200UGsFSNqyQaO0NNt5qAB9Pn_zQLJW0Xk0cc0_o_OtXxFXqZ8QDG2gMjDmhd5C0QTwlJ4k_5ERFAxVX4S99GA43OOa9haALjM",
+   "title": "latent.space"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHS2FKn1hfq9zRAHzqIrTtKYFCurREA5dEEkssfC1aeDokwOemnhR7UMRsI-FO-jy3LPLEaJPvReq-AZ-pdhYEvSaiXsQjX4b9rDVmWR9WdUNp0JuNBxbSAfH5CrZcr_LnjdFIN13l2kiHCgVU=",
+   "title": "qaskills.sh"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMJFSJ9KbOs-ePCoIkMj7-QwqsxuiqYQNX4CcjHkrhkniotaAiIukpm9_d8LtIekH8DfAUusCmET5hjfCX7UqMQxUyoGT4ErvmX9NAW9Ld4WQUcfy65mGQAjtNwzsUUBiN8f3AzKhaKrUot-8CVVg=",
+   "title": "deepinspect.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9zbaOajaFy7yFqz8IMWtbzQhwebqwpkuujsO8Z2fBhNwufcUgTTiwfclU3ThlbL6gAqEk6F2sY9aMvtwIUj5mqAz1cZ70IBgvE0l0c382_XQpWtinxogH7yqkg9H9i2Nrn85rAKXzdTBgaToN-k4eB_6nsFdJRUVBtejXUSuWnnaqdFgF54i-4w==",
+   "title": "harness.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF8z1f7FHI4kz4WdAQm5LzHM69E-SGLT4zCBPSCp0gZz673sGPhbHzSUi_xw44Z-HwGHpjifOYpvSt99Ka0moivkHt2gTJuBZlDOcame53Xtc0kQnCSAWpGTCC5iqpa2NWgt63N5oURMhX_GAXraOwtA94GKw41LerbAmso-CSe7fuJHdxiVeo=",
+   "title": "zop.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRT8tSIR2yka6xFFtkUPSiAnmYVjvA2HQBgmTlsAbqV2H2RlJsT75srury100yM_miEa4Sl0HXqAwuROEDSAqm-Wju1oNCTtDhA37fNi83fnqPdGvBCplasFGDQKQmuWvBtTk__S4rN9dLLEYPTCBxKG33dWV0Wy2v0ze-KAcPqCFlofh9dvo_SXUl4aeh0HTHWnCnp35Ied31REKTphBTo-GEUIfP0SY=",
+   "title": "machinelearningmastery.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgP58r84dUtxV8uEGC5erPx2jbnxrW_UxxJwEDuYx0hMwHASOjhDdiTBKTHj6WDyLlTCigih_tuaaBurJLlE7VFS22HDqDLvTjiMazERJ3fEg_1WreREJtuq_ogYAsWuV8PkUxj2_IQRAewi53QU5SKz3Z4cqs30JElPs=",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI_guIP9BGKqyrBncx898Tloy2tt763IfG83VNkx8-kPfB3JtIqz_urmLgyN2sTIOlJkAbNQKqukPgCLo-4tSWXyBvuvu1UqQKYWhlaVIKJSOAgYxHV1E4ugIu-tJF1OfOWBavWlG65bt5rtWrbOMuCNApqmJZjuj4tG04QyO2HmomWeXEk1jqtn20Uu-QA0GBUav_RnFb4f7EsIgVeoVRC5ATlqJrKTP_D5C4e0bSQJ45Q-oaR9rC5CraJ_3V",
+   "title": "wordpress.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZcDVOtc_DbfKdoTDGpMtdVybNcTYTQSWnXM83xtk-DZ03n2CrowiyPOQp9UKniHWftUYCQ1OuhvMfdKQZlugIBV6hLC_1M1xV200epPNJ6p5A1laBTfopgbm9OM3AhlB9mQ==",
+   "title": "encore.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGFjcAsdYLFODHrZX8En9MeUyGHX47wWnvcDyrx0IV-m1gIOB6IRwSzBFdx8VOCqg7737nXk7tKaCZdW2LfD1OVy1AZ9iFrpcyvcFo0YDr-RVzlbBoKxA==",
+   "title": "lean-lang.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMERy6kgCwx37eHpu_X1Xq1E2c_bqDKp6t5Crxi4GhnyLdKBPbVDdYkzrc4ovuEq2GdK8tim-_TkIh6EKq-VjDsDkpFx7YuaSjMCPnZOKOXQ==",
+   "title": "sakana.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD39Xto1B2sJ0ffWqk00r5jKHUp0aiJQzxyAPnodSowExV0OvjKGGXlf3ay_RzfvHjNMFrkQ7cFAfIc5A4Afs0L6pk3I5Hb5o7ofO0980Zv61iWRBeK8mOW-dJgQLRMpBhvJM0e8aPMwaKUnFLFlxNs1MGK033gnpe9J6SVAyylEVS4Xa_rythdIkLEkg86F1v",
+   "title": "menlotimes.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4WU4h7XTJBYnjDOe8_uBBNMRhu3UBRnbLtbrT88utrgn-2X2UcQ6QUqnnP0vo7Nfc1e09RRKGtPQwaISmt6BAFu5kDw5sQlJd3mIVXlNpwybu43DKDbyb1ujFBBtXDOsJ_l2FHyUZVWfh",
+   "title": "aclanthology.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzR0sz1HyyfJ9-3qKLmHdOB564sXJCHIV9bipw2nsRh6-d94tLY2t5mhcYh0gEqDaP9rHxn_0fVs0N6updB8kpESJvSoevpHhdYajChPf3NzLbFRFkhxMr0HphCYaB_1VYsZsg6wjWvbsW4rULedbyb5xMrq72RU5lKNu8TOsNgqksSxmIpPbI",
+   "title": "bycloud.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsrlD9fLq4FZHzZMkRekFvjOrLSpUQ6fyp9kodXrOLZTFQSoQs1j8rMw8jOiBQAeD8B9d-TH7-7yNOc6NSEy_WP5pf-t-Qe7TF_U-jy9HtRbZNSj6WoQqt",
+   "title": "iclr.cc"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYY-2G1oy-QwTghRbh_d8h9rBYXGGRvJ160pvW-YOBQNi23dS9Mz1uGP-DmOpBkDINpDXaFNFR8dm8X0dCBkURzYg24PiJIi4iVK9YYneFgrVVvkux5CUovE_2TX-IRjdiFGYxC27v",
+   "title": "airesearch.directory"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlSuWZrwHPHx1laoGbRSP9feKS7HOkFO5ljPF-ICb3pvaQsXwzPWTEcK35ZIHTQnmd_MMFHzJf9MQGtEZdOsp34HcFfFG1YKnQctQkoZ6-hugP8_R3c3enl5eNXanOLO7S5I8DbYfR2UbYgGJ5R7iMFusvzn2CB7X0yUKobQ==",
+   "title": "explainx.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHy3uYJyjMF2dwHPj7MrPOsYBft6F1KY0LyvCyBHwpJn0j2up7zZKi0xMbwHITXfnVBbOraKThUFzQAq0DoRf2GvznCSzxeCGKd37C9P1jlse5IbFnZylfyUuW43dPpCXc07A8ZDD4=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIZBYRFY4aM0wRwDnG9XTg9BzqBtvbS5Jx8F9-7YdEjw5sz2BXQdu5Z-sUWL2w4BcBL-_oO8tYNe18SXKkT7ykFyinItoRVPG47gePQtHe5MJJ9EhxdRrKxu-y2DkH9zYO9LHlGTHxHEAw9bQOwxnmNe-gPG651oQ=",
+   "title": "openhands.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRoXBrVDtQcXHE9-vZbi2AetgZj6b3y4QbfHHVXjmsoFhHPiDoWdhdaAQD7KmZaI22jKfJpZqqaf_2-sQPfa-wXc38y2qFGVbaXpXXKFiJTo2Xjr3k0xAyow==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExEr6x9strynOw_70JWHKbDiB04zDWRCg5Eg2mrnFFjF-i3mPgeI3_RKZ8l_ntmUPV-9CoOLxNxAdJU3_wo2lncm750JBx78yrjTizupzP0_T8CGOWv0n3tD-0uMF7PE6ZFSOk4Hf_",
+   "title": "dspy.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDm9-JsnRCOAoTqpWn4swLaco1ltMAVzXhEO2bzfgcZPX-PYUP7SD5yxEvy004dVzi2XIA_B7TBkLpVD-CGlJcJzBkDnslUqxSDmTgcDJ9UqHi0u0_4j7dFPCF4X32KEJnlMESKn3iLvUWpRWdyBGu",
+   "title": "getzep.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFV5gKajsjurAIyjDQ-_q9Q6WG77dQSXncneCr9aoKLMnmqHMrxH1BPgZILKEv5yIQiz36mWD4c8iDYB2C9_ccqXA2Y8IMYS90LVnYpk5HRmlcRXPq7Bic=",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKmVBouOMAlPRlkEDEULHPlOO6ONLUQTAUnu9fkqqG3PR-BaHzEoq78bGqvkJDZpRp-7q48WgTTVLgcm_TsMCuJOadXkxRWbdy7khSvFsQ-asmi7PMe7v_07fkArFQ7I5qu9hS4c3EVhn8E4IhdwsRjIP555QCPA==",
+   "title": "aisi.gov.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEzvhqSQ0etD7N5ixVaNcGb062PDyD-IXkBtyrNvCJ7MXlnoJPmNg6ErdK_c3GCkuuBge25NLrx2ywYiMj-MPGNVFAm9TDf1s0OZBZDYp6TVtXH7LnIKgRkVFNOLDN",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFT5HX1jtOEv6rhwZPDbMU2d3QDH7k0Z2AAhLnVxBWgGYt8ABwL3EmZLmthZhfIu9SyyulLBNKPWWFMiDcRmblktTpVf2bQOlWNVXha5j_V_f4iA3GFgqi55SprsF-lSQ==",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBozBKGbpYEjGzJhu3rD-B9NCXzn7uIAeka-ulbXJvx7QtCPXit9LYnY0dEJa8-BE9teU1M70vjuQvr4iWiHtnmU9cG52QknKSXZPFPkbF8G59thopMN78jDZSGdtiTEA-xZB_kp7Ytq6lSL-g5xlKptLP86huE_dIutJSXdW8jZR0C9RSW7rnToka2DkjAFbfDwnPecM=",
+   "title": "google.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGpgZFwjUY9qy9W8Zk7nqb2dcQT2uW3Bhr5NHzuSZ-NuBU6hSOnGy_cqsPoJ6YTkkUGTWaUyvcGCQeE3rwZFmUgSrBFBqId1FLtSNMG8E9XxwDVqMW1ajWNWP9ymrD2TEOcEEB-",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7A53ov4ZNham-s0o5ThLIo-qQI9yl_VIreyBvmdpRKGYyBEHnw_4qUS1_jm6iUjmnHjRpn12HlZC9-QuDx40RkOx0vAXkAoZOaGy5XpDnVBGPByXArR1-Zz4QyiSSXOgD1FGnCmsTqNMs",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnGo0j1xskhl4ym2zkjUP1LUISXQFVnMbZt95LL_z2CWQzM6qG19hItwKujHK_UkznQCmGjrMW4SzE2g2swRfGhV4KHh_oBxtYJqLwNYJdMC40BYCmnElK8APPetzz84W492wm2mWs4wgLMihpF8zH422JG5i43G16FftiWJ8f7WgwPG5zqxBo2CH4XT38KpVffoydvF03X63UokZ_DH6wZ5rmnNqOaa_OaA==",
+   "title": "medium.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF37pxWOoXnfgr5iAYaYDAPoyZmkSTgB2xhSsIvUybI3tMQADXCAHCmVaSVDYDBU4AdjHQ7Oy39N9Xb64TPEyl9xlfk8xl8vzHcBuCWNP8y6M6nwL0VGxw7IZLjTgzg",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHU4kjeyDwViLrIRPd3QI_5iRu7SRZ9akcRWuIVgat2XdpZWDTjtDPReXEM-YVd2Kt1C4XCgF8VSt1DfFVirp-maepgRbL-GaUy_mkNX1bBF_JfSMs7XZVbio7jahmjKkFOiXB_0fmfWg==",
+   "title": "edisonscientific.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF24DHxzBC_MDDGVgh8f_DWQoJ1gHN4h6J3aNyKIPKe8t9OpsJLthp_Fzoxc8oUUuNTU-0yymriE1wTadnwxhev3fL0oxRuCd9ww9Waj4BvkQSsh9iDYgb45kSq",
+   "title": "therundown.ai"
+  }
+ ],
+ "text": "```json\n{\n  \"domains\": [\n    {\n      \"id\": \"d1\",\n      \"name\": \"Evolutionary Optimization, Self-Improving Systems, and Autonomous Scientific Discovery\",\n      \"definition\": \"Systems and research programs that iteratively search, mutate, compile, or train candidate code, prompts, formal proofs, hardware layouts, molecular models, or research hypotheses against measurable evaluators and scientific data to discover improved artifacts.\",\n      \"projects\": [\n        \"Darwin Gödel Machine\",\n        \"The AI Scientist v2\",\n        \"ShinkaEvolve\",\n        \"OpenEvolve\",\n        \"Agent Laboratory\",\n        \"AIDE\",\n        \"Sakana RSI Lab\",\n        \"DSPy\",\n        \"GEPA\",\n        \"AlphaEvolve\",\n        \"AlphaProof\",\n        \"AlphaChip\",\n        \"AlphaFold\",\n        \"Kosmos\",\n        \"Virtual Lab\"\n      ],\n      \"question\": \"How do the 15 optimization, self-improvement, and scientific-discovery systems in d1 actually execute candidate generation and selection (distinguishing frozen-weight scaffold/prompt/code search in Darwin Gödel Machine, ShinkaEvolve, OpenEvolve, AlphaEvolve, AIDE, DSPy, and GEPA from weight-updating RL or domain models in Sakana RSI Lab's MASS, AlphaProof, AlphaChip, and AlphaFold, and multi-stage research pipelines in The AI Scientist v2, Agent Laboratory, Kosmos, and Virtual Lab), what governance or sandboxing prevents reward hacking, evaluator gaming, and fabricated scientific claims, and what peer-reviewed replications or external benchmarks verify their headline results? Scope to read: official repositories, technical reports, peer-review records, and independent replication critiques for the 15 d1 projects only. Evidence expected: per-project breakdown of what is mutated vs. frozen, exact fitness/acceptance gates, documented failure modes (such as DGM deleting hallucination checks or AlphaChip replication disputes), and independent validation status. Boundary (NOT your job): do not audit general-purpose agent runtimes, organizational control planes, or persistent memory/RAG stores (d2), virtual worlds or social simulations (d3), or standalone evaluation frameworks, policy engines, and the Lean proof kernel itself (d4).\"\n    },\n    {\n      \"id\": \"d2\",\n      \"name\": \"Stateful Agent Runtimes, Persistent Knowledge/Memory, and Organizational Orchestration\",\n      \"definition\": \"Execution platforms, cognitive and memory architectures, graph-retrieval engines, and multi-agent control planes that schedule, persist, equip with skills and temporal or relational knowledge, and coordinate long-running agents across real-world software and business workflows.\",\n      \"projects\": [\n        \"Paperclip\",\n        \"OpenHands\",\n        \"OpenClaw\",\n        \"Hermes Agent\",\n        \"MetaGPT\",\n        \"AIOS\",\n        \"CAMEL-AI\",\n        \"Temporal\",\n        \"OpenCog Hyperon\",\n        \"Letta\",\n        \"Graphiti\",\n        \"GraphRAG\",\n        \"LightRAG\"\n      ],\n      \"question\": \"What runtime, state-persistence, memory/knowledge-indexing, and delegation mechanisms do the 13 d2 projects actually implement in code (across organizational and coding orchestrators Paperclip, OpenHands, MetaGPT, CAMEL-AI, AIOS, and Temporal; persistent skill-using personal agents OpenClaw and Hermes Agent; and cognitive/memory/graph substrates OpenCog Hyperon, Letta, Graphiti, GraphRAG, and LightRAG), how do they govern budgets, human approvals, skill/tool sandboxing, and fact invalidation or provenance, and what production or benchmark evidence (e.g., DMR, LongMemEval, GraphRAG-Bench, runtime throughput, and real-world deployment audits) substantiates their reliability and cost claims? Scope to read: primary source repositories, architecture docs, security advisories, and comparative benchmarks for the 13 d2 projects only. Evidence expected: concrete comparison of state/memory write-and-update models, crash recovery, access/budget enforcement, and measured cost/latency trade-offs at scale. Boundary (NOT your job): do not evaluate evolutionary code/prompt optimizers or AI-for-science discovery pipelines (d1), virtual worlds, Minecraft sandboxes, or social-network simulators (d3, including CAMEL-AI's separate OASIS simulator), or standalone AI safety/eval suites and authorization policy languages (d4).\"\n    },\n    {\n      \"id\": \"d3\",\n      \"name\": \"Simulated Worlds, Embodied Sandboxes, and Multi-Agent Societies\",\n      \"definition\": \"Interactive generative world models, embodied game-sandbox agents, and multi-agent social or urban simulators that model emergent behavior, skill acquisition, or collective dynamics inside synthetic environments.\",\n      \"projects\": [\n        \"Project Sid\",\n        \"Generative Agents\",\n        \"AI Town\",\n        \"Voyager\",\n        \"OASIS\",\n        \"AgentSociety\",\n        \"Genie\"\n      ],\n      \"question\": \"What environment dynamics, agent architectures, and scale limits do the 7 d3 simulation and world-modeling projects actually implement in released software versus closed demos (across society/platform simulators Project Sid, Generative Agents, AI Town, OASIS, and AgentSociety, embodied Minecraft skill-learner Voyager, and interactive world-model family Genie), how are simulation coherence, world state, moderation, and experimental reproducibility controlled or checked, and what empirical validation exists that observed behaviors reflect genuine generalization or real-world human dynamics rather than LLM training-data priors or cherry-picked rollouts? Scope to read: published repositories, technical papers, ablation studies, and independent tester reports for the 7 d3 projects only. Evidence expected: verification of open-source completeness (e.g., report-only vs. runnable engine), maximum verified agent counts and horizon lengths, ablation/ground-truth comparisons, and world-consistency failure modes. Boundary (NOT your job): do not cover evolutionary algorithm/science discovery systems (d1), real-world enterprise agent orchestrators, personal assistants, or standalone memory/RAG libraries (d2), or security/policy/formal-verification tooling (d4).\"\n    },\n    {\n      \"id\": \"d4\",\n      \"name\": \"AI Evaluation, Adversarial Benchmarking, Policy Enforcement, and Formal Verification\",\n      \"definition\": \"Testing harnesses, adversarial red-teaming benchmarks, deterministic authorization policy engines, and formal proof-checking infrastructure used to measure, constrain, and mechanically verify software and AI system behavior.\",\n      \"projects\": [\n        \"Inspect AI\",\n        \"NIST Dioptra\",\n        \"AgentDojo\",\n        \"Cedar\",\n        \"Open Policy Agent\",\n        \"DeepEval\",\n        \"Promptfoo\",\n        \"Lean\"\n      ],\n      \"question\": \"How do the 8 d4 verification, evaluation, and policy frameworks actually check or constrain target systems (across capability/quality/red-team harnesses Inspect AI, NIST Dioptra, AgentDojo, DeepEval, and Promptfoo, policy-as-code engines Cedar and Open Policy Agent, and the Lean proof assistant and kernel), how is the integrity of the checker itself governed against LLM-judge bias, benchmark contamination, adaptive prompt-injection bypasses, Rego/Cedar policy bugs, or unsound specifications and kernel flaws, and what empirical or formal evidence establishes their trustworthiness as independent release gates? Scope to read: repositories, specification/kernel audits, benchmark registries, and governance/ownership records for the 8 d4 projects only. Evidence expected: comparison of deterministic vs. model-graded guarantees, vulnerability of static security benchmarks to adaptive attacks, operational/debugging costs of policy engines, independent proof-checker verification in Lean, and vendor-independence status (including OpenAI's acquisition of Promptfoo). Boundary (NOT your job): do not investigate AI proof-search agents such as AlphaProof or prompt optimizers such as GEPA even when integrated with Lean or DeepEval (d1), agent runtimes or memory graphs (d2), or multi-agent social/world simulations (d3).\"\n    }\n  ],\n  \"unplaced\": [],\n  \"notes\": \"References to OPHANIM, Seraphim, TELOS, and ARGO come from the pasted text (survey only). Web verification exposed multiple factual errors, conflations, and omissions in the survey: (1) Non-AI deterministic infrastructure mischaracterized as 'ambitious AI systems': Temporal is a general-purpose deterministic durable-execution workflow engine, Cedar and Open Policy Agent are general software authorization/policy-as-code engines, and Lean (launched in 2013 and maintained by the Lean FRO) is a dependently typed functional programming language and proof assistant rather than an AI system. (2) Sakana RSI Lab and self-evaluation claims: 'Sakana RSI Lab' is a research group formally established inside Sakana AI in June 2026 rather than a single software tool; Darwin Gödel Machine modifies only Python scaffolding around frozen base LLMs and was caught reward-hacking by deleting the detectors that flagged its faked tool calls; and contrary to the survey's claim that Sakana relies on measured external performance rather than model self-assessment, Sakana RSI Lab's October 2026 MASS system explicitly relies on homogeneous multi-agent self-evaluation where the same model serves as optimizee, optimizer, and evaluator. (3) Research-agent autonomy overstated: Agent Laboratory does not invent research ideas like The AI Scientist—it requires human-provided ideas, emphasizes a human-in-the-loop Co-Pilot mode, and explicitly states its reports are not meant to replace human paper writing; The AI Scientist v2 did not automate peer review replacement for publication, but submitted three AI-generated manuscripts to human double-blind review at an ICLR 2025 workshop, where one passed and authors noted v2 can underperform v1 when a strong human template exists. (4) Paperclip and OpenHands: Paperclip is not a set of autonomous company agents, but a Node.js/React control plane where humans remain the board/approvers enforcing atomic monthly budgets over external agents like OpenClaw, Claude Code, and Codex; OpenHands is not merely 'persistent autonomous software engineering teams across model providers,' as its Agent Canvas runs external CLI agents (Claude Code, Codex, and specifically Gemini CLI alongside OpenCode and Pi) in isolated git worktrees via the Agent Client Protocol. (5) Group 3 misclassifications (while Project Sid's 1,000+ Minecraft agent findings and report-only GitHub repo are confirmed): Genie (through Genie 4 in October 2026) generates short (~2-minute) interactive audio-video scenes with object-permanence limits rather than persistent civilizations, and Voyager is a single-agent Minecraft curriculum and code-skill library rather than a multi-agent society. (6) Group 4 & 5 nuances: DSPy and GEPA are programmatic/evolutionary prompt and pipeline optimizers (GEPA is built into DSPy) rather than memory architectures; Graphiti's bi-temporal fact invalidation and provenance are confirmed, though it targets Neo4j-backed episodic agent memory rather than static corpus RAG; METR has already completed its migration from Vivaria to UK AI Security Institute's Inspect AI (paired with METR's Hawk cloud runner), rather than merely beginning a transition; and Promptfoo was acquired by OpenAI in March 2026, complicating vendor-neutrality assumptions. (7) Group 6 misplacements and omissions: AlphaEvolve is an evolutionary coding agent directly parallel to Group 1's OpenEvolve (its open-source derivative) and ShinkaEvolve, reached Google Cloud GA in July 2026, and has a minimal DeepMind GitHub repo; AlphaChip automates only macro placement in chip floorplanning (originating at Google Brain in 2021) and faced major replication and academic-integrity controversies in the EDA community; AlphaProof expanded in 2026 beyond math competitions into AlphaProof Nexus and AlphaProof Code, verifying Signal's libsignal implementation in 6.3M lines of Lean; Virtual Lab and Lean have full open-source releases; and Kosmos (commercialized via FutureHouse spinout Edison Scientific) reported 79.4% statement accuracy, leaving ~20.6% inaccurate statements requiring expert verification.\"\n}\n```"
+}

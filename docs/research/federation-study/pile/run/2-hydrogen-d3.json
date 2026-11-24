@@ -1,0 +1,373 @@
+{
+ "id": "2-hydrogen-d3",
+ "asked": "gemini-4-hydrogen",
+ "served": "gemini-4-hydrogen",
+ "seconds": 164,
+ "request_sha256": "fd197be8ccde5eca401608720508fd3c626b2aaf76fcc9c5b18af9ae6e612ac1",
+ "prompt_chars": 3060,
+ "usage": {
+  "promptTokenCount": 838,
+  "candidatesTokenCount": 20714,
+  "totalTokenCount": 31221,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 838
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 20714
+   }
+  ],
+  "thoughtsTokenCount": 9669,
+  "serviceTier": "standard"
+ },
+ "search_queries": [
+  "Voyager MineDojo github arxiv Nvidia",
+  "\"Is this the real life? Is this just fantasy?\" \"LLM\" social interactions",
+  "Project Sid Altera github paper arxiv",
+  "\"OASIS\" \"Llama-3\" OR \"Llama3\" OR \"one million agents\" \"time step\" OR \"GPU\" \"vLLM\"",
+  "\"AgentSociety 2\" \"2607.11895\" github OR arxiv",
+  "\"a16z-infra/ai-town\" \"reflection\" OR \"planning\" OR \"characters\" OR \"max\" \"Convex\"",
+  "AI Town a16z-infra github convex",
+  "\"ai-town\" \"a16z-infra\" limitations OR scale OR \"agents\" OR memory OR Pinecone",
+  "\"The Misleading Success of Simulating Social Interactions With LLMs\" OR (\"AgentSociety\" \"OpenResearch\" OR \"hurricane\" \"Ray\" \"MQTT\")",
+  "\"Genie 3\" DeepMind \"minutes\" OR \"Project Genie\" limitations consistency \"open source\" OR \"weights\"",
+  "\"2411.11581\" OASIS \"one million\" \"rule-based\" OR \"vLLM\" OR \"SQLite\" OR \"NRMSE\" OR \"herd\"",
+  "site:github.com/a16z-infra/ai-town \"characters\" OR \"reflection\" OR \"engine\" OR \"memory\"",
+  "OASIS CAMEL-AI github arxiv social simulation",
+  "\"2411.00114\" \"500\" \"1000\" OR \"1,000\" \"hours\" OR \"minutes\" \"ablation\" \"PIANO\"",
+  "\"AgentSociety\" \"5 million\" \"10k\" OR \"10,000\" \"days\" OR \"hours\" \"DeepSeek\" OR \"Qwen\" OR \"GPT\"",
+  "\"altera-al/project-sid\" \"2024-10-31.pdf\" OR code OR open source",
+  "\"OASIS\" \"2411.11581\" \"one million\" \"steps\" OR \"A100\" OR \"Qwen\" OR \"Llama\" OR \"rule-based\" \"SQLite\"",
+  "\"2502.08691\" AgentSociety Ray OR PostgreSQL OR MQTT \"10,000\" OR \"10k\" hurricane UBI validation",
+  "\"2411.11581\" \"one million\" \"agents\" \"minutes\" OR \"hours\" OR \"steps\" OR \"vLLM\" OR \"hardware\" OR \"GPU\"",
+  "\"Project Genie\" Google DeepMind limitations \"seconds\" OR \"copyright\"",
+  "\"Genie\" \"2402.15391\" \"PSNR\" OR \"FVD\" OR \"CoinRun\" OR \"RT-1\" OR \"11B\"",
+  "\"generative_agents\" \"25 agents\" failure modes OR limitations OR cost OR replication",
+  "\"Project Genie\" \"60 seconds\" OR \"limitations\" \"Genie 2\" \"SIMA\" \"Genie 1\" \"FVD\" \"PSNR\"",
+  "\"ai-town\" \"agent.ts\" OR \"characters.ts\" \"reflection\" OR \"planning\" OR \"prompt\"",
+  "\"Voyager\" Mineflayer \"MineDojo\" criticism OR limitation OR \"high-level\" OR ablation \"arXiv:2305.16291\"",
+  "AgentSociety Tsinghua github arxiv social simulation",
+  "\"2502.08691\" \"UBI\" OR \"OpenResearch\" OR \"polarization\" OR \"limitations\" \"10k\" OR \"10,000\"",
+  "\"github.com/altera-al/project-sid\"",
+  "\"AgentSociety\" \"100 agents\" \"1,000 agents\" \"10,000\" OR \"10k\" \"OpenResearch\" OR \"Vivian\" OR \"UBI\"",
+  "\"Project Sid\" \"arXiv:2411.00114\" \"Minecraft\" \"hours\" \"Mineflayer\" OR \"ablation\" \"talking\" \"acting\"",
+  "\"Project Sid\" \"Google Docs\" OR \"Pastafarianism\" OR \"taxes\" OR \"ablation\" \"coherence\" \"500\" \"1000\"",
+  "\"arXiv:2411.00114\" \"Limitations\" OR \"server\" OR \"500\" OR \"Google Docs\" OR \"Pastafarian\"",
+  "\"Generative Agents\" \"thousands of dollars\" OR \"cost\" \"25 agents\" \"Smallville\" replication",
+  "\"Generative Agents\" Park 2023 ablation TrueSkill hallucination memory stream",
+  "Genie DeepMind interactive world model arxiv github Genie 2 Genie 3",
+  "\"Voyager\" \"160\" \"63\" OR \"diamond\" \"ablation\" \"automatic curriculum\" \"self-verification\" \"arXiv:2305.16291\"",
+  "Generative Agents Park 2023 github joonspk-research arxiv"
+ ],
+ "grounding": [
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5TwTshLh0iJPjMb1_FIgHtEgeVoiOzmyKS4adE-cTXmzri0Z6d_JdegQXMzSgkxEEN2-Cqc1FTw8jpuDt7Reccp2K8NmxhWBx01GsavaD4pcN1s-I2m9VYFUkA0iK9bM-yeJJlT90yhY=",
+   "title": "arcanumrpgs.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKKvQgUF1rt74QuD1z6ShVQejFw9gmNL1NnQFVTX0YxEMLfnSjlhY5p3SJ2JUqocHu_2gRy-Hey-vrOjh11ZVbyKJWrKrjX5t79bbglrh7eid2qVnxFBS4KWAqllM=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWLm8Ygo5zZTR6dKGG1nxKAfnbt1n_9KUzS-NiaHDglfgJNiSNZsbbgSN0CLJ09_-dqTf0O6neGpq8jJe3G8Jeo1JgtH6pp2dEoANsC8ZoLLJ-9r0x51lOq6NTJZT8",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxDB4HMkSmUaAGs97yQ5gNn8wTBflQTA2eiGb1gvvRLmc7Un8GzBFdzcJsvGofl_yNhnPVtPZHBY1kDHwGH1Q5ewGQfhv3fwW9XLkUsqnViJjqOOP1R0emsYfwudM=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRV4uFTrREBpKb3YUuXeQHWwEFCQDwaaxVm2Rx5j-FAn5dkQMvH8oH6sPbCmAe5QgtoSws-MjR9QfysTYfUyiBTnOrHnqIvAxC4UPxGzfWF6PPBziL1dkQ_SsBA5BSej8Ik-DJB7kgpP9M2SwFw0KXb7p8Vk7PHUVAcYOo2RPsZjW3P1GHjO5VAq7yLR-hUeqkI5iWT1YrEEbQ5Jx3MkOWHOw=",
+   "title": "researchgate.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqfzYd1A6OaSpJ2yBoR97eQxorbo-7YdBDJcIEbzTWwvwswbx1VkH6VQMdg-_h9htRBM5_H5fX7qKWlhadn5ZU7X3Ep1vlrkSpbWEepDDPq6mqgENdJkGq-w==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbTHxyxPSVWjsWn6tkJPrgiOlWutNr1Ra87qFUhq9L_2f7QKle_cjbAkSK-XUGyIoRTuygzSxh1cuF2IbTvjvRJq0xk1h6qHeaUECY9feXPyBS0DGILcYuoA==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8UHYfJtamh6cb02xkoIIC9vizeE_0zbBAP1Eh1nr6bGow4MhYvyYDcSLOHR9nKyaKvDzD99ipD-pxbDmxwYf6yeJwu5DrYm5bt5gBUqnddxxjMKUX2jqbfy9dK7WEhjIz9kDJPc9n7bUP",
+   "title": "fundamentalresearchlabs.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWM1hVVRLwF5x3q1_5VhUbedqrBii12v7JJxxIDUGpmVbcsG1wJWS6AvltLlQoXQHRbAMjbvSUdpOQYn_liSR9CfG-MJS-6u3vq6e4JC5kMA5G8HH9ACvqX_oFgRMefbQ=",
+   "title": "youtube.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBE2Y586wXcFoFKkimwaVXkFmgE9uO7BiCqJwJZjFQRjVuEp1bk7HX-bh0wgDVSgxNRh7CP0Ek_RLFBX4cVXGcjLT1xWL2CxKAbbwX1Cz9LWUNF2ycMHK3pXfWkw==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEu7eRdkkws9i8uEDEfSD2SkjGR7nY0IdD2b-NNhy3TMdxdeimDOcGAAFl6EPAXtyacxUAToqoCug6IzItucfQO24EoloctMWZH7xusqeraUnJkl-05VaWN_vbVn0Gg6VhOb88Tv4M67-CvYg==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTNOcGbjMH4itWYrhtCK1qrcO4yXGxQb2jIDkdPlbw_c4_8uFk1TxFKnFCe2dXeRrRAkoe07YJvHVzgZseH9Qmer3qdU6mu0VDA6PvTfsMeN8PlmSkaLJlpxEWkli6j4HL6-ikH99DOM2xT66K_NR794PjQcDAWs5F8hphfkHsLXD2jA4U8sTpYx7ewhqKRgiA0FpdrA==",
+   "title": "archive.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmobsaiRAHHI2G9bCHRRG6eFTTAAQIXdYZ_MYxoY8qf-6FFQlwf0MZWWpLWk85OplDxPL50hR7xTSt5uEUkavnholdxVIyKt_dtPCa_TbbKtR0ASgl_YaEC8LDvcSA",
+   "title": "huggingface.co"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYNTIOMFBQqN_r9D8IEyvWcnWJuQX82ayfTKA6mvQ23g3fxnoEa5m30N8aleLRfEQlJV2Xli7oc7tskE5KMWMsMQEMcBc8YlNUmUtSduDwgXbtI4HNnJGzkvCECaoB2SLUb22qgxujXzh2vvUAxakT0n7BYW9pXw==",
+   "title": "briancharlessmith.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEj8pjrP8W1vcYeWM79aV7MCYmPjtdDkykphKznnH-JgPss1eOnVZzeUpQdWwky6JCUs5X72C6l8xBqgINmHYakZCfdp7NC13JnooanLtnCDvmhNFg2nwMNWw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnS39pAriGTtANzxo1OOwq0d8MIcqv5Ngu4qcpcjZWFQv2cQdIRXk0k5QJsDLtr-QufgBMeoIJAbJ0kyyXJME1MUqyClXOz348_syEnm_Z7UbHh2JpBQ==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgRIw56KEMkny1dE1ozMVNPPVd4mtHFl5intUKnnQ_wSzZGpl83kK--zsiChWMPzi1axA-01H2HsH3fHHJjlFyrbX5oviLq-VIF4YSb40F1yrEfwqdTb-zlrLLpeWTZQ==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEypUMpgytVWDoRkH4RItsb1B3IC_kIzVpz3lHzAsqCIalhyzCUdJqTD4KuAUGsCgnRD97bVM-43-ZHXCZDUZNSHz6NUaJsHEMeXsY5NwAqD1xWSxTMyoVX2Mg5G4PmzN0yKT6ssmxSmAsOHeEF7KmCWaq14TGX6LisYCj2BKK8Zw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4M-8-6qOL3xsY3o37g8qI2n7uHZa46HjhHPzl763eReTA22El2IclHKplsIAwtOKTIw3vHc1ArOMWHDOQnkNrHS909lGjG_XF-JOpvGpibiEAN4VS1tEvrBJ6zfY=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1vw_ld05JQOhStPgsxNCKdjxI9xmyOsRRgsWWKtE1gYFPb-1zgm9uRj6mT3ywZvIs_fvezOxqdMdjxUZgcYtHPikLwMoQjo3jkJ5cXHpxLisS_oBWIGtyzKCcyAqZq2CJrJsFytFQjsa7DoEFQMaBS30lLg==",
+   "title": "substack.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfEVoEJueJwRp7mMGpHuePVjXB2s-llRn5PnlHdDR57_zEadu9_2lgDrbx-sMDqwoCqWN-x2_RGa4DQLcHhF-89oqTUHHOz1P9b-VBQT8U2gj4jNQX53Dj8Jo7W7E=",
+   "title": "convex.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIp8cpean5PFGTeOVWjl3qvqq6Kcg2bKMahLIkTVGmXCvhLO9IAc7Ph1jnYht0uxJojBOuaMWYxLE5SNxV9RcCuqyudW1YM6duShBgM5JZuORCodtOlK-gN3w=",
+   "title": "miraheze.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSrBgPyN6bpIlIaVnI9OZbWpJdcQOmwIo5XV4iCYatdF4t0Tf-Pid9XUmnJJDs0XB3ypQFO41hMCGkiiQU0nQ-ReP6S2r8BwkHa5aWbpvZtflq6MrakwkBJM-POTo=",
+   "title": "convex.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhqh9lKORErd3fnIm3WxcRZpp0qSPW4cl14_pXIMYGR-EtYzGVx9GP2qfEr1UaXHw3YonvIJr-s_eHgLpASthj8-_C_J8xna01y8l1uajYKn4ke5-o8V7DzVoXh-ceRO544DSiZbmvF9fjmK54wIVGpW1u2C1-JkoxTp1RMgU5brHREboSJ0fDEVmLMJL-t-yfgxlva4OW8bgbGBK5iCH3qcW0obDoOmpd9nWUe9cce-XDuPJw8UH0yE6peMwW5oRLXPvCu7lBbNmPUjpRCpg=",
+   "title": "skywork.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERCxD5ccFerf7AedQf3w0Go7twc5hx-OzHdsqAz7UcSsk3cm2Vc02Q-V8PnlStxc_9GBB8GeTcB0qMZyY2OXvSaFd6CE2f9ef3VW760GzRBV2UKcANn0ql8e_VHVrkOccrxhgvtQAcLs7BJJ9RxMItp0txt_8=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmt31Y2PzWryQFzQC2MW70eA0YUq9gyC1ig-Zl10QvwBH81cJhd0K_liLhye16OwF092QH0EgP7RcIHibbuOPsv8BJCgHhhZT74DEpjNRDC9Dj67LY6hxKsDjLS5XDU6GVS96_dWnxvWAND4DBzw_Ex0JpyS2I-RPV",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhFvC4e1NxS1HzXMf3_6PqbijrqE9eN5PF451zeg1U16_hCE5FfhMcwLbTN38jcHJRgp1p7oAT5n1LRZbpUUI--bBQTZhXW-oZtYFKNZFo1L_L2Yi5GRLSwuUfDzrLZiwB4RTwLz4=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfvS1LEBYWVl9pYmVU2rAc7HRjA4Cx0w7oo5NFvouKgVy_DAJshSREgeJmWVE9eNaUok5ndIy23l1--851KJWJ2hgi7a7mgdO_W-qFKV3gWt-kODw14-ArmHHo7fLJT_Vnu2nDSRE=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzN7NYaWVtBQOCN3YzcyvXGyl5OEPIWlGS5pJ7BcjCHV30MaND5UN5sqHcHs_I-sgY8W2DALO74UIPPbRVuAUUWXMEt1uxTVQcsyfKmW7MRQ8aV3H-Au4P0g==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGT_490rPp0M5kEuUQHhdNh3ND8qOiFgcmXZrw6aP1J_qXxUxfJGb8VmrC-DUaJrJl7_pvlKhYkmhDsrrBD0KRPMx6bHGf1A78puLe254rELJU=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0akSoayxExxVodzd5D_6Pi0LTl7I8yVpP0aXfSlZQQNrvevui-oVcEzqRqqg8RH0bLRDbudRQSqBhRJ-6YnGR4Lpe3o6NYhbQd1ZeCMa3RmThcwt-I4ktxyziivkGqGZLL2RkNMGZ7HbZ2rt5i-c2jqfr4ZStnDGgWdV03nICq7Wg24h9bfo4d6sNrcTQh1W2bA1guVM0oWy7yc8ECRyi-PmcnWlokxw=",
+   "title": "researchgate.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJFqinRcnsN3f_dlA0LGLkhhrZZ6hYdkFcXhvUcWLj6N-Qi6q-magoysNBwwSlFksnR4pwRrENYIQTKUt97QkiuzUaO7r8Sq_AJ0FFQ1b1IhcwMPCXw29wwqeO2glQMZsigFlZ0UXTl3oDKqr8lX7TBCdCYlqx7SuAbSR58B0iRXfI8C7ARykR4-w=",
+   "title": "zhongzhuzhou.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0MqQd7jI9QSv5bcl5l3LycaVwJckmlCzMruX0uk8B36p_rYqTMFat-xlpiBzAOW7dXLuDku7dbE-mbB0fYAnVD3FDiDwd1NtxNBAk73y78eip2xr8C1W06tV8k6e2sZ7R8frIcjGlx_Twp3VWzhB5qLNqC63ao4yj",
+   "title": "omnipedia.tech"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPz3NhQYNK0baEJ1x9Mfl5O3AlWFM6vvqSHTJb1EFuYMNfd-USpmOaV2eMm9We6VTvGuDB7KmZpFaic2grthC39F3obyb9muZReJzkQV2vUR2bF_8ZwZFhZyUAIZvrjpXdAS3FDrRgI1Za4_M_HfSkIXTyn3GB76VF",
+   "title": "omnipedia.tech"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHD_mF61-z50xywVOIkZUiqmiRUZ2nkx9nvNtB1RFbz8uYo1fQTdnWguexRPTrKZkAc8b7taYPQCWDFqq03pjSw1Wgbc41hWxBkQV9opdkyvhNl776UQ24=",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZq3EFkhHQOZ8HMLe2Uba8UGQmBK9nPKA9Gzg37wmS6hcx1crD6bzZvrEXm23w-L5w1vjd9bIKvxK1X1dDK7pUVJGeu7SR2KSMMFbPVY46pPcZSgI4Mg==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUj8XxM0EXBN8-opBKVM_EHnKK-3bNMaKNZd2RkgLwlJ9m0GpmgCi3fd8TuU46iKvhquRu598TKB59SzXNZejwwDHof93al8aeBrzHXDRiEOcNAOHMnovjHL2kAeOzdj9npxSp0LUDzYBbgHZZrkNRVaN9q78KaABuFOkTIw==",
+   "title": "daily.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrxdY9lxkhfH6Hw1boyUAGnvAFAZtVhZYsUnm_5btIv2dqvfMgOxjNyTYx4euTveeXp9WfXKRTsIJX4pX2klBOxYZWavPXYt5C0uPAbXHNd9iysLGe2d73yQ==",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsK8_j32fO1g7NW7JdZ4On30i1xeBn3dYBltgNTb1Ij-0kWdZn8FvHVCrRsy9p2Eu0g05HNOFKBzZNnTODGr6yq0MQ81XL5AnTul6IFUTw",
+   "title": "oasistudio.cloud"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-bZyHGJFvT0Q-5xMsKR4xNqIh5NnWZ9gk44KDf7sE-U6cDjCXrtjKHL0J0VgCCC1HrmHFjACzL-8SgFaslnYzZPDvlHDvXGOoAHyFCFX0J8tBf6gFCRoB",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLxFcy7YcWA2SJqVFWDMEsYjcQM9flkehuabXGUft9EtCN8E64NSbKuahVS_j80_NirMvbqzdEtGXQKyAnhq6KaO5fIoEPZz2TYjQ-5MJLEMgbZuLQ8RkM2PwS6GEQF3y1W9XIcP1qGjuQ",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8uDmgTAGl79y0HQHYQQAZOIPLeZvoaa615Seq79A1a_Alph4pPzvuBYf15MKdBC-EdRgVQe1hM1OkSVpqmJmcfCmMA7bzIOtfA7cc1gWLWG6uxWHjemXQerZ2uFxPiBZ0DofYX3ZB_QTe8TAmM4jg30QFFcUMOLdRKai68w==",
+   "title": "openreview.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlOR04CPji1N1GQeelOZg0sHD1sC-z3yq3qx0PtstYcZOnrdjkQMf2Q56p6zLU9qs3FdCfFjpkQfxcmj_GXePZ0jra9eG0KSLpfg-OrYEbmu4a2ErRJP4trEF0HZePgKerDwp2Ceo7qERT0Gm6sP18fZL7tk-uqIkUUeitONhic-NDxvIpTG-kOGw87DwIRKomWxDXtkh_ocqH9EDXluUP",
+   "title": "reddit.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhdy0StpJbv6K1kTqY8d4HwA7i8mOX9BpSgUPjNdFgXGgtK__mP3YJTC3T932gm1Lat9a_A9_03dG7gEPPOcFHeJVqPREYgCNIk71sv3n264Emr0i3N-P7qngjleG84FOJW5geSczBsGTEa3nlZaohp7GDAld3jMgsZJLsUJ_-8-B1JQKPM547utBjkmZTKTAJDd-O5QCnOtnVR9eGd0V0wermouafXaaSAw==",
+   "title": "camel-ai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGu-3LszJGspFJEHIN2tWy5fXmDmh500QS98c7y3brstQhAKaQVliiK4F9dtOsdzs8UNaCwMVoCit13GQ5YqqmrfU0WBnLDNg73o-yMiFVR47n3r1ApywdL2g==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD3Osk_LeSV44GihILiethD4xfWVE4Pi1CeP3q1IfPa-pmA2uTM_Ryd6XYW7VPn-OePndmmP5rore0OInMNzcNMxUz_Y3NzVzTwT3sQjorFSh1ZNPMKqf6qHy29Hv5324orl66wQ==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYK9F2P4kOYJO-xmnhm6_FeNPXPaIUInOeKBxxbTWDuwA6nijgBMrQTArOnw615qIFXpN8Rcwd0U2X_HA-mzPBqUlTlKGsDVCiESCkXhfdrtrPmDiEiLd7_g==",
+   "title": "readthedocs.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3acBbnorJs6e9RLBKf5URFGcq7oB6eTOPaJjzDzlFlv03xfIrW1H70GYZtuKL1FaqAfmLw-Xtb5CfLop7mhrLlxc8lw-BHzBr_gp_Z7P4Q2wjuaOOmFcFn-lNpcN3i3jwnnDrJC2HphwekTW8baNEJAqll02CSIhWM-S4imwKcjJVG6ErbqowFgeVvUZ76U0=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEc6TR3gnFv3ZPr5BrS0jKHI9ZDmV5yOe1MEtyQGZ68xvkVnfbFBR0usJQbxcq_G7vKEHvIie-FqKT9QHCPz-4TLCBp8WGlB0bb4a1QCgAc6i4DwpLQkfxigBUXKQ==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIDiFljjNfqwccowbMFhQJVaeC3bQn-T9w1Bwk9RHc1ItVnRTsnUbNnNGGc0wnm5tVc2nlx_htQyc2PCYe-eLaByHnHvNyPFS_irmwH5HeBupjHajC4PZP46zMaFWuWiy7Q6glXevh7d5SU5w74OUZ0dEnl9McvoCPrIvkBL2Y1QkKLq0CyrweZY9eIiUE767MgiSY_mGhFwY_iK_qvTmVSqnQ2FQwZnlo--AceLZjtwZFfx0fKjwISJDM3PBBirtHqUV0dykTG8Y1TtgXAcuK",
+   "title": "tistory.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGECM9Y57NBqES7j9LmUQ-4Vtg6N48j67EnHUypX53vV2kbzrDSqvDtmGOcMRyEDRwgWIX7Z9W1xQRWpC9XoTypl0B3bKe6gB1WjistvGxphrZUugmk6XyP",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEE1YsGuL1sAfUPC3RVXcxAqrbTQOObtygOStP5nVK_pZOwKl6UWO0NWyfVwBbYnnsrU5nwMXR7I-tQCR8ASuMTbZgHd1lRnxsK6NNsjs7-fj815B3oDo5y2g==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLlJWWagnBNsqyGF6Mcv0jnynnGlmzkS_KdfhozGUpBHnHiUndgIj75JwbnIaLFd0ajQozptsO7yljsHrQ1quwGAESuFSWSlDQbAid4eZDeCDWP0gU68Tn2a98jx8=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECKQB8N17eWmXcDT6Er_iUnWibjEid4Vscj-FnmUeCKsEYkPZsoamzTIMlGRuouPKYq5J6WHhKoKC1s8shFtkQW6O8dDnyOiHgLisdNtxG2W_jcgpkgfrbu9x2RHU=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_TRtiBqOvsas-Ct78WE8REj8skJ9D9P_AK1MXHnSzLdptvVqMYuJLixkqjvpqluwGkI_UYIagN-sXfijUuqggg5Yt0YeFCCIj17cBvgUJZ7C4bwKh",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExhnpJ6NfKlMwIKVmTDSy8Im6N6HBth7N-qI_XUAYffFTNTv2kxIgo4c35m32lS8rZSQl6V760eQO3rC_EMv8ILw9_dS0yhTCGreQW89ZdstzYbDP64-Mud9yQLQ==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4c69wBMT6ZLl4uBJAUCnj7oRCXCj-OJNctrP6DQnPz7T9IsSKQREQlV8ESkVkfM2f3rJElzl9Ncqn6QjzqIBTloaehLCEaWgIpr3ytbGhmgRr1KMCuB2cxoiu1g==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVJov11E2Feu_2yq6PACe0j7-OiCFuV1TaAVp0swojddJEDF9jlI4Boe-4JreSFvBeWjvOlJHisMCXdhW2SEK6RYqkMZNp4HA60JbfkzTqluJKJZbKKmG32QnE9bw9ZsZUgHk7f9kVAcE=",
+   "title": "anygen.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgZOFci66Kx7PO2lsQ_RF2P_XOz6naUD4pfS3MvdeaSvciheS-wZF0NswJGnMXu2UHzla_MeFNt98Rrp3xG4VYZDtD8HCkPsv630dhQ4Md0AHVsR-HoNxq36kftsAwautfX9uM-OAMSJZAQQ==",
+   "title": "mindstudio.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmix1Z44CM22arLzJ9dXEzvOiKpczyoh01hUgUkBUftkqczqPu8T3JMpyWX0_42SAm4PFOs4pXizeFeyBxLX3hM9yCvLKFHoifOpkGsqBSJBhvnO_KTBa8u7L64teTE1cXoJWX9tk=",
+   "title": "wikipedia.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHehDiRhzsr3njKB2iVpQ04ufeYG9wX0lqn40JCO_hLsXhKJIx0Tl1HEsFLZF446-QIhF3dDg8wIEuo1GWYMgIl1RKA2hnt0vHahoajjk6nzfu9TBY6",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG59UTD315bWwZmZrXZJ4lOw755ajAh3Mnakl28_-a_4I-XmldLzGwVetXvT40Xd8-O9RYOrTUAJZf6R2IV_zWDO69KK9q5QHH0H6pZPkKQnmvddOsfeYM6dg==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc4VBOXmtr8UfCKHIEZ6oMf_hoQZLm7bRZHnHGwBPWW4eQmbMO_BXdKfz7x-yck00hFzV4Z1gnG0OBibMRaEH7PV72K8SaXxMbgcNUMsyIpFs3CgLR04DWwV3Zi8E=",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAmDWop2qGS7m3bA5BpMPIUY5xVz70edSLwcsors1gukahs9hu-TB9EscH0N4pvZt5bwTum6iJRTFL35YYrsmElE_7af-2DqjU486MY_OfnWaK9X6Fa446yGMcEkJxTcBJVE0NW2gSHG11z3RmIeCDW8RoGy8tzoTnX7p7j4Ullylz1pd4_82bKF4=",
+   "title": "cmu.edu"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoqXteNDzsF3IYHEtzF-TRfMyZHYHxUbbFVxdSy9dnCDayuqC2nsOoK-XxP8qkXnGVh1xdn_8fp27JIq1M4NPkuqv6x3p05mmO8Kv7it7QdliYcHA-9w==",
+   "title": "gptproto.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFn95N3u41yxIp9P6olWMFQGPaWQNozqzItB8ZkdMxl6A7qJ_c5YZi03z_k3xJTRaGilRw6HeFU7ce7HDbVx4hi9mjAEMXn-t4gThfQ1SwzcA9vlqkmu6Cs4_-VmoX6AIK5g09lmjljUQL4W-B_2iqQjjfjSXVs01OivCgsvhu-",
+   "title": "markgrid.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1WmYC2OmX35DdxN1HCz9GOs8l7n3x4WIk9_it4uwvcY2cha3m8NghmgywzR7A59JbQ_J0d6BUjBpx02m35EP69WsL65SwPSvbjrgkmR1ouVE-Ms6_GQiYQYN_mVE3HL4OMhWD4fayRP-6qynsovGVA4996JPC-7CGwZPeKD0=",
+   "title": "abdulazizalshamsi.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0J9-ATZxce59rKxs1tqSjR6p349YOvVyHijdJXP0faloHERNNbuSiAv0Jeh_daGs6TcO6W7gednK7PudwxpPxxrKUkk_wM5qKeWgQYNTcCzCDvld5hfNmMNtYx3InxmogGxmtQ1efHZ0KIYTykDbYXLt3UpnaDnbRwHRdlXOj",
+   "title": "codedtrip.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcdvCMgUiwQX5eDIXn1c61G0KxqQiGlUNE3a05jqf7f2Q-xiW0XuelR4uY0TU2gS94TDT0nkq4tWay6dXnhjnaoYaM-TdZd0YelhabukN5CwoLW2tk4eyHM_0aC4i1P4d6gwICNEKzRstYcgv2u-_oYb71ejXHe5IUldGUrpv85e3KvbcBQMkXdEJnMOO1gNz8XOalLlJQIN7veEvupWxBi-3LC7DOeQ3AWA==",
+   "title": "thisweekinvideogames.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmCM6YCBT9v05RptMLPpaU7lwxqFvOrHVkBpTa8VhvODl5Ml0tGFRhWbo2Oo2Rx8XKtl-xuLaxPnGg0gz2cFK1t4ISWpXVj9ybOCJg93SwnRTC4goNX5uUYWM_aoo3",
+   "title": "hokai.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQET66ewbIx5QTX-XBkTWrApYfHpD-NnqdSYOTOSCCjyVn0IOSV_yMfpM3VxzTKkiKCIuuqtgzUXHN3mnhGNNvowXsSr5uLJkv9fS9kOE5-KwOQ-NpmGhiI7lsi-px1JLOMjJy2h",
+   "title": "aclanthology.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfXGcQGwbTgR6fcuWME2EjjuJKq2BUJuMq9iwg4U0sZYWEYBNipDfCs1PwMmvTIELFgxfFMvOXjNtqudTuyd0JUTHCAdntUABgdk3dp8zzDY2T4Fxl0YZPc4fNbz_43HrSMzY=",
+   "title": "neurips.cc"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvV_UdgmkZ7ZoTW5jqHFaXN6fIDUI5p3Qb7pOC9cwqFeWthVKhfu5UJPugeHZvD97pIRT7A_13zBFUuz6VkxWeYlolgvvRDzu7km2zySu_iJN69dPb",
+   "title": "latent.space"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5bbHwjNkGijWuzfjS_74XuwlPqIF4Mzv2AV5MvQo7MZVRfiBW1sEprN_gsAsXkXgW7r2kZaUb2dkenaonBnQkSFXexoOIFyjCb93Cc_shEDL_jtdgJ_cWUpZpCloQI5x8KMu2xYM=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOMm9yI7hIIDY-8E8bACaCsxIoECWLKe4QgwM3eqSZCrqbu2T28sl4kIrbBZHbXJ6F_1yWvkl2GFgSAHjeEa_yRM-_108R5vYcHSFAcIt05wdCTJFgjbGEwibaCr0Bjqz_QW_Q3RLQ1yAk9YGvFjaxXfNF0t4=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZxsoK-abcFdEQlwBCHgT46PAz2O2gpbZ7aV7xMTuoxjL5sh7jWqgH41dEpBbPjhLtCrkgruY3QPcIoIRWW2CB8jjKdDqqGL5eEsckQb0Bco8Ghi97PBrRrlHt_a29H7KQkfTS0Qt0TDPGjNnbOEHgfPEuxjb23vrflDwUx8n93x_CLeKPTB1xkJbumIXmhX0zo2OunVmJcuaymLPIiPsynTB8mQO9gsOtjrI=",
+   "title": "website-files.com"
+  }
+ ],
+ "text": "```json\n{\n  \"observations\": [\n    {\n      \"text\": \"Project Sid's official GitHub repository (altera-al/project-sid) is report-only, containing only a README and the technical report PDF (2024-10-31.pdf / arXiv:2411.00114) with no released simulation engine, PIANO code, prompts, or playable environment,,.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5TwTshLh0iJPjMb1_FIgHtEgeVoiOzmyKS4adE-cTXmzri0Z6d_JdegQXMzSgkxEEN2-Cqc1FTw8jpuDt7Reccp2K8NmxhWBx01GsavaD4pcN1s-I2m9VYFUkA0iK9bM-yeJJlT90yhY=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKKvQgUF1rt74QuD1z6ShVQejFw9gmNL1NnQFVTX0YxEMLfnSjlhY5p3SJ2JUqocHu_2gRy-Hey-vrOjh11ZVbyKJWrKrjX5t79bbglrh7eid2qVnxFBS4KWAqllM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWLm8Ygo5zZTR6dKGG1nxKAfnbt1n_9KUzS-NiaHDglfgJNiSNZsbbgSN0CLJ09_-dqTf0O6neGpq8jJe3G8Jeo1JgtH6pp2dEoANsC8ZoLLJ-9r0x51lOq6NTJZT8\"\n      ]\n    },\n    {\n      \"text\": \"Project Sid introduces the PIANO (Parallel Information Aggregation via Neural Orchestration) architecture, which runs concurrent modules (such as memory, social awareness, speech, planning, and skill execution) behind a central information bottleneck to keep an agent's speech and actions coherent in real time,.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxDB4HMkSmUaAGs97yQ5gNn8wTBflQTA2eiGb1gvvRLmc7Un8GzBFdzcJsvGofl_yNhnPVtPZHBY1kDHwGH1Q5ewGQfhv3fwW9XLkUsqnViJjqOOP1R0emsYfwudM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRV4uFTrREBpKb3YUuXeQHWwEFCQDwaaxVm2Rx5j-FAn5dkQMvH8oH6sPbCmAe5QgtoSws-MjR9QfysTYfUyiBTnOrHnqIvAxC4UPxGzfWF6PPBziL1dkQ_SsBA5BSej8Ik-DJB7kgpP9M2SwFw0KXb7p8Vk7PHUVAcYOo2RPsZjW3P1GHjO5VAq7yLR-hUeqkI5iWT1YrEEbQ5Jx3MkOWHOw=\"\n      ]\n    },\n    {\n      \"text\": \"Although Project Sid tested runs exceeding 1,000 agents in Minecraft, those runs exceeded the computational limits of the Minecraft server and caused agents to become sporadically unresponsive, so the main multi-society cultural and religious analyses were conducted on a single 500-agent simulation.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqfzYd1A6OaSpJ2yBoR97eQxorbo-7YdBDJcIEbzTWwvwswbx1VkH6VQMdg-_h9htRBM5_H5fX7qKWlhadn5ZU7X3Ep1vlrkSpbWEepDDPq6mqgENdJkGq-w==\"\n      ]\n    },\n    {\n      \"text\": \"Project Sid's horizon lengths and population sizes varied by experiment: 25 agents for single-agent progression ablations, 49 agents over 4 hours for collective item acquisition, 30 agents for 20 minutes for role specialization, and 50 agents for over 4 hours (12 in-game Minecraft days) for long-term social dynamics,,.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbTHxyxPSVWjsWn6tkJPrgiOlWutNr1Ra87qFUhq9L_2f7QKle_cjbAkSK-XUGyIoRTuygzSxh1cuF2IbTvjvRJq0xk1h6qHeaUECY9feXPyBS0DGILcYuoA==\"\n      ]\n    },\n    {\n      \"text\": \"In Project Sid, several reported civilizational behaviors relied on explicit scaffolding or post-hoc labeling: role names in the 30-agent specialization run were inferred post-hoc by an LLM, Pastafarianism was seeded by 20 designated Pastafarian priest agents, constitutional voting used Google Docs tools, and the authors note agents lack vision, spatial reasoning, and robust innate survival/community drives,,,.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8UHYfJtamh6cb02xkoIIC9vizeE_0zbBAP1Eh1nr6bGow4MhYvyYDcSLOHR9nKyaKvDzD99ipD-pxbDmxwYf6yeJwu5DrYm5bt5gBUqnddxxjMKUX2jqbfy9dK7WEhjIz9kDJPc9n7bUP\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFxDB4HMkSmUaAGs97yQ5gNn8wTBflQTA2eiGb1gvvRLmc7Un8GzBFdzcJsvGofl_yNhnPVtPZHBY1kDHwGH1Q5ewGQfhv3fwW9XLkUsqnViJjqOOP1R0emsYfwudM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWM1hVVRLwF5x3q1_5VhUbedqrBii12v7JJxxIDUGpmVbcsG1wJWS6AvltLlQoXQHRbAMjbvSUdpOQYn_liSR9CfG-MJS-6u3vq6e4JC5kMA5G8HH9ACvqX_oFgRMefbQ=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbTHxyxPSVWjsWn6tkJPrgiOlWutNr1Ra87qFUhq9L_2f7QKle_cjbAkSK-XUGyIoRTuygzSxh1cuF2IbTvjvRJq0xk1h6qHeaUECY9feXPyBS0DGILcYuoA==\"\n      ]\n    },\n    {\n      \"text\": \"Project Sid's single-agent progression ablation (25 agents, averaged over 5 runs) compared a baseline architecture, full PIANO, and PIANO with the action-awareness module ablated, while its constitutional amendment ablation removed several modules together rather than isolating a single module,.\",\n      \"project\": \"Project Sid\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBE2Y586wXcFoFKkimwaVXkFmgE9uO7BiCqJwJZjFQRjVuEp1bk7HX-bh0wgDVSgxNRh7CP0Ek_RLFBX4cVXGcjLT1xWL2CxKAbbwX1Cz9LWUNF2ycMHK3pXfWkw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbTHxyxPSVWjsWn6tkJPrgiOlWutNr1Ra87qFUhq9L_2f7QKle_cjbAkSK-XUGyIoRTuygzSxh1cuF2IbTvjvRJq0xk1h6qHeaUECY9feXPyBS0DGILcYuoA==\"\n      ]\n    },\n    {\n      \"text\": \"Generative Agents (joonspk-research/generative_agents) releases runnable Python/Django backend simulation code and a Phaser web game frontend alongside replay data, requiring a user-supplied OpenAI API key,,.\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEu7eRdkkws9i8uEDEfSD2SkjGR7nY0IdD2b-NNhy3TMdxdeimDOcGAAFl6EPAXtyacxUAToqoCug6IzItucfQO24EoloctMWZH7xusqeraUnJkl-05VaWN_vbVn0Gg6VhOb88Tv4M67-CvYg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTNOcGbjMH4itWYrhtCK1qrcO4yXGxQb2jIDkdPlbw_c4_8uFk1TxFKnFCe2dXeRrRAkoe07YJvHVzgZseH9Qmer3qdU6mu0VDA6PvTfsMeN8PlmSkaLJlpxEWkli6j4HL6-ikH99DOM2xT66K_NR794PjQcDAWs5F8hphfkHsLXD2jA4U8sTpYx7ewhqKRgiA0FpdrA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmobsaiRAHHI2G9bCHRRG6eFTTAAQIXdYZ_MYxoY8qf-6FFQlwf0MZWWpLWk85OplDxPL50hR7xTSt5uEUkavnholdxVIyKt_dtPCa_TbbKtR0ASgl_YaEC8LDvcSA\"\n      ]\n    },\n    {\n      \"text\": \"Generative Agents implements a three-part cognitive architecture over GPT-3.5-turbo: a natural-language memory stream scored by recency, LLM-rated importance, and embedding relevance; periodic reflection synthesis when accumulated importance crosses a threshold; and recursive daily planning inside Smallville's hierarchical tree of locations,.\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmobsaiRAHHI2G9bCHRRG6eFTTAAQIXdYZ_MYxoY8qf-6FFQlwf0MZWWpLWk85OplDxPL50hR7xTSt5uEUkavnholdxVIyKt_dtPCa_TbbKtR0ASgl_YaEC8LDvcSA\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYNTIOMFBQqN_r9D8IEyvWcnWJuQX82ayfTKA6mvQ23g3fxnoEa5m30N8aleLRfEQlJV2Xli7oc7tskE5KMWMsMQEMcBc8YlNUmUtSduDwgXbtI4HNnJGzkvCECaoB2SLUb22qgxujXzh2vvUAxakT0n7BYW9pXw==\"\n      ]\n    },\n    {\n      \"text\": \"The Smallville evaluation in Generative Agents was bounded to 25 agents over 2 simulated game days and cost thousands of dollars in OpenAI token credits,.\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEj8pjrP8W1vcYeWM79aV7MCYmPjtdDkykphKznnH-JgPss1eOnVZzeUpQdWwky6JCUs5X72C6l8xBqgINmHYakZCfdp7NC13JnooanLtnCDvmhNFg2nwMNWw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnS39pAriGTtANzxo1OOwq0d8MIcqv5Ngu4qcpcjZWFQv2cQdIRXk0k5QJsDLtr-QufgBMeoIJAbJ0kyyXJME1MUqyClXOz348_syEnm_Z7UbHh2JpBQ==\"\n      ]\n    },\n    {\n      \"text\": \"Generative Agents validated believability via a 5-condition ablation (full architecture, without reflection, without reflection or planning, memory-less, and human crowdworkers) scored by 100 human evaluators using TrueSkill on 5 interview categories (full TrueSkill 29.89 vs. human 22.95, p < .001), and measured internal diffusion (party awareness 1 to 13/25; mayoral candidacy 1 to 8/25; network density 0.167 to 0.74) verified against memory streams,.\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgRIw56KEMkny1dE1ozMVNPPVd4mtHFl5intUKnnQ_wSzZGpl83kK--zsiChWMPzi1axA-01H2HsH3fHHJjlFyrbX5oviLq-VIF4YSb40F1yrEfwqdTb-zlrLLpeWTZQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEypUMpgytVWDoRkH4RItsb1B3IC_kIzVpz3lHzAsqCIalhyzCUdJqTD4KuAUGsCgnRD97bVM-43-ZHXCZDUZNSHz6NUaJsHEMeXsY5NwAqD1xWSxTMyoVX2Mg5G4PmzN0yKT6ssmxSmAsOHeEF7KmCWaq14TGX6LisYCj2BKK8Zw==\"\n      ]\n    },\n    {\n      \"text\": \"Reported failure modes in Generative Agents include failing to retrieve relevant memories, fabricating embellishments to memories, selecting odd locations or violating local norms, and inheriting overly formal speech from GPT-3.5-turbo; memory is also system-observed without modeling hearsay provenance,,.\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4M-8-6qOL3xsY3o37g8qI2n7uHZa46HjhHPzl763eReTA22El2IclHKplsIAwtOKTIw3vHc1ArOMWHDOQnkNrHS909lGjG_XF-JOpvGpibiEAN4VS1tEvrBJ6zfY=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEj8pjrP8W1vcYeWM79aV7MCYmPjtdDkykphKznnH-JgPss1eOnVZzeUpQdWwky6JCUs5X72C6l8xBqgINmHYakZCfdp7NC13JnooanLtnCDvmhNFg2nwMNWw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGYNTIOMFBQqN_r9D8IEyvWcnWJuQX82ayfTKA6mvQ23g3fxnoEa5m30N8aleLRfEQlJV2Xli7oc7tskE5KMWMsMQEMcBc8YlNUmUtSduDwgXbtI4HNnJGzkvCECaoB2SLUb22qgxujXzh2vvUAxakT0n7BYW9pXw==\"\n      ]\n    },\n    {\n      \"text\": \"Independent local reproduction of Generative Agents using 1B-4B open-weight models on an 8GB RTX 3070 replicated party information spread after 300,000+ synthetic memories, but small models broke character role consistency (e.g., behaving as safety inspectors/electricians rather than party guests).\",\n      \"project\": \"Generative Agents\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1vw_ld05JQOhStPgsxNCKdjxI9xmyOsRRgsWWKtE1gYFPb-1zgm9uRj6mT3ywZvIs_fvezOxqdMdjxUZgcYtHPikLwMoQjo3jkJ5cXHpxLisS_oBWIGtyzKCcyAqZq2CJrJsFytFQjsa7DoEFQMaBS30lLg==\"\n      ]\n    },\n    {\n      \"text\": \"AI Town (a16z-infra/ai-town) is a complete MIT-licensed TypeScript/JavaScript starter kit running its world state and scheduler inside Convex with PixiJS rendering, embedding-based memory retrieval, and support for OpenAI or local Ollama models,,,.\",\n      \"project\": \"AI Town\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfEVoEJueJwRp7mMGpHuePVjXB2s-llRn5PnlHdDR57_zEadu9_2lgDrbx-sMDqwoCqWN-x2_RGa4DQLcHhF-89oqTUHHOz1P9b-VBQT8U2gj4jNQX53Dj8Jo7W7E=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIp8cpean5PFGTeOVWjl3qvqq6Kcg2bKMahLIkTVGmXCvhLO9IAc7Ph1jnYht0uxJojBOuaMWYxLE5SNxV9RcCuqyudW1YM6duShBgM5JZuORCodtOlK-gN3w=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSrBgPyN6bpIlIaVnI9OZbWpJdcQOmwIo5XV4iCYatdF4t0Tf-Pid9XUmnJJDs0XB3ypQFO41hMCGkiiQU0nQ-ReP6S2r8BwkHa5aWbpvZtflq6MrakwkBJM-POTo=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhqh9lKORErd3fnIm3WxcRZpp0qSPW4cl14_pXIMYGR-EtYzGVx9GP2qfEr1UaXHw3YonvIJr-s_eHgLpASthj8-_C_J8xna01y8l1uajYKn4ke5-o8V7DzVoXh-ceRO544DSiZbmvF9fjmK54wIVGpW1u2C1-JkoxTp1RMgU5brHREboSJ0fDEVmLMJL-t-yfgxlva4OW8bgbGBK5iCH3qcW0obDoOmpd9nWUe9cce-XDuPJw8UH0yE6peMwW5oRLXPvCu7lBbNmPUjpRCpg=\"\n      ]\n    },\n    {\n      \"text\": \"World state and interaction coherence in AI Town are enforced programmatically through transactional Convex saveWorld state diffs and hard-coded constants in convex/constants.ts (such as MAX_HUMAN_PLAYERS = 8, MAX_CONVERSATION_MESSAGES = 8, MAX_CONVERSATION_DURATION = 10 minutes, PATHFINDING_TIMEOUT = 60s, COLLISION_THRESHOLD = 0.75, and interaction cooldowns),.\",\n      \"project\": \"AI Town\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERCxD5ccFerf7AedQf3w0Go7twc5hx-OzHdsqAz7UcSsk3cm2Vc02Q-V8PnlStxc_9GBB8GeTcB0qMZyY2OXvSaFd6CE2f9ef3VW760GzRBV2UKcANn0ql8e_VHVrkOccrxhgvtQAcLs7BJJ9RxMItp0txt_8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmt31Y2PzWryQFzQC2MW70eA0YUq9gyC1ig-Zl10QvwBH81cJhd0K_liLhye16OwF092QH0EgP7RcIHibbuOPsv8BJCgHhhZT74DEpjNRDC9Dj67LY6hxKsDjLS5XDU6GVS96_dWnxvWAND4DBzw_Ex0JpyS2I-RPV\"\n      ]\n    },\n    {\n      \"text\": \"GitHub issues on a16z-infra/ai-town document concrete stability and security failure modes in practice, including Convex generation-number mismatches preventing world saves, continuous engine death/restart loops, 600s function timeouts, agents trapped in 20+ message farewell exit loops (Issue #284), and potential indirect prompt injection via unsanitized retrieved memories,.\",\n      \"project\": \"AI Town\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhFvC4e1NxS1HzXMf3_6PqbijrqE9eN5PF451zeg1U16_hCE5FfhMcwLbTN38jcHJRgp1p7oAT5n1LRZbpUUI--bBQTZhXW-oZtYFKNZFo1L_L2Yi5GRLSwuUfDzrLZiwB4RTwLz4=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfvS1LEBYWVl9pYmVU2rAc7HRjA4Cx0w7oo5NFvouKgVy_DAJshSREgeJmWVE9eNaUok5ndIy23l1--851KJWJ2hgi7a7mgdO_W-qFKV3gWt-kODw14-ArmHHo7fLJT_Vnu2nDSRE=\"\n      ]\n    },\n    {\n      \"text\": \"Voyager (MineDojo/Voyager, arXiv:2305.16291) open-sources its full Python/JavaScript codebase, prompts, and learned skill libraries under an MIT license, querying black-box GPT-4-0314, GPT-3.5-turbo-0301, and text-embedding-ada-002 via API,,,.\",\n      \"project\": \"Voyager\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzN7NYaWVtBQOCN3YzcyvXGyl5OEPIWlGS5pJ7BcjCHV30MaND5UN5sqHcHs_I-sgY8W2DALO74UIPPbRVuAUUWXMEt1uxTVQcsyfKmW7MRQ8aV3H-Au4P0g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGT_490rPp0M5kEuUQHhdNh3ND8qOiFgcmXZrw6aP1J_qXxUxfJGb8VmrC-DUaJrJl7_pvlKhYkmhDsrrBD0KRPMx6bHGf1A78puLe254rELJU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0akSoayxExxVodzd5D_6Pi0LTl7I8yVpP0aXfSlZQQNrvevui-oVcEzqRqqg8RH0bLRDbudRQSqBhRJ-6YnGR4Lpe3o6NYhbQd1ZeCMa3RmThcwt-I4ktxyziivkGqGZLL2RkNMGZ7HbZ2rt5i-c2jqfr4ZStnDGgWdV03nICq7Wg24h9bfo4d6sNrcTQh1W2bA1guVM0oWy7yc8ECRyi-PmcnWlokxw=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJFqinRcnsN3f_dlA0LGLkhhrZZ6hYdkFcXhvUcWLj6N-Qi6q-magoysNBwwSlFksnR4pwRrENYIQTKUt97QkiuzUaO7r8Sq_AJ0FFQ1b1IhcwMPCXw29wwqeO2glQMZsigFlZ0UXTl3oDKqr8lX7TBCdCYlqx7SuAbSR58B0iRXfI8C7ARykR4-w=\"\n      ]\n    },\n    {\n      \"text\": \"Voyager's architecture pairs an automatic GPT-4 curriculum (temperature 0.1), a vector-indexed library of executable Mineflayer JavaScript skills, and an iterative code-refinement loop (capped at 4 repair rounds per task) incorporating Mineflayer execution errors, environment state feedback, and GPT-4 self-verification,.\",\n      \"project\": \"Voyager\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJFqinRcnsN3f_dlA0LGLkhhrZZ6hYdkFcXhvUcWLj6N-Qi6q-magoysNBwwSlFksnR4pwRrENYIQTKUt97QkiuzUaO7r8Sq_AJ0FFQ1b1IhcwMPCXw29wwqeO2glQMZsigFlZ0UXTl3oDKqr8lX7TBCdCYlqx7SuAbSR58B0iRXfI8C7ARykR4-w=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0MqQd7jI9QSv5bcl5l3LycaVwJckmlCzMruX0uk8B36p_rYqTMFat-xlpiBzAOW7dXLuDku7dbE-mbB0fYAnVD3FDiDwd1NtxNBAk73y78eip2xr8C1W06tV8k6e2sZ7R8frIcjGlx_Twp3VWzhB5qLNqC63ao4yj\"\n      ]\n    },\n    {\n      \"text\": \"In evaluations of 3 trials up to 160 prompting iterations (with inventory preserved upon bot resurrection), Voyager discovered 63 unique items (3.3x baselines), traversed 2.3x longer distances, unlocked diamond tools in 1 of 3 runs, and solved 4 unseen zero-shot tasks in a fresh world; ablating the automatic curriculum cut discovered items by 93%, removing self-verification cut items by 73%, and swapping GPT-4 for GPT-3.5 reduced items 5.7x,,.\",\n      \"project\": \"Voyager\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPz3NhQYNK0baEJ1x9Mfl5O3AlWFM6vvqSHTJb1EFuYMNfd-USpmOaV2eMm9We6VTvGuDB7KmZpFaic2grthC39F3obyb9muZReJzkQV2vUR2bF_8ZwZFhZyUAIZvrjpXdAS3FDrRgI1Za4_M_HfSkIXTyn3GB76VF\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHD_mF61-z50xywVOIkZUiqmiRUZ2nkx9nvNtB1RFbz8uYo1fQTdnWguexRPTrKZkAc8b7taYPQCWDFqq03pjSw1Wgbc41hWxBkQV9opdkyvhNl776UQ24=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0MqQd7jI9QSv5bcl5l3LycaVwJckmlCzMruX0uk8B36p_rYqTMFat-xlpiBzAOW7dXLuDku7dbE-mbB0fYAnVD3FDiDwd1NtxNBAk73y78eip2xr8C1W06tV8k6e2sZ7R8frIcjGlx_Twp3VWzhB5qLNqC63ao4yj\"\n      ]\n    },\n    {\n      \"text\": \"Voyager's repository FAQ explicitly notes that LLM task decomposition can produce illogical sub-goals requiring manual reruns, and the paper excludes pixel-based Minecraft agents from baseline comparison because Voyager acts via high-level Mineflayer APIs rather than visual motor control,.\",\n      \"project\": \"Voyager\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzN7NYaWVtBQOCN3YzcyvXGyl5OEPIWlGS5pJ7BcjCHV30MaND5UN5sqHcHs_I-sgY8W2DALO74UIPPbRVuAUUWXMEt1uxTVQcsyfKmW7MRQ8aV3H-Au4P0g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPz3NhQYNK0baEJ1x9Mfl5O3AlWFM6vvqSHTJb1EFuYMNfd-USpmOaV2eMm9We6VTvGuDB7KmZpFaic2grthC39F3obyb9muZReJzkQV2vUR2bF_8ZwZFhZyUAIZvrjpXdAS3FDrRgI1Za4_M_HfSkIXTyn3GB76VF\"\n      ]\n    },\n    {\n      \"text\": \"OASIS (camel-ai/oasis, arXiv:2411.11581) is open-source (PyPI package camel-oasis), combining a Twitter/Reddit environment server, SQLite state logging, 21-23 discrete social actions, interest- and hot-score-based recommendation systems (RecSys), a temporal activation engine, and vLLM/OpenAI inference,,,.\",\n      \"project\": \"OASIS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZq3EFkhHQOZ8HMLe2Uba8UGQmBK9nPKA9Gzg37wmS6hcx1crD6bzZvrEXm23w-L5w1vjd9bIKvxK1X1dDK7pUVJGeu7SR2KSMMFbPVY46pPcZSgI4Mg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUj8XxM0EXBN8-opBKVM_EHnKK-3bNMaKNZd2RkgLwlJ9m0GpmgCi3fd8TuU46iKvhquRu598TKB59SzXNZejwwDHof93al8aeBrzHXDRiEOcNAOHMnovjHL2kAeOzdj9npxSp0LUDzYBbgHZZrkNRVaN9q78KaABuFOkTIw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrxdY9lxkhfH6Hw1boyUAGnvAFAZtVhZYsUnm_5btIv2dqvfMgOxjNyTYx4euTveeXp9WfXKRTsIJX4pX2klBOxYZWavPXYt5C0uPAbXHNd9iysLGe2d73yQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsK8_j32fO1g7NW7JdZ4On30i1xeBn3dYBltgNTb1Ij-0kWdZn8FvHVCrRsy9p2Eu0g05HNOFKBzZNnTODGr6yq0MQ81XL5AnTul6IFUTw\"\n      ]\n    },\n    {\n      \"text\": \"OASIS scales up to 1,000,000 agents by mixing LLM-driven agents (e.g., Llama-3-8B-Instruct served across multiple GPUs via vLLM, plus one A100 for RecSys) with rule-based agents and individualized temporal activation probabilities (e.g., 0.1 activation per 3-minute step),,,,.\",\n      \"project\": \"OASIS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUj8XxM0EXBN8-opBKVM_EHnKK-3bNMaKNZd2RkgLwlJ9m0GpmgCi3fd8TuU46iKvhquRu598TKB59SzXNZejwwDHof93al8aeBrzHXDRiEOcNAOHMnovjHL2kAeOzdj9npxSp0LUDzYBbgHZZrkNRVaN9q78KaABuFOkTIw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-bZyHGJFvT0Q-5xMsKR4xNqIh5NnWZ9gk44KDf7sE-U6cDjCXrtjKHL0J0VgCCC1HrmHFjACzL-8SgFaslnYzZPDvlHDvXGOoAHyFCFX0J8tBf6gFCRoB\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrxdY9lxkhfH6Hw1boyUAGnvAFAZtVhZYsUnm_5btIv2dqvfMgOxjNyTYx4euTveeXp9WfXKRTsIJX4pX2klBOxYZWavPXYt5C0uPAbXHNd9iysLGe2d73yQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLxFcy7YcWA2SJqVFWDMEsYjcQM9flkehuabXGUft9EtCN8E64NSbKuahVS_j80_NirMvbqzdEtGXQKyAnhq6KaO5fIoEPZz2TYjQ-5MJLEMgbZuLQ8RkM2PwS6GEQF3y1W9XIcP1qGjuQ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE8uDmgTAGl79y0HQHYQQAZOIPLeZvoaa615Seq79A1a_Alph4pPzvuBYf15MKdBC-EdRgVQe1hM1OkSVpqmJmcfCmMA7bzIOtfA7cc1gWLWG6uxWHjemXQerZ2uFxPiBZ0DofYX3ZB_QTe8TAmM4jg30QFFcUMOLdRKai68w==\"\n      ]\n    },\n    {\n      \"text\": \"Empirically, OASIS achieved ~30% normalized RMSE against real X information-propagation trends, but Reddit herd-effect validation showed agents systematically followed pre-downvoted posts more than real humans (who were more critical), and uncensored LLM backbones drove more extreme language and polarization,.\",\n      \"project\": \"OASIS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlOR04CPji1N1GQeelOZg0sHD1sC-z3yq3qx0PtstYcZOnrdjkQMf2Q56p6zLU9qs3FdCfFjpkQfxcmj_GXePZ0jra9eG0KSLpfg-OrYEbmu4a2ErRJP4trEF0HZePgKerDwp2Ceo7qERT0Gm6sP18fZL7tk-uqIkUUeitONhic-NDxvIpTG-kOGw87DwIRKomWxDXtkh_ocqH9EDXluUP\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhdy0StpJbv6K1kTqY8d4HwA7i8mOX9BpSgUPjNdFgXGgtK__mP3YJTC3T932gm1Lat9a_A9_03dG7gEPPOcFHeJVqPREYgCNIk71sv3n264Emr0i3N-P7qngjleG84FOJW5geSczBsGTEa3nlZaohp7GDAld3jMgsZJLsUJ_-8-B1JQKPM547utBjkmZTKTAJDd-O5QCnOtnVR9eGd0V0wermouafXaaSAw==\"\n      ]\n    },\n    {\n      \"text\": \"Independent 2026 systems benchmarking (S^2-MAS) identifies OASIS's SQLite synchronous storage mode (FULL vs. OFF) as a significant performance control bottleneck at scale.\",\n      \"project\": \"OASIS\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGu-3LszJGspFJEHIN2tWy5fXmDmh500QS98c7y3brstQhAKaQVliiK4F9dtOsdzs8UNaCwMVoCit13GQ5YqqmrfU0WBnLDNg73o-yMiFVR47n3r1ApywdL2g==\"\n      ]\n    },\n    {\n      \"text\": \"AgentSociety (tsinghua-fib-lab/AgentSociety) is open-source (v1 arXiv:2502.08691; v2 recommended via PyPI agentsociety2, Apache-2.0, arXiv:2607.11895); v1 combines Ray actor groups, asyncio, MQTT messaging (benchmarked at 44,702.1 ± 111.3 msgs/sec), PostgreSQL, and urban/social/economic spaces,,,,,.\",\n      \"project\": \"AgentSociety\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFD3Osk_LeSV44GihILiethD4xfWVE4Pi1CeP3q1IfPa-pmA2uTM_Ryd6XYW7VPn-OePndmmP5rore0OInMNzcNMxUz_Y3NzVzTwT3sQjorFSh1ZNPMKqf6qHy29Hv5324orl66wQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYK9F2P4kOYJO-xmnhm6_FeNPXPaIUInOeKBxxbTWDuwA6nijgBMrQTArOnw615qIFXpN8Rcwd0U2X_HA-mzPBqUlTlKGsDVCiESCkXhfdrtrPmDiEiLd7_g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3acBbnorJs6e9RLBKf5URFGcq7oB6eTOPaJjzDzlFlv03xfIrW1H70GYZtuKL1FaqAfmLw-Xtb5CfLop7mhrLlxc8lw-BHzBr_gp_Z7P4Q2wjuaOOmFcFn-lNpcN3i3jwnnDrJC2HphwekTW8baNEJAqll02CSIhWM-S4imwKcjJVG6ErbqowFgeVvUZ76U0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEc6TR3gnFv3ZPr5BrS0jKHI9ZDmV5yOe1MEtyQGZ68xvkVnfbFBR0usJQbxcq_G7vKEHvIie-FqKT9QHCPz-4TLCBp8WGlB0bb4a1QCgAc6i4DwpLQkfxigBUXKQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIDiFljjNfqwccowbMFhQJVaeC3bQn-T9w1Bwk9RHc1ItVnRTsnUbNnNGGc0wnm5tVc2nlx_htQyc2PCYe-eLaByHnHvNyPFS_irmwH5HeBupjHajC4PZP46zMaFWuWiy7Q6glXevh7d5SU5w74OUZ0dEnl9McvoCPrIvkBL2Y1QkKLq0CyrweZY9eIiUE767MgiSY_mGhFwY_iK_qvTmVSqnQ2FQwZnlo--AceLZjtwZFfx0fKjwISJDM3PBBirtHqUV0dykTG8Y1TtgXAcuK\"\n      ]\n    },\n    {\n      \"text\": \"In AgentSociety v1, agents are grounded in sociological and economic frameworks (Maslow's hierarchy, Theory of Planned Behavior, gravity models) and simulated 10,000+ agents across ~5 million interactions (~500 interactions/agent/day), scheduling runs during DeepSeek-V3 off-peak hours (05:00-07:00) to avoid API rate limits,,.\",\n      \"project\": \"AgentSociety\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGECM9Y57NBqES7j9LmUQ-4Vtg6N48j67EnHUypX53vV2kbzrDSqvDtmGOcMRyEDRwgWIX7Z9W1xQRWpC9XoTypl0B3bKe6gB1WjistvGxphrZUugmk6XyP\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIDiFljjNfqwccowbMFhQJVaeC3bQn-T9w1Bwk9RHc1ItVnRTsnUbNnNGGc0wnm5tVc2nlx_htQyc2PCYe-eLaByHnHvNyPFS_irmwH5HeBupjHajC4PZP46zMaFWuWiy7Q6glXevh7d5SU5w74OUZ0dEnl9McvoCPrIvkBL2Y1QkKLq0CyrweZY9eIiUE767MgiSY_mGhFwY_iK_qvTmVSqnQ2FQwZnlo--AceLZjtwZFfx0fKjwISJDM3PBBirtHqUV0dykTG8Y1TtgXAcuK\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEE1YsGuL1sAfUPC3RVXcxAqrbTQOObtygOStP5nVK_pZOwKl6UWO0NWyfVwBbYnnsrU5nwMXR7I-tQCR8ASuMTbZgHd1lRnxsK6NNsjs7-fj815B3oDo5y2g==\"\n      ]\n    },\n    {\n      \"text\": \"AgentSociety v1's empirical validation experiments used 100 to 1,000 agents rather than 10,000+: 100 agents for gun-control polarization, 100 agents for $1,000/month Texas UBI (showing higher consumption and lower depression), 200 Beijing agents for urban sustainability, and 1,000 agents for Hurricane Dorian mobility (calibrated against SafeGraph data, dropping from 70-90% to ~30% activity at landfall),,,.\",\n      \"project\": \"AgentSociety\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEc6TR3gnFv3ZPr5BrS0jKHI9ZDmV5yOe1MEtyQGZ68xvkVnfbFBR0usJQbxcq_G7vKEHvIie-FqKT9QHCPz-4TLCBp8WGlB0bb4a1QCgAc6i4DwpLQkfxigBUXKQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIDiFljjNfqwccowbMFhQJVaeC3bQn-T9w1Bwk9RHc1ItVnRTsnUbNnNGGc0wnm5tVc2nlx_htQyc2PCYe-eLaByHnHvNyPFS_irmwH5HeBupjHajC4PZP46zMaFWuWiy7Q6glXevh7d5SU5w74OUZ0dEnl9McvoCPrIvkBL2Y1QkKLq0CyrweZY9eIiUE767MgiSY_mGhFwY_iK_qvTmVSqnQ2FQwZnlo--AceLZjtwZFfx0fKjwISJDM3PBBirtHqUV0dykTG8Y1TtgXAcuK\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLlJWWagnBNsqyGF6Mcv0jnynnGlmzkS_KdfhozGUpBHnHiUndgIj75JwbnIaLFd0ajQozptsO7yljsHrQ1quwGAESuFSWSlDQbAid4eZDeCDWP0gU68Tn2a98jx8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECKQB8N17eWmXcDT6Er_iUnWibjEid4Vscj-FnmUeCKsEYkPZsoamzTIMlGRuouPKYq5J6WHhKoKC1s8shFtkQW6O8dDnyOiHgLisdNtxG2W_jcgpkgfrbu9x2RHU=\"\n      ]\n    },\n    {\n      \"text\": \"AgentSociety 2 (arXiv:2607.11895) replaces the fixed city stack with modular environments, JSONL replay, and a dual-role design pairing AI Social Scientists (hypothesis/code orchestration) with Silicon Participants, though independent analyses note that linking the workflow makes assumptions auditable without validating the simulated conclusions,,.\",\n      \"project\": \"AgentSociety\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYK9F2P4kOYJO-xmnhm6_FeNPXPaIUInOeKBxxbTWDuwA6nijgBMrQTArOnw615qIFXpN8Rcwd0U2X_HA-mzPBqUlTlKGsDVCiESCkXhfdrtrPmDiEiLd7_g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_TRtiBqOvsas-Ct78WE8REj8skJ9D9P_AK1MXHnSzLdptvVqMYuJLixkqjvpqluwGkI_UYIagN-sXfijUuqggg5Yt0YeFCCIj17cBvgUJZ7C4bwKh\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExhnpJ6NfKlMwIKVmTDSy8Im6N6HBth7N-qI_XUAYffFTNTv2kxIgo4c35m32lS8rZSQl6V760eQO3rC_EMv8ILw9_dS0yhTCGreQW89ZdstzYbDP64-Mud9yQLQ==\"\n      ]\n    },\n    {\n      \"text\": \"The entire Google DeepMind Genie family (Genie 1, 2, 3, and 4) is closed-source with no official model weights or training/inference code released; public repositories such as TinyWorlds are unofficial third-party reimplementations,,.\",\n      \"project\": \"Genie\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4c69wBMT6ZLl4uBJAUCnj7oRCXCj-OJNctrP6DQnPz7T9IsSKQREQlV8ESkVkfM2f3rJElzl9Ncqn6QjzqIBTloaehLCEaWgIpr3ytbGhmgRr1KMCuB2cxoiu1g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVJov11E2Feu_2yq6PACe0j7-OiCFuV1TaAVp0swojddJEDF9jlI4Boe-4JreSFvBeWjvOlJHisMCXdhW2SEK6RYqkMZNp4HA60JbfkzTqluJKJZbKKmG32QnE9bw9ZsZUgHk7f9kVAcE=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgZOFci66Kx7PO2lsQ_RF2P_XOz6naUD4pfS3MvdeaSvciheS-wZF0NswJGnMXu2UHzla_MeFNt98Rrp3xG4VYZDtD8HCkPsv630dhQ4Md0AHVsR-HoNxq36kftsAwautfX9uM-OAMSJZAQQ==\"\n      ]\n    },\n    {\n      \"text\": \"Genie 1 (arXiv:2402.15391, 11B parameters) is a spatiotemporal transformer + video tokenizer + unsupervised latent action model trained on 200k hours of internet video (30k hours 2D platformers) and robotics video, generating 2D worlds at ~1 FPS and evaluated via FVD, delta-t PSNR controllability, and CoinRun latent-action behavior-cloning transfer,,,,.\",\n      \"project\": \"Genie\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmix1Z44CM22arLzJ9dXEzvOiKpczyoh01hUgUkBUftkqczqPu8T3JMpyWX0_42SAm4PFOs4pXizeFeyBxLX3hM9yCvLKFHoifOpkGsqBSJBhvnO_KTBa8u7L64teTE1cXoJWX9tk=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHehDiRhzsr3njKB2iVpQ04ufeYG9wX0lqn40JCO_hLsXhKJIx0Tl1HEsFLZF446-QIhF3dDg8wIEuo1GWYMgIl1RKA2hnt0vHahoajjk6nzfu9TBY6\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG59UTD315bWwZmZrXZJ4lOw755ajAh3Mnakl28_-a_4I-XmldLzGwVetXvT40Xd8-O9RYOrTUAJZf6R2IV_zWDO69KK9q5QHH0H6pZPkKQnmvddOsfeYM6dg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGc4VBOXmtr8UfCKHIEZ6oMf_hoQZLm7bRZHnHGwBPWW4eQmbMO_BXdKfz7x-yck00hFzV4Z1gnG0OBibMRaEH7PV72K8SaXxMbgcNUMsyIpFs3CgLR04DWwV3Zi8E=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAmDWop2qGS7m3bA5BpMPIUY5xVz70edSLwcsors1gukahs9hu-TB9EscH0N4pvZt5bwTum6iJRTFL35YYrsmElE_7af-2DqjU486MY_OfnWaK9X6Fa446yGMcEkJxTcBJVE0NW2gSHG11z3RmIeCDW8RoGy8tzoTnX7p7j4Ullylz1pd4_82bKF4=\"\n      ]\n    },\n    {\n      \"text\": \"Genie 2 (Dec 2024) generated 360p 3D worlds for 10-20 seconds from a single image prompt, while Genie 3 (Aug 2025) generates 720p at 24 FPS with ~1 minute of memory and promptable world events, and Genie 4 (Oct 2026) adds native audio and up to ~2 minutes consistency for trusted testers with SynthID watermarking,,.\",\n      \"project\": \"Genie\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmix1Z44CM22arLzJ9dXEzvOiKpczyoh01hUgUkBUftkqczqPu8T3JMpyWX0_42SAm4PFOs4pXizeFeyBxLX3hM9yCvLKFHoifOpkGsqBSJBhvnO_KTBa8u7L64teTE1cXoJWX9tk=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoqXteNDzsF3IYHEtzF-TRfMyZHYHxUbbFVxdSy9dnCDayuqC2nsOoK-XxP8qkXnGVh1xdn_8fp27JIq1M4NPkuqv6x3p05mmO8Kv7it7QdliYcHA-9w==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFn95N3u41yxIp9P6olWMFQGPaWQNozqzItB8ZkdMxl6A7qJ_c5YZi03z_k3xJTRaGilRw6HeFU7ce7HDbVx4hi9mjAEMXn-t4gThfQ1SwzcA9vlqkmu6Cs4_-VmoX6AIK5g09lmjljUQL4W-B_2iqQjjfjSXVs01OivCgsvhu-\"\n      ]\n    },\n    {\n      \"text\": \"Project Genie (Jan 2026), the US-only Google AI Ultra ($250/mo) web prototype powered by Genie 3, enforces a hard 60-second session cap and copyright takedown/filtering guardrails, while Google DeepMind documents failure modes including physical/prompt drift over time, control latency, poor text rendering, inaccurate real-world geography, and difficulty modeling multiple independent agents,,,.\",\n      \"project\": \"Genie\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1WmYC2OmX35DdxN1HCz9GOs8l7n3x4WIk9_it4uwvcY2cha3m8NghmgywzR7A59JbQ_J0d6BUjBpx02m35EP69WsL65SwPSvbjrgkmR1ouVE-Ms6_GQiYQYN_mVE3HL4OMhWD4fayRP-6qynsovGVA4996JPC-7CGwZPeKD0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0J9-ATZxce59rKxs1tqSjR6p349YOvVyHijdJXP0faloHERNNbuSiAv0Jeh_daGs6TcO6W7gednK7PudwxpPxxrKUkk_wM5qKeWgQYNTcCzCDvld5hfNmMNtYx3InxmogGxmtQ1efHZ0KIYTykDbYXLt3UpnaDnbRwHRdlXOj\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcdvCMgUiwQX5eDIXn1c61G0KxqQiGlUNE3a05jqf7f2Q-xiW0XuelR4uY0TU2gS94TDT0nkq4tWay6dXnhjnaoYaM-TdZd0YelhabukN5CwoLW2tk4eyHM_0aC4i1P4d6gwICNEKzRstYcgv2u-_oYb71ejXHe5IUldGUrpv85e3KvbcBQMkXdEJnMOO1gNz8XOalLlJQIN7veEvupWxBi-3LC7DOeQ3AWA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmCM6YCBT9v05RptMLPpaU7lwxqFvOrHVkBpTa8VhvODl5Ml0tGFRhWbo2Oo2Rx8XKtl-xuLaxPnGg0gz2cFK1t4ISWpXVj9ybOCJg93SwnRTC4goNX5uUYWM_aoo3\"\n      ]\n    },\n    {\n      \"text\": \"Cross-project empirical validation studies warn that LLM social simulations routinely overestimate social coordination under omniscient simulation designs compared to realistic information-asymmetric settings (Zhou et al., EMNLP 2024) and that LLM-generated personas exhibit substantial bias across 500+ questions, undermining uncalibrated use as synthetic human substitutes,.\",\n      \"project\": \"Cross-Project Validation\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQET66ewbIx5QTX-XBkTWrApYfHpD-NnqdSYOTOSCCjyVn0IOSV_yMfpM3VxzTKkiKCIuuqtgzUXHN3mnhGNNvowXsSr5uLJkv9fS9kOE5-KwOQ-NpmGhiI7lsi-px1JLOMjJy2h\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfXGcQGwbTgR6fcuWME2EjjuJKq2BUJuMq9iwg4U0sZYWEYBNipDfCs1PwMmvTIELFgxfFMvOXjNtqudTuyd0JUTHCAdntUABgdk3dp8zzDY2T4Fxl0YZPc4fNbz_43HrSMzY=\"\n      ]\n    }\n  ],\n  \"survey_errors\": [\n    {\n      \"project\": \"Project Sid\",\n      \"claim\": \"Project Sid runs 1,000+ AI agents in Minecraft civilizations and has an official GitHub repository (altera-al/project-sid) implying released simulation software.\",\n      \"finding\": \"altera-al/project-sid is report-only (containing only a README and PDF with no runnable engine or code), and runs above 1,000 agents exceeded Minecraft server limits and caused sporadic unresponsiveness, so the main multi-society analyses were conducted on a single 500-agent simulation (with smaller 25-50 agent runs for progression and role tests),,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5TwTshLh0iJPjMb1_FIgHtEgeVoiOzmyKS4adE-cTXmzri0Z6d_JdegQXMzSgkxEEN2-Cqc1FTw8jpuDt7Reccp2K8NmxhWBx01GsavaD4pcN1s-I2m9VYFUkA0iK9bM-yeJJlT90yhY=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKKvQgUF1rt74QuD1z6ShVQejFw9gmNL1NnQFVTX0YxEMLfnSjlhY5p3SJ2JUqocHu_2gRy-Hey-vrOjh11ZVbyKJWrKrjX5t79bbglrh7eid2qVnxFBS4KWAqllM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqfzYd1A6OaSpJ2yBoR97eQxorbo-7YdBDJcIEbzTWwvwswbx1VkH6VQMdg-_h9htRBM5_H5fX7qKWlhadn5ZU7X3Ep1vlrkSpbWEepDDPq6mqgENdJkGq-w==\"\n      ]\n    },\n    {\n      \"project\": \"Voyager\",\n      \"claim\": \"Voyager is an embodied Minecraft skill-learner (hosted under MineDojo, commonly conflated with pixel-based embodied RL).\",\n      \"finding\": \"Voyager does not operate on pixel observations or raw keyboard/mouse motor controls; it operates on structured text state descriptions and emits high-level Mineflayer JavaScript API calls, with automatic inventory preservation on resurrection,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJFqinRcnsN3f_dlA0LGLkhhrZZ6hYdkFcXhvUcWLj6N-Qi6q-magoysNBwwSlFksnR4pwRrENYIQTKUt97QkiuzUaO7r8Sq_AJ0FFQ1b1IhcwMPCXw29wwqeO2glQMZsigFlZ0UXTl3oDKqr8lX7TBCdCYlqx7SuAbSR58B0iRXfI8C7ARykR4-w=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPz3NhQYNK0baEJ1x9Mfl5O3AlWFM6vvqSHTJb1EFuYMNfd-USpmOaV2eMm9We6VTvGuDB7KmZpFaic2grthC39F3obyb9muZReJzkQV2vUR2bF_8ZwZFhZyUAIZvrjpXdAS3FDrRgI1Za4_M_HfSkIXTyn3GB76VF\"\n      ]\n    },\n    {\n      \"project\": \"AI Town\",\n      \"claim\": \"AI Town is a scalable, full reimplementation of Generative Agents' society simulator.\",\n      \"finding\": \"AI Town implements spatial wandering, conversation loops, and embedding/reflection memory inside Convex, but lacks Smallville's mapped houses/workplaces and daily schedule planning in the base engine, and its scalability is an unbenchmarked design goal rather than a measured result (with users reporting 600s timeouts, generation mismatches, and farewell exit loops),,,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvV_UdgmkZ7ZoTW5jqHFaXN6fIDUI5p3Qb7pOC9cwqFeWthVKhfu5UJPugeHZvD97pIRT7A_13zBFUuz6VkxWeYlolgvvRDzu7km2zySu_iJN69dPb\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfvS1LEBYWVl9pYmVU2rAc7HRjA4Cx0w7oo5NFvouKgVy_DAJshSREgeJmWVE9eNaUok5ndIy23l1--851KJWJ2hgi7a7mgdO_W-qFKV3gWt-kODw14-ArmHHo7fLJT_Vnu2nDSRE=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5bbHwjNkGijWuzfjS_74XuwlPqIF4Mzv2AV5MvQo7MZVRfiBW1sEprN_gsAsXkXgW7r2kZaUb2dkenaonBnQkSFXexoOIFyjCb93Cc_shEDL_jtdgJ_cWUpZpCloQI5x8KMu2xYM=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOMm9yI7hIIDY-8E8bACaCsxIoECWLKe4QgwM3eqSZCrqbu2T28sl4kIrbBZHbXJ6F_1yWvkl2GFgSAHjeEa_yRM-_108R5vYcHSFAcIt05wdCTJFgjbGEwibaCr0Bjqz_QW_Q3RLQ1yAk9YGvFjaxXfNF0t4=\"\n      ]\n    },\n    {\n      \"project\": \"Generative Agents\",\n      \"claim\": \"Generative Agents validates real-world human dynamics inside Smallville.\",\n      \"finding\": \"The 2023 UIST Smallville study evaluated internal believability via human TrueSkill ratings of agent interviews and synthetic town metrics (party/mayoral diffusion) rather than empirical comparison against real-world human behavioral datasets,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgRIw56KEMkny1dE1ozMVNPPVd4mtHFl5intUKnnQ_wSzZGpl83kK--zsiChWMPzi1axA-01H2HsH3fHHJjlFyrbX5oviLq-VIF4YSb40F1yrEfwqdTb-zlrLLpeWTZQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEypUMpgytVWDoRkH4RItsb1B3IC_kIzVpz3lHzAsqCIalhyzCUdJqTD4KuAUGsCgnRD97bVM-43-ZHXCZDUZNSHz6NUaJsHEMeXsY5NwAqD1xWSxTMyoVX2Mg5G4PmzN0yKT6ssmxSmAsOHeEF7KmCWaq14TGX6LisYCj2BKK8Zw==\"\n      ]\n    },\n    {\n      \"project\": \"AgentSociety\",\n      \"claim\": \"AgentSociety's empirical social validation studies operate at the 10,000+ agent scale.\",\n      \"finding\": \"While AgentSociety generated a 10,000+ agent life simulation (5M interactions), its real-world validation experiments (gun-control polarization, Texas UBI, Beijing urban sustainability, and Hurricane Dorian) were conducted at scales of 100 to 1,000 agents, and AgentSociety 2 shifts from a fixed urban simulator to modular environments,,,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEc6TR3gnFv3ZPr5BrS0jKHI9ZDmV5yOe1MEtyQGZ68xvkVnfbFBR0usJQbxcq_G7vKEHvIie-FqKT9QHCPz-4TLCBp8WGlB0bb4a1QCgAc6i4DwpLQkfxigBUXKQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLlJWWagnBNsqyGF6Mcv0jnynnGlmzkS_KdfhozGUpBHnHiUndgIj75JwbnIaLFd0ajQozptsO7yljsHrQ1quwGAESuFSWSlDQbAid4eZDeCDWP0gU68Tn2a98jx8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECKQB8N17eWmXcDT6Er_iUnWibjEid4Vscj-FnmUeCKsEYkPZsoamzTIMlGRuouPKYq5J6WHhKoKC1s8shFtkQW6O8dDnyOiHgLisdNtxG2W_jcgpkgfrbu9x2RHU=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH_TRtiBqOvsas-Ct78WE8REj8skJ9D9P_AK1MXHnSzLdptvVqMYuJLixkqjvpqluwGkI_UYIagN-sXfijUuqggg5Yt0YeFCCIj17cBvgUJZ7C4bwKh\"\n      ]\n    },\n    {\n      \"project\": \"Genie\",\n      \"claim\": \"Genie is an open or generally usable interactive world-model simulator for embodied agent training.\",\n      \"finding\": \"All official Genie models (1 through 4) are closed-source without released weights or code; Genie 2/3/4 lack peer-reviewed architectural papers, and Project Genie (the Jan 2026 web prototype) is restricted to US Google AI Ultra subscribers ($250/mo) with a 60-second session cap and documented physics/multi-agent/geography consistency limits,,,,.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVJov11E2Feu_2yq6PACe0j7-OiCFuV1TaAVp0swojddJEDF9jlI4Boe-4JreSFvBeWjvOlJHisMCXdhW2SEK6RYqkMZNp4HA60JbfkzTqluJKJZbKKmG32QnE9bw9ZsZUgHk7f9kVAcE=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1WmYC2OmX35DdxN1HCz9GOs8l7n3x4WIk9_it4uwvcY2cha3m8NghmgywzR7A59JbQ_J0d6BUjBpx02m35EP69WsL65SwPSvbjrgkmR1ouVE-Ms6_GQiYQYN_mVE3HL4OMhWD4fayRP-6qynsovGVA4996JPC-7CGwZPeKD0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZxsoK-abcFdEQlwBCHgT46PAz2O2gpbZ7aV7xMTuoxjL5sh7jWqgH41dEpBbPjhLtCrkgruY3QPcIoIRWW2CB8jjKdDqqGL5eEsckQb0Bco8Ghi97PBrRrlHt_a29H7KQkfTS0Qt0TDPGjNnbOEHgfPEuxjb23vrflDwUx8n93x_CLeKPTB1xkJbumIXmhX0zo2OunVmJcuaymLPIiPsynTB8mQO9gsOtjrI=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcdvCMgUiwQX5eDIXn1c61G0KxqQiGlUNE3a05jqf7f2Q-xiW0XuelR4uY0TU2gS94TDT0nkq4tWay6dXnhjnaoYaM-TdZd0YelhabukN5CwoLW2tk4eyHM_0aC4i1P4d6gwICNEKzRstYcgv2u-_oYb71ejXHe5IUldGUrpv85e3KvbcBQMkXdEJnMOO1gNz8XOalLlJQIN7veEvupWxBi-3LC7DOeQ3AWA==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmCM6YCBT9v05RptMLPpaU7lwxqFvOrHVkBpTa8VhvODl5Ml0tGFRhWbo2Oo2Rx8XKtl-xuLaxPnGg0gz2cFK1t4ISWpXVj9ybOCJg93SwnRTC4goNX5uUYWM_aoo3\"\n      ]\n    }\n  ],\n  \"unresolved\": [\n    \"Project Sid's internal PIANO implementation details, prompt templates, Minecraft bot interface, random seeds, and raw event logs could not be inspected because altera-al/project-sid only released the paper PDF without source code, and no independent code-based reproduction was found,.\",\n    \"Exact neural architectures, parameter counts, training dataset details, and quantitative benchmark tables for Genie 2, Genie 3, and Genie 4 could not be verified because Google DeepMind has only published blog summaries and gated web previews without technical papers, code, or model weights,,.\",\n    \"The exact per-step count of LLM-invoking vs. rule-based/inactive agents and total wall-clock/GPU runtime for OASIS's 1,000,000-agent run were not obtainable from accessible search snippets of arXiv:2411.11581.\",\n    \"Whether Generative Agents (joonspk-research/generative_agents) or AI Town (a16z-infra/ai-town) include built-in content moderation filters beyond upstream LLM API defaults, and any empirical validation of AI Town against real-world human behavioral data, could not be found,.\"\n  ]\n}\n```"
+}
