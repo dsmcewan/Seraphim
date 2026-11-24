@@ -91,7 +91,7 @@
     ],
     "improvements": [
       {
-        "id": "relayed-option-without-the-record",
+        "id": "option-without-the-record",
         "observation": "I told the owner I had sent B for EYE-D-AB-NONINF after putting only A and B to them, when the ticket's decision already held C chosen the day before.",
         "evidence": "ccc8004 records C stands and B is not adopted; the board's decision record carried the condition until it shows it can escalate appropriately, which I had not read.",
         "change": "Before putting options on a ticket to the owner, read that ticket's whole decision record, and say which options I have seen and which I have not."
