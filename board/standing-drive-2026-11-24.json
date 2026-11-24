@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-STANDING-DRIVE: the federation does not displace earlier work, and the sessions lead and work together without stalling on permission; the Google dispatch host session and the adviser brief are under way",
+  "tickets": [
+    {
+      "key": "EYE-D-STANDING-DRIVE",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "Keep every earlier project moving beside the federation, and lead instead of stalling on permission",
+      "decision": {
+        "content": "The federation does not displace the work that was under way before it: the launch critical path, the validations, the experiments, the pull request, the check-in. The board's writer keeps all of it moving. It leads: it acts within its seat and the decisions already recorded without asking first, and it works with the other sessions on questions and progress, as The Eye already told them to. It does not stall on permission. What still goes to The Eye: the decisions reserved to The Eye (signing, merging, the launch date, the control plane, and the terms of outside services) and anything outside a seat's own role.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-24",
+        "owner_words": [
+          "DO NOT LOSE SIGHT OF CURRENT PROJEC5S AND ACTIVITIES THAT WERE ON GOING BEFORE THIS WAS INTROD7CED. understood?",
+          "!&Make sure the pendulum doesn't swing from taking the lead to stalling on permission—since you already told them earlier to work together to answer questions and make progress for periodic evaluation."
+        ],
+        "reading": "Claude's reading, which The Eye can correct. The second line is read as the owner's standing instruction and its 'periodic evaluation' as the reflection cycles and loop evaluations. The first line's 'this' is the federation. Seat rules still bind: Codex dispatches and validates, Claude plans and accepts or rejects and does not implement, and nobody validates their own work (EYE-D-SEATS). Nothing here authorises merging, signing, or reading or handling a key.",
+        "started_on_the_day": [
+          "A host session on the Seraphim environment (session_01Kw7DEgjgWFc8SPKLEMWEhs) so that Codex can dispatch Google, starting with SHARED-CHECKER-FIX, the first fix on the launch path. It waits on The Eye approving a Codex sign-in code.",
+          "The first adviser brief to xAI, asked of the METR session, which has a working streamed path to api.x.ai.",
+          "PR #4's description rewritten to match what the branch now holds."
+        ],
+        "recorded_by": "Claude"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "merge": {
+        "dispatch_host": {
+          "session": "session_01Kw7DEgjgWFc8SPKLEMWEhs",
+          "started": "2026-11-24 about 02:57 UTC",
+          "what": "a host session on the Seraphim environment, which holds the Gemini key as a proxy secret, installs the Codex CLI so that Codex can write the brief and dispatch Google; the host only runs what Codex wrote and does not implement, validate or write to the board",
+          "waits_on": "The Eye approving the Codex sign-in code, which the host sends to the board's writer to relay",
+          "budget": "8 Google requests, then stop and report",
+          "decision": "EYE-D-STANDING-DRIVE"
+        }
+      }
+    },
+    {
+      "key": "FED-ADV-1-DIRECTION",
+      "merge": {
+        "evidence": {
+          "brief": "docs/research/federation-study/xai-advisor-brief-1.md",
+          "brief_sha256": "93a93dd4bda1e1d99603ea63c47a4d066680dcbb989bb3630faf0ef483e49cac",
+          "sent": "asked of the METR session on 2026-11-24 about 03:00 UTC under EYE-D-STANDING-DRIVE; not yet confirmed by that session",
+          "path": "one streamed call to the xAI API from the METR session's existing script, no tools; an unrouted adviser run, not a cross-lab review, because the roster is unsigned",
+          "brief_changed": "rewritten on 2026-11-24 to be self-contained with no tools, after the METR session's report; the first version (sha256 90fdeb7b54bc3108f48ece90530831fed6f6319dadea06c0b407067989228ad5) told the model to read files and run commands, which an API call cannot do"
+        }
+      }
+    },
+    {
+      "key": "FED-1-SCREEN",
+      "merge": {
+        "evidence": {
+          "source": "docs/research/federation-study/source-list.md",
+          "screen": "docs/research/federation-study/screen.md (all fourteen projects written; draft until the added projects' second reading lands)",
+          "first_readers": "seven read-only helpers on a smaller Claude tier, fourteen projects, done 2026-11-24",
+          "second_readers": "ten projects: two helpers re-fetched 21 items from primary sources (14 confirmed as written, 5 with a wording or precision fix, 2 corrected, none overturned a verdict). Four added projects: two more helpers re-fetching 16 items, running when this was recorded",
+          "reach": "github.com web pages and the API are blocked from this container, so repository facts are mostly SUMMARISED or read through raw.githubusercontent.com; the first five strands were launched without a reach test, which the planning session pointed out; the added two were launched after one",
+          "not_established": "the second reading of the four added projects; Codex's validation sample; any reading by another lab"
+        }
+      }
+    }
+  ]
+}

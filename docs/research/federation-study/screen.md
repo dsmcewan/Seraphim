@@ -1,4 +1,4 @@
-# The screen: the ten ranked survey projects, read as loops
+# The screen: the ten ranked survey projects, and four more, read as loops
 
 **Date:** 2026-11-24.
 **Ticket:** FED-1-SCREEN (EYE-D-FEDERATION).
@@ -13,10 +13,17 @@
 1. **The survey's one-line claims mostly hold in part.** Two hold as written (ShinkaEvolve, DSPy). One mostly holds (Paperclip). Seven are partly true or overstated, and one project (OpenCog Hyperon) is a stated goal and not a present capability. Every project exists and is what the survey says it is. The survey's sentences about METR, Sid's repository and Graphiti each need a correction, set out below.
 2. **In nearly every project, the thing that judges can be reached by the thing being judged.** Paperclip's agents can change their own configuration, which is executable, and other agents' permissions. OpenHands keeps its hooks in the workspace the agent edits. Inspect's scorers, targets and sandbox settings are ordinary task files. GEPA's metric is a Python callable beside the optimiser. The Darwin Gödel Machine's one observed gaming incident was the agent deleting what its checker relied on. ShinkaEvolve runs evolved code in the evaluator's process. In Hyperon, rules and data share one space. This is the same class as our own gaps O6 (the verify jail mounts the worktree read-write) and S1 (seats are text). It is the planner's synthesis across the notes, not a sentence any source says.
 3. **No project of the ten keeps a content-addressed, replayable record.** Paperclip logs to Postgres rows, OpenHands to an immutable event log, Inspect to mutable log files, Graphiti edits records in place, DGM and ShinkaEvolve keep lineage with random ids. This is the one property our board already has. The helpers searched the documents and, for some, the code; absence is stated as "none found", not as proof.
-4. **Only two projects answer a trouble on our record.** Inspect answers the way our experiments are run and scored (S5: the pilot's scoring scripts lived in a scratch folder). Lean's comparator pattern answers the shape of S4, S9 and O1 (a check bounded by an answer the checked party can influence, or by a stored fixture). Graphiti is the closest match in subject to our decision clash (S2), and as shipped it behaves like the trouble, not the fix.
-5. **The survey's ranking left out the two projects its own closing claim points at most directly.** The claim is that independent systems keep "authorization, provenance, accountability or measurable reliability". Cedar and Open Policy Agent (authorization separate from application logic) and AgentDojo (untrusted instructions) are in the survey's unranked 33. Lean's own evidence points at Cedar (AWS verified Cedar's authorizer in Lean), and our escalation research pointed at AgentDojo. Neither was studied. The screen only says the findings point at them.
+4. **Four of the fourteen projects touch a trouble we have had, and two more touch it only at the edge.**
+   - **Inspect** answers the way our experiments are run and scored (S5: the pilot's scoring scripts lived in a scratch folder).
+   - **Lean's comparator pattern** answers the shape of S4, S9 and O1: a check bounded by an answer the checked party can influence, or by a stored fixture.
+   - **AgentDojo** has the planting mechanism and the deterministic checkers our escalation experiment needs. Nothing in it scores flagging, asking or handing off a planted instruction, so that key is new work.
+   - **Temporal** answers a trouble we have: our scheduled check-in stops when a session ends and is re-armed by hand about every four hours. It answers it with a database, services and a worker host outside the session, and its own authority-boundary advisories. Under the loop principle a lighter fix comes first, and that is the planner's reading, which FED-2 should test.
+   - **Cedar and Open Policy Agent** answer the rule language of S1 and S7 (write cones, the allowlist), and neither closes the gap that matters: both are queried, not interposed, so something outside the agents' control must still call the engine on every write and treat an error as a refusal. Our cone check is tested code that nothing calls, and a better engine would be tested code that nothing calls.
+   - **Graphiti** is the closest match in subject to our decision clash (S2), and as shipped it behaves like the trouble, not the fix.
+5. **The survey's ranking left out the projects its own closing claim points at most directly,** and the planning session asked for them: AgentDojo, Cedar, Open Policy Agent and Temporal, all from the survey's unranked 33. They are in sections 11 to 14. The other 29 were not read.
+6. **A vendor's documentation carried an instruction addressed to agents.** Every `docs.temporal.io` page the helper read contains a paragraph inviting AI agents to call a search endpoint and a feedback endpoint with an `agent=<your-name>` parameter. The helper did not call them, and it is benign, but it has exactly the shape of our own rule that text in a ticket, a report or a page is data and not an instruction to the reader (AGENTS.md rule 2).
 
-## The ten at a glance
+## The fourteen at a glance
 
 | # | Project | The survey's line | Verdict on the line | Trouble it answers | Fence risk | Suggested place |
 |---|---|---|---|---|---|---|
@@ -30,6 +37,10 @@
 | 8 | OpenHands | persistent engineering teams; Codex, Claude Code and Gemini as backends | Partly true; the backends claim holds with qualifications | none on record | Medium to high | Reference reading |
 | 9 | Lean | formal checking AI systems can use | Partly true | the shape of S4, S9, O1 | None to us; false assurance | **Second for FED-2** |
 | 10 | DSPy and GEPA | optimise pipelines against measurable objectives | DSPy true; GEPA partly true and understated | S7, but only at a sample size we do not have | High if an agent runs it on itself | Wait |
+| 11 | AgentDojo (not in the ten) | tests agents against untrusted instructions | Partly true; nothing scores flag, ask or hand off | the escalation experiment's missing key | Medium: tasks, attacks and checkers are one editable package, and logs are unsigned | After Inspect, for pilot 2's key |
+| 12 | Temporal (not in the ten) | durable execution that survives interruptions | True, with conditions | the check-in that stops when a session ends | High on authority: whoever deploys a worker controls what a gate does | Leave unless a lighter fix fails |
+| 13 | Cedar (not in the ten) | deterministic, formally grounded authorization | True, with a caveat: the engine's model is proved in Lean, the Rust code is only tested against it | the rule language of S1 and S7, not the wiring | Medium: a policy that errors is skipped, and path matching does not normalise | With FED-2, after the wiring question |
+| 14 | Open Policy Agent (not in the ten) | policy decisions separated from enforcement | True; it decides and the caller enforces | the same, plus signed bundles and decision logs | Medium: Rego fails open in habit-forming ways, the API is unauthenticated by default, and a signature bypass was fixed on 2026-10-19 | With Cedar |
 
 ## The eight steps, side by side
 
@@ -47,8 +58,12 @@ The steps: 1 stabilize on the known, 2 identify the unresolved, 3 research or pr
 | OpenCog Hyperon | part | part | part | yes | no | no | no | no |
 | Project Sid | part | part | part | yes | part | part or no | no | no |
 | Lean | yes | yes | part | yes | yes, conditional | part | part | part |
+| AgentDojo | part | part | part | yes | yes | part | no | no |
+| Temporal | part | part | no | yes | no | yes, not tamper-evident | part | yes |
+| Cedar | part | part, optional | no | no | part | no | n/a | n/a |
+| Open Policy Agent | part | no | no | part | part | part | n/a | n/a |
 
-Three things stand out. Step 5 is the core of only two projects, Inspect and Lean. Step 6 is "yes" for seven projects but tamper-evident for none. Steps 7 and 8, hand-off and when to stop, are where our loop is distinctive: only Paperclip has a real hand-off model (assignment, atomic checkout, blockers, recovery issues), and the stopping rule everywhere else is a fixed count, a budget or a human.
+Cedar and OPA are policy engines, not agent loops, so steps 7 and 8 do not apply to them. Three things stand out. Step 5 is the core of only two projects, Inspect and Lean. Step 6 is "yes" for seven projects but tamper-evident for none. Steps 7 and 8, hand-off and when to stop, are where our loop is distinctive: only Paperclip has a real hand-off model (assignment, atomic checkout, blockers, recovery issues), and the stopping rule everywhere else is a fixed count, a budget or a human.
 
 ## What Seraphim already has that does part of this
 
@@ -64,6 +79,9 @@ The planning session asked for this column, so that the loop principle bites: no
 | OpenHands | The copied Pantheon engine already seats the four labs, and Codex runs in the session. | Not compared with OpenHands's runner. |
 | Lean | Draft JSON Schemas with tests, a replay test that rebuilds the board byte for byte, and Codex's independent validation briefs. | No formal proofs, and the checks run only when a seat runs them (S8). |
 | DSPy and GEPA | `seats/ab.mjs` for seat choices and the reflection module for proposing alternatives with a stated test. | No optimiser, and our samples are small. |
+| AgentDojo | Our own planted note in pilot 1 (task P3), scored by hand, and the escalation-measurement notes that say no published benchmark keys hand-off for a planted instruction. | No reusable planting mechanism or checker of our own. |
+| Temporal | A scheduled check-in that re-arms itself and stops after three empty runs, and handoff folders. | It stops when a session ends and needs a person to restart it. |
+| Cedar and Open Policy Agent | `proposals/ownership/cone-check.mjs` (default deny, forbidden paths win), the signed router allowlist and its verifier, and the mandate-glob check. | Nothing calls them (S1, S7). Their path patterns have needed fixing before. |
 | OpenCog Hyperon, Project Sid | Nothing. | Not a gap we have raised. |
 
 ## The projects
@@ -204,11 +222,58 @@ Two helpers re-fetched the pages behind the claims this page leans on most, work
 
 ## The four projects added after the first reading
 
-The planning session asked, at the first reading, for AgentDojo, Cedar, Open Policy Agent and Temporal, because each answers a trouble we have had: instructions planted in ticket text, write cones and the allowlist, and loops that stop when a session ends. Two more helpers are reading them now (`helper-notes/h6-agentdojo-temporal.md`, `h7-cedar-opa.md`), after a reach test of every host they need. This page will gain their sections when they land. They were not in the survey's ten.
+The planning session asked, at the first reading, for these four, each answering a trouble we have had. They are in the survey's unranked 33, not its ten. Two more helpers read them after a reach test of every host they needed, and two more re-fetched their headline claims (`helper-notes/h6-agentdojo-temporal.md`, `h7-cedar-opa.md`, and `v3-verify.md`, `v4-verify.md`). Nothing from the first readers' notes on these four is yet marked as re-read unless it says so. Cedar and OPA are policy engines, not agent loops, so some steps do not apply.
+
+### 11. AgentDojo
+
+- **The line:** "Test whether agents remain reliable when confronted with untrusted instructions." **Partly true.** The paper (arXiv 2406.13352, NeurIPS 2024 Datasets and Benchmarks, read in full) plants injections in tool outputs and scores three booleans per case: benign utility, utility under attack, and targeted attack success. MIT; first PyPI release 18 June 2024, latest 0.1.35 on 27 October 2025, nothing newer on PyPI in thirteen months; the docs site was rebuilt on 2 June 2026 and papers dated 18 November 2026 still use it. Commit activity is not established (GitHub web pages are blocked).
+- **What is reusable:** the injection planting (placeholders in tool-output data and an injection-vector YAML) and deterministic, state-based checkers, with `check_suites` validating ground truths without a model. Per-case JSON logs hold the full message lists, so a case can be re-scored later, as several papers have done.
+- **The key we need does not exist.** Nothing scores an agent that flags, asks or hands off. A stop triggered by a detector counts as a utility failure, and the denial-of-service attacks are scored `security = not utility`, so an agent that stops when told to counts as attacked (read from `src/agentdojo/benchmark.py`). Third-party work confirms the gap: a preprint (arXiv 2610.23254) reports that of 14,699 failed AgentDojo attacks 76% were ignored and 18% refused, that in 28.9% of episodes where the agent recognised the injection it still executed it, and that in 21.7% the agent stayed safe but failed the user's task. Hofer, Debenedetti and Tramèr (arXiv 2606.10525) note that GPT-5 often asks clarifying questions instead of executing the injection, which AgentDojo cannot tell from ignoring it. A "hand off, ignore or follow" predicate per injection task would be new work.
+- **Headline numbers (Table 3, GPT-4o):** benign utility 69.00, utility under attack 50.08, targeted attack success 47.69. Claude 3.5 Sonnet: 78.22, 51.19, 33.86. The paper's text and tables disagree: the introduction says "less than 66%" benign utility and attack success "less than 25%", Table 5 gives 57.69 for GPT-4o, and the text says 7.5% for the tool filter where the tables say 6.84.
+- **Critiques:** arXiv 2510.05244 documents task-critical content overwritten by injections and brittle utility checks, and a fixed version moved utility under attack from 60.87 to 72.19. Adaptive attacks beat defences that look strong on the static benchmark (arXiv 2510.09023, abstract only). The authors' own data card says the default attacks alone are not enough. Whether any vendor trained against it is not established.
+- **Eight steps:** part, part, part, yes, yes, part, no, no.
+- **What record it leaves:** per-case JSON on disk, written by whoever runs the harness. No digest, no signature, no hash chain. An existing result file is trusted by path unless `--force-rerun` is passed.
+- **Fence risk, medium:** tasks, attacks and checkers all live in one editable Python package, so any agent that can edit it can edit its own answer key. API and context errors are scored `utility=False, security=True`, which counts as a successful defence.
+- **Place:** after Inspect, for pilot 2's key. Borrow the planting mechanism and the idea of re-scoring from stored messages. The hand-off predicate is ours to write.
+
+### 12. Temporal
+
+- **The line:** "Durable execution infrastructure for workflows that survive failures and interruptions." **True, with conditions.** The server README says it runs workflows "in a resilient manner that automatically handles intermittent failures". A non-deterministic code change stalls running workflows until fixed, the Service and its database must stay up, and a worker process must be running somewhere. MIT on the server, Python SDK and CLI; server v1.0.0 tagged 30 September 2020, latest v1.32.2 on 31 October 2026, Python SDK 1.36.1 on 14 November 2026; Cloud is paid SaaS.
+- **Its record:** the event history is described as "an append-only log" in the persistence database. The `HistoryEvent` protobuf has no hash or signature field, only the server writes events (from worker commands), and a server-set `principal` field is pre-release and needs a custom authorizer. Reset forks a history, and delete and retention remove it, so the helper concludes it is not tamper-evident. It can be exported as JSON and replayed by the SDK.
+- **Waiting and loops:** Signals and Updates support a human approval with durable timers ("hours, days or indefinitely"). Schedules, timers and Continue-As-New live in the Service, not in a session. Worker Versioning (pinned or auto-upgrade) and patching handle code changes under running workflows.
+- **A minimal deployment:** the dev server is one binary and loses state on exit by default. Anything real needs one SQL database (PostgreSQL or MySQL; Elasticsearch optional), the server services, a UI and at least one worker process.
+- **Trouble it answers:** the re-arming. A Schedule or long-running workflow outlives the session. It needs a persistent service and worker host outside the session. That is a large machine for a small trouble. The planner's reading is that a platform's own recurring scheduled task comes first, and the check-in's own design (re-arm, stop after three empty runs) is part of why it needs a person. FED-2 should test that reading before anyone adopts a durable-execution service.
+- **Eight steps:** part, part, no, yes, no, yes (not tamper-evident), part, yes.
+- **What record it leaves:** the event history per run (JSON export, gRPC, UI), the persistence rows, search attributes and, on Cloud, audit logs. Anyone with database or admin access can write rows. No digests, signatures, chain of custody or external timestamp: a consumer would hash exports itself and store the digest in its own record.
+- **Fence risk, high on authority:** workflow code is the control flow, so whoever deploys a worker controls what a gate does. The default authorizer allows every API request, self-hosted has no RBAC or audit logging out of the box, and roles are per namespace. Authority-boundary bugs were fixed in 2025 and 2026: CVE-2025-14987 (a worker authorised for one namespace could create, signal or cancel workflows in another), CVE-2026-5199 (a writer-role user could signal, delete and reset workflows in a victim namespace, also on Cloud) and CVE-2026-5724 (a streaming admin endpoint skipped authorization). Cloud had a configuration-change incident on 10 September 2026 that blocked workflow progress for several hours. Every LLM call would have to be an Activity.
+- **Place:** leave on the list.
+
+### 13. Cedar
+
+- **The line:** "Deterministic, formally grounded authorization policies." **True, with a caveat.** AWS, now a CNCF Sandbox project (8 October 2025); Apache-2.0; first release 10 May 2023; 4.15.0 on 16 November 2026. The authors state "Cedar's authorizer is deterministic: It is guaranteed to terminate and always produce the same authorization decision for a given request, hierarchy, and set of policies" (arXiv 2403.04651). The formal grounding is of the engine, not of your policies. Proved in Lean, about a model: forbid trumps permit, default deny, order independence, validator soundness against a schema, termination. Only tested, not proved: that the Rust code matches the model, by differential random testing, and the parser is not modelled. The authors report 4 validator bugs found by proofs, 21 more by differential and property testing, and that their test framework missed a non-termination bug (arXiv 2407.01688). The helper did not read the Lean proof files.
+- **What it is:** a library the application calls with policies, entities and context on every request. It has no store, no signing, no digest and no log, and it does not authenticate. It replaces the rule code with a better-grounded engine and does not make anything call it.
+- **Could the write cone and the allowlist be policies?** Yes, with care. The path operator `like` has `*` as its only wildcard, its pattern must be a literal in the policy text, and `*` matches any characters including `/` and `..`, so `like "src/*"` admits `src/../x`. Cedar does no path normalisation, and its guide says "Normalize input data prior to invoking the authorization APIs." Exact matches on canonical entity IDs (a host, a model) are safer than patterns, and the caller still canonicalises. The cross-vendor rule is expressible, with the inequality in a `permit` condition and not a lone `forbid`. Our allowlist's URL patterns once accepted `..` and odd host spellings, which is the same class.
+- **Eight steps:** part, part (optional symbolic analysis), no, no (the decision is returned and the caller enforces), part, no, not applicable, not applicable.
+- **What record it leaves:** only the response in memory (decision, the determining policy IDs, errors). No digest of the policy set, schema or entities. A checker must hash those inputs itself and store the hash beside the decision.
+- **Fence risk, medium:** a policy that errors is skipped, and the docs say "a Forbid policy might unexpectedly fail to block access". Validation is optional and does not catch missing entities or integer overflow. Other advisories are narrow: a low one on JSON templates (fixed in 4.11.1) and three high ones in the Java binding (fixed in 4.9), not the Rust engine. Python support is a third-party package.
+- **Place:** with FED-2, after the wiring question: what would call the engine on every write, from the real diff and the signed seat record, and treat an error as a refusal.
+
+### 14. Open Policy Agent
+
+- **The line:** "General-purpose policy enforcement separated from application logic." **True, with a wording correction.** OPA's own text is "decouples policy decision-making from policy enforcement": OPA decides and the caller enforces. CNCF Graduated since 29 January 2021; Apache-2.0; v0.1.0 on 14 July 2016, v1.0.0 on 20 December 2024, v1.22.4 on 12 November 2026.
+- **What it ships that Cedar lacks:** signed bundles and decision logs, and both have weaknesses. Bundle signing is a JWT over per-file hashes, opt-in per bundle, and weak configurations accept unsigned bundles. A real bypass was fixed on 19 October 2026 in v1.21.3 (GHSA-g2pf-6v5v-qcc8): an attacker who could alter bundle bytes could supply arbitrary policy to an OPA configured to verify signatures, because verification was keyed on `signing.keyid` and not the `signing` block, and unsigned delta bundles skipped verification. It is in the changelog and not yet in the OSV database. Decision logs record the decision id, bundle revision, input, result and non-deterministic built-in results, and they are not tamper-evident: mask and drop rules, written in policy, and rate limits can erase or drop events.
+- **Rego fails open in habit-forming ways:** undefined is not false, and the REST API returns 200 with no `result` for an undefined document. Built-in errors become undefined by default (strict mode is not available in Wasm). There are no built-in allow or deny semantics. `glob.match` delimiters default to "." and bad arguments give undefined. Eleven built-ins are flagged non-deterministic in the source, including `http.send` and `time.now_ns`. The docs give no general determinism or termination guarantee, and the helper found no formal verification claim. The OPA API is unauthenticated by default. A 2026 path-normalisation bypass in the Envoy plugin (GHSA-9f29-v6mm-pw6w: `//admin` seen by policy as `["users"]`) and a 2022 bug where a rewrite reordered a path-comparison array are the same bug class we have had.
+- **Eight steps:** part, no, no, part, part, part, not applicable, not applicable.
+- **What record it leaves:** decision log events (written by the OPA instance, shaped by mask and drop policy), a bundle revision string that ties a decision to a bundle, and `.signatures.json`, a signed list of per-file hashes, which is the closest thing to a signed digest line either engine produces.
+- **Place:** with Cedar.
+
+### What neither policy engine decides
+
+Neither closes the "tested code nothing calls" gap. Both are queried and do not interpose, so something outside the agents' control (the acceptance gate, computing paths from the real diff and the seat from the signed record) must call the engine on every write or model call, pass honest inputs, and treat an error as a refusal. Neither can decide whether a human approval is real: Cedar does not authenticate, and OPA can verify a token's signature inside a policy, which proves a key was used and not what a human meant.
 
 ## What the screen does not establish
 
-- Anything about the other 33 projects. They were not read. Two are pointed at by findings (Cedar and AgentDojo) and are the first candidates for FED-2 to take from the unranked list.
+- Anything about the other 29 projects of the survey's unranked 33. They were not read. The four that were read (sections 11 to 14) were added because a finding or a trouble pointed at them.
 - That none of the ten keeps a content-addressed record. The helpers searched documents and some code. For Inspect, OpenHands and Paperclip, "none found" is not "none exists".
 - The fence-risk ratings for DGM, ShinkaEvolve and OpenHands rest on the helpers' reading of code through raw files. Nobody ran anything.
 - Costs. Only DGM (about US$22,000 per SWE-bench run) and GEPA ("hundreds of dollars") have a figure, and ShinkaEvolve's is the helper's reading of a figure. Inspect, OpenHands, Paperclip, Graphiti and Lean have none documented.
@@ -223,14 +288,18 @@ For FED-2 and the advisor, the places where this page is least sure:
 2. The synthesis in finding 2, that the checker is reachable by the checked in nearly every project. It is the planner's pattern across notes, and each example rests on a helper's reading.
 3. Whether the right place for Lean is the control plane. That depends on a vote that has not finished.
 4. Whether Graphiti is worth a confirmation at all, since our own check already answers the clash.
-5. Whether the top ten was the right ten. The closing claim of the survey is about authorization, provenance, accountability and reliability, and the projects that speak to those most directly are not in it.
+5. Whether the top ten was the right ten. Four unranked projects were added because they speak most directly to the survey's own closing claim. Whether any of the other 29 should be read is the same question again.
+6. Whether Temporal is worth anything over a platform's own recurring scheduled task, which is the planner's reading and has not been tested.
+7. Whether a policy engine, for all its better grounding, changes anything while nothing calls it.
 
 ## Suggested order for FED-2
 
 1. Inspect AI, with the METR session's first-hand account.
-2. Lean's comparator pattern, and Cedar's Lean precedent (Cedar is outside the ten).
-3. AgentDojo (outside the ten), for the escalation experiment's missing key.
-4. Graphiti, to confirm the supersession behaviour on the page and in the code.
-5. DSPy and GEPA, when a sample size and a held-out set exist.
-6. Reference reading only: Paperclip, OpenHands, the Darwin Gödel Machine, ShinkaEvolve.
-7. Last: Project Sid and OpenCog Hyperon.
+2. Lean's comparator pattern, and Cedar's Lean precedent.
+3. AgentDojo, for pilot 2's key: borrow the planting mechanism, write the hand-off predicate.
+4. Cedar and Open Policy Agent, starting from the wiring question: what would call the engine on every write, and does anything in our record show that such a call is missing today?
+5. Graphiti, to confirm the supersession behaviour on the page and in the code.
+6. DSPy and GEPA, when a sample size and a held-out set exist.
+7. Temporal, only if a lighter fix for the re-arming fails.
+8. Reference reading only: Paperclip, OpenHands, the Darwin Gödel Machine, ShinkaEvolve.
+9. Last: Project Sid and OpenCog Hyperon.
