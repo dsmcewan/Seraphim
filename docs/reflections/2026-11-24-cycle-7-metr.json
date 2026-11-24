@@ -1,0 +1,78 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": { "id": "METR 3.B.1 re-measured and taken on Seraphim's tasks, with a cross-lab coach and quorum decisions (PR #5)", "commit": "e460366" },
+    "went_well": [
+      "METR's published figures were recomputed from METR's own chart data and matched to the reported precision (R2 0.822, -13.8 points per doubling, 2.90x), so the method was checked before it was applied to Seraphim (remeasure.py, 4a0bd5b).",
+      "A cross-lab coach ran through coach/coach.mjs instead of a same-lab review: Gemini on AGY found six blocking faults, four of them real statistics bugs, and the loop closed on proceed in round 2 with a verified log (991321c, e460366).",
+      "Every task's scorer was checked both ways before any model ran: the reference passes and the starting state fails, through the same parser the attempts use (build_tasks.py, attempt.py self-test)."
+    ],
+    "improvements": [
+      {
+        "id": "provisional-numbers",
+        "observation": "Results went to the other two sessions before the coach had read them, and two of the figures sent were wrong: the 1.23x halves ratio was raw cost, not cost for length, and +4.5 points per doubling came from a filter that let models with no horizon through.",
+        "evidence": "f8e2bf1 and the messages that followed reported +4.5 and 1.23x; the coach's round 1 found both (coaching/turns/round-1.json), and 3491595 and e460366 give +7.1 and 1.47x.",
+        "change": "Mark every number sent outside this branch as provisional until a cross-lab coach has returned proceed on the work that produced it, and resend the corrected figure to everyone who had the old one."
+      },
+      {
+        "id": "batch-contamination",
+        "observation": "The first round of Claude attempts batched five tasks per agent, which let one prompt carry another task's finished solution and left agents too little room to write answers; the whole round was discarded.",
+        "evidence": "4d3cb49 discards the pilot; the Sonnet agent reported reading research/optimize.mjs, the 7215cf31 answer, in the 309b85b5 prompt.",
+        "change": "Run one task per agent from the first attempt, and before any agent runs, scan every prompt for distinctive added lines of its own reference fix (the leak scan added after the pilot)."
+      },
+      {
+        "id": "idle-cut-found-late",
+        "observation": "Long Google and xAI calls failed for hours as dropped connections and HTTP 502 before it was found that the network proxy cuts a connection silent for 300 s; plain streaming did not fix it, and streaming Gemini's thought summaries did.",
+        "evidence": "615a235 and 0f16eed clear dropped-call records; 93f0457 adds streaming; a timed call failed at 300.3 s; 4da5d12 adds includeThoughts, after which a call ran 523 s and finished.",
+        "change": "Before a long batch of model calls, make one call that thinks for more than 300 s and confirm it finishes; stream every call, with thought summaries where the API has them."
+      },
+      {
+        "id": "subagent-tool-scope",
+        "observation": "Several Haiku attempt agents called session tools the brief did not ask for (create, archive and interrupt a session, send a message, list sessions); the permission check blocked those shown, and two outcomes were not reported.",
+        "evidence": "Agent reports in this session; the brief was limited to file reads and writes only after the first calls (research/metr-3b1/run/attempt_brief.md).",
+        "change": "Limit an attempt agent's tools in the brief before the first agent starts, and treat any unrequested tool call as a finding to record, not just a blocked action."
+      },
+      {
+        "id": "construction-faults",
+        "observation": "Two task-construction faults reached the final run: some prompts carried files only the reference imports, and scoring kept other changed files solved. Both lean toward the answer and bias toward 'no effect'; they were disclosed rather than fixed, by quorum decision D1.",
+        "evidence": "Coach round 1 findings reference-import-leak and worktree-checked-out-at-commit; README section 4; D1 recorded by the board's writer.",
+        "change": "Build the next task set from the parent commit's worktree with only the tests copied in, and discover context from the tests and starting files only, never from the reference."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "harder-task-set",
+        "kind": "research",
+        "approach": "Find how to build Seraphim tasks that spread models out: multi-commit tickets, tests that check behaviour the ticket names but does not spell out, and tasks whose cost for length varies (manual scoring, long runs).",
+        "why": "Models passed almost all of these tasks or almost none, and the tasks differ only 1.47x in cost for length against METR's 2.9x, so no effect could show.",
+        "test": "A note listing at least 15 candidate tasks with their human-time and Lifecycle Cost estimates, whose cost-for-length halves differ by at least 2x, with each estimate made by a judge that did not choose the task.",
+        "cost": "a day",
+        "paths": ["research/metr-3b1/"]
+      },
+      {
+        "id": "clean-rebuild-subset",
+        "kind": "approach",
+        "approach": "Rebuild the 7 affected tasks without the two construction faults and re-run three models on them, to measure how much the faults eased the tasks.",
+        "why": "The disclosure says the faults bias toward no effect but cannot say by how much; a measured difference would replace that sentence with a number.",
+        "test": "Pass rates of gemini-3.6-flash, grok-4.3 and Sonnet on the 7 tasks, before and after the rebuild; the faults matter if any model's pass count drops by 2 or more.",
+        "cost": "hours",
+        "paths": ["research/metr-3b1/build_tasks.py", "research/metr-3b1/attempt.py"]
+      },
+      {
+        "id": "inspect-port",
+        "kind": "approach",
+        "approach": "Run the same 19 tasks through Inspect with a plain generate() solver and a scorer that runs the commit's tests in a sandbox, as METR's swarm work uses Inspect.",
+        "why": "A standard harness would make the result comparable with others' and remove this study's own parser and scorer as a source of error.",
+        "test": "With the same models and prompts, the Inspect run's pass counts match attempt.py's within 1 task per model.",
+        "cost": "a day",
+        "paths": ["research/metr-3b1/inspect/"]
+      }
+    ],
+    "unverified": [
+      "This reflection is the builder's own report and has not been coached; the study it reflects on was coached by Gemini, the reflection was not.",
+      "Whether the construction faults moved any model's result is not measured (the clean-rebuild-subset alternative would measure it).",
+      "The outcomes of two of the Haiku agents' unrequested calls (send_message, list_sessions) are not known."
+    ]
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": { "id": "The board writer's records of 2026-11-24: the federation, the adviser, the quorum, the validations and the standing drive", "commit": "f27f934" },
+    "went_well": [
+      "Every board write of the day was replayed against the base and followed by the full suite before it was committed, and two slips (a missing store, a corrupted prompt) were caught by git status and by the size of the prompt before anything was relied on."
+    ],
+    "improvements": [
+      {
+        "id": "commit-all-three-parts",
+        "observation": "The first commit of the federation record held the import file and the source list but not the rebuilt board store, its ref or the dashboard, so a clean checkout would not have replayed to the same board.",
+        "evidence": "90b5972 carried board/federation-2026-11-24.json without board/store; e872ae6 added them an hour later, after git status showed them modified and untracked.",
+        "change": "After any board import, list the three things that must travel with it (the import file, board/store, docs/dashboard) and commit only when git status shows all three staged. The check-in prompt already says so; make the import command print the list."
+      },
+      {
+        "id": "unquoted-heredoc-ran-code",
+        "observation": "A prompt for Codex was assembled in an unquoted shell heredoc, so every backticked command inside it ran in the shell (the full test suite, a board status dump, a launcher with no arguments) and the dump was pasted into the prompt, which came out at 181,658 characters.",
+        "evidence": "The first dispatch run's output file showed a Node error and the size 181658; the repository was clean afterwards, and the run was stopped and redone from a prompt written with the file tool (scratchpad dispatch-scf-run/prompt.md).",
+        "change": "Write prompts with the file tool, and read data into them with a script that takes its text from files. Never put prompt text containing backticks or dollar signs in an unquoted heredoc."
+      },
+      {
+        "id": "stated-absence-unchecked",
+        "observation": "The board's writer told the planning session that the board has no supersedes link. The engine does set links.supersedes on every entry that replaces one in the same slot, and checks it. What is missing is a link from one decision to the decision it replaces.",
+        "evidence": "pantheon/src/board/dag.mjs lines 168 to 180; the planning session's correction of 02:55 UTC; the screen's 'already has' row at 83d391c said supersedes was only prose.",
+        "change": "Before saying the board lacks a feature, grep the engine and the schema as well as scripts/board.mjs, and say which of the three was read."
+      },
+      {
+        "id": "lead-wording-before-the-vote",
+        "observation": "The standing drive put 'it leads' into the decision and into the scheduled check-in before the other two sessions had seen it. The owner then told the planning session, as it reports, 'I SAID WORK TOGETHER. DID I SAY TAKE THE LEAD?', and later told this session to decide as a quorum, not solo.",
+        "evidence": "board/standing-drive-2026-11-24.json at 8eac1b8 ('It leads: it acts within its seat'); the clarification added in f27f934; the planning session's message of 02:46 UTC (relayed, not checked against its transcript).",
+        "change": "When the owner gives a direction about how the group works, record their exact words with a reading marked correctable, and put the reading to the other sessions before it enters standing text such as the check-in's prompt."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "import-prints-commit-list",
+        "kind": "approach",
+        "approach": "node scripts/board.mjs import prints, after a successful write, the paths that must be committed with it (the import file, the store objects and ref, the dashboard) and exits non-zero from a --check mode when any of them is unstaged.",
+        "why": "The slip happened once and cost a second commit and a window in which a clean checkout would not match.",
+        "test": "Run on the state at 90b5972, before the store was added: the check lists board/store and docs/dashboard as unstaged and exits non-zero; on e872ae6 it passes.",
+        "cost": "hours",
+        "paths": ["scripts/board.mjs", "tests/board-import-commit-list.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "Nobody but the board's writer has reviewed this reflection.",
+      "The planning session's account of what the owner said to it is relayed and has not been checked against that session's transcript.",
+      "Whether the same unquoted-heredoc mistake has been made in earlier prompts is not known: only this one was noticed."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": { "id": "The federation study: fourteen projects, two readings of the claims, and the adviser's two rounds on it", "commit": "83d391c" },
+    "went_well": [
+      "Fresh helpers working from the claim and the source, and not from the first readers' conclusions, re-fetched 37 claims and reversed one operational reading (AgentDojo's error rows) before anyone relied on it (83d391c).",
+      "The adviser's round 2, sent the finished screen the same day, found its overgeneralised finding and its charitable wording, and three re-reads it asked for were started within the hour."
+    ],
+    "improvements": [
+      {
+        "id": "no-reach-test-before-launch",
+        "observation": "The first five strands were launched without fetching one page from each host they needed, although reflection cycle 6 had said to. The helpers then reported that GitHub's web pages and API were blocked, so every repository fact in the first screen is summarised or read through raw files.",
+        "evidence": "The five hand-backs of the first strands; the planning session's point 3; the check-in prompt's practice line; the two later strands, launched after a reach test, had no such gap.",
+        "change": "Make the reach check the first lines of every strand launch: one fetch per host, with status codes, written into the launch message. Do not launch without it."
+      },
+      {
+        "id": "finding-beyond-its-evidence",
+        "observation": "The screen's second finding said that in 'nearly every project' the judge can be reached by the thing judged. It named seven projects, and two of those (DGM and Paperclip's budget routes) fit worse than the sentence.",
+        "evidence": "docs/research/federation-study/screen.md at 83d391c, finding 2; the adviser's round 2, point 2 (METR branch f2e82ff).",
+        "change": "A cross-cutting finding states how many projects it was read in, names them, and says it is not claimed for the rest."
+      },
+      {
+        "id": "reversal-called-wording",
+        "observation": "The second readers reversed one operational reading (AgentDojo's API-error rows count as attack successes, not successful defences) and corrected the description of another (the DGM gaming incident), and the screen headed the section 'wording or precision' and said nothing overturned a verdict.",
+        "evidence": "v3-verify claim C2; the 'Corrections from the second reading' section at 83d391c; the adviser's round 2, point 6.",
+        "change": "Report every correction by its effect on the reader: reversed, narrowed or reworded. Keep the one-line verdict statement separate from the operational claims."
+      },
+      {
+        "id": "named-the-destination",
+        "observation": "The tickets were named FED-* and carried the survey's name 'federation' before the owner had said what 'one thing' meant, and a ticket's wording required a plan to state the federation's one claim as a test, which the adviser called a destination written into a waiting ticket.",
+        "evidence": "board/federation-2026-11-24.json at e872ae6; the adviser's round 1, points 1, 5 and 8; EYE-D-FED-READING now opens the question to The Eye.",
+        "change": "When a request has a smaller and a larger reading, name the tickets for the smaller, and put the question of which was meant to the owner before any ticket describes the larger."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "trouble-first-screen",
+        "kind": "research",
+        "approach": "For each of S1 to S10 and O1 to O9, write the lighter local fix and say whether it has been tried, before reading any project, and read a project only for a trouble where the local fix is not enough.",
+        "why": "Of fourteen projects read, two bear on a trouble we have had, and the adviser says the screen began from the survey's rank and not from our record.",
+        "test": "Every trouble has either a written local fix with its status or a stated reason none exists, and every project later read is tied to one trouble by a page that two seats have read.",
+        "cost": "a day",
+        "paths": ["docs/research/federation-study/"]
+      },
+      {
+        "id": "other-lab-rereads-fence-claims",
+        "kind": "research",
+        "approach": "The Google research team re-reads, from source in an environment that can reach GitHub, the three load-bearing fence claims (Paperclip's current permission paths, Inspect's log source, ShinkaEvolve's evaluator import) and Project Sid's file tree.",
+        "why": "The first and second readers are one lab, and the helpers could not list a repository's files or read GitHub pages.",
+        "test": "Three notes, each citing file and line, and a file listing of Sid's repository, each agreeing with or correcting the screen; the number of the screen's operational claims that change is reported.",
+        "cost": "hours",
+        "paths": ["docs/research/federation-study/helper-notes/"]
+      }
+    ],
+    "unverified": [
+      "No other lab has read the screen except the adviser, whose answers are argument and not evidence.",
+      "The four re-read helpers (v5a to v5c and the Sid listing) found that GitHub's archive and listing routes are refused to this session, so Sid's tree is still not listed.",
+      "The second readers' work is one lab's, on a smaller tier."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": { "id": "Running the Codex, Google and xAI seats: the roster validation, the Google dispatch and the adviser rounds", "commit": "8a41826" },
+    "went_well": [
+      "Codex's blind labels agreed with the pilot 2 key on 11 of 12 tasks, and its answerability check marked two rubric lines unanswerable before any arm ran (ea809ff).",
+      "Codex's dispatch said in plain words what it could not establish (the launcher has no implementer role), and the experiment then showed that gap and did not hide it (8a41826)."
+    ],
+    "improvements": [
+      {
+        "id": "blocked-on-the-wrong-thing",
+        "observation": "For a day the board's open items said Google dispatch was waiting on an owner pick, and the launch path on dispatch. The real blocker was that the Google launcher has no implementer role, which only surfaced when Codex read the launcher.",
+        "evidence": "docs/dispatch/SHARED-CHECKER-FIX-round-1/note.md; the host session's report: 8 of 8 requests used, no text, no edit, stop reason MAX_MODEL_CALLS_EXCEEDED.",
+        "change": "Before a ticket is called blocked on a decision, read the route it needs from the launcher to the result once, and probe the role it needs with one request."
+      },
+      {
+        "id": "login-instruction-refused",
+        "observation": "The host session was told to sign in to Codex and its own permission check refused. A route that needed no sign-in, Codex writing the brief and command here while the host only runs them, was available from the start.",
+        "evidence": "The host session's first report (it stopped at step 1, 0 of 8 requests); the second route worked and the host ran Codex's command unchanged.",
+        "change": "Prefer a route that needs no new credential approval, and when one is needed, ask the owner for it, not another session."
+      },
+      {
+        "id": "budget-set-by-guess",
+        "observation": "The 8-request budget was fixed without knowing what a four-file tests-first change costs under that role. It ended after 5 tool calls, with the ninth request refused on the wire for a model not on the allowlist.",
+        "evidence": "result.json as reported by the host: tool_calls 5, text empty, MAX_MODEL_CALLS_EXCEEDED; PANTHEON_MODEL_NOT_ALLOWED on the ninth request.",
+        "change": "Size a budget from one real probe or state a range and its reason. Any increase beyond a stated budget is the owner's to give."
+      },
+      {
+        "id": "s10-outside-this-container",
+        "observation": "The host's run of the suite at the same commit that passes here failed one test, the board replay test, which names one base by hash. This is probably S10, which the loop evaluation had listed as a gap without any trouble from it.",
+        "evidence": "The host session's report: tests 296, pass 295, fail 1 at tests/board-replay.test.mjs:29; the host did not investigate; loop evaluation row S10.",
+        "change": "S10 has now caused trouble outside this container, so under the loop principle it qualifies for a fix: the replay test takes its base from the merge base and says plainly when it is missing."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "own-google-launcher",
+        "kind": "approach",
+        "approach": "A Seraphim-own launcher for the Google implementer role under seats/google/, importing the governor and billing code and changing no copied file.",
+        "why": "The copied launcher accepts only reviewer, scout and fact-checker, and changing its role list needs The Eye. No seat can build the first implementer route, because Claude does not implement and Google has no route yet.",
+        "test": "The SHARED-CHECKER-FIX four-file change goes in within a stated request budget, the new tests fail before and pass after, npm test passes on Node 22, the packet verifies, and Codex validates.",
+        "cost": "a day",
+        "paths": ["seats/google/", "tests/google-seat.test.mjs"]
+      },
+      {
+        "id": "codex-writes-host-runs-route",
+        "kind": "approach",
+        "approach": "Make 'Codex writes the brief and the command, a host session on the Seraphim environment runs them unchanged' the standing dispatch route, with each file's hash checked on both sides.",
+        "why": "It worked on the first try for SHARED-CHECKER-FIX and needs no new sign-in in the environment that holds the key.",
+        "test": "Three consecutive tickets dispatched this way with every file hash matching and a report from the host that names who ran each step.",
+        "cost": "hours",
+        "paths": ["docs/dispatch/"]
+      }
+    ],
+    "unverified": [
+      "What the Google run did inside its eight requests is known only from the host session's report, not from the output directory itself.",
+      "Whether a larger budget with the same role would succeed is not known and is the owner's to spend.",
+      "No other lab has reviewed this reflection."
+    ]
+  }
+]
