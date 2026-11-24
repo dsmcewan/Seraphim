@@ -4,4 +4,4 @@
  "sent":"a copy of research/metr-3b1 (README, the seven scripts, run/analysis*.txt, lifecycle.json, the judge, attempt and lifecycle prompts, coaching/README) with the six private names and the owner's handle replaced by placeholders; checked clean of names and keys before sending. Not sent: tasks.json, attempts, judgments, advisor and coaching logs.",
  "packet_sha256_of_manifest":"a1779f06ab0160750059d8604efe2ad30cffab215b37c421ceb484ee9428b47d",
  "request_sha256":"196dd5eb36896dad6685175617908471e32ef76a0cd93d438c4c66a9909ca525",
- "verdict":"revise","status":"findings not yet answered by the builder"}
+ "verdict":"revise","status":"wording findings (1, 3, 6 in part, 7, and the bias direction in 4) taken into README.md; method findings open"}

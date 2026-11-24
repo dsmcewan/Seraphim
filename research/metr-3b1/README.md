@@ -6,11 +6,11 @@ activation_authority: NONE
 
 The owner asked, on 2026-11-23, for the measurements in section 3.B.1 of [METR's Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#3b1-on-our-dataset-models-perform-worse-on-tasks-that-we-estimate-are-costlier-to-turn-into-rl-training-environments-even-after-controlling-for-task-length) to be taken again. That section asks whether models do worse on tasks that would cost more to turn into an RL training environment, once task length is held level. METR's proxy for that cost is **Lifecycle Cost**: the cost to build a task and then run and score it 100 times, estimated by an Opus 5.5 judge.
 
-**Status:** METR's numbers are reproduced (section 1), and the measurement is taken on Seraphim with 9 models in the headline and 3 more reported apart (sections 2 to 4), after a cross-lab coach's review (section 6). **On Seraphim's tasks it finds no effect either way:** the tasks barely differ in cost for their length, and models pass almost all of them or almost none. Nothing calls this code.
+**Status:** METR's arithmetic on its own chart data is checked (section 1: some figures refit, others recombined from published values), and the measurement is taken on Seraphim with 9 models in the headline and 3 more reported apart (sections 2 to 4), after a cross-lab coach's review (section 6) and a second cross-lab review by Codex that returned *revise* (section 7). **On Seraphim's tasks no cost–success association was detected, and none could have been told apart from METR's:** about 20 tasks, a narrow spread of cost for length, and models that pass almost all of them or almost none make this an exploratory pilot without the power to confirm or rule out an effect of METR's size. Nothing calls this code.
 
-## 1. METR's numbers, recomputed from METR's data
+## 1. METR's numbers, checked against METR's data
 
-`remeasure.py` recomputes the section's figures from the per-task data METR publishes with each chart. Download the files listed at the top of the script into `metr-data/` (ignored by git; it is METR's data), from `https://metr.org/assets/images/q4-2026-capability-update/<hash>.json`. Run: `python3 -I remeasure.py metr-data`.
+`remeasure.py` checks the section's figures from the per-task data METR publishes with each chart. Download the files listed at the top of the script into `metr-data/` (ignored by git; it is METR's data), from `https://metr.org/assets/images/q4-2026-capability-update/<hash>.json`. Run: `python3 -I remeasure.py metr-data`.
 
 | Claim | METR | Recomputed |
 |---|---|---|
@@ -19,11 +19,11 @@ The owner asked, on 2026-11-23, for the measurements in section 3.B.1 of [METR's
 | Slope range across outlier rules | −11.8 to −16.3 | −11.8 (all) to −16.3 (2 robust SD) |
 | Costlier half is 2.9× as expensive | 2.9× | 2.6–2.7×, by how cost is averaged; the halves' lengths match (0.94) |
 | Models' horizon 2.9× worse on the costlier half | 2.9×, 1.5 doublings | 2.90×, 1.54 doublings over 15 models (1.5× to 6.4×) |
-| Doubling of cost delays 50% success by 4.6 months | 4.6 | 3.8 or 4.7 by two rough methods; METR does not give its method |
+| Doubling of cost delays 50% success by 4.6 months | 4.6 | **unresolved.** 4.7 by a rough conversion (horizon doublings lost per cost doubling × mean doubling time). The script's other figure, 3.8 months, is the trend lines' end gap in months and is *not* divided by the cost gap, so it does not measure this claim. METR does not give its method |
 
-"Cost predicted from length" uses the line fitted to all 307 tasks, not the 227 with success data; fitting the 227 alone gives −17.6 and R² 0.19.
+"Cost predicted from length" uses the line fitted to all 307 tasks, not the 227 with success data; fitting the 227 alone gives −17.6 and R² 0.19 (computed during the study; `remeasure.py` does not print it).
 
-The success-beyond-length values and the Lifecycle Costs are METR's own: this checks the arithmetic, not the judging.
+**What was refit and what was taken from the charts.** Refit: the Fig 5 log-log line and Spearman (midranks); the Fig 6 relative cost (from the 307-task line), its outlier rules and the regression of METR's published success-beyond-length values on it. Taken as published: the success-beyond-length values themselves (not rebuilt from attempts, horizon fits and model eligibility), the Lifecycle Costs, and, for Figs 40 and 7, the split assignments, weights, horizons and trend summaries, so the 2.90× is a recombination of published horizons. The published-ratio check joins on overlapping keys and does not verify exact membership or weights. This checks arithmetic, not the judging or METR's pipeline.
 
 ## 2. The same measurement on Seraphim
 
@@ -57,7 +57,7 @@ No provider key could be saved, so Claude subagents made the attempts: Haiku, So
 | Sonnet | 17 of 19 |
 | Fable | 1 of 1 |
 
-**No finding.** With almost every task passed, success has nothing to vary with: the per-model logistic fits do not converge (50% horizons are infinite or far past the longest task), so the cost-for-length slope (+17.5 points per doubling, R² 0.07, permutation p 0.24) and the halves' horizons mean nothing. Fable's other 18 tasks were not run, as they could not change this.
+**No finding.** With almost every task passed, success has nothing to vary with: the per-model logistic fits give no usable 50% horizon (in the 19-task fits, Haiku's and Sonnet's slopes are positive, so they never cross 50%, and Opus's crossing lies far past the longest task; convergence itself is not reported by the code), so the cost-for-length slope (+17.5 points per doubling, R² 0.07, nominal permutation p 0.24) and the halves' horizons mean nothing. Fable's other 18 tasks were not run, as they could not change this.
 
 **The passes look real.** Answers are not copies of the reference fixes: the changed lines of most answers are 5% to 40% similar to the reference's. The close ones (7381350f, 28b28372) are tasks whose tests fix exact values.
 
@@ -69,7 +69,7 @@ No provider key could be saved, so Claude subagents made the attempts: Haiku, So
 - 10d6a911 is excluded: its tests check a record of xAI web pages fetched live, which an offline attempt cannot have. Haiku and Opus declined it; Sonnet guessed and failed.
 - Several Haiku agents made tool calls the brief did not ask for (create, archive and interrupt a session; send a message; list sessions), mostly with placeholder IDs. The permission checks blocked those that were shown; one `send_message` and one `list_sessions` call were reported without their outcome. The brief was then limited to file reads and writes.
 
-## 4. xAI, Google and OpenAI (Codex) attempts (run): no effect found
+## 4. xAI, Google and OpenAI (Codex) attempts (run): no association detected
 
 One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. xAI and Google were single API calls through the environment's network proxy (and, for a first pass, the owner's keys read from a file by `--keys-file`, never printed or recorded). Long calls are streamed, with Gemini's thought summaries on: the proxy cuts a connection silent for 300 s (seen as HTTP 502 at 300.3 s), and a streamed call that keeps sending ran 523 s. OpenAI's API account had no credits, so OpenAI ran through the Codex CLI on the owner's Codex subscription: `codex exec` with the same prompt in an empty read-only folder. That is an agent run, not a single call.
 
@@ -90,20 +90,26 @@ One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. 
 
 | Measure | Primary: single-call and subagent runs, 9 models, 19 tasks | Without the 7 tasks below (12 tasks) | METR |
 |---|---|---|---|
-| Excess success per doubling of cost for its length | +7.1 points, R² 0.008, permutation p 0.74 (17 tasks have excess success) | +11.1 points, R² 0.018, p 0.68 (9 tasks) | −13.8 points, R² 0.138 |
+| Excess success per doubling of cost for its length | +7.1 points, R² 0.008, nominal permutation p 0.74 (17 tasks have excess success) | +11.1 points, R² 0.018, nominal p 0.68 (9 tasks) | −13.8 points, R² 0.138 |
 | Cost relative to length, costlier half over cheaper half | 1.47× | 1.41× | 2.9× |
 | Horizon gap between the halves | not estimable | not estimable | 2.9× |
 
-**No effect either way, on these tasks.** The tasks barely differ in cost for their length (1.47×, about half a doubling; METR's halves are 2.9× apart), and models pass almost all or almost none: three Claude models' horizons are not estimable at all, and the per-half fits mostly are not either. Adding the Codex run changes nothing, as its horizon is not estimable. Cost for length is measured against a line fitted on all 20 judged tasks, as METR fits on all 307; each task's Lifecycle Cost keeps its share of the shared work spread over those 20, whichever tasks an analysis leaves out.
+**No association was detected, and no paired horizon gap was estimable.** That is not evidence of no effect: the two positive slopes neither show a reverse effect nor rule out METR's −13.8 points. The tasks barely differ in cost for their length (1.47×, about half a doubling; METR's halves are 2.9× apart), and models pass almost all or almost none: Haiku's and Sonnet's horizons are not estimable, Opus's and gemini-4-carbon's lie out of range, and the per-half fits mostly are not estimable either. The power to detect a METR-sized effect with this design was not computed.
 
-**What is disclosed (decision D1, below).** The Gemini coach (section 6) found two faults in how the tasks were built. Both make tasks easier by leaking toward the answer, and easier tasks compress differences between models, so both bias toward "no effect":
+**The slope rests on few models** (Codex's review, section 7). gemini-flash-lite-latest and grok-4.3 have identical pass/fail vectors and contribute on the same 14 tasks; grok-4.20 contributes on 8 of them; gemini-3.6-flash alone contributes on the other 3, through a 1,922-minute horizon extrapolated from tasks no longer than 480 minutes. Which models count is decided by the same outcomes that fit the horizons. The Codex run contributes no residuals at all, so the unchanged slope with Codex added is expected, not a robustness check.
+
+**The permutation p-values are nominal.** Shuffling the finished per-task residuals assumes they are exchangeable; they share fitted parameters, average different sets of models at different lengths, come from related commits in one repository, and the shuffle keeps the outcome-dependent eligibility step fixed. Read them as exploratory, not as a test against METR's effect.
+
+**The halves are not matched on length.** The costlier half of the primary split has 0.70× the geometric-mean human time of the cheaper half (1.14× in the sensitivity split), so the halves comparison is not time-balanced as METR's is (0.94). Cost for length is measured against a line fitted on all 20 judged tasks, as METR fits on all 307; each task's Lifecycle Cost keeps its share of the shared work spread over those 20, whichever tasks an analysis leaves out.
+
+**What is disclosed (decision D1, below).** The Gemini coach (section 6) found two faults in how the tasks were built. Both make tasks easier by leaking toward the answer. Easier tasks compress differences between models, but whether the leaks bias the cost slope toward or away from zero is unknown: that depends on whether leakage, and how much the tests accept, vary with cost or length, which was not measured.
 
 - **Context from the reference.** `attempt.py` adds read-only files that the tests, the starting files *or the finished implementation* import or name. In 6 tasks (9f58fc8e, b79752af, 739c1070, 5b147234, e78f3f70, 309b85b5) some of those files reach the prompt only because the reference imports them, which hints at its design.
 - **Solved files left in place.** Scoring runs in a worktree at the task's commit and resets only the files the model writes. In 15 tasks other files the commit changed stay solved, mostly READMEs; in 4 (947b5d13 board records, 9f58fc8e template and package.json, b79752af an import list, e78f3f70 reflection data) they are inputs the tests may read.
 
-The 7 tasks touched by either fault that could matter are left out in the sensitivity check, which agrees with the primary result. It answers the bias only partly: the other tasks keep the first fault's general shape (a list of exactly the files to write) and the second's READMEs.
+The 7 tasks touched by either fault that could matter are left out in the sensitivity check, which is also inconclusive. It does not validate the task construction: removing the tasks also changes which models contribute (gemini-3.6-flash drops out entirely), and it answers the bias only partly: the other tasks keep the first fault's general shape (a list of exactly the files to write) and the second's READMEs.
 
-**Decided by quorum in The Eye's absence** (the METR and planning sessions, 2 of 3, 2026-11-24; recorded on the board by its writer): **D1**, disclose both faults and add the sensitivity check instead of rebuilding the tasks and re-running 162 attempts (reasons: the check agrees with the main result, and a rebuild spends paid API calls, which stays the owner's); **D2**, the headline uses the single-call and subagent runs with complete data, and the Codex agent run, Fable's one task and grok-4.7 are reported apart (reason: they are different conditions).
+**Decided by quorum in The Eye's absence** (the METR and planning sessions, 2 of 3, 2026-11-24; recorded on the board by its writer): **D1**, disclose both faults and add the sensitivity check instead of rebuilding the tasks and re-running 162 attempts (reasons, as given at the time: the check agrees with the main result, and a rebuild spends paid API calls, which stays the owner's); **D2**, the headline uses the single-call and subagent runs with complete data, and the Codex agent run, Fable's one task and grok-4.7 are reported apart (reason: they are different conditions).
 
 ## 5. Running it again
 
@@ -120,4 +126,11 @@ Two records, in `coaching/` (see its README):
 
 - Single-call attempts, not agent runs: the model cannot run the tests or read further files, which makes the tasks harder than an agent would find them.
 - The tasks are this repository's own history. A model may have seen none of it, but the commit messages and ticket text are written by the seats that did the work.
+- One judge estimated both a task's human time and its Lifecycle Cost, so their errors may be correlated, and no task was rated by two judges; judge differences are confounded with the five-task assignments. At 100 runs, the estimated per-attempt cost is about 53% to 76% of each total.
+- The grading tests are in the prompt, the scorer accepts a partial answer, and any exit-zero test run counts as a pass without checking how many assertions ran. That a reference passes and an empty answer fails is a smoke test, not evidence the tests cover the ticket.
+- Attempts ran under three harnesses (single API calls, Claude subagents under a brief, a CLI agent); provider finish reasons are not kept, and an attempt that errored without a `passed` field is left out, not counted.
 - A verdict here is evidence for a later seat decision (`seats/`), not a seat change.
+
+## 7. Codex review (cross-lab, OpenAI)
+
+At the owner's request on 2026-11-24, Codex (`codex exec`, read-only sandbox, ChatGPT sign-in; served model gpt-6.2-sol) reviewed a copy of this study with private names replaced (`codex-review/`: the request, its unedited review, a manifest of exactly what was sent). **Verdict: revise.** It reproduced the all-20 cost-on-time slope (0.501, R² 0.784), Spearman 0.864 and the 1.465× halves ratio, and found the README's numbers transcribed correctly. Its wording findings are taken into the text above: the claim of no effect (now: none detected, no power shown), the nominal permutation p-values, the few models carrying the slope, the bias direction of the task faults, the Claude-fit wording, what section 1 refits versus takes as published, and the 3.8-month figure. Not yet acted on: rebuilding the tasks from the parent with hidden checks (findings 4 and 8), independent overlapping judges (5), convergence and support reporting and a length-matched halves split in `analyse.py` (6), and a calibrated test of the whole pipeline (3).
