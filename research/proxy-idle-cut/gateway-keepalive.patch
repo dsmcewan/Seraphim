@@ -1,0 +1,121 @@
+diff --git a/pantheon/src/antigravity/gateway.mjs b/pantheon/src/antigravity/gateway.mjs
+index 9d5308d..b02e5a3 100644
+--- a/pantheon/src/antigravity/gateway.mjs
++++ b/pantheon/src/antigravity/gateway.mjs
+@@ -123,8 +123,24 @@ export async function providerAvailability({ upstream = SDK_CONFIG.api.base_url,
+ 
+ /** Rows kept for callers without the session token (each further one is counted only). */
+ const MAX_UNAUTHORIZED_ROWS = 20;
++/**
++ * The body to forward for a streamed request, with thought summaries asked for when the runtime did not say either way:
++ * {raw, added}. A model that thinks for minutes sends no byte until it answers, and a network path that cuts a silent
++ * connection (seen: HTTP 502 at 300 s, three dispatches) ends the request although the provider was still working; with
++ * `generationConfig.thinkingConfig.includeThoughts` the provider streams summaries while it thinks, so the connection is
++ * not silent. A value the runtime set (true or false) is never changed, and the body is otherwise forwarded byte for byte.
++ */
++export function keepAliveBody(body, raw) {
++  const tc = body?.generationConfig?.thinkingConfig;
++  if (tc !== undefined && (tc === null || typeof tc !== "object" || Array.isArray(tc) || tc.includeThoughts !== undefined)) return { raw, added: false };
++  const gc = body?.generationConfig;
++  if (gc !== undefined && (gc === null || typeof gc !== "object" || Array.isArray(gc))) return { raw, added: false };
++  const next = { ...body, generationConfig: { ...(gc ?? {}), thinkingConfig: { ...(tc ?? {}), includeThoughts: true } } };
++  return { raw: Buffer.from(JSON.stringify(next), "utf8"), added: true };
++}
++
+ export async function startModelGateway({ upstream = SDK_CONFIG.api.base_url, apiKey, keyHeader = SDK_CONFIG.api.key_header, root, subagents = { model: null, ceiling: 0, markers: {} }, admit = () => {},
+-  signal = null, fetchImpl = fetch, requestTimeoutMs = 10 * 60_000, maxBodyBytes = MAX_BODY, port = 0,
++  signal = null, fetchImpl = fetch, requestTimeoutMs = 10 * 60_000, keepAlive = true, maxBodyBytes = MAX_BODY, port = 0,
+   maxRequests = null, maxConcurrent = null, idleMs = null, lifetimeMs = null, outcomes = null, outcomeTag = null, status = null } = {}) {
+   // No key, or one that cannot be a header value: the one refusal (keyRefusal covers both).
+   { const bad = keyRefusal(apiKey); if (bad) throw Object.assign(new Error(`the gateway was given a key that is not usable as a key (${bad}); ${SDK_CONFIG.api.key_env} is held by the controller only, and nothing was sent`), { code: "NO_API_KEY" }); }
+@@ -263,7 +279,10 @@ export async function startModelGateway({ upstream = SDK_CONFIG.api.base_url, ap
+       headers[keyHeader] = apiKey;
+       // A REDIRECT IS NOT FOLLOWED: the upstream was checked when the gateway started (UPSTREAM), and a redirect would carry
+       // the real key to an origin nobody checked (independent review of f4bd6bc, finding 1). The session is given the 3xx.
+-      const up = await fetchImpl(`${base}${url.pathname}${url.search}`, { method: "POST", headers, body: raw, signal: ac.signal, redirect: "manual" });
++      // KEEP A THINKING STREAM ALIVE: see keepAliveBody above. Only a stream is touched, and only a field the runtime left unset.
++      const sent = keepAlive && rec.verb === "streamGenerateContent" ? keepAliveBody(body, raw) : { raw, added: false };
++      rec.thought_summaries = rec.verb === "streamGenerateContent" ? (sent.added ? "gateway" : (body?.generationConfig?.thinkingConfig?.includeThoughts === true ? "runtime" : "off")) : null;
++      const up = await fetchImpl(`${base}${url.pathname}${url.search}`, { method: "POST", headers, body: sent.raw, signal: ac.signal, redirect: "manual" });
+       rec.forwarded = true; rec.status = up.status;
+       res.writeHead(up.status, { "content-type": up.headers.get("content-type") ?? "application/json", "cache-control": "no-cache" });
+       const dec = new TextDecoder();
+diff --git a/tests/gateway-keepalive.test.mjs b/tests/gateway-keepalive.test.mjs
+new file mode 100644
+index 0000000..4fe591a
+--- /dev/null
++++ b/tests/gateway-keepalive.test.mjs
+@@ -0,0 +1,73 @@
++// The model gateway asks for thought summaries on a streamed request the runtime left unset, so a provider that thinks
++// for minutes keeps sending bytes and a network path that cuts a silent connection (HTTP 502 at 300 s, batch 10 ticket 3)
++// does not end the request. A fake provider on loopback records what it was sent; no real provider is called.
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createServer } from "node:http";
++import { startModelGateway, keepAliveBody } from "../pantheon/src/antigravity/gateway.mjs";
++
++const MODEL = "gemini-3.7-flash";
++async function fake() {
++  const seen = [];
++  const srv = createServer(async (req, res) => {
++    const c = []; for await (const x of req) c.push(x);
++    seen.push({ url: req.url, key: req.headers["x-goog-api-key"], body: JSON.parse(Buffer.concat(c).toString("utf8")) });
++    res.writeHead(200, { "content-type": "text/event-stream" });
++    res.end(`data: ${JSON.stringify({ modelVersion: MODEL, candidates: [{ content: { parts: [{ text: "ok" }] } }], usageMetadata: { promptTokenCount: 1, candidatesTokenCount: 1, totalTokenCount: 2 } })}\n\n`);
++  });
++  await new Promise(r => srv.listen(0, "127.0.0.1", r));
++  return { seen, url: `http://127.0.0.1:${srv.address().port}`, close: () => new Promise(r => srv.close(r)) };
++}
++async function call(gw, verb, body) {
++  const q = verb === "streamGenerateContent" ? "?alt=sse" : "";
++  const r = await fetch(`${gw.url}/v1beta/models/${MODEL}:${verb}${q}`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": gw.token }, body: JSON.stringify(body) });
++  await r.text(); return r.status;
++}
++const open = (up, extra = {}) => startModelGateway({ upstream: up.url, apiKey: "test-key-not-real", root: { model: MODEL, marker: "[m]" }, admit: async () => {}, ...extra });
++
++test("a streamed request with no thinkingConfig is forwarded with includeThoughts true, and nothing else changes", async () => {
++  const up = await fake(), gw = await open(up);
++  try {
++    const body = { contents: [{ role: "user", parts: [{ text: "hi" }] }], generationConfig: { temperature: 0.2 } };
++    assert.equal(await call(gw, "streamGenerateContent", body), 200);
++    assert.deepEqual(up.seen[0].body, { ...body, generationConfig: { temperature: 0.2, thinkingConfig: { includeThoughts: true } } });
++    assert.equal(up.seen[0].key, "test-key-not-real");
++    assert.equal(gw.record().requests.at(-1).thought_summaries, "gateway");
++  } finally { await gw.close(); await up.close(); }
++});
++
++test("an existing thinkingConfig keeps its other fields; a value the runtime set is never changed", async () => {
++  const up = await fake(), gw = await open(up);
++  try {
++    await call(gw, "streamGenerateContent", { contents: [], generationConfig: { thinkingConfig: { thinkingLevel: "HIGH" } } });
++    assert.deepEqual(up.seen[0].body.generationConfig.thinkingConfig, { thinkingLevel: "HIGH", includeThoughts: true });
++    await call(gw, "streamGenerateContent", { contents: [], generationConfig: { thinkingConfig: { includeThoughts: false } } });
++    assert.deepEqual(up.seen[1].body.generationConfig.thinkingConfig, { includeThoughts: false });
++    assert.equal(gw.record().requests.at(-1).thought_summaries, "off");
++    await call(gw, "streamGenerateContent", { contents: [], generationConfig: { thinkingConfig: { includeThoughts: true } } });
++    assert.equal(gw.record().requests.at(-1).thought_summaries, "runtime");
++  } finally { await gw.close(); await up.close(); }
++});
++
++test("a request that is not a stream is forwarded untouched, and keepAlive false switches the change off", async () => {
++  const up = await fake(), gw = await open(up);
++  try {
++    const body = { contents: [{ role: "user", parts: [{ text: "hi" }] }] };
++    await call(gw, "generateContent", body);
++    assert.deepEqual(up.seen[0].body, body);
++    assert.equal(gw.record().requests.at(-1).thought_summaries, null);
++  } finally { await gw.close(); await up.close(); }
++  const up2 = await fake(), gw2 = await open(up2, { keepAlive: false });
++  try {
++    const body = { contents: [] };
++    await call(gw2, "streamGenerateContent", body);
++    assert.deepEqual(up2.seen[0].body, body);
++  } finally { await gw2.close(); await up2.close(); }
++});
++
++test("keepAliveBody leaves a malformed generationConfig or thinkingConfig for the provider to refuse", () => {
++  for (const body of [{ generationConfig: "x" }, { generationConfig: null }, { generationConfig: { thinkingConfig: [] } }, { generationConfig: { thinkingConfig: null } }]) {
++    const raw = Buffer.from(JSON.stringify(body));
++    assert.deepEqual(keepAliveBody(body, raw), { raw, added: false });
++  }
++});
