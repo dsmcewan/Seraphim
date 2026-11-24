@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "message": "VAL-BOARD-TOOL-FIELDS, VAL-REFLECT and VAL-KG re-pinned to the current commit (drifted pins found by the check-in's readiness check; each brief names what changed)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-BOARD-TOOL-FIELDS",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-BOARD-TOOL-FIELDS.md",
+          "candidate_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+          "repinned": {
+            "on": "2026-11-24",
+            "from": "15fc72bcf791ebffe076b8ca547ba777dc4e624f",
+            "to": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "brief": "docs/validation-briefs/VAL-BOARD-TOOL-FIELDS.md",
+            "why": "later work changed files the brief pins; the brief names each change; every digest was checked at the new pin and at HEAD"
+          }
+        }
+      }
+    },
+    {
+      "key": "VAL-REFLECT",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-REFLECT.md (f0c912f)",
+          "candidate_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+          "repinned": {
+            "on": "2026-11-24",
+            "from": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+            "to": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "brief": "docs/validation-briefs/VAL-REFLECT.md",
+            "why": "later work changed files the brief pins; the brief names each change; every digest was checked at the new pin and at HEAD"
+          }
+        }
+      }
+    },
+    {
+      "key": "VAL-KG",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-KG.md (f0c912f)",
+          "candidate_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+          "repinned": {
+            "on": "2026-11-24",
+            "from": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+            "to": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+            "brief": "docs/validation-briefs/VAL-KG.md",
+            "why": "later work changed files the brief pins; the brief names each change; every digest was checked at the new pin and at HEAD"
+          }
+        }
+      }
+    }
+  ]
+}

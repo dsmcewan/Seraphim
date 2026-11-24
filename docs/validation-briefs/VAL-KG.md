@@ -1,6 +1,8 @@
 # Validation brief: VAL-KG (the knowledge graph in Seraphim)
 
-**Board ticket:** VAL-KG. **Commit:** `b3005eadf7965b4d5269ffcbf0378092d9992f34`. It includes PR #2 (KG-HARDEN), merged as `54b9fd5`. **Seat:** Codex.
+**Board ticket:** VAL-KG. **Commit:** `64c0e0a6768cee359151a99d27a4bf2e5841f8fa`. It includes PR #2 (KG-HARDEN), merged as `54b9fd5`. **Seat:** Codex.
+
+**Re-pinned 2026-11-24** from `b3005ea` to `64c0e0a`. `PROVENANCE.json` gained the `diverged` entries for the six board-engine fixes (`f95371b`, `eca4309`). The knowledge-graph files, the adapter and the runner are unchanged. 1 digest(s) in the table below were updated; the others are unchanged.
 
 OPHANIM's knowledge graph is copied byte for byte from OPHANIM `4e5cdd2a8cc7ae0cd665f3c6c481e42c79f5340c`, with every file's SHA-256 recorded in `PROVENANCE.json`. Seraphim's own additions are the board-as-source adapter, a CLI, and a runner that runs the 52 copied graph test files, leaving out only the tests the manifest lists for a stated reason. Background is in `graph/README.md`.
 
@@ -10,7 +12,7 @@ OPHANIM's knowledge graph is copied byte for byte from OPHANIM `4e5cdd2a8cc7ae0c
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach b3005eadf7965b4d5269ffcbf0378092d9992f34
+git checkout --detach 64c0e0a6768cee359151a99d27a4bf2e5841f8fa
 env -u NODE_PATH npm ci --ignore-scripts      # typescript 5.9.3, pinned; nothing from a global NODE_PATH
 ```
 
@@ -18,7 +20,7 @@ Before testing anything, check the files below against these SHA-256 digests (`s
 
 | File | SHA-256 |
 |---|---|
-| `PROVENANCE.json` | `25effe9dc3e8bae6656bbd6db2ba8b65340be975365d46f25942918050a1bc72` |
+| `PROVENANCE.json` | `0fd2e39c2f42e39cbab5c60480d510d7d0461d32bfe1b7306d03a5d10d5acf01` |
 | `graph/test-manifest.json` | `a24c7f0780c7a072349e814111992d00c57d08a50ae1b87951eca389773598c2` |
 | `graph/seraphim-board.mjs` | `2128e80296f8934ea505d08909540f2ba6e9a7630d1991f6c60a630f95b0b7b5` |
 | `graph/seraphim-graph.mjs` | `945c07dad3c4ca34a52fb512c5bd9239c9c0bb26d99ac0941e34f0dc247d5328` |

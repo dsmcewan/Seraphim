@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "message": "VAL-KG: keep the earlier re-pin note beside the new one (my re-pin import had replaced it)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-KG",
+      "merge": {
+        "evidence": {
+          "brief": "docs/validation-briefs/VAL-KG.md (f0c912f)",
+          "candidate_commit": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+          "repinned": [
+            "re-pinned from 60ea6ad, which predated the ledger fix, the depth fix and the frozen records",
+            {
+              "brief": "docs/validation-briefs/VAL-KG.md",
+              "from": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+              "on": "2026-11-24",
+              "to": "64c0e0a6768cee359151a99d27a4bf2e5841f8fa",
+              "why": "later work changed files the brief pins; the brief names each change; every digest was checked at the new pin and at HEAD"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # Validation brief: VAL-BOARD-TOOL-FIELDS (the board tool refuses reserved fields on a new ticket)
 
-**Board ticket:** VAL-BOARD-TOOL-FIELDS. **Commit:** `15fc72bcf791ebffe076b8ca547ba777dc4e624f`. **Seat:** Codex.
+**Board ticket:** VAL-BOARD-TOOL-FIELDS. **Commit:** `64c0e0a6768cee359151a99d27a4bf2e5841f8fa`. **Seat:** Codex.
+
+**Re-pinned 2026-11-24** from `15fc72b` to `64c0e0a`. `scripts/board.mjs` gained the offer rule from EXP-PACKET-ON-OFFER (`b79752a`): an update that offers a ticket for review needs a completion packet. The refusal of reserved fields on a new ticket, which this brief tests, is unchanged; the new rule is outside this brief's scope. 1 digest(s) in the table below were updated; the others are unchanged.
 
 **Source:** BOARD-TOOL-FIELDS, implemented by Claude before The Eye's decision EYE-D-SEATS. Under EYE-D-CLAUDE-WORK A, it is an unaccepted candidate: Codex validates it, and The Eye accepts or rejects it. It was the only Claude-built candidate with no validation brief.
 
@@ -10,7 +12,7 @@ The change: `scripts/board.mjs` refuses a new ticket in an import file that sets
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach 15fc72bcf791ebffe076b8ca547ba777dc4e624f
+git checkout --detach 64c0e0a6768cee359151a99d27a4bf2e5841f8fa
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -18,7 +20,7 @@ Before testing anything, check these files against these SHA-256 digests. If any
 
 | File | SHA-256 |
 |---|---|
-| `scripts/board.mjs` | `e31e219480991ae970b272cf7639ca37d77d8641476d28b85b431061dfe3d19b` |
+| `scripts/board.mjs` | `5e28ce61309a72a5abb65d0b7bb58ce91093f238a116bba4163698571316137b` |
 | `tests/board-roadmap.test.mjs` | `7e7a000dbff9fdd185206d1078e58b7ff1e1f06b8730e43c644245a531c8b988` |
 
 **Builder's own run** (Claude, from the commit message). This is not a validation. `tests/board-roadmap.test.mjs` 12/12 on Node 24.22.1 and 22.23.4. Dropping `slot` or `depends_on` from the check turns the new test red.

@@ -1,6 +1,8 @@
 # Validation brief: VAL-REFLECT (the reflection module and the first reflections)
 
-**Board ticket:** VAL-REFLECT. **Commit:** `b3005eadf7965b4d5269ffcbf0378092d9992f34`. **Seat:** Codex.
+**Board ticket:** VAL-REFLECT. **Commit:** `64c0e0a6768cee359151a99d27a4bf2e5841f8fa`. **Seat:** Codex.
+
+**Re-pinned 2026-11-24** from `b3005ea` to `64c0e0a`. `reflect/README.md` and `tests/reflect.test.mjs` gained sections and tests for reflection cycles 2 to 5 (`6e44f16`, `2d942b1`, `52e3560`, `efbc886`). `reflect/reflect.mjs` is unchanged. The additions are outside this brief's questions about the module and the first reflections. 2 digest(s) in the table below were updated; the others are unchanged.
 
 Self-reflection and specialized builder teams (board ticket REFLECT): a team answers what it could improve, with evidence from the work, and what alternatives it could try, each with a test. `activation_authority: NONE`. The ticket also asks you to weigh the first reflections' evidence (`docs/reflections/2026-11-23.json`) and the experiments' results (`docs/reflections/2026-11-23-experiments.md`): every team in them is the same builder seat, so their claims are for another lab to check.
 
@@ -8,7 +10,7 @@ Self-reflection and specialized builder teams (board ticket REFLECT): a team ans
 
 ```sh
 git clone https://github.com/dsmcewan/Seraphim && cd Seraphim
-git checkout --detach b3005eadf7965b4d5269ffcbf0378092d9992f34
+git checkout --detach 64c0e0a6768cee359151a99d27a4bf2e5841f8fa
 env -u NODE_PATH npm ci --ignore-scripts
 ```
 
@@ -17,8 +19,8 @@ Before testing anything, check these files against these SHA-256 digests. If any
 | File | SHA-256 |
 |---|---|
 | `reflect/reflect.mjs` | `525236a37cd52830962775740e1c359988db89685a99fb69ad4dcbb1cb4e251b` |
-| `reflect/README.md` | `14f7225d345bacb4c9a2fd081a11532def3adc38768faf166236cce2f2a7c043` |
-| `tests/reflect.test.mjs` | `ceb47fa946053bf26449d27e50e3b6209e070d0f1b42f47ff90b31d1c98e59a0` |
+| `reflect/README.md` | `c7b2725811af2bf6bc9644f5e2435e57bba8e76f8274d36dd1d73016d0c3af29` |
+| `tests/reflect.test.mjs` | `261c50e4d4e4c42633e9ffa31d399bad87584200a87b96cf52d3044d92d8385e` |
 | `docs/reflections/2026-11-23.json` | `7cccb9dd3b3148d99c28fe83390bbfdb49dfc35043edd3114d43088c344427a8` |
 | `docs/reflections/2026-11-23-experiments.md` | `13870a5f944d9e833f66c049ed3951f61f8ebd988c2d622fe2eb25a91fd8ad8f` |
 

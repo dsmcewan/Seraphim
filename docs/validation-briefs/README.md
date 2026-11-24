@@ -49,3 +49,5 @@ VAL-REFLECT-2 was re-pinned to `efbc886` after EXP-REPLAY-TEST added the board-r
 VAL-BOARD-TOOL-FIELDS was added on 2026-11-23, pinned to `15fc72b`, after EYE-D-CLAUDE-WORK A. BOARD-TOOL-FIELDS was the only Claude-built candidate that no brief covered.
 
 VAL-ENGINE-FIX gained a "Round 2 note" on 2026-11-24 after round 1 came back NOT_ESTABLISHED on items 1 to 7: the validator declined to run the repository's own regression tests as "vulnerability reproductions". The note says what they are and asks again; nothing else in the brief changed and its pin is unchanged. VAL-GATE, VAL-CONES and VAL-COACH are to be reissued and re-pinned for round 2 after GATE-FIX-1, CONES-FIX-1 and COACH-FIX-1 land; the wording of VAL-GATE item 3 and VAL-COACH item 6 is corrected then.
+
+VAL-BOARD-TOOL-FIELDS, VAL-REFLECT and VAL-KG were re-pinned to `64c0e0a` on 2026-11-24 after later work changed files they pin (the offer rule in `scripts/board.mjs`, reflection cycles 2 to 5's additions, the engine fixes' `diverged` entries). Each brief says what changed. Their table rows above still show the earlier pin.
