@@ -62,19 +62,36 @@ def post(url, body, headers):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"content-type": "application/json", **headers})
     with urllib.request.urlopen(req, timeout=900, context=CTX) as r: return json.load(r)
 
+def sse(url, body, headers):
+    """POST and yield each server-sent event's JSON."""
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"content-type": "application/json", "accept": "text/event-stream", **headers})
+    with urllib.request.urlopen(req, timeout=900, context=CTX) as r:
+        for raw in r:
+            line = raw.decode("utf-8", "replace").strip()
+            if line.startswith("data:") and line[5:].strip() not in ("", "[DONE]"):
+                yield json.loads(line[5:])
+
 def call(vendor, model, text):
     t0 = time.time()
     if vendor == "openai":
         j = post("https://api.openai.com/v1/responses", {"model": model, "input": text}, {"authorization": "Bearer " + key("OPENAI_API_KEY")})
         out = "".join(c.get("text", "") for o in j.get("output", []) if o.get("type") == "message" for c in o.get("content", []))
         u = j.get("usage", {}); served = j.get("model"); tin, tout = u.get("input_tokens"), u.get("output_tokens")
-    elif vendor == "xai":
-        j = post("https://api.x.ai/v1/chat/completions", {"model": model, "messages": [{"role": "user", "content": text}]}, {"authorization": "Bearer " + key("XAI_API_KEY")})
-        out = j["choices"][0]["message"]["content"]; u = j.get("usage", {}); served = j.get("model"); tin, tout = u.get("prompt_tokens"), u.get("completion_tokens")
-    elif vendor == "google":
-        j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {"contents": [{"role": "user", "parts": [{"text": text}]}]}, {"x-goog-api-key": key("GEMINI_API_KEY")})
-        out = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"]); u = j.get("usageMetadata", {})
-        served = j.get("modelVersion"); tin, tout = u.get("promptTokenCount"), u.get("candidatesTokenCount")
+    elif vendor == "xai":   # streamed, so a long think does not leave the connection idle and cut
+        out, u, served = [], {}, None
+        for ev in sse("https://api.x.ai/v1/chat/completions", {"model": model, "stream": True, "stream_options": {"include_usage": True},
+                      "messages": [{"role": "user", "content": text}]}, {"authorization": "Bearer " + key("XAI_API_KEY")}):
+            served = ev.get("model") or served; u = ev.get("usage") or u
+            for c in ev.get("choices", []): out.append((c.get("delta") or {}).get("content") or "")
+        out = "".join(out); tin, tout = u.get("prompt_tokens"), u.get("completion_tokens")
+    elif vendor == "google":   # streamed (alt=sse), for the same reason
+        out, u, served = [], {}, None
+        for ev in sse(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
+                      {"contents": [{"role": "user", "parts": [{"text": text}]}]}, {"x-goog-api-key": key("GEMINI_API_KEY")}):
+            served = ev.get("modelVersion") or served; u = ev.get("usageMetadata") or u
+            for c in ev.get("candidates", []):
+                out += [q.get("text", "") for q in (c.get("content") or {}).get("parts", []) if not q.get("thought")]
+        out = "".join(out); tin, tout = u.get("promptTokenCount"), u.get("candidatesTokenCount")
     else: raise ValueError(vendor)
     return out, {"served_model": served, "input_tokens": tin, "output_tokens": tout, "seconds": round(time.time() - t0, 1)}
 
