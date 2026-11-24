@@ -1,0 +1,5 @@
+reflection  28 valid in 11 file(s); 5 commit(s) since the newest (limit 40)
+coaching    0 verified log(s) with a coach round
+evaluation  35 ticket(s) offered for review; 2 of 16 validation ticket(s) done, 13 open; 16 result(s) recorded
+board       233 ticket(s): 51 done, 103 blocked
+DUE     coaching: no verified coach log with a coach round in this tree

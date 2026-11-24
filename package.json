@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "cycle": "node scripts/cycle.mjs check",
     "test": "node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs",
     "board": "node scripts/board.mjs",
     "test:graph": "node scripts/test-graph.mjs",
