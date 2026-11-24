@@ -6,7 +6,7 @@ activation_authority: NONE
 
 The owner asked, on 2026-11-23, for the measurements in section 3.B.1 of [METR's Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#3b1-on-our-dataset-models-perform-worse-on-tasks-that-we-estimate-are-costlier-to-turn-into-rl-training-environments-even-after-controlling-for-task-length) to be taken again. That section asks whether models do worse on tasks that would cost more to turn into an RL training environment, once task length is held level. METR's proxy for that cost is **Lifecycle Cost**: the cost to build a task and then run and score it 100 times, estimated by an Opus 5.5 judge.
 
-**Status:** METR's numbers are reproduced (section 1), and the measurement is taken on Seraphim with 10 models (sections 2 to 4). **On Seraphim's tasks it finds no effect either way:** the tasks barely differ in cost for their length, and models pass almost all of them or almost none. Nothing calls this code.
+**Status:** METR's numbers are reproduced (section 1), and the measurement is taken on Seraphim with 9 models in the headline and 3 more reported apart (sections 2 to 4), after a cross-lab coach's review (section 6). **On Seraphim's tasks it finds no effect either way:** the tasks barely differ in cost for their length, and models pass almost all of them or almost none. Nothing calls this code.
 
 ## 1. METR's numbers, recomputed from METR's data
 
@@ -35,14 +35,14 @@ The success-beyond-length values and the Lifecycle Costs are METR's own: this ch
 |---|---|---|
 | Log-log slope, cost on time | 0.50 | 0.45 |
 | R² | 0.78 | 0.82 |
-| Spearman | 0.87 | 0.92 |
+| Spearman (midranks) | 0.86 | 0.92 |
 
 Tasks run from 15 to 480 estimated human minutes and about $900 to $6,100. Results: `run/lifecycle.json`, judgments in `run/judgments/`.
 
 **What to know about these numbers:**
 
 - Human times are model estimates, METR's robustness check rather than its main method.
-- The judges' shared estimates differed by nearly two times between agents (24 to 44 hours before uplift); the median is used.
+- Each task was judged by one of the four judges (five tasks each), not by all four, so each task's figures are one judge's. The judges' shared estimates differed by nearly two times (24 to 44 hours before uplift); the median of the four is used.
 - Every task is scored programmatically, so the spread of cost for a given length is narrow next to METR's.
 - 20 tasks halves to about 10 each: only a large effect would show.
 
@@ -71,36 +71,50 @@ No provider key could be saved, so Claude subagents made the attempts: Haiku, So
 
 ## 4. xAI, Google and OpenAI (Codex) attempts (run): no effect found
 
-One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. xAI and Google were single API calls with the owner's keys, read from a file by `--keys-file` and never printed or recorded. OpenAI's API account had no credits, so OpenAI ran instead through the Codex CLI on the owner's Codex subscription: `codex exec` with the same prompt, in an empty read-only folder, nothing kept between runs. That model is `gpt-6.2-sol`, and it is an agent run, not a single call: it is reported beside the others, not as the same condition.
+One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. xAI and Google were single API calls through the environment's network proxy (and, for a first pass, the owner's keys read from a file by `--keys-file`, never printed or recorded). Long calls are streamed, with Gemini's thought summaries on: the proxy cuts a connection silent for 300 s (seen as HTTP 502 at 300.3 s), and a streamed call that keeps sending ran 523 s. OpenAI's API account had no credits, so OpenAI ran through the Codex CLI on the owner's Codex subscription: `codex exec` with the same prompt in an empty read-only folder. That is an agent run, not a single call.
 
-| Model | Passed | Not scored |
+| Model | Condition | Passed of 19 |
 |---|---|---|
-| codex-gpt-6.2-sol (agent) | 17 of 19 | |
-| gemini-4-carbon | 7 of 9 | 10: 8 connections dropped, then the Gemini key was refused |
-| gemini-3.6-flash | 13 of 19 | |
-| grok-4.3 | 2 of 19 | |
-| gemini-flash-lite-latest | 2 of 19 | |
-| grok-4.20-0309-non-reasoning | 1 of 19 | |
-| grok-4.7 | excluded | it answers as an agent ("I'll inspect…") and stops, so 13 of its answers hold no file; 4 more calls dropped twice |
+| Haiku / Opus / Sonnet | Claude subagent, one shot | 18 / 18 / 17 |
+| gemini-4-carbon | single call | 15 |
+| gemini-3.6-flash | single call | 13 |
+| gemini-3.8-flash | single call | 13 |
+| grok-4.3 | single call | 2 |
+| gemini-flash-lite-latest | single call | 2 |
+| grok-4.20-0309-non-reasoning | single call | 1 |
+| codex-gpt-6.2-sol | agent (Codex CLI) | 17 (reported apart) |
+| grok-4.7 | single call | excluded: it answers as an agent ("I'll inspect…") and stops, so 13 of its answers hold no file |
+| Fable | Claude subagent | 1 of 1 (reported apart) |
 
-With these and the Claude attempts (`run/analysis.txt`, `analyse.py --exclude-tasks 10d6a911 --exclude-models grok-4.7`):
+**Result** (`run/analysis.txt`; the sensitivity check is `run/analysis-sensitivity.txt`; with Codex added, `run/analysis-with-codex.txt`):
 
-| Measure | Seraphim (19 tasks, 10 models) | METR |
-|---|---|---|
-| Excess success per doubling of cost for its length | +4.5 points, R² 0.008, permutation p 0.72 | −13.8 points, R² 0.138 |
-| Cost of the costlier half, for its length | 1.23× the cheaper half | 2.9× |
-| Horizon gap between the halves | not estimable | 2.9× |
+| Measure | Primary: single-call and subagent runs, 9 models, 19 tasks | Without the 7 tasks below (12 tasks) | METR |
+|---|---|---|---|
+| Excess success per doubling of cost for its length | +7.3 points, R² 0.008, permutation p 0.74 (17 tasks have excess success) | +11.1 points, R² 0.018, p 0.68 (9 tasks) | −13.8 points, R² 0.138 |
+| Cost relative to length, costlier half over cheaper half | 1.46× | 1.40× | 2.9× |
+| Horizon gap between the halves | not estimable | not estimable | 2.9× |
 
-**No effect either way.** Two things stop this set from showing one:
+**No effect either way, on these tasks.** The tasks barely differ in cost for their length (1.46×, about half a doubling; METR's halves are 2.9× apart), and models pass almost all or almost none: three Claude models' horizons are not estimable at all, and the per-half fits mostly are not either. Adding the Codex run changes nothing, as its horizon is not estimable.
 
-- **Little spread in cost for a given length.** The costlier half costs only 1.23 times the cheaper one, a third of a doubling; METR's halves are 2.9 times apart. Every task here is a repository change scored by its own tests, so the cost factors METR lists (manual scoring, GPUs, long runs, monitoring, the real world) barely vary.
-- **Models pass almost all or almost none.** Six of ten models pass at least 68%, three pass at most 11%, and the weak ones fail even 15-minute tasks. A logistic horizon needs successes and failures at several lengths; only gemini-3.6-flash and gemini-4-carbon come near, and their per-half fits do not converge.
+**What is disclosed (decision D1, below).** The Gemini coach (section 6) found two faults in how the tasks were built. Both make tasks easier by leaking toward the answer, and easier tasks compress differences between models, so both bias toward "no effect":
 
-The failures are real test failures (one or two answers per model in another format, or with files missing), and the passes are not copies of the reference fixes (section 3).
+- **Context from the reference.** `attempt.py` adds read-only files that the tests, the starting files *or the finished implementation* import or name. In 6 tasks (9f58fc8e, b79752af, 739c1070, 5b147234, e78f3f70, 309b85b5) some of those files reach the prompt only because the reference imports them, which hints at its design.
+- **Solved files left in place.** Scoring runs in a worktree at the task's commit and resets only the files the model writes. In 15 tasks other files the commit changed stay solved, mostly READMEs; in 4 (947b5d13 board records, 9f58fc8e template and package.json, b79752af an import list, e78f3f70 reflection data) they are inputs the tests may read.
+
+The 7 tasks touched by either fault that could matter are left out in the sensitivity check, which agrees with the primary result. It answers the bias only partly: the other tasks keep the first fault's general shape (a list of exactly the files to write) and the second's READMEs.
+
+**Decided by quorum in The Eye's absence** (the METR and planning sessions, 2 of 3, 2026-11-24; recorded on the board by its writer): **D1**, disclose both faults and add the sensitivity check instead of rebuilding the tasks and re-running 162 attempts (reasons: the check agrees with the main result, and a rebuild spends paid API calls, which stays the owner's); **D2**, the headline uses the single-call and subagent runs with complete data, and the Codex agent run, Fable's one task and grok-4.7 are reported apart (reason: they are different conditions).
 
 ## 5. Running it again
 
 `python3 -I attempt.py <repo> research/metr-3b1/run --keys-file <keys.json> --models vendor:model,…` with a JSON `{"env": {"OPENAI_API_KEY", "GEMINI_API_KEY", "XAI_API_KEY"}}`; without `--keys-file` the environment's network proxy must add each key (Google's in `x-goog-api-key`). It skips attempts already recorded, stops at the first refused key, counts a hung test as a fail, and keeps the answer if scoring breaks.
+
+## 6. Coaching
+
+Two records, in `coaching/` (see its README):
+
+- **A cross-lab coach.** Gemini (gemini-4-carbon, seat AGY, lab GOOGLE) coaches this study through `coach/coach.mjs` `runCoach`, admitted by the module's cross-lab rule; `coaching/run-coach.mjs` drives it and `coaching/coach-log.jsonl` is the hash-chained log (`node coach/coach.mjs verify` checks it). Round 1 returned six blocking findings: four were faults in this study's statistics (the 8x filter let models with no horizon through; the halves reported raw cost, not cost for length; Spearman broke ties by order; the ridge was applied to an uncentred scale), all fixed; two were the task faults disclosed in section 4. The builder's answers are in `coaching/answers/`, and later rounds follow there.
+- **Findings from Claude subagents**, which the module refuses as coaching of Claude's work (`SELF_REVIEW`), kept as a findings record in the module's packet and answer forms.
 
 ## Limits
 

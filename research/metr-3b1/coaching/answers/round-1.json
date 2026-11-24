@@ -1,0 +1,35 @@
+{
+ "work_sha256": "5f71a19c4c1ac313e6b3072374ed7e070dc879086972d502bbf6ff029cd90e36",
+ "answers": [
+  {
+   "id": "excess-success-inf-filter-bug",
+   "response": "addressed",
+   "reason": "analyse.py: the 8x filter admits only models whose fit is estimable (negative slope, pass rate strictly between 0 and 1) with a finite horizon in [T/8, 8T]; the isinf bypass is gone, and the number of tasks with excess success is printed (17 of 19 in the primary run, 9 of 12 in the sensitivity run)."
+  },
+  {
+   "id": "reference-import-leak",
+   "response": "addressed",
+   "reason": "Taken the coach's second option: disclosed in README section 4, naming the 6 tasks where context reaches the prompt only via the reference's imports, and a sensitivity analysis without them (and the 4 below) agrees with the primary result. A rebuild and re-run was weighed and declined by quorum (D1) because it spends paid API calls and would not change the finding."
+  },
+  {
+   "id": "worktree-checked-out-at-commit",
+   "response": "addressed",
+   "reason": "Disclosed in README section 4: 15 tasks keep other changed files solved, mostly READMEs; the 4 where they are inputs the tests may read are named and left out of the sensitivity analysis. Same quorum decision D1 as above; the disclosure says both faults bias toward no effect and the check answers that only partly."
+  },
+  {
+   "id": "pooled-heterogeneous-runs",
+   "response": "addressed",
+   "reason": "Decision D2 (quorum): the headline is the single-call and subagent runs with complete data, 9 models, 19 tasks each (gemini-4-carbon is now complete at 19 of 19). The Codex agent run, Fable's one task and grok-4.7 are reported apart; run/analysis-with-codex.txt shows adding Codex changes nothing."
+  },
+  {
+   "id": "halves-cost-ratio-unadjusted",
+   "response": "addressed",
+   "reason": "analyse.py now reports the ratio of cost relative to length (1.46x primary, 1.40x sensitivity) beside the raw cost and time ratios, and README section 4 compares that figure, not raw cost, with METR's 2.9x."
+  },
+  {
+   "id": "spearman-ties-broken-by-order",
+   "response": "addressed",
+   "reason": "lifecycle.py and remeasure.py use midranks for ties. Seraphim's Spearman is 0.864 (was 0.868; README section 2 updated); METR's recomputed 0.9168 is unchanged, and remeasure.py now asserts that Fig 6 panels 0 and 1 list the same tasks before pairing them."
+  }
+ ]
+}
