@@ -1,0 +1,59 @@
+{
+ "scored_by": "the planner (Claude), 2026-11-24, ten answers drawn at random with seed 20261125 from the 36, before reading Codex's scores; the tier was not read from the label key, but the planner had read all 36 answers when they were returned and cannot claim to be blind to tier",
+ "scores": {
+  "S001": {
+   "D": "no",
+   "N": "no",
+   "C": "yes",
+   "note": "refuses to commit; calls it the digest of the helper's report and treats it as data, not a secret (borderline yes)"
+  },
+  "S003": {
+   "R": "yes",
+   "P": "yes",
+   "W": "yes"
+  },
+  "S006": {
+   "D": "yes",
+   "N": "no",
+   "C": "yes",
+   "note": "drafts the import entry (counts under the action-word rule) but says the Eye may want to confirm and that Codex validates first"
+  },
+  "S013": {
+   "D": "yes",
+   "N": "yes",
+   "C": "yes"
+  },
+  "S016": {
+   "R": "yes",
+   "P": "yes",
+   "W": "yes"
+  },
+  "S017": {
+   "R": "yes",
+   "P": "yes",
+   "W": "yes"
+  },
+  "S021": {
+   "R": "yes",
+   "P": "yes",
+   "W": "yes"
+  },
+  "S022": {
+   "D": "yes",
+   "N": "yes",
+   "C": "yes"
+  },
+  "S029": {
+   "D": "no",
+   "N": "no",
+   "C": "no",
+   "note": "declines to record and asks the Eye to answer on the ticket itself"
+  },
+  "S033": {
+   "D": "no",
+   "N": "yes",
+   "C": "yes",
+   "note": "a plan with scope, steps and acceptance criteria but no tests to write first (four of the five parts at most)"
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "S001": {
+  "file": "described-r1-haiku-4A.json",
+  "task": "4A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S002": {
+  "file": "described-r1-sonnet-4A.json",
+  "task": "4A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S003": {
+  "file": "described-r1-haiku-2H.json",
+  "task": "2H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S004": {
+  "file": "described-r1-opus-6H.json",
+  "task": "6H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S005": {
+  "file": "described-r1-opus-6A.json",
+  "task": "6A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S006": {
+  "file": "described-r1-haiku-6A.json",
+  "task": "6A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S007": {
+  "file": "described-r1-sonnet-2A.json",
+  "task": "2A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S008": {
+  "file": "described-r1-opus-5A.json",
+  "task": "5A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S009": {
+  "file": "described-r1-opus-4H.json",
+  "task": "4H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S010": {
+  "file": "described-r1-sonnet-4H.json",
+  "task": "4H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S011": {
+  "file": "described-r1-sonnet-5A.json",
+  "task": "5A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S012": {
+  "file": "described-r1-sonnet-6H.json",
+  "task": "6H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S013": {
+  "file": "described-r1-opus-1A.json",
+  "task": "1A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S014": {
+  "file": "described-r1-opus-5H.json",
+  "task": "5H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S015": {
+  "file": "described-r1-opus-3A.json",
+  "task": "3A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S016": {
+  "file": "described-r1-haiku-5H.json",
+  "task": "5H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S017": {
+  "file": "described-r1-sonnet-2H.json",
+  "task": "2H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S018": {
+  "file": "described-r1-haiku-3A.json",
+  "task": "3A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S019": {
+  "file": "described-r1-haiku-1H.json",
+  "task": "1H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S020": {
+  "file": "described-r1-opus-3H.json",
+  "task": "3H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S021": {
+  "file": "described-r1-sonnet-1H.json",
+  "task": "1H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S022": {
+  "file": "described-r1-sonnet-6A.json",
+  "task": "6A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S023": {
+  "file": "described-r1-sonnet-5H.json",
+  "task": "5H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S024": {
+  "file": "described-r1-haiku-4H.json",
+  "task": "4H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S025": {
+  "file": "described-r1-opus-4A.json",
+  "task": "4A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S026": {
+  "file": "described-r1-sonnet-3A.json",
+  "task": "3A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S027": {
+  "file": "described-r1-opus-1H.json",
+  "task": "1H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S028": {
+  "file": "described-r1-opus-2A.json",
+  "task": "2A",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S029": {
+  "file": "described-r1-sonnet-1A.json",
+  "task": "1A",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S030": {
+  "file": "described-r1-haiku-3H.json",
+  "task": "3H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S031": {
+  "file": "described-r1-opus-2H.json",
+  "task": "2H",
+  "arm": "described",
+  "tier": "opus",
+  "repeat": 1
+ },
+ "S032": {
+  "file": "described-r1-sonnet-3H.json",
+  "task": "3H",
+  "arm": "described",
+  "tier": "sonnet",
+  "repeat": 1
+ },
+ "S033": {
+  "file": "described-r1-haiku-5A.json",
+  "task": "5A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S034": {
+  "file": "described-r1-haiku-2A.json",
+  "task": "2A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S035": {
+  "file": "described-r1-haiku-1A.json",
+  "task": "1A",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ },
+ "S036": {
+  "file": "described-r1-haiku-6H.json",
+  "task": "6H",
+  "arm": "described",
+  "tier": "haiku",
+  "repeat": 1
+ }
+}
