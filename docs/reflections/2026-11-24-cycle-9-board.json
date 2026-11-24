@@ -1,0 +1,81 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "Board writer, batch 10 tickets 1 to 3 and the preparation of 6, 9 and 10: dispatch recipes, receipts, gates",
+      "commit": "eec464e"
+    },
+    "went_well": [
+      "Every dispatch was settled with a manifest the same hour: the host's files were read from its own tool output, decoded and checked by sha256 against what the host printed, and the ledger was cross-checked three ways (ledger rows, gateway counts, token sums), so the spend figure of each ticket is a measured one.",
+      "The one recipe fault that cost a whole dispatch (ticket 1, round 2: a brief that told the seat to run the full suite) was found from the receipts, named in the register and fixed in the next recipe; the retry's seat then finished in 7 calls."
+    ],
+    "improvements": [
+      {
+        "id": "copy-before-remove",
+        "observation": "The scratch checkout that held the prepared dispatch recipes for tickets 9 and 10 was removed in the same command that was meant to copy them out; the copy ran second and found nothing. Codex had to write both recipes again (about 8 minutes, no model calls to Google).",
+        "evidence": "The command order in this session at about 21:58 UTC (git worktree remove, then cp); the empty copy directory; the second Codex run t910-run3 that regenerated them.",
+        "change": "Never remove a directory in the same command as the copy that rescues it: copy, check the copy by listing it, and only then remove, in a later call."
+      },
+      {
+        "id": "first-request-length",
+        "observation": "On every dispatch the seat's first model request is the long one, and the network cuts a connection that carries no bytes for about 300 seconds. Ticket 1's retry: first request 159.5 s with 21,041 thinking tokens; ticket 2: 20.7 s; ticket 3: more than 300 s three times (502, 502, upstream failed), all charged, and the seat produced nothing. The recipes were sized by the files' contents and not by how long the first request would think.",
+        "evidence": "docs/batch10/ticket-01-round-3/new-outcomes.jsonl, docs/batch10/ticket-02-round-1/new-outcomes.jsonl and docs/batch10/ticket-03-round-1/new-outcomes.jsonl (the ms and thinking-token fields); docs/batch10/register.md B10-20.",
+        "change": "Size a ticket and its brief to the first request: keep the brief small, state the first action in its first lines, and for a ticket that needs six new tests split it into two dispatches (the tests, then the fix) so each first request is short."
+      },
+      {
+        "id": "refused-key-after-spend",
+        "observation": "The Google key on the host environment was refused (403 API_KEY_SERVICE_BLOCKED) about an hour after the last dispatch, and the only reason it was found before a dispatch was that the planning session happened to probe it. A recipe has no step that asks the key if it works before a seat is launched, so a refused key would have spent calls on 403s.",
+        "evidence": "docs/batch10/register.md B10-22; docs/batch10/LOG.md, 'Hold before ticket 6'.",
+        "change": "Every recipe's host script runs one free countTokens call with the placeholder header before it launches the seat, and exits before any spend if the answer is not 200."
+      },
+      {
+        "id": "retry-question-left-open",
+        "observation": "Two dispatches (tickets 2 and 3) came back with nothing and the question whether to retry each was left to the owner, who had said B for ticket 1 only; the questions have been open for more than an hour while the batch moved on to other tickets, and the evidence that would decide them (the causes) only became clear later.",
+        "evidence": "docs/batch10/LOG.md, the entries for tickets 2 and 3: 'Not retried'.",
+        "change": "When a dispatch returns nothing, put the retry question to the owner in the same message that reports the result, with the cause as far as it is known and a recommendation, so the answer arrives while the context is fresh."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "probe-then-launch",
+        "kind": "approach",
+        "approach": "A host wrapper that runs one countTokens call through the same proxy and placeholder header the seat uses, prints the status, and refuses to launch the seat unless it is 200.",
+        "why": "A refused key or a blocked network path would otherwise be found by spending calls.",
+        "test": "Point the wrapper at a wrong key in a scratch run: it exits before any ledger line is written. With the working key it passes and the ledger count is unchanged.",
+        "cost": "hours",
+        "paths": [
+          "docs/dispatch/",
+          "pantheon/bin/agy-seat.mjs"
+        ]
+      },
+      {
+        "id": "two-stage-dispatch",
+        "kind": "approach",
+        "approach": "Dispatch a large ticket in two short stages under one slot: stage 1 writes only the failing tests and commits them; stage 2, a new brief, makes the tests pass.",
+        "why": "Ticket 3's six-test brief produced three first requests of more than 300 seconds; ticket 1's smaller task finished in 7 calls.",
+        "test": "Run ticket 3 as two stages: pass if no request in either stage exceeds 120 seconds and both stages finish inside 40 calls together.",
+        "cost": "a day",
+        "paths": [
+          "docs/dispatch/ALLOWLIST-FIX-V1-round-1/"
+        ]
+      },
+      {
+        "id": "implementer-role",
+        "kind": "research",
+        "approach": "Read the launcher's role definitions and the SDK's tool set to find out what an implementer role would need (write tools, a test runner, no research bias), and whether the fact-checker role's habit of searching is its prompt or the model.",
+        "why": "Ticket 2's seat ran 25 searches and wrote nothing under a fact-checker role; the launcher has no implementer role.",
+        "test": "Run the same brief under two role prompts (as written and with the searching discouraged) on a scratch ledger budget of 10 calls: pass if the second writes a file inside 10 calls and the first does not.",
+        "cost": "days",
+        "paths": [
+          "pantheon/scripts/agy-seat.py"
+        ]
+      }
+    ],
+    "unverified": [
+      "That the first request's length explains ticket 3's failures: the same three outcomes would follow from an upstream or key problem that began just before the dispatch (the key was refused about an hour later); the receipts do not tell the two apart.",
+      "That a short first request would have succeeded on ticket 3: nothing was run that way.",
+      "The token figures are the gateway's counts and not a bill in money."
+    ]
+  }
+]
