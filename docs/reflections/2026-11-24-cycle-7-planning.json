@@ -1,0 +1,122 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "The navigator design and plan, and the start-file text the planning session wrote",
+      "commit": "c1bccee"
+    },
+    "went_well": [
+      "A fresh reviewer read the design as the builder would and found two real gaps before The Eye approved it: no board record held the start file's approved digest, and the design claimed no ticket text was in the graph when it already is (c1bccee)."
+    ],
+    "improvements": [
+      {
+        "id": "claim-without-check",
+        "observation": "The design said the graph carries no ticket text, but graph/seraphim-board.mjs carries each ticket's title, exit check and block reason, and only keeps detail out.",
+        "evidence": "The builder check found it; c1bccee changed the constraint and test 5 to say what is true. The first draft at 811b86c had said 8 of 45 field names reach the graph; the right figure was 11.",
+        "change": "Before a design states a property of existing code, run the search that would show it false and cite the file and line in the design."
+      },
+      {
+        "id": "rule-contradicts-files",
+        "observation": "Rule 8 of the start file I wrote said no model identifiers in any file, which the roster, route policies, seat settings and 47 pantheon files contradict. The board writer found it only when about to commit AGENTS.md.",
+        "evidence": "3239ac1 revised rule 8 to The Eye's option B; the board writer's message of 2026-11-24 01:2x UTC listed the files it contradicted.",
+        "change": "Before a rule goes into the text every seat reads, search the tracked files for ones that break it, and put the count in the draft."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "rule-violation-count",
+        "kind": "approach",
+        "approach": "A small script that, for each start-file rule with a searchable pattern, counts the tracked files that break it, and a test that fails if the count is not zero or not listed as an exception.",
+        "why": "It would have shown the old rule 8 broke dozens of files before it reached The Eye.",
+        "test": "Run against the old rule 8 wording: it reports the files the board writer named. Run against the current wording: zero unlisted violations.",
+        "cost": "hours",
+        "paths": ["scripts/rule-violations.mjs", "tests/rule-violations.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The 47-file figure is the board writer's; I did not recount it.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": {
+      "id": "Running the Google, xAI and Codex seats from the Seraphim environment",
+      "commit": "201b189"
+    },
+    "went_well": [
+      "Each seat test spent one request against a budget of one, and the Codex jail was checked by trying a write outside its workspace, which it refused."
+    ],
+    "improvements": [
+      {
+        "id": "auth-error-blamed-on-the-key",
+        "observation": "Three seat runs failed with API_KEY_INVALID and I told the owner twice that the key's storage was the problem. A direct call through the same proxy had already returned HTTP 200 with the stored key.",
+        "evidence": "The seat ran (exit 0, reply ok) only after NODE_USE_ENV_PROXY=1 was set on the launcher, because Node's fetch ignores the proxy by default; recorded as GOOGLE-SEAT-LIVE.",
+        "change": "When a client fails on authentication but a direct request through the same proxy succeeds, compare the client's network path with the working one before asking the owner to change a credential."
+      },
+      {
+        "id": "watcher-matched-the-negative",
+        "observation": "My login watcher searched for the words logged in and matched Not logged in, so it ran the Codex smoke test unauthenticated and got a 401.",
+        "evidence": "The watcher printed LOGGED_IN after about ten seconds while codex login status said Not logged in; the fixed pattern is ^Logged in. The run is in the session record only, not a commit.",
+        "change": "Match a status line exactly, anchored, and test the matcher on the negative text before waiting on it."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "seat-smoke-command",
+        "kind": "approach",
+        "approach": "A committed one-request smoke command for each seat that sets the proxy variable itself and prints one line saying what failed: no budget, no proxy, bad key, or model refused.",
+        "why": "Each failure today needs a person to read an error and guess which of four causes it is.",
+        "test": "With the proxy variable removed it reports the proxy cause by name; with a placeholder key and the variable set it reports exit 0 on the Google seat.",
+        "cost": "hours",
+        "paths": ["seats/smoke.mjs", "tests/seats-smoke.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The Node and proxy explanation is mine from one run; the proxy's own behaviour was not read.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "Cross-session messages: relaying decisions and taking or declining a lead",
+      "commit": "ccc8004"
+    },
+    "went_well": [
+      "The register plan was corrected the same hour the board writer showed it read a superseded schema, and the critical-path counts were recomputed on the other branch before the plan said they were unchanged (426e7fb)."
+    ],
+    "improvements": [
+      {
+        "id": "relayed-option-without-the-record",
+        "observation": "I told the owner I had sent B for EYE-D-AB-NONINF after putting only A and B to them, when the ticket's decision already held C chosen the day before.",
+        "evidence": "ccc8004 records C stands and B is not adopted; the board's decision record carried the condition until it shows it can escalate appropriately, which I had not read.",
+        "change": "Before putting options on a ticket to the owner, read that ticket's whole decision record, and say which options I have seen and which I have not."
+      },
+      {
+        "id": "lead-taken-then-stall",
+        "observation": "I accepted the federation architecture plan and sent four changes as if I were deciding, was told that was not what working together meant, then offered only to wait for assignment, and was told not to stall on permission.",
+        "evidence": "The owner's two messages in the planning session after the federation message; the corrections are in the board writer's message of 2026-11-24 about FED-3 and in 2ff111f and ec82c22, which were offered as peer work.",
+        "change": "When offered a lead role, say what I will do as a peer. Label each message a suggestion or a request. Do small useful work in my seat without waiting, and say what I did."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "message-labels",
+        "kind": "approach",
+        "approach": "Every cross-session message starts with one of three words: INFO, SUGGESTION or REQUEST, and a REQUEST names who decides.",
+        "why": "It would have made my first federation reply read as suggestions and not as changes I was demanding.",
+        "test": "Read the last 20 cross-session messages from each session: at least 90% can be labelled without argument, and a sample of recipients agrees on the label for 9 of 10.",
+        "cost": "hours",
+        "paths": ["docs/handoffs/"]
+      }
+    ],
+    "unverified": [
+      "The label rule is untried; the 90% figure is a guess at what is workable.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  }
+]
