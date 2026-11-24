@@ -1,0 +1,1907 @@
+?? node_modules
+1a610bbd980a2e222978ae2ee97d61cd961eeb8f
+f4f5c7bb4e687959a90413a90afb7795e360bb43
+a19ed4a400bae5090ba72bd3cadb228baa5bc06fb52a411380c938a4824a0590  tests/lib/mini-schema.mjs
+58bd141f303eb841c7d74a20a7339ed78d6a1e24f1b7b3b900f74a06a01458a6  schemas/drafts/signed-bytes.mjs
+77f0a2579afedafb5e3cdda582e56bec03f71dbbc906535f5a5e007b710a92ae  tests/schemas-mini-schema-own.test.mjs
+8e5f68d9a5b2ddcaea90a3d9daecf739592222daef34969b3c1ef541db98053f  tests/signed-bytes.test.mjs
+M	schemas/drafts/signed-bytes.mjs
+M	tests/lib/mini-schema.mjs
+A	tests/schemas-mini-schema-own.test.mjs
+M	tests/signed-bytes.test.mjs
+1
+Fix mini-schema inherited property lookups and RFC 8785 lone surrogate rejection in canonicalizer
+
+diff --git a/schemas/drafts/signed-bytes.mjs b/schemas/drafts/signed-bytes.mjs
+index ad87bca..46fea79 100644
+--- a/schemas/drafts/signed-bytes.mjs
++++ b/schemas/drafts/signed-bytes.mjs
+@@ -9,14 +9,18 @@
+ export const DOMAIN = "seraphim-sig-v1";
+ 
+ export function canonical(v) {
+-  if (v === null || typeof v === "boolean" || typeof v === "string") return JSON.stringify(v);
++  if (v === null || typeof v === "boolean") return JSON.stringify(v);
++  if (typeof v === "string") {
++    if (!v.isWellFormed()) throw Error("NOT_CANONICAL: string contains lone surrogate");
++    return JSON.stringify(v);
++  }
+   if (typeof v === "number") {
+     if (!Number.isSafeInteger(v)) throw Error(`NOT_CANONICAL: only safe integers are signed, got ${v}`);
+     return String(v);
+   }
+   if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+   // Object keys sort by UTF-16 code units, which is JavaScript's default string order (RFC 8785 section 3.2.3).
+-  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
++  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${canonical(k)}:${canonical(v[k])}`).join(",")}}`;
+   throw Error(`NOT_CANONICAL: ${typeof v} has no canonical form`);
+ }
+ 
+@@ -25,6 +29,7 @@ export function signedBytes(schema, record) {
+   const a = schema?.["x-seraphim-signature"];
+   if (!a || typeof a.field !== "string" || typeof schema.$id !== "string") throw Error("UNSIGNED_SCHEMA: the schema names no signature field");
+   if (!record || typeof record !== "object" || Array.isArray(record)) throw Error("NOT_A_RECORD: a record is a JSON object");
++  if (typeof record[a.field] === "string" && !record[a.field].isWellFormed()) throw Error("NOT_CANONICAL: lone surrogate in signature field");
+   const { [a.field]: _sig, ...rest } = record;
+   return Buffer.from(`${DOMAIN}\n${schema.$id}\n${canonical(rest)}`, "utf8");
+ }
+diff --git a/tests/lib/mini-schema.mjs b/tests/lib/mini-schema.mjs
+index 82c3415..e5b27dc 100644
+--- a/tests/lib/mini-schema.mjs
++++ b/tests/lib/mini-schema.mjs
+@@ -46,9 +46,9 @@ export function check(schema, value, path = "$") {
+     if (schema.items) value.forEach((v, i) => errors.push(...check(schema.items, v, `${path}[${i}]`)));
+   }
+   if (t === "object") {
+-    for (const r of schema.required ?? []) if (!(r in value)) errors.push(`${path}: missing ${r}`);
++    for (const r of schema.required ?? []) if (!Object.hasOwn(value, r)) errors.push(`${path}: missing ${r}`);
+     for (const [k, v] of Object.entries(value)) {
+-      const sub = schema.properties?.[k];
++      const sub = schema.properties && Object.hasOwn(schema.properties, k) ? schema.properties[k] : undefined;
+       if (sub) errors.push(...check(sub, v, `${path}.${k}`));
+       else if (schema.additionalProperties === false) errors.push(`${path}: unexpected field ${k}`);
+     }
+diff --git a/tests/schemas-mini-schema-own.test.mjs b/tests/schemas-mini-schema-own.test.mjs
+new file mode 100644
+index 0000000..56ef230
+--- /dev/null
++++ b/tests/schemas-mini-schema-own.test.mjs
+@@ -0,0 +1,77 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { createRequire } from "node:module";
++import { check } from "./lib/mini-schema.mjs";
++
++const require = createRequire(import.meta.url);
++const Ajv = require("ajv/dist/2020").default;
++
++const schema = {
++  $schema: "https://json-schema.org/draft/2020-12/schema",
++  $id: "seraphim:schemas/test-own-props.v1.json",
++  type: "object",
++  properties: {
++    name: { type: "string" },
++    nested: {
++      type: "object",
++      properties: {
++        val: { type: "integer" },
++      },
++      additionalProperties: false,
++    },
++  },
++  additionalProperties: false,
++};
++
++const ajv = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true });
++const validateAjv = ajv.compile(schema);
++
++const PY_PROBE = spawnSync("python3", ["-c", "import jsonschema"], { encoding: "utf8" });
++const hasPython = PY_PROBE.status === 0;
++
++const OWN_NAMES = ["toString", "constructor", "__proto__", "hasOwnProperty"];
++
++test("mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)", () => {
++  const validRecord = { name: "ok", nested: { val: 42 } };
++  assert.equal(check(schema, validRecord).length, 0, "valid record passes mini-schema");
++  assert.equal(validateAjv(validRecord), true, "valid record passes Ajv");
++
++  for (const prop of OWN_NAMES) {
++    // Top-level extra property
++    const objTop = JSON.parse(`{"name":"ok","nested":{"val":42},"${prop}":"extra"}`);
++    const miniErrorsTop = check(schema, objTop);
++    assert.ok(miniErrorsTop.length > 0, `mini-schema should refuse top-level extra property ${prop}`);
++    const ajvValidTop = validateAjv(objTop);
++    assert.equal(ajvValidTop, false, `Ajv should refuse top-level extra property ${prop}`);
++
++    // Nested extra property
++    const objNested = JSON.parse(`{"name":"ok","nested":{"val":42,"${prop}":"extra"}}`);
++    const miniErrorsNested = check(schema, objNested);
++    assert.ok(miniErrorsNested.length > 0, `mini-schema should refuse nested extra property ${prop}`);
++    const ajvValidNested = validateAjv(objNested);
++    assert.equal(ajvValidNested, false, `Ajv should refuse nested extra property ${prop}`);
++  }
++});
++
++test("Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false", { skip: !hasPython ? "python3 jsonschema not available" : false }, () => {
++  const code = `
++import json, sys
++from jsonschema import Draft202012Validator
++schema = json.loads(sys.argv[1])
++record = json.loads(sys.argv[2])
++v = Draft202012Validator(schema)
++print("1" if v.is_valid(record) else "0")
++`;
++  for (const prop of OWN_NAMES) {
++    const objTop = JSON.parse(`{"name":"ok","nested":{"val":42},"${prop}":"extra"}`);
++    const resTop = spawnSync("python3", ["-c", code, JSON.stringify(schema), JSON.stringify(objTop)], { encoding: "utf8" });
++    assert.equal(resTop.status, 0, resTop.stderr);
++    assert.equal(resTop.stdout.trim(), "0", `Python should refuse top-level ${prop}`);
++
++    const objNested = JSON.parse(`{"name":"ok","nested":{"val":42,"${prop}":"extra"}}`);
++    const resNested = spawnSync("python3", ["-c", code, JSON.stringify(schema), JSON.stringify(objNested)], { encoding: "utf8" });
++    assert.equal(resNested.status, 0, resNested.stderr);
++    assert.equal(resNested.stdout.trim(), "0", `Python should refuse nested ${prop}`);
++  }
++});
+diff --git a/tests/signed-bytes.test.mjs b/tests/signed-bytes.test.mjs
+index fa4520e..838b385 100644
+--- a/tests/signed-bytes.test.mjs
++++ b/tests/signed-bytes.test.mjs
+@@ -81,3 +81,38 @@ test("a second, Python construction of the bytes agrees on every case", { skip:
+   const py = JSON.parse(run.stdout);
+   for (const c of cases) assert.equal(py[c.name], c.node, c.name);
+ });
++
++test("canonical() throws on lone surrogates and serializes valid surrogate pairs", () => {
++  assert.throws(() => canonical("\ud800"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("\udc00"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("prefix\ud800suffix"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("prefix\udc00suffix"), /NOT_CANONICAL/);
++  assert.throws(() => canonical({ a: "\ud800" }), /NOT_CANONICAL/);
++  assert.throws(() => canonical({ ["\ud800"]: "v" }), /NOT_CANONICAL/);
++  assert.throws(() => canonical(["\udc00"]), /NOT_CANONICAL/);
++
++  // Valid surrogate pair (e.g. U+1F600 😀: \uD83D\uDE00)
++  const pair = "\ud83d\ude00";
++  assert.equal(canonical(pair), JSON.stringify(pair));
++  assert.equal(canonical({ emoji: pair }), `{"emoji":${JSON.stringify(pair)}}`);
++});
++
++test("a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs", () => {
++  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
++  const s = load("mandate_envelope.v1.json");
++
++  for (const bad of ["\ud800", "\udc00", "bad\ud800str"]) {
++    const badRecord = { ...record, mandate_id: bad };
++    assert.throws(() => signedBytes(s, badRecord), /NOT_CANONICAL/);
++    assert.throws(() => sign(null, signedBytes(s, badRecord), privateKey));
++    assert.throws(() => verify(null, signedBytes(s, badRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
++
++    const badKeyRecord = { ...record, [bad]: "value" };
++    assert.throws(() => signedBytes(s, badKeyRecord), /NOT_CANONICAL/);
++    assert.throws(() => sign(null, signedBytes(s, badKeyRecord), privateKey));
++    assert.throws(() => verify(null, signedBytes(s, badKeyRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
++
++    const badSigRecord = { ...record, originator_sig_ed25519: bad };
++    assert.throws(() => signedBytes(s, badSigRecord), /NOT_CANONICAL/);
++  }
++});
+1120c2d90e568170714cb267e16ea9dec14e25db50fb5f2fc3c39d28b6664697  /tmp/seraphim-val.gTelUd/probe.mjs
+1888 /tmp/seraphim-val.gTelUd/probe.mjs
+Missing required names and explicitly declared own names passed
+TAP version 13
+# Subtest: tests/schemas-mini-schema-own.test.mjs
+ok 1 - tests/schemas-mini-schema-own.test.mjs
+  ---
+  duration_ms: 1365.292596
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1381.23041
+Canonical rejection matrix and valid UTF-8 byte vectors passed
+Other exports: [ 'DOMAIN' ]
+Accepted malformed Unicode in excluded signature field: ["\ud800"]
+Accepted malformed Unicode in excluded signature field: {"\ud800":0}
+Accepted malformed Unicode in excluded signature field: {"x":"\ud800"}
+Accepted malformed Unicode in excluded signature field: ["\udc00"]
+Accepted malformed Unicode in excluded signature field: {"\udc00":0}
+Accepted malformed Unicode in excluded signature field: {"x":"\udc00"}
+TAP version 13
+# Subtest: tests/schemas-mini-schema-own.test.mjs
+ok 1 - tests/schemas-mini-schema-own.test.mjs
+  ---
+  duration_ms: 1306.72924
+  type: 'test'
+  ...
+TAP version 13
+# Subtest: mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+ok 1 - mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+  ---
+  duration_ms: 2.494393
+  type: 'test'
+  ...
+# Subtest: Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+ok 2 - Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+  ---
+  duration_ms: 966.28023
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 982.622885
+Unfiltered signed-bytes test timed out after 15 seconds
+BOUNDED REVERT checker
+TAP version 13
+# Subtest: mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+not ok 1 - mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+  ---
+  duration_ms: 2.16678
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-checker.5X3NCt/tests/schemas-mini-schema-own.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: 'mini-schema should refuse top-level extra property toString'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-checker.5X3NCt/tests/schemas-mini-schema-own.test.mjs:44:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+ok 2 - Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+  ---
+  duration_ms: 862.35186
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 877.676298
+checker exit=1
+TAP version 13
+# Subtest: canonical() throws on lone surrogates and serializes valid surrogate pairs
+ok 1 - canonical() throws on lone surrogates and serializes valid surrogate pairs
+  ---
+  duration_ms: 1.714963
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.041894
+canonical exit=0
+TAP version 13
+# Subtest: a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+ok 1 - a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+  ---
+  duration_ms: 3.855077
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.259461
+signing regression exit=0
+BOUNDED REVERT signed
+TAP version 13
+# Subtest: mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+ok 1 - mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+  ---
+  duration_ms: 1.775374
+  type: 'test'
+  ...
+# Subtest: Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+ok 2 - Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+  ---
+  duration_ms: 1023.178253
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1037.637773
+checker exit=0
+TAP version 13
+# Subtest: canonical() throws on lone surrogates and serializes valid surrogate pairs
+not ok 1 - canonical() throws on lone surrogates and serializes valid surrogate pairs
+  ---
+  duration_ms: 1.576417
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-signed.akoy31/tests/signed-bytes.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-signed.akoy31/tests/signed-bytes.test.mjs:88:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.161549
+canonical exit=1
+TAP version 13
+# Subtest: a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+not ok 1 - a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+  ---
+  duration_ms: 4.257571
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-signed.akoy31/tests/signed-bytes.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-signed.akoy31/tests/signed-bytes.test.mjs:108:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24.549611
+signing regression exit=1
+BOUNDED REVERT both
+TAP version 13
+# Subtest: mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+not ok 1 - mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+  ---
+  duration_ms: 1.984316
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/schemas-mini-schema-own.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: 'mini-schema should refuse top-level extra property toString'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/schemas-mini-schema-own.test.mjs:44:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+ok 2 - Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+  ---
+  duration_ms: 1060.558382
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1075.967848
+checker exit=1
+TAP version 13
+# Subtest: canonical() throws on lone surrogates and serializes valid surrogate pairs
+not ok 1 - canonical() throws on lone surrogates and serializes valid surrogate pairs
+  ---
+  duration_ms: 4.572234
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/signed-bytes.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/signed-bytes.test.mjs:88:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27.830981
+canonical exit=1
+TAP version 13
+# Subtest: a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+not ok 1 - a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+  ---
+  duration_ms: 7.07498
+  type: 'test'
+  location: '/tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/signed-bytes.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/seraphim-val.gTelUd/revert-both.Eu8VJG/tests/signed-bytes.test.mjs:108:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28.340049
+signing regression exit=1
+SUITE Node 22
+v22.23.4
+suite exit=124
+
+> test
+> node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs
+
+TAP version 13
+# Subtest: pantheon/tests/board-budget-binding.test.mjs
+ok 1 - pantheon/tests/board-budget-binding.test.mjs
+  ---
+  duration_ms: 344.421969
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-cas.test.mjs
+ok 2 - pantheon/tests/board-cas.test.mjs
+  ---
+  duration_ms: 296.260683
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-controller.test.mjs
+ok 3 - pantheon/tests/board-controller.test.mjs
+  ---
+  duration_ms: 1404.950176
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-fencing.test.mjs
+ok 4 - pantheon/tests/board-fencing.test.mjs
+  ---
+  duration_ms: 489.674584
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-lock-domain.test.mjs
+ok 5 - pantheon/tests/board-lock-domain.test.mjs
+  ---
+  duration_ms: 519.408037
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge-spend.test.mjs
+ok 6 - pantheon/tests/board-merge-spend.test.mjs
+  ---
+  duration_ms: 290.058434
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge.test.mjs
+ok 7 - pantheon/tests/board-merge.test.mjs
+  ---
+  duration_ms: 703.73268
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-project-records.test.mjs
+ok 8 - pantheon/tests/board-project-records.test.mjs
+  ---
+  duration_ms: 260.157147
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-refs.test.mjs
+not ok 9 - pantheon/tests/board-refs.test.mjs
+  ---
+  duration_ms: 1400.319215
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/pantheon/tests/board-refs.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: pantheon/tests/board-schema.test.mjs
+ok 10 - pantheon/tests/board-schema.test.mjs
+  ---
+  duration_ms: 350.753699
+  type: 'test'
+  ...
+# Subtest: tests/acceptance-gate.test.mjs
+not ok 11 - tests/acceptance-gate.test.mjs
+  ---
+  duration_ms: 1650.079563
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-completion-packet.test.mjs
+not ok 12 - tests/board-completion-packet.test.mjs
+  ---
+  duration_ms: 627.295661
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-engine-fixes.test.mjs
+ok 13 - tests/board-engine-fixes.test.mjs
+  ---
+  duration_ms: 1245.173745
+  type: 'test'
+  ...
+# Subtest: tests/board-offer-packet.test.mjs
+not ok 14 - tests/board-offer-packet.test.mjs
+  ---
+  duration_ms: 275.480873
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+SUITE Node 24
+v24.22.1
+suite exit=124
+
+> test
+> node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs
+
+✔ pantheon/tests/board-budget-binding.test.mjs (197.30966ms)
+✔ pantheon/tests/board-cas.test.mjs (117.052751ms)
+✔ pantheon/tests/board-controller.test.mjs (991.190729ms)
+✔ pantheon/tests/board-fencing.test.mjs (318.80425ms)
+✔ pantheon/tests/board-lock-domain.test.mjs (370.711711ms)
+✔ pantheon/tests/board-merge-spend.test.mjs (140.333662ms)
+✔ pantheon/tests/board-merge.test.mjs (657.112795ms)
+✔ pantheon/tests/board-project-records.test.mjs (179.785857ms)
+✖ pantheon/tests/board-refs.test.mjs (904.364787ms)
+✔ pantheon/tests/board-schema.test.mjs (387.034726ms)
+✖ tests/acceptance-gate.test.mjs (1571.534541ms)
+✖ tests/board-completion-packet.test.mjs (348.060707ms)
+✔ tests/board-engine-fixes.test.mjs (1080.238975ms)
+✖ tests/board-offer-packet.test.mjs (492.440763ms)
+
+Interrupted while running:
+
+⚠ tests/board-replay.test.mjs (tests/board-replay.test.mjs:1:1)
+⚠ tests/board-roadmap.test.mjs (tests/board-roadmap.test.mjs:1:1)
+⚠ tests/board-spread-lint.test.mjs (tests/board-spread-lint.test.mjs:1:1)
+⚠ tests/coach.test.mjs (tests/coach.test.mjs:1:1)
+⚠ tests/dashboard.test.mjs (tests/dashboard.test.mjs:1:1)
+⚠ tests/graph-copy.test.mjs (tests/graph-copy.test.mjs:1:1)
+⚠ tests/graph-parser.test.mjs (tests/graph-parser.test.mjs:1:1)
+⚠ tests/graph-seraphim-board.test.mjs (tests/graph-seraphim-board.test.mjs:1:1)
+⚠ tests/merkle.test.mjs (tests/merkle.test.mjs:1:1)
+⚠ tests/ownership.test.mjs (tests/ownership.test.mjs:1:1)
+⚠ tests/provenance-check.test.mjs (tests/provenance-check.test.mjs:1:1)
+⚠ tests/reflect.test.mjs (tests/reflect.test.mjs:1:1)
+⚠ tests/research-claim-checker.test.mjs (tests/research-claim-checker.test.mjs:1:1)
+⚠ tests/research-optimize.test.mjs (tests/research-optimize.test.mjs:1:1)
+⚠ tests/router-allowlist-amend.test.mjs (tests/router-allowlist-amend.test.mjs:1:1)
+⚠ tests/router-allowlist-xai-sources.test.mjs (tests/router-allowlist-xai-sources.test.mjs:1:1)
+⚠ tests/router-allowlist.test.mjs (tests/router-allowlist.test.mjs:1:1)
+✖ tests/board-replay.test.mjs (46513.36215ms)
+✖ tests/board-roadmap.test.mjs (4477.602217ms)
+✔ tests/board-spread-lint.test.mjs (1271.995777ms)
+✔ tests/coach.test.mjs (971.05578ms)
+✖ tests/dashboard.test.mjs (18562.350615ms)
+✔ tests/graph-copy.test.mjs (196.303097ms)
+✖ tests/graph-parser.test.mjs (126.548658ms)
+✖ tests/graph-seraphim-board.test.mjs (4369.775931ms)
+✖ tests/merkle.test.mjs (36822.467489ms)
+✖ tests/ownership.test.mjs (113.645821ms)
+✔ tests/provenance-check.test.mjs (189.192352ms)
+✖ tests/reflect.test.mjs (762.206836ms)
+✔ tests/research-claim-checker.test.mjs (110.578459ms)
+✔ tests/research-optimize.test.mjs (196.463071ms)
+✖ tests/router-allowlist-amend.test.mjs (330.583835ms)
+✔ tests/router-allowlist-xai-sources.test.mjs (72.252772ms)
+✖ tests/router-allowlist.test.mjs (23364.906163ms)
+✖ tests/schema-fuzz.test.mjs
+✖ tests/schemas-2-5.test.mjs
+✖ tests/schemas-ajv.test.mjs
+✖ tests/schemas-audit-record-gen.test.mjs
+✖ tests/schemas-audit-record.test.mjs
+✖ tests/schemas-mini-schema-own.test.mjs
+✖ tests/schemas-pattern-grammar.test.mjs
+✖ tests/schemas.test.mjs
+✖ tests/seats-ab.test.mjs
+✖ tests/signed-bytes.test.mjs
+✖ tests/suites.test.mjs
+ℹ tests 42
+ℹ suites 0
+ℹ pass 17
+ℹ fail 11
+ℹ cancelled 14
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48760.90011
+FUZZ
+4://   node tests/fuzz/schema-fuzz.mjs [--cases N] [--seed S]
+7:// verdict: the hand-written checker, Ajv, and Python jsonschema. The same seed gives the same cases. A disagreement is
+52:  { file: "schemas/drafts/agent_identity_chain.v1.json", seeds: [
+57:  { file: "schemas/drafts/model_route_policy.v1.json", seeds: [route,
+60:  { file: "schemas/drafts/mandate_envelope.v1.json", seeds: [
+65:  { file: "schemas/drafts/ledger_line.v1.json", seeds: [
+70:  { file: "schemas/drafts/ab1405_report.v1.json", seeds: ["THIRD_PARTY_COVERED_AUDIT", "INTERNAL_GOVERNANCE"].map(mode => ({ engagement_id: "eng-2027-001", engagement_mode: mode,
+76:  { file: "schemas/drafts/audit_record.v1.json", seeds: auditRecordSeeds() },
+77:  { file: "proposals/router-allowlist/router_allowlist.v1.json", seeds: [proposed, approved,
+82:const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+93:  const prim = () => JSON.parse(JSON.stringify(pick(PRIMS)));   // a fresh copy: a shared [] or {} would be mutated by later cases
+117:export function fuzz({ cases = 10000, seed = 1, python = true, overrides = {} } = {}) {
+122:    const r = rng(seed * 1000 + ti), list = [];
+123:    for (const [i, s] of t.seeds.entries()) list.push({ name: `seed${i}`, record: s, kinds: "seed" });
+124:    while (list.length < cases) { const m = mutate(t.seeds[Math.floor(r() * t.seeds.length)], r); list.push({ name: `c${list.length}`, ...m }); }
+131:    for (const [i] of t.seeds.entries()) if (check(schema, t.seeds[i]).length) throw Error(`${t.file}: seed ${i} is not valid`);
+132:    report.push({ file: t.file, cases: list.length, valid, invalid: list.length - valid, disagreements });
+139:  const report = fuzz({ cases: arg("--cases", 10000), seed: arg("--seed", 1), python: !process.argv.includes("--no-python") });
+141:  for (const t of report) { total += t.disagreements.length; console.log(`${t.file}: ${t.cases} cases, ${t.valid} valid, ${t.invalid} invalid, ${t.disagreements.length} disagreement(s)`);
+DIRECT pantheon/tests/board-refs.test.mjs
+TAP version 13
+# Subtest: a seat cannot move the shipping ref at all
+ok 1 - a seat cannot move the shipping ref at all
+  ---
+  duration_ms: 1.244192
+  type: 'test'
+  ...
+# Subtest: a seat may only move its OWN wip and its own vendor's isolated fork
+ok 2 - a seat may only move its OWN wip and its own vendor's isolated fork
+  ---
+  duration_ms: 0.299872
+  type: 'test'
+  ...
+# Subtest: an isolated fork cannot change an artifact slot, whoever moves it
+ok 3 - an isolated fork cannot change an artifact slot, whoever moves it
+  ---
+  duration_ms: 0.235725
+  type: 'test'
+  ...
+# Subtest: a ref name outside the known classes is refused rather than created
+ok 4 - a ref name outside the known classes is refused rather than created
+  ---
+  duration_ms: 0.444245
+  type: 'test'
+  ...
+# Subtest: a lost CAS is a typed refusal, never a silent overwrite and never a blind retry
+ok 5 - a lost CAS is a typed refusal, never a silent overwrite and never a blind retry
+  ---
+  duration_ms: 32.347101
+  type: 'test'
+  ...
+# Subtest: a snapshot ref is written once; a snapshot that can move is not a snapshot
+ok 6 - a snapshot ref is written once; a snapshot that can move is not a snapshot
+  ---
+  duration_ms: 207.943893
+  type: 'test'
+  ...
+# Subtest: a fenced holder is refused even when its expected cid still matches
+ok 7 - a fenced holder is refused even when its expected cid still matches
+  ---
+  duration_ms: 100.654004
+  type: 'test'
+  ...
+# Subtest: a renewal keeps the generation; bumping it would fence the holder's own in-flight write
+ok 8 - a renewal keeps the generation; bumping it would fence the holder's own in-flight write
+  ---
+  duration_ms: 26.009004
+  type: 'test'
+  ...
+# Subtest: a live lease is not taken by a competitor, and an expired one is fenced on acquire
+ok 9 - a live lease is not taken by a competitor, and an expired one is fenced on acquire
+  ---
+  duration_ms: 20.043975
+  type: 'test'
+  ...
+# Subtest: a holder cannot release a generation it does not hold
+ok 10 - a holder cannot release a generation it does not hold
+  ---
+  duration_ms: 15.141574
+  type: 'test'
+  ...
+# Subtest: a takeover must say why; an unexplained one is indistinguishable from a bug
+ok 11 - a takeover must say why; an unexplained one is indistinguishable from a bug
+  ---
+  duration_ms: 4.365246
+  type: 'test'
+  ...
+# Subtest: four seats publishing concurrently to their OWN refs all succeed: no contention, no CAS
+not ok 12 - four seats publishing concurrently to their OWN refs all succeed: no contention, no CAS
+  ---
+  duration_ms: 646.298291
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/pantheon/tests/board-refs.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: 'the children did not overlap in time, so this proves nothing: [{"n":0,"ok":false,"code":"CHILD:"},{"n":1,"ok":false,"code":"CHILD:"},{"n":2,"ok":false,"code":"CHILD:"},{"n":3,"ok":false,"code":"CHILD:"}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/pantheon/tests/board-refs.test.mjs:209:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withBoard (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/pantheon/tests/board-helper.mjs:15:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mutation check: remove the parent comparison and the previous winner drops out of the head
+ok 13 - mutation check: remove the parent comparison and the previous winner drops out of the head
+  ---
+  duration_ms: 29.334207
+  type: 'test'
+  ...
+# Subtest: the reflog records which names moved, and is never the audit trail itself
+ok 14 - the reflog records which names moved, and is never the audit trail itself
+  ---
+  duration_ms: 85.194979
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1185.445119
+exit=1
+DIRECT tests/acceptance-gate.test.mjs
+TAP version 13
+# Subtest: tree hash equals git write-tree in a SHA-256 repository
+not ok 1 - tree hash equals git write-tree in a SHA-256 repository
+  ---
+  duration_ms: 11.695923
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:84:31)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+not ok 2 - tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+  ---
+  duration_ms: 18.500822
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:108:31)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: a special file is refused, and a missing candidate is refused
+not ok 3 - a special file is refused, and a missing candidate is refused
+  ---
+  duration_ms: 16.731713
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync mkfifo EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:116:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+not ok 4 - accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+  ---
+  duration_ms: 21.919505
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:124:89)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: every refusal stops acceptance and leaves the log byte-identical
+ok 5 - every refusal stops acceptance and leaves the log byte-identical
+  ---
+  duration_ms: 50.262989
+  type: 'test'
+  ...
+# Subtest: a candidate that changes during the check is refused
+ok 6 - a candidate that changes during the check is refused
+  ---
+  duration_ms: 9.951693
+  type: 'test'
+  ...
+# Subtest: the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+not ok 7 - the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+  ---
+  duration_ms: 200.972301
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:189:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:215:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: archive replay re-derives every accepted tree; a missing or altered archive copy fails
+not ok 8 - archive replay re-derives every accepted tree; a missing or altered archive copy fails
+  ---
+  duration_ms: 252.090263
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:224:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:230:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+not ok 9 - interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+  ---
+  duration_ms: 185.53833
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:237:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:243:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+ok 10 - interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+  ---
+  duration_ms: 17.190616
+  type: 'test'
+  ...
+# Subtest: CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+not ok 11 - CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+  ---
+  duration_ms: 146.214856
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:268:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:273:52)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+ok 12 - signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+  ---
+  duration_ms: 2.732858
+  type: 'test'
+  ...
+# Subtest: canonical form: sorted keys, no whitespace, only safe integers
+ok 13 - canonical form: sorted keys, no whitespace, only safe integers
+  ---
+  duration_ms: 0.290889
+  type: 'test'
+  ...
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+not ok 14 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 164.642732
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:297:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:336:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 5
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1121.265836
+exit=1
+DIRECT tests/board-completion-packet.test.mjs
+TAP version 13
+# Subtest: a built packet has the roadmap's six fields and its tickets, and verifies against its commit
+not ok 1 - a built packet has the roadmap's six fields and its tickets, and verifies against its commit
+  ---
+  duration_ms: 19.206801
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:20:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: tree_sha256 is Git's own SHA-256 tree id: a SHA-256 repository of the same files gives the same id
+not ok 2 - tree_sha256 is Git's own SHA-256 tree id: a SHA-256 repository of the same files gives the same id
+  ---
+  duration_ms: 10.89475
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:35:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: verification refuses a packet that does not match its commit, and says which part
+not ok 3 - verification refuses a packet that does not match its commit, and says which part
+  ---
+  duration_ms: 18.067796
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:45:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: the shape: strict, and the hand-written check agrees with Ajv on every case
+not ok 4 - the shape: strict, and the hand-written check agrees with Ajv on every case
+  ---
+  duration_ms: 12.207941
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:71:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.490909
+exit=1
+DIRECT tests/board-offer-packet.test.mjs
+TAP version 13
+# Subtest: an offer with no packet, a packet that does not verify, or a packet for other tickets is refused, and nothing is written
+not ok 1 - an offer with no packet, a packet that does not verify, or a packet for other tickets is refused, and nothing is written
+  ---
+  duration_ms: 12.891704
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:31:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: an update that offers needs a packet; an update to a ticket already offered does not; the CLI's update cannot offer
+not ok 2 - an update that offers needs a packet; an update to a ticket already offered does not; the CLI's update cannot offer
+  ---
+  duration_ms: 13.292412
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:49:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: an import file listed as committed before the rule replays without packets; any other file does not
+not ok 3 - an import file listed as committed before the rule replays without packets; any other file does not
+  ---
+  duration_ms: 12.586922
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync git EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:8:35)
+    repoWithCommit (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-packet-repo.mjs:11:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:66:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.244391
+exit=1
+TAP version 13
+# Subtest: pantheon/tests/board-budget-binding.test.mjs
+ok 1 - pantheon/tests/board-budget-binding.test.mjs
+  ---
+  duration_ms: 416.72488
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-cas.test.mjs
+ok 2 - pantheon/tests/board-cas.test.mjs
+  ---
+  duration_ms: 398.045761
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-controller.test.mjs
+ok 3 - pantheon/tests/board-controller.test.mjs
+  ---
+  duration_ms: 2833.982497
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-fencing.test.mjs
+ok 4 - pantheon/tests/board-fencing.test.mjs
+  ---
+  duration_ms: 916.63537
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-lock-domain.test.mjs
+ok 5 - pantheon/tests/board-lock-domain.test.mjs
+  ---
+  duration_ms: 707.01887
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge-spend.test.mjs
+ok 6 - pantheon/tests/board-merge-spend.test.mjs
+  ---
+  duration_ms: 399.884176
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-merge.test.mjs
+ok 7 - pantheon/tests/board-merge.test.mjs
+  ---
+  duration_ms: 1601.952063
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-project-records.test.mjs
+ok 8 - pantheon/tests/board-project-records.test.mjs
+  ---
+  duration_ms: 694.961306
+  type: 'test'
+  ...
+# Subtest: pantheon/tests/board-refs.test.mjs
+not ok 9 - pantheon/tests/board-refs.test.mjs
+  ---
+  duration_ms: 2027.619385
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/pantheon/tests/board-refs.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: pantheon/tests/board-schema.test.mjs
+ok 10 - pantheon/tests/board-schema.test.mjs
+  ---
+  duration_ms: 943.344194
+  type: 'test'
+  ...
+# Subtest: tests/acceptance-gate.test.mjs
+not ok 11 - tests/acceptance-gate.test.mjs
+  ---
+  duration_ms: 3415.419897
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/acceptance-gate.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-completion-packet.test.mjs
+not ok 12 - tests/board-completion-packet.test.mjs
+  ---
+  duration_ms: 488.884145
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-completion-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-engine-fixes.test.mjs
+ok 13 - tests/board-engine-fixes.test.mjs
+  ---
+  duration_ms: 1802.548357
+  type: 'test'
+  ...
+# Subtest: tests/board-offer-packet.test.mjs
+not ok 14 - tests/board-offer-packet.test.mjs
+  ---
+  duration_ms: 419.094278
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-offer-packet.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-replay.test.mjs
+not ok 15 - tests/board-replay.test.mjs
+  ---
+  duration_ms: 10002.870369
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-replay.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-roadmap.test.mjs
+not ok 16 - tests/board-roadmap.test.mjs
+  ---
+  duration_ms: 10000.986426
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/board-roadmap.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/board-spread-lint.test.mjs
+ok 17 - tests/board-spread-lint.test.mjs
+  ---
+  duration_ms: 3446.939711
+  type: 'test'
+  ...
+# Subtest: tests/coach.test.mjs
+ok 18 - tests/coach.test.mjs
+  ---
+  duration_ms: 1875.74496
+  type: 'test'
+  ...
+# Subtest: tests/dashboard.test.mjs
+not ok 19 - tests/dashboard.test.mjs
+  ---
+  duration_ms: 10003.664903
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/dashboard.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/graph-copy.test.mjs
+ok 20 - tests/graph-copy.test.mjs
+  ---
+  duration_ms: 833.730272
+  type: 'test'
+  ...
+# Subtest: tests/graph-parser.test.mjs
+not ok 21 - tests/graph-parser.test.mjs
+  ---
+  duration_ms: 589.569048
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/graph-parser.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/graph-seraphim-board.test.mjs
+not ok 22 - tests/graph-seraphim-board.test.mjs
+  ---
+  duration_ms: 8667.453426
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/graph-seraphim-board.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/merkle.test.mjs
+not ok 23 - tests/merkle.test.mjs
+  ---
+  duration_ms: 10000.408323
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/merkle.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/ownership.test.mjs
+not ok 24 - tests/ownership.test.mjs
+  ---
+  duration_ms: 290.670076
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/ownership.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/provenance-check.test.mjs
+ok 25 - tests/provenance-check.test.mjs
+  ---
+  duration_ms: 375.865859
+  type: 'test'
+  ...
+# Subtest: tests/reflect.test.mjs
+not ok 26 - tests/reflect.test.mjs
+  ---
+  duration_ms: 1675.810785
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/reflect.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/research-claim-checker.test.mjs
+ok 27 - tests/research-claim-checker.test.mjs
+  ---
+  duration_ms: 505.058183
+  type: 'test'
+  ...
+# Subtest: tests/research-optimize.test.mjs
+ok 28 - tests/research-optimize.test.mjs
+  ---
+  duration_ms: 172.344291
+  type: 'test'
+  ...
+# Subtest: tests/router-allowlist-amend.test.mjs
+not ok 29 - tests/router-allowlist-amend.test.mjs
+  ---
+  duration_ms: 919.797684
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/router-allowlist-amend.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/router-allowlist-xai-sources.test.mjs
+ok 30 - tests/router-allowlist-xai-sources.test.mjs
+  ---
+  duration_ms: 106.405325
+  type: 'test'
+  ...
+# Subtest: tests/router-allowlist.test.mjs
+not ok 31 - tests/router-allowlist.test.mjs
+  ---
+  duration_ms: 10014.328667
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/router-allowlist.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schema-fuzz.test.mjs
+not ok 32 - tests/schema-fuzz.test.mjs
+  ---
+  duration_ms: 10036.935351
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schema-fuzz.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schemas-2-5.test.mjs
+not ok 33 - tests/schemas-2-5.test.mjs
+  ---
+  duration_ms: 10001.910958
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schemas-2-5.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schemas-ajv.test.mjs
+ok 34 - tests/schemas-ajv.test.mjs
+  ---
+  duration_ms: 1436.493883
+  type: 'test'
+  ...
+# Subtest: tests/schemas-audit-record-gen.test.mjs
+not ok 35 - tests/schemas-audit-record-gen.test.mjs
+  ---
+  duration_ms: 514.943393
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schemas-audit-record-gen.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schemas-audit-record.test.mjs
+not ok 36 - tests/schemas-audit-record.test.mjs
+  ---
+  duration_ms: 10001.461037
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schemas-audit-record.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schemas-mini-schema-own.test.mjs
+ok 37 - tests/schemas-mini-schema-own.test.mjs
+  ---
+  duration_ms: 2354.243056
+  type: 'test'
+  ...
+# Subtest: tests/schemas-pattern-grammar.test.mjs
+not ok 38 - tests/schemas-pattern-grammar.test.mjs
+  ---
+  duration_ms: 10001.080634
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schemas-pattern-grammar.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/schemas.test.mjs
+not ok 39 - tests/schemas.test.mjs
+  ---
+  duration_ms: 10004.493283
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/schemas.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/seats-ab.test.mjs
+ok 40 - tests/seats-ab.test.mjs
+  ---
+  duration_ms: 459.990879
+  type: 'test'
+  ...
+# Subtest: tests/signed-bytes.test.mjs
+not ok 41 - tests/signed-bytes.test.mjs
+  ---
+  duration_ms: 10010.058014
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/tests/signed-bytes.test.mjs:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 10000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/suites.test.mjs
+ok 42 - tests/suites.test.mjs
+  ---
+  duration_ms: 120.925267
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 21
+# fail 10
+# cancelled 11
+# skipped 0
+# todo 0
+# duration_ms 56350.849523
+bounded runner exit=1
+✔ pantheon/tests/board-budget-binding.test.mjs (410.06328ms)
+✔ pantheon/tests/board-cas.test.mjs (448.462374ms)
+✔ pantheon/tests/board-controller.test.mjs (2362.530148ms)
+✔ pantheon/tests/board-fencing.test.mjs (651.173594ms)
+✔ pantheon/tests/board-lock-domain.test.mjs (879.439697ms)
+✔ pantheon/tests/board-merge-spend.test.mjs (740.994717ms)
+✔ pantheon/tests/board-merge.test.mjs (1424.526665ms)
+✔ pantheon/tests/board-project-records.test.mjs (593.38995ms)
+✖ pantheon/tests/board-refs.test.mjs (1667.68389ms)
+✔ pantheon/tests/board-schema.test.mjs (390.345644ms)
+✖ tests/acceptance-gate.test.mjs (3779.208278ms)
+✖ tests/board-completion-packet.test.mjs (1063.082558ms)
+✔ tests/board-engine-fixes.test.mjs (1979.846653ms)
+✖ tests/board-offer-packet.test.mjs (347.39693ms)
+FUZZ bounded default seed
+exit=124
+FUZZ bounded seed 2
+exit=124
+PYTHON HIDDEN
+TAP version 13
+# Subtest: mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+ok 1 - mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)
+  ---
+  duration_ms: 3.726297
+  type: 'test'
+  ...
+# Subtest: Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false
+ok 2 - Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false # SKIP python3 jsonschema not available
+  ---
+  duration_ms: 0.141152
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 12.994385
+exit=0
+CALLERS
+coach/coach.mjs:30:import { canonical } from "../schemas/drafts/signed-bytes.mjs";
+proposals/router-allowlist/allowlist.mjs:16:import { check } from "../../tests/lib/mini-schema.mjs";
+proposals/router-allowlist/allowlist.mjs:17:import { signedBytes, canonical } from "../../schemas/drafts/signed-bytes.mjs";
+reflect/reflect.mjs:30:import { canonical } from "../schemas/drafts/signed-bytes.mjs";
+schemas/drafts/merkle.mjs:8:// canonical bytes of each earlier line, signature included (RFC 8785, as in signed-bytes.mjs), so a re-signed line
+schemas/drafts/merkle.mjs:12:import { canonical } from "./signed-bytes.mjs";
+tests/fuzz/schema-fuzz.mjs:14:import { check } from "../lib/mini-schema.mjs";
+tests/lib/mini-schema.mjs:8:  // covers (EYE-D-SIGBYTES B). It never changes a verdict; schemas/drafts/signed-bytes.mjs reads it.
+tests/merkle.test.mjs:11:import { canonical } from "../schemas/drafts/signed-bytes.mjs";
+tests/router-allowlist-amend.test.mjs:13:import { signedBytes } from "../schemas/drafts/signed-bytes.mjs";
+tests/router-allowlist.test.mjs:13:import { check } from "./lib/mini-schema.mjs";
+tests/router-allowlist.test.mjs:14:import { signedBytes } from "../schemas/drafts/signed-bytes.mjs";
+tests/schemas-2-5.test.mjs:10:import { check } from "./lib/mini-schema.mjs";
+tests/schemas-ajv.test.mjs:12:import { check } from "./lib/mini-schema.mjs";
+tests/schemas-audit-record.test.mjs:15:import { check } from "./lib/mini-schema.mjs";
+tests/schemas-audit-record.test.mjs:16:import { signedBytes } from "../schemas/drafts/signed-bytes.mjs";
+tests/schemas-mini-schema-own.test.mjs:5:import { check } from "./lib/mini-schema.mjs";
+tests/schemas.test.mjs:10:import { check } from "./lib/mini-schema.mjs";
+tests/signed-bytes.test.mjs:11:import { signedBytes, canonical, DOMAIN } from "../schemas/drafts/signed-bytes.mjs";
+tests/signed-bytes.test.mjs:100:test("a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs", () => {
+PACKET SCRIPT HEADER
+// Completion packets (EXP-PACKET-ON-OFFER; reflection cycle 2, graph/packet-on-offer; EYE-D-REFLECT-2).
+//
+// Roadmap v1.1, line 186: "Zero prose handoffs: Seats emit strict JSON completion packets (commit_sha, tree_sha256,
+// provider_lab, model_id, cas_digests, quarantined_items)." A packet here has those six fields and the tickets it
+// completes, and nothing else. Its shape is schemas/proposals/completion_packet.v1.json.
+//
+//   commit_sha         the full commit the work is at
+//   tree_sha256        Git's SHA-256 tree id of that commit's files, re-derived from `git archive` with the acceptance
+//                      gate's treeHash, so it can be checked again from disk
+//   provider_lab       the lab of the seat that built it
+//   model_id           the model, or null; a null model_id must be quarantined with why (no model identifiers in files)
+//   cas_digests        "sha256:<hex>" of each file it names, at that commit
+//   quarantined_items  what is QUARANTINED or NOT_ESTABLISHED, and why
+//   tickets            the board tickets it completes
+//
+//   node scripts/completion-packet.mjs build --commit C --tickets A,B --files F1,F2 [--lab ANTHROPIC]
+//   node scripts/completion-packet.mjs verify FILE          exit 1 if the packet does not verify
+// The repository is this one, or SERAPHIM_PACKET_REPO.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { treeHash } from "../proposals/acceptance-gate/gate.mjs";
+
+export const PACKET_FIELDS = Object.freeze(["commit_sha", "tree_sha256", "provider_lab", "model_id", "cas_digests", "quarantined_items", "tickets"]);
+export const QUARANTINE_STATUS = Object.freeze(["QUARANTINED", "NOT_ESTABLISHED"]);
+export const MODEL_ID_WITHHELD = "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated";
+const HEX40 = /^[0-9a-f]{40}$/, HEX64 = /^[0-9a-f]{64}$/, DIGEST = /^sha256:[0-9a-f]{64}$/;
+const LAB = /^[A-Z][A-Z0-9_]{1,31}$/, MODEL = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/, TICKET = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$/;
+const plain = v => v !== null && typeof v === "object" && !Array.isArray(v);
+const text = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
+const safePath = p => text(p, 512) && !/[\u0000-\u001f]/.test(p) && p.split("/").every(s => s !== "" && s !== "." && s !== "..");
+const sha256 = b => createHash("sha256").update(b).digest("hex");
+const REPO = resolve(process.env.SERAPHIM_PACKET_REPO ?? join(dirname(fileURLToPath(import.meta.url)), ".."));
+
+/** Why a packet's shape is refused: [{code, why}], empty when it is accepted. Checks no repository. */
+export function packetRefusal(p) {
+  const bad = why => ({ code: "PACKET_SHAPE", why });
+  if (!plain(p) || Object.keys(p).sort().join() !== [...PACKET_FIELDS].sort().join()) return [bad(`a packet has exactly ${PACKET_FIELDS.join(", ")}`)];
+  const out = [];
+  if (!HEX40.test(p.commit_sha)) out.push(bad("commit_sha is a full 40-character commit id"));
+  if (!HEX64.test(p.tree_sha256)) out.push(bad("tree_sha256 is 64 lower-case hex characters"));
+  if (!LAB.test(p.provider_lab)) out.push(bad("provider_lab is an upper-case lab name, such as ANTHROPIC"));
+  if (!(p.model_id === null || MODEL.test(p.model_id))) out.push(bad("model_id is a model id string, or null"));
+  if (!plain(p.cas_digests) || !Object.keys(p.cas_digests).length || Object.keys(p.cas_digests).length > 1000) out.push(bad("cas_digests names 1 to 1000 files"));
+  else for (const [f, d] of Object.entries(p.cas_digests)) if (!safePath(f) || !DIGEST.test(d)) out.push(bad(`cas_digests: ${JSON.stringify(f).slice(0, 80)} must be a relative repository path with a "sha256:<hex>" digest`));
+  if (!Array.isArray(p.quarantined_items) || p.quarantined_items.length > 100) out.push(bad("quarantined_items is a list of at most 100"));
+  else for (const q of p.quarantined_items) {
+    if (!plain(q) || Object.keys(q).sort().join() !== "item,status,why" || !text(q.item, 300) || !QUARANTINE_STATUS.includes(q.status) || !text(q.why, 2000)) out.push(bad(`a quarantined item is {item, status: ${QUARANTINE_STATUS.join("|")}, why}`));
+  }
+  if (!Array.isArray(p.tickets) || !p.tickets.length || p.tickets.length > 50 || !p.tickets.every(t => typeof t === "string" && TICKET.test(t) && t.length <= 64)) out.push(bad("tickets lists 1 to 50 board ticket keys"));
+  if (p.model_id === null && Array.isArray(p.quarantined_items) && !p.quarantined_items.some(q => q?.item === "model_id")) out.push(bad("model_id is null, so quarantined_items must say why (item \"model_id\")"));
+  return out;
+}
+
+const git = (repo, args, opts = {}) => execFileSync("git", ["-C", repo, ...args], { maxBuffer: 1 << 30, stdio: ["pipe", "pipe", "ignore"], ...opts });
+const treeCache = new Map();
+/** Git's SHA-256 tree id of a commit's files, from `git archive` and the acceptance gate's treeHash. */
+export function treeOfCommit(repo, commit) {
+  const key = `${repo}\0${commit}`;
+  if (!treeCache.has(key)) {
+    const dir = mkdtempSync(join(tmpdir(), "packet-tree-"));
+    try { execFileSync("tar", ["-x", "-C", dir], { input: git(repo, ["archive", commit]), maxBuffer: 1 << 30 }); treeCache.set(key, treeHash(dir)); }
+    finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+  return treeCache.get(key);
+}
+const fileAt = (repo, commit, path) => { try { return git(repo, ["show", `${commit}:${path}`]); } catch { return null; } };
+const isCommit = (repo, c) => { try { return git(repo, ["cat-file", "-t", c]).toString().trim() === "commit"; } catch { return false; } };
+
+/** Does the packet verify against the repository? [{code, why}], empty when it does. */
+export function verifyPacket(p, { repo = REPO } = {}) {
+  const shape = packetRefusal(p);
+  if (shape.length) return shape;
+  if (!isCommit(repo, p.commit_sha)) return [{ code: "NO_COMMIT", why: `${p.commit_sha} is not a commit in ${repo}` }];
+  const out = [], tree = treeOfCommit(repo, p.commit_sha);
+  if (tree !== p.tree_sha256) out.push({ code: "TREE_MISMATCH", why: `the commit's tree re-derives to ${tree}, not ${p.tree_sha256}` });
+  for (const [f, d] of Object.entries(p.cas_digests)) {
+    const b = fileAt(repo, p.commit_sha, f);
+    if (b === null) out.push({ code: "CAS_MISMATCH", why: `${f} is not in ${p.commit_sha.slice(0, 7)}` });
+    else if (`sha256:${sha256(b)}` !== d) out.push({ code: "CAS_MISMATCH", why: `${f} at ${p.commit_sha.slice(0, 7)} is sha256:${sha256(b)}, not ${d}` });
+  }
+  return out;
+}
+
+/** Build a packet for a commit, from the repository itself. */
+export function buildPacket({ repo = REPO, commit, files, tickets, provider_lab, model_id = null, quarantined = [] }) {
+  const commit_sha = git(repo, ["rev-parse", "--verify", `${commit}^{commit}`]).toString().trim();
+  const cas_digests = {};
+  for (const f of [...new Set(files)].sort()) {
+    const b = fileAt(repo, commit_sha, f);
+    if (b === null) throw Error(`PACKET_BUILD: ${f} is not in ${commit_sha.slice(0, 7)}`);
+    cas_digests[f] = `sha256:${sha256(b)}`;
+  }
+  const quarantined_items = [...(model_id === null && !quarantined.some(q => q.item === "model_id") ? [{ item: "model_id", status: "QUARANTINED", why: MODEL_ID_WITHHELD }] : []), ...quarantined];
+  const p = { commit_sha, tree_sha256: treeOfCommit(repo, commit_sha), provider_lab, model_id, cas_digests, quarantined_items, tickets };
+  const bad = packetRefusal(p);
+  if (bad.length) throw Error(`PACKET_BUILD: ${bad[0].why}`);
+  return p;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [cmd, ...rest] = process.argv.slice(2);
+  const opt = k => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : undefined; };
+  if (cmd === "build") {
+    const list = k => (opt(k) ?? "").split(",").filter(Boolean);
+    console.log(JSON.stringify(buildPacket({ commit: opt("commit"), files: list("files"), tickets: list("tickets"), provider_lab: opt("lab") ?? "ANTHROPIC" }), null, 2));
+  } else if (cmd === "verify" && rest[0]) {
+3:// Roadmap v1.1, line 186: "Zero prose handoffs: Seats emit strict JSON completion packets (commit_sha, tree_sha256,
+8://   tree_sha256        Git's SHA-256 tree id of that commit's files, re-derived from `git archive` with the acceptance
+17://   node scripts/completion-packet.mjs verify FILE          exit 1 if the packet does not verify
+27:export const PACKET_FIELDS = Object.freeze(["commit_sha", "tree_sha256", "provider_lab", "model_id", "cas_digests", "quarantined_items", "tickets"]);
+28:export const QUARANTINE_STATUS = Object.freeze(["QUARANTINED", "NOT_ESTABLISHED"]);
+29:export const MODEL_ID_WITHHELD = "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated";
+39:export function packetRefusal(p) {
+44:  if (!HEX64.test(p.tree_sha256)) out.push(bad("tree_sha256 is 64 lower-case hex characters"));
+61:export function treeOfCommit(repo, commit) {
+73:/** Does the packet verify against the repository? [{code, why}], empty when it does. */
+74:export function verifyPacket(p, { repo = REPO } = {}) {
+79:  if (tree !== p.tree_sha256) out.push({ code: "TREE_MISMATCH", why: `the commit's tree re-derives to ${tree}, not ${p.tree_sha256}` });
+89:export function buildPacket({ repo = REPO, commit, files, tickets, provider_lab, model_id = null, quarantined = [] }) {
+90:  const commit_sha = git(repo, ["rev-parse", "--verify", `${commit}^{commit}`]).toString().trim();
+98:  const p = { commit_sha, tree_sha256: treeOfCommit(repo, commit_sha), provider_lab, model_id, cas_digests, quarantined_items, tickets };
+110:  } else if (cmd === "verify" && rest[0]) {
+111:    const bad = verifyPacket(JSON.parse(readFileSync(rest[0], "utf8")));
+114:  } else { console.error("usage: completion-packet.mjs build --commit C --tickets A,B --files F1,F2 [--lab L] | verify FILE"); process.exitCode = 2; }
+node:internal/child_process:1120
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync git EPERM
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at git (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/scripts/completion-packet.mjs:58:40)
+    at buildPacket (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/scripts/completion-packet.mjs:90:22)
+    at file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1/scripts/completion-packet.mjs:109:32
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [
+    '-C',
+    '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1',
+    'rev-parse',
+    '--verify',
+    '1a610bbd980a2e222978ae2ee97d61cd961eeb8f^{commit}'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    Buffer(41) [Uint8Array] [
+      49,  97, 54,  49,  48,  98,  98, 100, 57,  56,
+      48,  97, 50, 101,  50,  50,  50,  57, 55,  56,
+      97, 101, 50, 101, 101,  57,  55, 100, 54,  49,
+      99, 100, 57,  54,  49, 101, 101,  98, 56, 102,
+      10
+    ],
+    null
+  ],
+  pid: 15,
+  stdout: Buffer(41) [Uint8Array] [
+    49,  97, 54,  49,  48,  98,  98, 100, 57,  56,
+    48,  97, 50, 101,  50,  50,  50,  57, 55,  56,
+    97, 101, 50, 101, 101,  57,  55, 100, 54,  49,
+    99, 100, 57,  54,  49, 101, 101,  98, 56, 102,
+    10
+  ],
+  stderr: null
+}
+
+Node.js v22.23.4
+packet-build exit=1
+archive tree_sha256 5838b3afacb50cb6d741eae743126d7c4d5a3a19d5452f3af7c6b828ff084bb5
+tests/lib/mini-schema.mjs a19ed4a400bae5090ba72bd3cadb228baa5bc06fb52a411380c938a4824a0590  -
+schemas/drafts/signed-bytes.mjs 58bd141f303eb841c7d74a20a7339ed78d6a1e24f1b7b3b900f74a06a01458a6  -
+tests/schemas-mini-schema-own.test.mjs 77f0a2579afedafb5e3cdda582e56bec03f71dbbc906535f5a5e007b710a92ae  -
+tests/signed-bytes.test.mjs 8e5f68d9a5b2ddcaea90a3d9daecf739592222daef34969b3c1ef541db98053f  -
+?? node_modules
+Reconstructed packet CLI verify
+NO_COMMIT: 1a610bbd980a2e222978ae2ee97d61cd961eeb8f is not a commit in /tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-val-t1
+verify exit=1
+coach/coach.mjs:93:const line = (prev, seq, body) => canonical({ schema: LOG_SCHEMA, seq, prev_sha256: prev, ...body });
+coach/coach.mjs:149:    if (canonical(e) !== l) throw Error(`COACH_LOG: line ${i} is not in canonical form`);
+proposals/router-allowlist/allowlist.mjs:23:export const digest = doc => createHash("sha256").update(canonical(doc), "utf8").digest("hex");
+proposals/router-allowlist/allowlist.mjs:54:  const errors = check(SCHEMA, doc);
+proposals/router-allowlist/allowlist.mjs:93:  return verify(null, signedBytes(SCHEMA, doc), key, Buffer.from(doc.eye_sig_ed25519, "hex"));
+reflect/reflect.mjs:129:export const reflectionDigest = r => createHash("sha256").update(canonical(r), "utf8").digest("hex");
+schemas/drafts/merkle.mjs:39:  return merkleRoot(lines.slice(0, seqNo).map(l => Buffer.from(canonical(l), "utf8")));
+TAP version 13
+# Subtest: each signed draft names its signature field; the identity chain carries none
+ok 1 - each signed draft names its signature field; the identity chain carries none
+  ---
+  duration_ms: 3.810067
+  type: 'test'
+  ...
+# Subtest: the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+ok 2 - the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+  ---
+  duration_ms: 0.550939
+  type: 'test'
+  ...
+# Subtest: only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+ok 3 - only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+  ---
+  duration_ms: 0.45798
+  type: 'test'
+  ...
+# Subtest: a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+ok 4 - a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+  ---
+  duration_ms: 3.010404
+  type: 'test'
+  ...
+# Subtest: canonical() throws on lone surrogates and serializes valid surrogate pairs
+ok 5 - canonical() throws on lone surrogates and serializes valid surrogate pairs
+  ---
+  duration_ms: 0.396174
+  type: 'test'
+  ...
+# Subtest: a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+ok 6 - a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs
+  ---
+  duration_ms: 1.138001
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26.182005
+focused exit=0
+ℹ tests 42
+ℹ suites 0
+ℹ pass 17
+ℹ fail 11
+ℹ cancelled 14
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48760.90011
+# tests 42
+# pass 21
+# fail 10
+# cancelled 11
+1a610bbd980a2e222978ae2ee97d61cd961eeb8f
+?? node_modules
