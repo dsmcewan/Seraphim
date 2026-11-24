@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "message": "Three tickets from the owner's 'TICKETS': EYE-D-LOOP-BORED for The Eye, LOOP-FRICTION-TEST and LOOP-OPEN-LIST waiting on it",
+  "tickets": [
+    {
+      "key": "EYE-D-LOOP-BORED",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: what 'bored' meant in the loop principle, and whether the principle stops at the control plane",
+      "detail": "Two questions on EYE-D-LOOP-PRINCIPLE. (a) The owner wrote 'just enough friction from getting bored. In the gaps.' and then 'never fully being equally measurable keeps the loop going'. The record reads 'bored' as 'bogged down': friction only where a gap caused trouble. The other reading is that some friction, in the gaps, keeps the loop from going stale. Options: (A) the first only: friction only where a gap has caused trouble, and no more; (B) the second only: leave the gaps open, because that is what keeps the loop going; (C) both together: limit friction to gaps that caused trouble, and treat every gap that has caused none as left open on purpose, because it keeps the loop going. Claude recommends C: it follows from both of the owner's lines, and it makes LOOP-OPEN-LIST the working half of the principle. (b) The fence. Does the principle apply only to the loops' conventions (handoffs, reflection, what gets written down) and not to the control plane: the acceptance gate, signatures, the cross-lab review rule, the router allowlist and write cones? Options: (A) fenced: a gap there that has caused trouble is closed, and a gap there that has not is still not left open for the sake of the loop; (B) not fenced. Claude recommends A: AGENTS.md rule 4 already makes the control plane The Eye's, and a gap in something that must hold every time is not a source of motion.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "requested": {
+        "words": "TICKETS",
+        "where": "the planning session on ccr-731cf5c5-fu8h7g, 2026-11-24 01:54:50 UTC (confirmed in that session's transcript)",
+        "answering": "its suggestion of 01:46:38 UTC: confirm what 'bored' meant, make the principle a test, and fence off the control plane",
+        "after": "the owner's 'Suggestion?' at 01:46:22 UTC",
+        "reading": "the planning session read 'TICKETS' as: make tickets for the three changes; Claude agrees"
+      },
+      "amends": "EYE-D-LOOP-PRINCIPLE"
+    },
+    {
+      "key": "LOOP-FRICTION-TEST",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "depends": [
+        "EYE-D-LOOP-BORED"
+      ],
+      "reason": "waits on EYE-D-LOOP-BORED (a): the test's wording depends on which reading The Eye meant",
+      "title": "The friction test: before anyone adds a control, check or required step, the ticket names the trouble it prevents",
+      "detail": "A short document, docs/loop-evaluations/friction-test.md. The test: a new control, check or required step needs a ticket that names the trouble it prevents, meaning a real failure that already happened (a ticket, a commit or a finding). No named trouble, no new friction. Written by the planning session, which keeps the plans; Claude records and checks it. A document, not code.",
+      "requested": {
+        "words": "TICKETS",
+        "where": "the planning session on ccr-731cf5c5-fu8h7g, 2026-11-24 01:54:50 UTC (confirmed in that session's transcript)",
+        "answering": "its suggestion of 01:46:38 UTC: confirm what 'bored' meant, make the principle a test, and fence off the control plane",
+        "after": "the owner's 'Suggestion?' at 01:46:22 UTC",
+        "reading": "the planning session read 'TICKETS' as: make tickets for the three changes; Claude agrees"
+      }
+    },
+    {
+      "key": "LOOP-OPEN-LIST",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "depends": [
+        "EYE-D-LOOP-BORED"
+      ],
+      "reason": "waits on EYE-D-LOOP-BORED (a): what counts as left open on purpose depends on which reading The Eye meant",
+      "title": "The left-open list: the gaps the two loop evaluations found and The Eye chose to leave, each with the event that would make it worth closing",
+      "detail": "A short list, from the two loop evaluations (docs/loop-evaluations/, 48d77c8): the gaps that have caused no trouble and stay convention, each with the event that would make it worth closing. First draft by the planning session; Claude corrects it against the evaluations. It does not list gaps in the control plane, if EYE-D-LOOP-BORED (b) is answered A.",
+      "requested": {
+        "words": "TICKETS",
+        "where": "the planning session on ccr-731cf5c5-fu8h7g, 2026-11-24 01:54:50 UTC (confirmed in that session's transcript)",
+        "answering": "its suggestion of 01:46:38 UTC: confirm what 'bored' meant, make the principle a test, and fence off the control plane",
+        "after": "the owner's 'Suggestion?' at 01:46:22 UTC",
+        "reading": "the planning session read 'TICKETS' as: make tickets for the three changes; Claude agrees"
+      }
+    }
+  ],
+  "updates": []
+}
