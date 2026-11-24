@@ -87,7 +87,10 @@ def call(vendor, model, text):
     elif vendor == "google":   # streamed (alt=sse), for the same reason
         out, u, served = [], {}, None
         for ev in sse(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse",
-                      {"contents": [{"role": "user", "parts": [{"text": text}]}]}, {"x-goog-api-key": key("GEMINI_API_KEY")}):
+                      {"contents": [{"role": "user", "parts": [{"text": text}]}],
+                       # thought summaries stream while the model thinks, so the connection never sits idle long
+                       # enough for the network proxy to cut it; they are dropped from the answer below
+                       "generationConfig": {"thinkingConfig": {"includeThoughts": True}}}, {"x-goog-api-key": key("GEMINI_API_KEY")}):
             served = ev.get("modelVersion") or served; u = ev.get("usageMetadata") or u
             for c in ev.get("candidates", []):
                 out += [q.get("text", "") for q in (c.get("content") or {}).get("parts", []) if not q.get("thought")]
