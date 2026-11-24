@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "BUG-REPLAY-BASE: S10 has caused trouble outside the container (the host's run failed the replay test), so under the loop principle it leaves the open list and gets a ticket that names the trouble",
+  "tickets": [
+    {
+      "key": "BUG-REPLAY-BASE",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-QUORUM"
+      ],
+      "reason": "no Google implementer route exists yet (the launcher has no implementer role; EYE-D-QUORUM Q5 and the Eye's choice between A, B and C). The fix is small and waits for that route.",
+      "title": "The board replay test names one base commit by hash; it fails on any clone that lacks that commit",
+      "detail": "THE NAMED TROUBLE (loop principle, EYE-D-LOOP-PRINCIPLE): on 2026-11-24 a host session ran the suite at a commit that passes in this container and failed exactly one test, the board replay test (tests/board-replay.test.mjs:29; tests 296, pass 295, fail 1). The host did not investigate; this is almost certainly S10 of docs/loop-evaluations/seraphim-2026-11-24.md ('the replay test names one base by hash'), which that evaluation listed with no trouble from it. Source: reflection cycle 7, board writer's record, docs/reflections/2026-11-24-cycle-7-board.json. NOT ESTABLISHED: the host's exact failure message, and whether the cause is a missing base object or a different one. THE FIX (the evaluation's own line 75: 'the test can derive the base from git merge-base instead of a constant'): take the base from git merge-base HEAD <the default branch's remote ref> when that ref is reachable, take it from an environment variable when set, and when neither works print one plain sentence naming the missing base and how to fetch it, then skip the replay measure with a clear message rather than fail on an unrelated error. The test's other assertions stay. Do not change scripts/board-replay.mjs's command-line contract (--from <base commit>). Write cone: tests/board-replay.test.mjs only, plus a note in docs/loop-evaluations/open-list.md moving S10 off the list when it lands (planning session's file, not edited here). Until it lands, a session that runs the suite on a clone must fetch the base first or expect this one failure.",
+      "exit_check": "On a clone where the old base object is absent, npm test passes (or skips the replay measure with the plain sentence); on this clone it still gives 0 problems and 0 differences; the test fails if the board is changed without its import.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "tests/board-replay.test.mjs takes its base from git merge-base against the default branch's remote ref (or an environment override), and says plainly when the base is missing instead of failing on an unrelated error.",
+        "write_cone": [
+          "tests/board-replay.test.mjs"
+        ],
+        "tests_first": [
+          "A clone made with --depth 1 reports the missing base in one sentence and does not fail the suite for an unrelated reason",
+          "The environment override names a commit that exists and the replay measure runs against it",
+          "With the real base present, the replay gives 0 problems and 0 differences",
+          "Deleting an import file from the branch makes the replay measure fail"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (board writer)",
+        "planned_on": "2026-11-24"
+      },
+      "requested": {
+        "by": "the loop principle and the board writer's cycle-7 reflection",
+        "after": "EYE-D-LOOP-PRINCIPLE: a gap that has caused trouble qualifies for a fix",
+        "reading": "The board's writer plans; Google implements once a route exists; Codex validates. Nothing is built by this session."
+      },
+      "evidence": {
+        "host_report": "tests 296, pass 295, fail 1 at tests/board-replay.test.mjs:29, relayed by the host session; the host did not investigate",
+        "evaluation": "docs/loop-evaluations/seraphim-2026-11-24.md row S10 and line 75"
+      }
+    }
+  ],
+  "updates": []
+}

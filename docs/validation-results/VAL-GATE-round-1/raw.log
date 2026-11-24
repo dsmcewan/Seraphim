@@ -1,0 +1,349 @@
+00d72ede9b89022dd67bf25fb9e541cd82540553d7754163014104ebce559015  proposals/acceptance-gate/gate.mjs
+56f147b58f287f3c6499d0f538e40f583cc5b9beaa2375386f5432dd76036643  proposals/acceptance-gate/README.md
+f185adaa65f7c527ae4a6b2fbddeb5e4d832fe9f00011dabedc41dca0079fb2d  tests/acceptance-gate.test.mjs
+e9b7ae27ea402ae20318b348138988fcad2cd1ab
+v22.23.4
+git version 2.43.0
+TAP version 13
+# Subtest: tree hash equals git write-tree in a SHA-256 repository
+not ok 1 - tree hash equals git write-tree in a SHA-256 repository
+  ---
+  duration_ms: 9.603087
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:84:31)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+not ok 2 - tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+  ---
+  duration_ms: 7.096148
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:108:31)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: a special file is refused, and a missing candidate is refused
+not ok 3 - a special file is refused, and a missing candidate is refused
+  ---
+  duration_ms: 3.400151
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync mkfifo EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:116:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+not ok 4 - accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+  ---
+  duration_ms: 27.187216
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: 'spawnSync cp EPERM'
+  code: 'EPERM'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    execFileSync (node:child_process:945:15)
+    gitTree (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:26:3)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:124:89)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: every refusal stops acceptance and leaves the log byte-identical
+ok 5 - every refusal stops acceptance and leaves the log byte-identical
+  ---
+  duration_ms: 19.725828
+  type: 'test'
+  ...
+# Subtest: a candidate that changes during the check is refused
+ok 6 - a candidate that changes during the check is refused
+  ---
+  duration_ms: 2.790619
+  type: 'test'
+  ...
+# Subtest: the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+not ok 7 - the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+  ---
+  duration_ms: 121.933735
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:189:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:215:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: archive replay re-derives every accepted tree; a missing or altered archive copy fails
+not ok 8 - archive replay re-derives every accepted tree; a missing or altered archive copy fails
+  ---
+  duration_ms: 68.443299
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:224:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:230:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+not ok 9 - interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+  ---
+  duration_ms: 80.467324
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:237:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:243:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+ok 10 - interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+  ---
+  duration_ms: 9.088539
+  type: 'test'
+  ...
+# Subtest: CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+not ok 11 - CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+  ---
+  duration_ms: 57.812427
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:268:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:273:52)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+ok 12 - signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+  ---
+  duration_ms: 2.588635
+  type: 'test'
+  ...
+# Subtest: canonical form: sorted keys, no whitespace, only safe integers
+ok 13 - canonical form: sorted keys, no whitespace, only safe integers
+  ---
+  duration_ms: 0.210229
+  type: 'test'
+  ...
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+not ok 14 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 74.450945
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:297:1'
+  failureType: 'testCodeFailure'
+  error: 'Unexpected end of JSON input'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-gate/tests/acceptance-gate.test.mjs:336:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 5
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 524.618816
+TAP version 13
+# Subtest: tree hash equals git write-tree in a SHA-256 repository
+ok 1 - tree hash equals git write-tree in a SHA-256 repository
+  ---
+  duration_ms: 92.267302
+  type: 'test'
+  ...
+# Subtest: tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+ok 2 - tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+  ---
+  duration_ms: 133.512834
+  type: 'test'
+  ...
+# Subtest: a special file is refused, and a missing candidate is refused
+ok 3 - a special file is refused, and a missing candidate is refused
+  ---
+  duration_ms: 5.241229
+  type: 'test'
+  ...
+# Subtest: accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+ok 4 - accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+  ---
+  duration_ms: 159.458923
+  type: 'test'
+  ...
+# Subtest: every refusal stops acceptance and leaves the log byte-identical
+ok 5 - every refusal stops acceptance and leaves the log byte-identical
+  ---
+  duration_ms: 25.572594
+  type: 'test'
+  ...
+# Subtest: a candidate that changes during the check is refused
+ok 6 - a candidate that changes during the check is refused
+  ---
+  duration_ms: 4.668812
+  type: 'test'
+  ...
+# Subtest: the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+ok 7 - the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+  ---
+  duration_ms: 620.480782
+  type: 'test'
+  ...
+# Subtest: archive replay re-derives every accepted tree; a missing or altered archive copy fails
+ok 8 - archive replay re-derives every accepted tree; a missing or altered archive copy fails
+  ---
+  duration_ms: 200.422586
+  type: 'test'
+  ...
+# Subtest: interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+ok 9 - interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+  ---
+  duration_ms: 67.205559
+  type: 'test'
+  ...
+# Subtest: interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+ok 10 - interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+  ---
+  duration_ms: 7.959929
+  type: 'test'
+  ...
+# Subtest: CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+ok 11 - CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+  ---
+  duration_ms: 264.1031
+  type: 'test'
+  ...
+# Subtest: signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+ok 12 - signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+  ---
+  duration_ms: 2.513295
+  type: 'test'
+  ...
+# Subtest: canonical form: sorted keys, no whitespace, only safe integers
+ok 13 - canonical form: sorted keys, no whitespace, only safe integers
+  ---
+  duration_ms: 0.201149
+  type: 'test'
+  ...
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+ok 14 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 258.101107
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1885.664261
+TAP version 13
+# Subtest: independent tree fixtures and special-file refusal
+ok 1 - independent tree fixtures and special-file refusal
+  ---
+  duration_ms: 252.71452
+  type: 'test'
+  ...
+# Subtest: independent decision bytes and checkpoint domain separation
+ok 2 - independent decision bytes and checkpoint domain separation
+  ---
+  duration_ms: 520.247776
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 802.816358
+311dd2e5b3c4aa285911583b0b2162b0937e07b214a9bd1bbb5c574ce620b1c4
+{
+  "tree_sha256": "a9a32907e546db2ef2a6cbd66523cd40659ebf644cf153b876acc005e9d14b22"
+}
