@@ -29,7 +29,7 @@ It is one lab's agreement among three sessions and not an independent check. It 
 
 ## Proposed order of work (advice, not a decision)
 
-From the adviser's answer, with the sessions' view:
+From the adviser's answer (`advisers/`), with the sessions' view:
 1. Start from the group's own recorded gaps. Write the thesis each trouble needs.
 2. Only then ask whether a project in the owner's survey is a source for that thesis, one project to one trouble, on a page two seats have both read.
 3. Do not open an architecture plan or a trial ticket before step 2 has a second lab's agreement and the owner has confirmed what "one thing" means.
@@ -38,4 +38,7 @@ The adviser also asked for a signed owner decision before any plan. The signing 
 
 ## What is here
 
-Documents only. Nothing from the surveyed projects is installed, cloned to run, or called. No secrets, keys, client data, or private project names go in this repository. The adviser's full answer is held back from this first commit until the owner says whether the names of their projects may be written down here (a question the board has opened for The Eye).
+- `README.md`: this file.
+- `advisers/`: the adviser's answer to the first federation brief (grok-4.7, 2026-11-24), copied byte for byte from the METR session's branch, with the run's metadata. The metadata carries the SHA-256 of the request that produced it. The request itself, which held the owner's whole survey, is not copied here. The answer names the owner's private projects, so this repository is expected to stay private; the owner confirmed on 2026-11-24 that it is.
+
+Documents only. Nothing from the surveyed projects is installed, cloned to run, or called. No secrets, keys or client data go in this repository.
