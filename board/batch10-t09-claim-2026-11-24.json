@@ -1,0 +1,47 @@
+{
+  "message": "DECISION-CLASH-FLAG claimed as ticket 9 of 10 (EYE-D-BATCH10): dispatch recipe committed, cap 40 model calls, batch ledger 240 (113 counted)",
+  "schema_version": 1,
+  "tickets": [],
+  "updates": [
+    {
+      "key": "DECISION-CLASH-FLAG",
+      "merge": {
+        "evidence": {
+          "batch10": {
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 113 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "changes_from_ticket_7": "a different ticket: the board tool flags a recorded decision that clashes with one already on the ticket (scripts/board.mjs and a new test file), 40 KB brief; a wider key scan; the launch line unsets PANTHEON_AGY_PYTHON, which the hosts environment now sets",
+            "claimed": "2026-11-24 about 23:35 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/DECISION-CLASH-FLAG-round-1/brief.md",
+                "sha256": "f0254e8ca8a1e7c8c0f6ed1a029ddc3aa4f4e8532e9032cb621a596a1b548aa7"
+              },
+              "note.md": {
+                "path": "docs/dispatch/DECISION-CLASH-FLAG-round-1/note.md",
+                "sha256": "590c4b75ee9c6b3b9015bebf8871149faaa95e7329c77b56bab90cb28d5f874c"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/DECISION-CLASH-FLAG-round-1/pack-receipts.sh",
+                "sha256": "054b74ffbb70fbaa5234cb9056ac27f79fb56d27c0c4a786776e11f71ba7a0d9"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/DECISION-CLASH-FLAG-round-1/run-checks.sh",
+                "sha256": "88f1b4f1b31f13f6b63b905a0077a9f6c930ba4219ecaf4734722ec691af87d0"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/DECISION-CLASH-FLAG-round-1/run-seat.sh",
+                "sha256": "85ae652ee203996389aa92d71248940b70f057920611472717d3e85791f06fbe"
+              }
+            },
+            "prepared_by": "Codex (dispatcher), from the ticket 3 recipe, in one run with the ticket 10 recipe and amended once (the free key probe and the short-reasoning sentence); the board writer checked the scripts parse (bash -n), the four embedded sources against git show f4f5c7b: by blob id and bytes (all equal), that every one of 17 ticket strings is in the brief verbatim from the board (the title section added by the board writer, Codex had not been asked for it), the ledger floor (113) and both ledger digests, the free key probe (exit 9 before any spend), a wider key scan in pack-receipts.sh (sk-proj-, xai-, AIza and sk- with 20 characters), and that no key pattern is in the files; the launch line in note.md uses env -u PANTHEON_AGY_PYTHON",
+            "risk": "the brief is 40 KB (ticket 6: 28 KB, all answered; ticket 7: 54 KB, the first request failed after 130 s and the second answered after 222 s); the replay test rebuilds the whole board from its import files, so any change to what an import does when no decision clashes fails it",
+            "slot": "9 of 10 (EYE-D-BATCH10); tickets 4 and 5 are unclaimed and free no slot",
+            "status": "claimed, not yet dispatched"
+          }
+        },
+        "state": "active"
+      }
+    }
+  ]
+}
