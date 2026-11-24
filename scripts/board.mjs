@@ -239,6 +239,17 @@ async function main() {
       if (!cur) fail(`update ${u.key}: no such ticket on the board`);
       for (const k of ["key", "slot", "cid", "links"]) if (k in u.merge) fail(`update ${u.key}: ${k} cannot be merged`);
       const { slot, cid, links, ...prev } = cur;
+      if (u.merge.decision && prev.decision) {
+        const s = u.merge.decision.supersedes;
+        const superseded = s && (
+          (typeof s === "object" && s.option === prev.decision.option && s.date === prev.decision.date) ||
+          (typeof s === "string" && s.includes(String(prev.decision.option)) && s.includes(String(prev.decision.date)))
+        );
+        const sameOption = u.merge.decision.option && prev.decision.option && u.merge.decision.option === prev.decision.option;
+        if (!superseded && !sameOption) {
+          fail(`update ${u.key}: decision clashes with recorded option "${prev.decision.option}" (${prev.decision.owner_words ?? ""}, ${prev.decision.date ?? ""})`);
+        }
+      }
       const next = { ...prev, ...u.merge };
       for (const [k, v] of Object.entries(u.merge)) if (v === null) delete next[k];
       if (!declared.has(next.roadmap)) fail(`update ${u.key}: roadmap category "${next.roadmap}" is not declared in board/roadmap.json`);
