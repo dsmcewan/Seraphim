@@ -1,0 +1,16 @@
+{
+ "task": "f3d1b7fa",
+ "vendor": "google",
+ "model": "gemini-3.8-flash",
+ "run": 0,
+ "prompt_sha256": "3a4628b98ccda7ce1fbd66c3c54386ae5a6538e3e4decea227b8a6fd903d21e4",
+ "served_model": "gemini-3.8-flash",
+ "input_tokens": 27410,
+ "output_tokens": null,
+ "seconds": 471.2,
+ "answer": "",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "iles under Ajv in strict mode (1.454625ms)\n  AssertionError [ERR_ASSERTION]: the five v1.1 drafts, audit_record.v1.json (SCH-4 restructured, SCH-REV-4) and the allowlist\n  \n  6 !== 7\n  \n      at TestContext.<anonymous> (file:///home/user/Seraphim/research/metr-3b1/run/wt-score-google_gemini-3.8-flash/tests/schemas-ajv.test.mjs:21:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.start (node:internal/test_runner/test:944:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 6,\n    expected: 7,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\u2716 tests/schemas-audit-record.test.mjs (55.779314ms)\n  'test failed'\n"
+}

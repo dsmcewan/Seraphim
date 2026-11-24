@@ -1,0 +1,8 @@
+{
+ "task": "28b28372",
+ "vendor": "google",
+ "model": "gemini-3.8-flash",
+ "run": 0,
+ "prompt_sha256": "13af53f103b6602c2e8156978ef0cb6a06c89935acf073aff673a4cf0559dca4",
+ "error": "ConnectionResetError(104, 'Connection reset by peer')"
+}
