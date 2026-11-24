@@ -1,0 +1,123 @@
+{
+ "schema": "seraphim.coach-findings-record/v1",
+ "note": "Findings raised by Claude subagents and answered by the builder. The coach module refuses these as coaching (see admission): this is a record in the packet and answer forms, not a coach log. A cross-lab coach can take it up with runCoach.",
+ "builder": {
+  "seat": "CLAUDE",
+  "lab": "anthropic",
+  "model": "claude-opus-5-5"
+ },
+ "work_sha256": "04f7538fc3c206f558a4496c4a615fb6d21a6afe1ceb4cfdc5fc0a87272deee3",
+ "admission": {
+  "claude-fable-5-2": {
+   "ok": false,
+   "code": "SELF_REVIEW",
+   "why": "CLAUDE never reviews CLAUDE output"
+  },
+  "claude-haiku-4-5-20251001": {
+   "ok": false,
+   "code": "SELF_REVIEW",
+   "why": "CLAUDE never reviews CLAUDE output"
+  },
+  "claude-sonnet-5": {
+   "ok": false,
+   "code": "SELF_REVIEW",
+   "why": "CLAUDE never reviews CLAUDE output"
+  },
+  "claude-opus-5": {
+   "ok": false,
+   "code": "SELF_REVIEW",
+   "why": "CLAUDE never reviews CLAUDE output"
+  }
+ },
+ "found_by": {
+  "provenance-output": "claude-fable-5-2",
+  "missing-context": "claude-haiku-4-5-20251001, claude-fable-5-2",
+  "cross-task-leak": "claude-sonnet-5",
+  "batch-room": "claude-haiku-4-5-20251001",
+  "web-only-task": "claude-haiku-4-5-20251001, claude-opus-5",
+  "stray-tools": "claude-haiku-4-5-20251001"
+ },
+ "packet": {
+  "schema": "seraphim.coach-packet/v1",
+  "assessment": "revise",
+  "findings": [
+   {
+    "id": "provenance-output",
+    "severity": "blocking",
+    "claim": "PROVENANCE.json is a file the model must write, so two tasks demand a full provenance file with hashes.",
+    "evidence": "eca43094 and 12bbc090 list PROVENANCE.json under impl; the Fable pilot agent rebuilt hashes by script.",
+    "correction": "Exclude PROVENANCE.json from the files to write and keep the commit copy in the scorer."
+   },
+   {
+    "id": "missing-context",
+    "severity": "blocking",
+    "claim": "Prompts leave out files the tests read, so some tasks cannot be solved from the prompt.",
+    "evidence": "5b147234 needs the committed schema; 9f58fc8e the board and graph modules; 09bf4016 its fixture (Haiku and Fable pilot agents).",
+    "correction": "Give the commit test helpers, and read-only at the parent every file the tests, helpers or code import or name by path."
+   },
+   {
+    "id": "cross-task-leak",
+    "severity": "blocking",
+    "claim": "Batching tasks in one agent lets one prompt carry another task's finished solution.",
+    "evidence": "The 309b85b5 prompt includes the finished research/optimize.mjs, the 7215cf31 answer (Sonnet pilot agent).",
+    "correction": "Run one task per agent."
+   },
+   {
+    "id": "batch-room",
+    "severity": "blocking",
+    "claim": "Five large tasks per agent leave too little room to write the answers.",
+    "evidence": "Haiku pilot batch 3 wrote 1 of 5 for lack of room, not knowledge.",
+    "correction": "Run one task per agent."
+   },
+   {
+    "id": "web-only-task",
+    "severity": "blocking",
+    "claim": "10d6a911 cannot be done offline: its tests check a kept record of live xAI pages.",
+    "evidence": "Its tests compare the README URL set, SHA-256 digests and quoted passages; Haiku and Opus declined, Sonnet guessed and failed.",
+    "correction": "Exclude 10d6a911 from offline attempts and say so."
+   },
+   {
+    "id": "stray-tools",
+    "severity": "advisory",
+    "claim": "Several attempt agents called session tools the brief did not ask for.",
+    "evidence": "Create, archive and interrupt session, send_message and list_sessions calls, mostly with placeholder ids; the permission check blocked those shown.",
+    "correction": "Limit the brief to file reads and writes."
+   }
+  ],
+  "unverified": [
+   "Whether the v2 prompts are complete for every task: checked by the reference pass and a leak scan, not by a coach."
+  ]
+ },
+ "packet_refusal": null,
+ "answer": {
+  "work_sha256": "59c05fc8adb9cd150fb2795ed43986bdaa94295f73d264a622427845474b893c",
+  "answers": [
+   {
+    "id": "provenance-output",
+    "response": "addressed",
+    "reason": "build_tasks.py excludes PROVENANCE.json (commit 4d3cb49)."
+   },
+   {
+    "id": "missing-context",
+    "response": "addressed",
+    "reason": "attempt.py context_files adds them (4d3cb49); all 20 tasks still pass with the reference and fail from the start."
+   },
+   {
+    "id": "cross-task-leak",
+    "response": "addressed",
+    "reason": "The v2 run used one agent per task; the batched round was discarded."
+   },
+   {
+    "id": "batch-room",
+    "response": "addressed",
+    "reason": "The v2 run used one agent per task."
+   },
+   {
+    "id": "web-only-task",
+    "response": "addressed",
+    "reason": "Excluded in analyse.py (--exclude-tasks) and in the README."
+   }
+  ]
+ },
+ "answer_refusal": null
+}
