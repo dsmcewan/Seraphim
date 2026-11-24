@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "ALLOWLIST-FIX-V1: the plan's fallback contradicted its write cone; apply the planning session's proposed edit (stop and report instead of widening the cone; two checks outside the cone; an unfinished ticket is reported as unfinished) before the ticket is claimed",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "ALLOWLIST-FIX-V1",
+      "merge": {
+        "plan": {
+          "acceptance_tests_first": [
+            "an approved lab's agreement_ref of only spaces is refused",
+            "verifySignature refuses a signature that is not exactly 128 lower-case hex, including one with a trailing space",
+            "an endpoint on port 0 is refused, ports 1 to 65535 pass, and a host longer than 253 characters is refused",
+            "AL1 A: verifyAmendment refuses a version whose predecessor does not carry a signature that verifies under The Eye's key, and a chain is accepted only if every link back to the first signed version verifies",
+            "AL1 A: each accepted head is appended to the gate's hash-chained log; offering an older version, or a rival version with the same number, after a newer head was recorded is refused as a rollback",
+            "AL3 A: two approved labs whose endpoints share a destination host are refused, comparing the parsed, lower-cased host"
+          ],
+          "files": [
+            "proposals/router-allowlist/router_allowlist.v1.json and allowlist.mjs",
+            "proposals/router-allowlist/README.md (AL1 and AL3 as decided)",
+            "tests/router-allowlist.test.mjs"
+          ],
+          "goal": "The allowlist verifier refuses every case Codex found, and the amendment chain and destination rule follow EYE-D-AL1 and EYE-D-AL3.",
+          "measure": "npm test green; each of Codex's round 1 reproductions is a named test that fails before its fix",
+          "not_established": [
+            "lineage evidence for local checkpoints (AL5): still unchecked, as the README says; two checkpoints of the same base weights count twice if labelled differently",
+            "which Google service the agreement covers (AL6): The Eye confirms"
+          ],
+          "notes": [
+            "the lone-surrogate and inherited-property findings are SHARED-CHECKER-FIX's, not this ticket's",
+            "the VAL-ALLOWLIST brief is re-pinned to the fix commit for round 2",
+            "AL1 A reuses the acceptance gate's log (proposals/acceptance-gate/gate.mjs): if the gate's log cannot be imported or used without touching a file outside the four in the write cone, stop on the AL1 rollback test, report it as NOT_ESTABLISHED with the reason, and finish the other five tests; the seat does not widen the cone and does not record the head in any file of its own",
+            "two checks outside the write cone: allowlist.mjs is imported by amend.mjs, and tests/router-allowlist-amend.test.mjs and tests/router-allowlist-xai-sources.test.mjs pin it (VAL-ROSTER-XAI items 1 to 4 passed on them); the host runs both before and after the change; an unexpected red there is a stop with a receipt, not an edit, because those files are outside the cone",
+            "the seat may be unable to finish all six tests within 40 model calls: an unfinished ticket is reported as unfinished and the cap is not raised",
+            "plan text revised 2026-11-24 by the board's writer, before the ticket was claimed, from the planning session's proposal (docs/plans/2026-11-24-allowlist-fix-v1-cone.md, commit 8aff835 on ccr-731cf5c5-fu8h7g): the earlier note's fallback wrote a file outside the write cone, which the cone audit would have flagged; the first three notes' other content is unchanged"
+          ],
+          "planned_by": "Claude (planner)",
+          "planned_on": "2026-11-23",
+          "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+          "team": "one Neon lead with up to 3 agents: the schema and URL checks, the signature and amendment checks, and the tests",
+          "write_cone": [
+            "proposals/router-allowlist/router_allowlist.v1.json",
+            "proposals/router-allowlist/allowlist.mjs",
+            "proposals/router-allowlist/README.md",
+            "tests/router-allowlist.test.mjs"
+          ]
+        }
+      }
+    }
+  ]
+}
