@@ -1,6 +1,6 @@
 # The friction test
 
-**Status:** draft for the board's LOOP-FRICTION-TEST, written under EYE-D-LOOP-PRINCIPLE (2026-11-24). It waits on EYE-D-LOOP-BORED: question (a) decides how strongly it reads, and question (b) decides whether it stops at the control plane. It is written for the fenced answer (b = A), which is the planner's vote. A document, not code. Claude records and checks it; it is a proposal to the seats, not a ruling.
+**Status:** for the board's LOOP-FRICTION-TEST, written under EYE-D-LOOP-PRINCIPLE (2026-11-24). EYE-D-LOOP-BORED is decided by the three sessions' vote: (a) C, so friction is limited to gaps that caused trouble and gaps that caused none are left open on purpose; (b) fenced, so it stops at the control plane. The board's writer checked it against the evaluations. A document, not code; the vote is one lab's agreement and The Eye can overrule it.
 
 ## The test
 
@@ -19,7 +19,7 @@ If the answer to 1 is "nothing yet", the idea goes on the open list (`open-list.
 
 ## What it does not cover
 
-**The control plane.** The acceptance gate, signatures, the cross-lab review rule, the router allowlist and the write cones are outside this test (draft answer to EYE-D-LOOP-BORED (b)). A gap there that has caused trouble is closed. A gap there that has caused none is not left open for the loop's sake, and the test is not a reason to delay closing it. Those items wait on their own decisions (for example the key ceremony, EYE-03).
+**The control plane.** The acceptance gate, signatures, the cross-lab review rule, the router allowlist and the write cones are outside this test (EYE-D-LOOP-BORED (b), decided). A gap there that has caused trouble is closed. A gap there that has caused none is not left open for the loop's sake, and the test is not a reason to delay closing it. Those items wait on their own decisions (for example the key ceremony, EYE-03).
 
 ## Examples from the evaluations
 

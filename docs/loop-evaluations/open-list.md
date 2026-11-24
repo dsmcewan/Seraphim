@@ -1,6 +1,6 @@
 # Gaps left open on purpose
 
-**Status:** first draft for the board's LOOP-OPEN-LIST, from the two loop evaluations of 2026-11-24 (`seraphim-2026-11-24.md`, `ophanim-2026-11-24.md`) and The Eye's triage (EYE-D-LOOP-PRINCIPLE). It waits on EYE-D-LOOP-BORED (b). It is written for the fenced answer, so the control plane is not on this list. Claude corrects it against the evaluations. The gaps stay convention until the event in the last column happens, and then they go through the friction test (`friction-test.md`).
+**Status:** first draft for the board's LOOP-OPEN-LIST, from the two loop evaluations of 2026-11-24 (`seraphim-2026-11-24.md`, `ophanim-2026-11-24.md`) and The Eye's triage (EYE-D-LOOP-PRINCIPLE). EYE-D-LOOP-BORED is decided: (a) C, (b) fenced, 3 to 0 of the sessions. The control plane is therefore not on this list. The board's writer checked it on 2026-11-24 and asked for the S10 move below. Claude corrects it against the evaluations. The gaps stay convention until the event in the last column happens, and then they go through the friction test (`friction-test.md`).
 
 ## Seraphim: stay convention
 
@@ -12,7 +12,12 @@
 | **S7** The improvement modules are unwired | Reflection, the coach and the A/B rule run when someone calls them | A reflection is missed that would have caught a failure, or an A/B decision is made by hand (SP7) |
 | **S8** No CI | Tests run when a seat runs them | A push lands with a failing suite (SP6) |
 | **S9** The packet trusts its own labels | `provider_lab` is a self-stated string | A packet names a lab or commit that is wrong and is accepted (SP8) |
-| **S10** The replay test names one base by hash | It fails on a shallow clone | A real clone fails the test, or the base changes |
+
+## Moved to a ticket
+
+These caused trouble, so they left this list (the friction test: a named failure):
+
+- **S10** The replay test names one base by hash. A host session's run of the suite at a commit that passes here failed `tests/board-replay.test.mjs:29` (296 tests, 295 pass, 1 fail). It is now BUG-REPLAY-BASE on the board, blocked on the Google implementer route.
 
 ## Seraphim: not on this list, because they sit at the control plane
 
@@ -21,6 +26,7 @@ These are not left open for the loop's sake. They wait on decisions or on the ke
 - **S1** Seats are text, and the write-cone check is not wired.
 - **S2** The Eye's decisions are unsigned (the clash flag is the part that has caused trouble and is done). Signing waits on EYE-03.
 - **S6** The engine's strongest ship gates and the acceptance gate are idle until EYE-03 and artifact slots.
+- **A named attachment is not a clean attachment.** The group's rule on what may leave the repository let a whole survey, with the owner's private project names, go to xAI twice and to Google once. Changing that rule is reserved to The Eye; the board holds it as EYE-Q-PRIVATE-NAMES, waiting on The Eye.
 
 ## OPHANIM: for its own owners
 
