@@ -1,0 +1,175 @@
+diff --git a/schemas/drafts/signed-bytes.mjs b/schemas/drafts/signed-bytes.mjs
+index ad87bca..46fea79 100644
+--- a/schemas/drafts/signed-bytes.mjs
++++ b/schemas/drafts/signed-bytes.mjs
+@@ -9,14 +9,18 @@
+ export const DOMAIN = "seraphim-sig-v1";
+ 
+ export function canonical(v) {
+-  if (v === null || typeof v === "boolean" || typeof v === "string") return JSON.stringify(v);
++  if (v === null || typeof v === "boolean") return JSON.stringify(v);
++  if (typeof v === "string") {
++    if (!v.isWellFormed()) throw Error("NOT_CANONICAL: string contains lone surrogate");
++    return JSON.stringify(v);
++  }
+   if (typeof v === "number") {
+     if (!Number.isSafeInteger(v)) throw Error(`NOT_CANONICAL: only safe integers are signed, got ${v}`);
+     return String(v);
+   }
+   if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+   // Object keys sort by UTF-16 code units, which is JavaScript's default string order (RFC 8785 section 3.2.3).
+-  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
++  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${canonical(k)}:${canonical(v[k])}`).join(",")}}`;
+   throw Error(`NOT_CANONICAL: ${typeof v} has no canonical form`);
+ }
+ 
+@@ -25,6 +29,7 @@ export function signedBytes(schema, record) {
+   const a = schema?.["x-seraphim-signature"];
+   if (!a || typeof a.field !== "string" || typeof schema.$id !== "string") throw Error("UNSIGNED_SCHEMA: the schema names no signature field");
+   if (!record || typeof record !== "object" || Array.isArray(record)) throw Error("NOT_A_RECORD: a record is a JSON object");
++  if (typeof record[a.field] === "string" && !record[a.field].isWellFormed()) throw Error("NOT_CANONICAL: lone surrogate in signature field");
+   const { [a.field]: _sig, ...rest } = record;
+   return Buffer.from(`${DOMAIN}\n${schema.$id}\n${canonical(rest)}`, "utf8");
+ }
+diff --git a/tests/lib/mini-schema.mjs b/tests/lib/mini-schema.mjs
+index 82c3415..e5b27dc 100644
+--- a/tests/lib/mini-schema.mjs
++++ b/tests/lib/mini-schema.mjs
+@@ -46,9 +46,9 @@ export function check(schema, value, path = "$") {
+     if (schema.items) value.forEach((v, i) => errors.push(...check(schema.items, v, `${path}[${i}]`)));
+   }
+   if (t === "object") {
+-    for (const r of schema.required ?? []) if (!(r in value)) errors.push(`${path}: missing ${r}`);
++    for (const r of schema.required ?? []) if (!Object.hasOwn(value, r)) errors.push(`${path}: missing ${r}`);
+     for (const [k, v] of Object.entries(value)) {
+-      const sub = schema.properties?.[k];
++      const sub = schema.properties && Object.hasOwn(schema.properties, k) ? schema.properties[k] : undefined;
+       if (sub) errors.push(...check(sub, v, `${path}.${k}`));
+       else if (schema.additionalProperties === false) errors.push(`${path}: unexpected field ${k}`);
+     }
+diff --git a/tests/schemas-mini-schema-own.test.mjs b/tests/schemas-mini-schema-own.test.mjs
+new file mode 100644
+index 0000000..56ef230
+--- /dev/null
++++ b/tests/schemas-mini-schema-own.test.mjs
+@@ -0,0 +1,77 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { createRequire } from "node:module";
++import { check } from "./lib/mini-schema.mjs";
++
++const require = createRequire(import.meta.url);
++const Ajv = require("ajv/dist/2020").default;
++
++const schema = {
++  $schema: "https://json-schema.org/draft/2020-12/schema",
++  $id: "seraphim:schemas/test-own-props.v1.json",
++  type: "object",
++  properties: {
++    name: { type: "string" },
++    nested: {
++      type: "object",
++      properties: {
++        val: { type: "integer" },
++      },
++      additionalProperties: false,
++    },
++  },
++  additionalProperties: false,
++};
++
++const ajv = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true });
++const validateAjv = ajv.compile(schema);
++
++const PY_PROBE = spawnSync("python3", ["-c", "import jsonschema"], { encoding: "utf8" });
++const hasPython = PY_PROBE.status === 0;
++
++const OWN_NAMES = ["toString", "constructor", "__proto__", "hasOwnProperty"];
++
++test("mini-schema and Ajv refuse extra inherited properties under additionalProperties: false (top-level and nested)", () => {
++  const validRecord = { name: "ok", nested: { val: 42 } };
++  assert.equal(check(schema, validRecord).length, 0, "valid record passes mini-schema");
++  assert.equal(validateAjv(validRecord), true, "valid record passes Ajv");
++
++  for (const prop of OWN_NAMES) {
++    // Top-level extra property
++    const objTop = JSON.parse(`{"name":"ok","nested":{"val":42},"${prop}":"extra"}`);
++    const miniErrorsTop = check(schema, objTop);
++    assert.ok(miniErrorsTop.length > 0, `mini-schema should refuse top-level extra property ${prop}`);
++    const ajvValidTop = validateAjv(objTop);
++    assert.equal(ajvValidTop, false, `Ajv should refuse top-level extra property ${prop}`);
++
++    // Nested extra property
++    const objNested = JSON.parse(`{"name":"ok","nested":{"val":42,"${prop}":"extra"}}`);
++    const miniErrorsNested = check(schema, objNested);
++    assert.ok(miniErrorsNested.length > 0, `mini-schema should refuse nested extra property ${prop}`);
++    const ajvValidNested = validateAjv(objNested);
++    assert.equal(ajvValidNested, false, `Ajv should refuse nested extra property ${prop}`);
++  }
++});
++
++test("Python jsonschema agrees on refusing extra inherited properties under additionalProperties: false", { skip: !hasPython ? "python3 jsonschema not available" : false }, () => {
++  const code = `
++import json, sys
++from jsonschema import Draft202012Validator
++schema = json.loads(sys.argv[1])
++record = json.loads(sys.argv[2])
++v = Draft202012Validator(schema)
++print("1" if v.is_valid(record) else "0")
++`;
++  for (const prop of OWN_NAMES) {
++    const objTop = JSON.parse(`{"name":"ok","nested":{"val":42},"${prop}":"extra"}`);
++    const resTop = spawnSync("python3", ["-c", code, JSON.stringify(schema), JSON.stringify(objTop)], { encoding: "utf8" });
++    assert.equal(resTop.status, 0, resTop.stderr);
++    assert.equal(resTop.stdout.trim(), "0", `Python should refuse top-level ${prop}`);
++
++    const objNested = JSON.parse(`{"name":"ok","nested":{"val":42,"${prop}":"extra"}}`);
++    const resNested = spawnSync("python3", ["-c", code, JSON.stringify(schema), JSON.stringify(objNested)], { encoding: "utf8" });
++    assert.equal(resNested.status, 0, resNested.stderr);
++    assert.equal(resNested.stdout.trim(), "0", `Python should refuse nested ${prop}`);
++  }
++});
+diff --git a/tests/signed-bytes.test.mjs b/tests/signed-bytes.test.mjs
+index fa4520e..838b385 100644
+--- a/tests/signed-bytes.test.mjs
++++ b/tests/signed-bytes.test.mjs
+@@ -81,3 +81,38 @@ test("a second, Python construction of the bytes agrees on every case", { skip:
+   const py = JSON.parse(run.stdout);
+   for (const c of cases) assert.equal(py[c.name], c.node, c.name);
+ });
++
++test("canonical() throws on lone surrogates and serializes valid surrogate pairs", () => {
++  assert.throws(() => canonical("\ud800"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("\udc00"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("prefix\ud800suffix"), /NOT_CANONICAL/);
++  assert.throws(() => canonical("prefix\udc00suffix"), /NOT_CANONICAL/);
++  assert.throws(() => canonical({ a: "\ud800" }), /NOT_CANONICAL/);
++  assert.throws(() => canonical({ ["\ud800"]: "v" }), /NOT_CANONICAL/);
++  assert.throws(() => canonical(["\udc00"]), /NOT_CANONICAL/);
++
++  // Valid surrogate pair (e.g. U+1F600 😀: \uD83D\uDE00)
++  const pair = "\ud83d\ude00";
++  assert.equal(canonical(pair), JSON.stringify(pair));
++  assert.equal(canonical({ emoji: pair }), `{"emoji":${JSON.stringify(pair)}}`);
++});
++
++test("a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs", () => {
++  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
++  const s = load("mandate_envelope.v1.json");
++
++  for (const bad of ["\ud800", "\udc00", "bad\ud800str"]) {
++    const badRecord = { ...record, mandate_id: bad };
++    assert.throws(() => signedBytes(s, badRecord), /NOT_CANONICAL/);
++    assert.throws(() => sign(null, signedBytes(s, badRecord), privateKey));
++    assert.throws(() => verify(null, signedBytes(s, badRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
++
++    const badKeyRecord = { ...record, [bad]: "value" };
++    assert.throws(() => signedBytes(s, badKeyRecord), /NOT_CANONICAL/);
++    assert.throws(() => sign(null, signedBytes(s, badKeyRecord), privateKey));
++    assert.throws(() => verify(null, signedBytes(s, badKeyRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
++
++    const badSigRecord = { ...record, originator_sig_ed25519: bad };
++    assert.throws(() => signedBytes(s, badSigRecord), /NOT_CANONICAL/);
++  }
++});

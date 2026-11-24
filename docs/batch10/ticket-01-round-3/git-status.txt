@@ -1,0 +1,13 @@
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/.seat-out-dir
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/brief.md
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/note.md
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/pack-receipts.sh
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/pack-receipts.sh.out
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-checks.sh
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-checks.sh.done
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-checks.sh.out
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-seat.sh
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-seat.sh.done
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/run-seat.sh.out

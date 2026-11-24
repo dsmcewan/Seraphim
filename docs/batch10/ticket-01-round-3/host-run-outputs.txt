@@ -1,0 +1,142 @@
+=== run-seat.sh.out
+Checking checkout and batch budget
+Node 22 v22.23.5 (/opt/node22/bin/node)
+Batch requests already counted: 40 / 240
+Checking free space in /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G  8.9G   60G  13% /
+Seat output directory /tmp/seraphim-shared-checker-fix.7jvRBXNj/output
+Step 0: preparing repository history and tooling
+git rev-parse --is-shallow-repository exit 0: false
+Running git cat-file -e 5b1472344c25023af43b90783c1157168929c7fb^{commit}
+git cat-file exit 0
+Running git cat-file -e 739c10709434513bf5cca531fc91a529aa7e49ce^{commit}
+git cat-file exit 0
+Running git cat-file -e 0676e717a9adc0ead6244fc090a642cc7ff84f0b^{commit}
+git cat-file exit 0
+Node 24 v24.22.3 (/opt/node24/bin/node)
+Checking the agent and host Python environments
+Running python3 -m venv /tmp/seraphim-shared-checker-fix.7jvRBXNj/scratch/agy-venv
+Tool exit 0, log /tmp/seraphim-shared-checker-fix.7jvRBXNj/output/agy-venv.log
+Running /tmp/seraphim-shared-checker-fix.7jvRBXNj/scratch/agy-venv/bin/python -m pip --retries 0 install google-antigravity==0.1.24
+Tool exit 0, log /tmp/seraphim-shared-checker-fix.7jvRBXNj/output/agy-install.log
+Launching the seat once with a 40-call cap and a 420-second limit
+Seat exit status 0
+Collecting seat receipts
+result.json stop_reason: StopReason.UNSPECIFIED
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl lines 47 first used_before 0 last remaining_after 193
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl.outcomes.jsonl lines 48 first used_before (absent) last remaining_after (absent)
+Workspace status, diff stat and branch
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/SHARED-CHECKER-FIX-round-3/
+ schemas/drafts/signed-bytes.mjs        |  9 +++-
+ tests/lib/mini-schema.mjs              |  4 +-
+ tests/schemas-mini-schema-own.test.mjs | 77 ++++++++++++++++++++++++++++++++++
+ tests/signed-bytes.test.mjs            | 35 ++++++++++++++++
+ 4 files changed, 121 insertions(+), 4 deletions(-)
+batch10/SHARED-CHECKER-FIX
+Changed paths outside the write cone
+Seat output directory contents (/tmp/seraphim-shared-checker-fix.7jvRBXNj/output)
+/tmp/seraphim-shared-checker-fix.7jvRBXNj/output:
+total 104
+drwxr-xr-x 2 root root  4096 Nov 24 20:27 .
+drwx------ 4 root root  4096 Nov 24 20:22 ..
+-rw-r--r-- 1 root root 11948 Nov 24 20:23 agy-install.log
+-rw-r--r-- 1 root root     0 Nov 24 20:22 agy-venv.log
+-rw-r--r-- 1 root root   349 Nov 24 20:23 check-environment.txt
+-rw-r--r-- 1 root root 10352 Nov 24 20:27 gateway-session.json
+-rw-r--r-- 1 root root 29298 Nov 24 20:27 launcher.log
+-rw-r--r-- 1 root root  3871 Nov 24 20:27 new-outcomes.jsonl
+-rw-r--r-- 1 root root 19644 Nov 24 20:27 progress.jsonl
+-rw-r--r-- 1 root root  3588 Nov 24 20:27 response.md
+-rw-r--r-- 1 root root  4918 Nov 24 20:27 result.json
+run-seat.sh exit 0
+=== run-seat.sh.done
+0
+=== run-checks.sh.out
+Loading the seat output directory and test environment
+Node 22 v22.23.5, Node 24 v24.22.3
+Starting ticket-tests.log
+Starting npm-test-node22.log
+Starting npm-test-node24.log
+Starting schema-fuzz-10000.log
+Waiting for all host check jobs
+ticket-tests.log exit 0
+# tests 9
+# pass 9
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 1238.473719
+npm-test-node22.log exit 0
+# tests 300
+# pass 300
+# fail 0
+# tests 337
+# pass 337
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 23436.523305
+npm-test-node24.log exit 0
+ℹ tests 300
+ℹ pass 300
+ℹ fail 0
+ℹ tests 337
+ℹ pass 337
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22263.455684
+schema-fuzz-10000.log exit 0
+schemas/drafts/audit_record.v1.json: 10000 cases, 2030 valid, 7970 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1223 valid, 8777 invalid, 0 disagreement(s)
+total disagreements: 0
+run-checks.sh exit 0
+=== run-checks.sh.done
+0
+=== pack-receipts.sh.out
+Loading the seat output directory
+Scanning output files
+Recording the workspace diff and status
+Creating receipts.tgz
+Splitting the encoded archive into 15000-byte parts
+Receipt files in /tmp/seraphim-shared-checker-fix.7jvRBXNj
+6ec76a3889fbd551755549cc3639101bce47ce8b4cd3593487241b3eab2824c2  receipts.tgz
+87118 bytes receipts.tgz
+fd0997573d1c500249a38299612307048bd5016d6d900a79f0520d6feecf40e9  gemini-usage.jsonl
+44867 bytes gemini-usage.jsonl
+2eb6dfc98c19556339e5539309c69f6fb2e759338f26c818c9c9edbc0256c378  gemini-usage.jsonl.outcomes.jsonl
+26452 bytes gemini-usage.jsonl.outcomes.jsonl
+76af5ce53544e452c4f6514e276b5c3408fe3447c92a616f64c5726430afa410  git-diff.txt
+8880 bytes git-diff.txt
+b99687715d3eba406b6205b1f564990db7503a0481723ddebb501a8215d0b176  git-status.txt
+734 bytes git-status.txt
+32a735184fd9439c7fdd9ebbf0e5082d59d7dc8d666ea12d0aa66558b4141865  receipts.b64.part-01
+15000 bytes receipts.b64.part-01
+d23ac2792e140b0dd7e322c624743e7a16ad1f1adcb34961c5825c4ddd5b2d3d  receipts.b64.part-02
+15000 bytes receipts.b64.part-02
+094d27a158f2aedeac5c562eec40e8449f38e804dab2348f87e684eb34a402ec  receipts.b64.part-03
+15000 bytes receipts.b64.part-03
+5603b11161cbdcb036371341552e2b6530011222161d4c127e0187ea516480d9  receipts.b64.part-04
+15000 bytes receipts.b64.part-04
+319ceab670fceb1b8fdf39611f87cee2c3cacfb08bca66cc007eaae5b7c0b634  receipts.b64.part-05
+15000 bytes receipts.b64.part-05
+7fa7f55dde481a76aea5519ca2db2c2c1e2d5bebf7ec69cdeb06aeca2f1a1e2a  receipts.b64.part-06
+15000 bytes receipts.b64.part-06
+fa27cdabaa834147dc9dd77709be56850e68d2eb2c095ce145cba929a0c0ae7c  receipts.b64.part-07
+15000 bytes receipts.b64.part-07
+181c168463e431729934c9acdb512d7de54eef2a49e266aa92028d94fc306ced  receipts.b64.part-08
+12689 bytes receipts.b64.part-08
+receipts.b64.part-01: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-01
+receipts.b64.part-02: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-02
+receipts.b64.part-03: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-03
+receipts.b64.part-04: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-04
+receipts.b64.part-05: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-05
+receipts.b64.part-06: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-06
+receipts.b64.part-07: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-07
+receipts.b64.part-08: cat /tmp/seraphim-shared-checker-fix.7jvRBXNj/receipts.b64.part-08
+pack-receipts.sh exit 0
+=== pack-receipts.sh.done
+0
