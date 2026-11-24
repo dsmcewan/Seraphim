@@ -34,15 +34,15 @@ per-model 50% time horizon (logistic on log2 human minutes)
   opus     pass 0.95 over 19  horizon  45603.2 min  slope -0.34  
   sonnet   pass 0.89 over 19  horizon      inf min  slope +0.20  NOT ESTIMABLE
 
-cost on time (log-log): slope 0.490, R2 0.780
+cost on time (log-log, all 20 judged tasks): slope 0.501, R2 0.784
 
 excess success defined on 17 of 19 tasks (models with an estimable horizon within 8x of the task's time)
 
-excess success vs log2(cost / cost predicted from length): n 17  slope +7.3 points per doubling  R2 0.008
+excess success vs log2(cost / cost predicted from length): n 17  slope +7.1 points per doubling  R2 0.008
   (METR, 219 tasks: -13.8 points per doubling, R2 0.138)
-  permutation p (two-sided, slope at least this far from 0): 0.736
+  permutation p (two-sided, slope at least this far from 0): 0.738
 
-halves by relative cost: higher 9 tasks; cost relative to length x1.46 (raw cost x1.23, time x0.70) of lower
+halves by relative cost: higher 9 tasks; cost relative to length x1.47 (raw cost x1.23, time x0.70) of lower
   codex-gpt-6.2-sol horizon lower-cost   5055.8 min  higher-cost      nan min  ratio nan
   gemini-3.6-flash horizon lower-cost    189.8 min  higher-cost      nan min  ratio nan
   gemini-3.8-flash horizon lower-cost    207.8 min  higher-cost      nan min  ratio nan

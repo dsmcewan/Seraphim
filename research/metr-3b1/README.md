@@ -90,11 +90,11 @@ One attempt per model per task on the 19 offline tasks, scored by `attempt.py`. 
 
 | Measure | Primary: single-call and subagent runs, 9 models, 19 tasks | Without the 7 tasks below (12 tasks) | METR |
 |---|---|---|---|
-| Excess success per doubling of cost for its length | +7.3 points, R² 0.008, permutation p 0.74 (17 tasks have excess success) | +11.1 points, R² 0.018, p 0.68 (9 tasks) | −13.8 points, R² 0.138 |
-| Cost relative to length, costlier half over cheaper half | 1.46× | 1.40× | 2.9× |
+| Excess success per doubling of cost for its length | +7.1 points, R² 0.008, permutation p 0.74 (17 tasks have excess success) | +11.1 points, R² 0.018, p 0.68 (9 tasks) | −13.8 points, R² 0.138 |
+| Cost relative to length, costlier half over cheaper half | 1.47× | 1.41× | 2.9× |
 | Horizon gap between the halves | not estimable | not estimable | 2.9× |
 
-**No effect either way, on these tasks.** The tasks barely differ in cost for their length (1.46×, about half a doubling; METR's halves are 2.9× apart), and models pass almost all or almost none: three Claude models' horizons are not estimable at all, and the per-half fits mostly are not either. Adding the Codex run changes nothing, as its horizon is not estimable.
+**No effect either way, on these tasks.** The tasks barely differ in cost for their length (1.47×, about half a doubling; METR's halves are 2.9× apart), and models pass almost all or almost none: three Claude models' horizons are not estimable at all, and the per-half fits mostly are not either. Adding the Codex run changes nothing, as its horizon is not estimable. Cost for length is measured against a line fitted on all 20 judged tasks, as METR fits on all 307; each task's Lifecycle Cost keeps its share of the shared work spread over those 20, whichever tasks an analysis leaves out.
 
 **What is disclosed (decision D1, below).** The Gemini coach (section 6) found two faults in how the tasks were built. Both make tasks easier by leaking toward the answer, and easier tasks compress differences between models, so both bias toward "no effect":
 
@@ -113,7 +113,7 @@ The 7 tasks touched by either fault that could matter are left out in the sensit
 
 Two records, in `coaching/` (see its README):
 
-- **A cross-lab coach.** Gemini (gemini-4-carbon, seat AGY, lab GOOGLE) coaches this study through `coach/coach.mjs` `runCoach`, admitted by the module's cross-lab rule; `coaching/run-coach.mjs` drives it and `coaching/coach-log.jsonl` is the hash-chained log (`node coach/coach.mjs verify` checks it). Round 1 returned six blocking findings: four were faults in this study's statistics (the 8x filter let models with no horizon through; the halves reported raw cost, not cost for length; Spearman broke ties by order; the ridge was applied to an uncentred scale), all fixed; two were the task faults disclosed in section 4. The builder's answers are in `coaching/answers/`, and later rounds follow there.
+- **A cross-lab coach.** Gemini (gemini-4-carbon, seat AGY, lab GOOGLE) coaches this study through `coach/coach.mjs` `runCoach`, admitted by the module's cross-lab rule; `coaching/run-coach.mjs` drives it and `coaching/coach-log.jsonl` is the hash-chained log (`node coach/coach.mjs verify` checks it). Round 1 returned six blocking findings: four were faults in this study's statistics (the 8x filter let models with no horizon through; the halves reported raw cost, not cost for length; Spearman broke ties by order; the ridge was applied to an uncentred scale), all fixed; two were the task faults disclosed in section 4. The builder answered all six (`coaching/answers/round-1.json`). **Round 2 ended `proceed`**: no blocking finding left, nothing disputed; the loop closed after 2 of its 3 rounds. Of its four advisories, three were taken up after the loop closed (the cost line fitted on all tasks, the logistic clipped against overflow, and a check that no reference file contains a literal `</file>`, which would cut an answer short: none does) and one is noted above (shared cost stays spread over 20 tasks).
 - **Findings from Claude subagents**, which the module refuses as coaching of Claude's work (`SELF_REVIEW`), kept as a findings record in the module's packet and answer forms.
 
 ## Limits

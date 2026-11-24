@@ -32,7 +32,7 @@ def logistic(x, y, ridge=0.1):
     x = np.asarray(x, float); mu = x.mean(); xc = x - mu
     X = np.c_[np.ones(len(xc)), xc]; w = np.zeros(2)
     for _ in range(100):
-        p = 1 / (1 + np.exp(-X @ w)); g = X.T @ (y - p) - np.array([0, ridge * w[1]])
+        p = 1 / (1 + np.exp(np.clip(-X @ w, -500, 500))); g = X.T @ (y - p) - np.array([0, ridge * w[1]])
         H = -(X.T * (p * (1 - p))) @ X - np.diag([1e-9, ridge]); step = np.linalg.solve(H, g); w -= step
         if np.max(np.abs(step)) < 1e-8: break
     return np.array([w[0] - w[1] * mu, w[1]])
@@ -54,9 +54,10 @@ for m in models:
     ys = np.array([S[(i, m)] for i in xi]); w = logistic(np.log2([T[i] for i in xi]), ys); fit[m] = (w, estimable(w, ys))
     print(f"  {m:8} pass {ys.mean():.2f} over {len(xi)}  horizon {horizon(w):8.1f} min  slope {w[1]:+.2f}  {'' if fit[m][1] else 'NOT ESTIMABLE'}")
 
-lt = np.log([T[i] for i in ids]); lc = np.log([C[i] for i in ids]); a0, b0, r2_0 = ols(lt, lc)
+# the cost-on-length line is fitted on every judged task, as METR fits it on all 307, not on the analysed subset
+allt = sorted(life); lt = np.log([life[i]["human_minutes"] for i in allt]); lc = np.log([life[i]["lifecycle_usd"] for i in allt]); a0, b0, r2_0 = ols(lt, lc)
 rel = {i: math.exp(math.log(C[i]) - (a0 + b0 * math.log(T[i]))) for i in ids}
-print(f"\ncost on time (log-log): slope {b0:.3f}, R2 {r2_0:.3f}")
+print(f"\ncost on time (log-log, all {len(allt)} judged tasks): slope {b0:.3f}, R2 {r2_0:.3f}")
 
 exc = {}
 for i in ids:
