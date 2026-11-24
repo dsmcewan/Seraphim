@@ -1,0 +1,141 @@
+Host outputs printed by the host session for FED-2-STUDY round 1, read from its tool results (not hash-checked). Commands omitted; only what each printed.
+
+=== run-seat.sh.out and .done, ledger line counts (22:23:47)
+Checking checkout and batch budget
+Node 22 v22.23.5 (/opt/node22/bin/node)
+Batch requests already counted: 76 / 240
+Checking free space in /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G  8.9G   60G  13% /
+Seat output directory /tmp/seraphim-fed-2-study.ohXBQoJf/output
+Step 0: preparing repository history and tooling
+git rev-parse --is-shallow-repository exit 0: false
+Running git cat-file -e 5b1472344c25023af43b90783c1157168929c7fb^{commit}
+git cat-file exit 0
+Running git cat-file -e 739c10709434513bf5cca531fc91a529aa7e49ce^{commit}
+git cat-file exit 0
+Running git cat-file -e 0676e717a9adc0ead6244fc090a642cc7ff84f0b^{commit}
+git cat-file exit 0
+Probing https://raw.githubusercontent.com/paperclipai/paperclip/master/README.md from the host
+Node 24 v24.22.3 (/opt/node24/bin/node)
+Checking the agent and host Python environments
+Running python3 -m venv /tmp/seraphim-fed-2-study.ohXBQoJf/scratch/agy-venv
+Tool exit 0, log /tmp/seraphim-fed-2-study.ohXBQoJf/output/agy-venv.log
+Running /tmp/seraphim-fed-2-study.ohXBQoJf/scratch/agy-venv/bin/python -m pip --retries 0 install google-antigravity==0.1.24
+Tool exit 0, log /tmp/seraphim-fed-2-study.ohXBQoJf/output/agy-install.log
+Launching the seat once with a 40-call cap and an 840-second limit
+Seat exit status 0
+Collecting seat receipts
+result.json stop_reason: StopReason.UNSPECIFIED
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl lines 104 first used_before 0 last remaining_after 136
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl.outcomes.jsonl lines 105 first used_before (absent) last remaining_after (absent)
+Workspace status, diff stat and branch
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/FED-2-STUDY-round-1/
+ docs/research/federation-study/fed-2/claims.md     | 15 ++++++++++
+ docs/research/federation-study/fed-2/inspect.md    | 26 +++++++++++++++++
+ docs/research/federation-study/fed-2/paperclip.md  | 34 ++++++++++++++++++++++
+ .../research/federation-study/fed-2/project-sid.md | 26 +++++++++++++++++
+ .../federation-study/fed-2/shinkaevolve.md         | 26 +++++++++++++++++
+ 5 files changed, 127 insertions(+)
+batch10/FED-2-STUDY
+Changed paths outside the write cone
+Seat output directory contents (/tmp/seraphim-fed-2-study.ohXBQoJf/output)
+/tmp/seraphim-fed-2-study.ohXBQoJf/output:
+total 224
+drwxr-xr-x 2 root root  4096 Nov 24 22:23 .
+drwx------ 4 root root  4096 Nov 24 22:19 ..
+-rw-r--r-- 1 root root 11941 Nov 24 22:19 agy-install.log
+-rw-r--r-- 1 root root     0 Nov 24 22:19 agy-venv.log
+-rw-r--r-- 1 root root   349 Nov 24 22:19 check-environment.txt
+-rw-r--r-- 1 root root 35384 Nov 24 22:23 gateway-session.json
+-rw-r--r-- 1 root root 74755 Nov 24 22:23 launcher.log
+-rw-r--r-- 1 root root 15552 Nov 24 22:23 new-outcomes.jsonl
+-rw-r--r-- 1 root root 45139 Nov 24 22:23 progress.jsonl
+-rw-r--r-- 1 root root  4556 Nov 24 22:23 response.md
+-rw-r--r-- 1 root root  5889 Nov 24 22:23 result.json
+run-seat.sh exit 0
+--- .done ---
+0
+--- ledger ---
+   104 docs/batch10/gemini-usage.jsonl
+   105 docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+   209 total
+
+=== new outcomes by status; run-checks.sh started detached (22:23:53)
+new outcomes by status: { '200': 28 }
+[1]+  Done                    setsid nohup bash "$d/run-checks.sh" > "$d/run-checks.sh.out" 2>&1
+Loading the seat output directory and test environment
+Node 22 v22.23.5, Node 24 v24.22.3
+Starting ticket-tests.log
+Starting npm-test-node22.log
+Starting npm-test-node24.log
+Waiting for all host check jobs
+no .done yet
+
+=== run-checks.sh.out and .done (22:26:30)
+Loading the seat output directory and test environment
+Node 22 v22.23.5, Node 24 v24.22.3
+Starting ticket-tests.log
+Starting npm-test-node22.log
+Starting npm-test-node24.log
+Waiting for all host check jobs
+ticket-tests.log exit 0
+PASS
+npm-test-node22.log exit 0
+# tests 296
+# pass 296
+# fail 0
+# tests 337
+# pass 337
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 19206.668122
+npm-test-node24.log exit 0
+ℹ tests 296
+ℹ pass 296
+ℹ fail 0
+ℹ tests 337
+ℹ pass 337
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17755.075381
+run-checks.sh exit 0
+--- .done ---
+0
+
+=== seat output directory listing and receipts.tgz sha256 (22:26:49)
+total 488
+drwxr-xr-x 2 root root   4096 Nov 24 22:23 .
+drwx------ 4 root root   4096 Nov 24 22:26 ..
+-rw-r--r-- 1 root root  11941 Nov 24 22:19 agy-install.log
+-rw-r--r-- 1 root root      0 Nov 24 22:19 agy-venv.log
+-rw-r--r-- 1 root root    349 Nov 24 22:19 check-environment.txt
+-rw-r--r-- 1 root root  35384 Nov 24 22:23 gateway-session.json
+-rw-r--r-- 1 root root  74755 Nov 24 22:23 launcher.log
+-rw-r--r-- 1 root root  15552 Nov 24 22:23 new-outcomes.jsonl
+-rw-r--r-- 1 root root 179074 Nov 24 22:26 npm-test-node22.log
+-rw-r--r-- 1 root root  81345 Nov 24 22:26 npm-test-node24.log
+-rw-r--r-- 1 root root  45139 Nov 24 22:23 progress.jsonl
+-rw-r--r-- 1 root root   4556 Nov 24 22:23 response.md
+-rw-r--r-- 1 root root   5889 Nov 24 22:23 result.json
+-rw-r--r-- 1 root root   4396 Nov 24 22:23 ticket-tests.log
+235aa086fb3a87d70fb011028f41637e11aa5674f8e4fa3b0f2ac39ac25c4923  /tmp/seraphim-fed-2-study.ohXBQoJf/receipts.tgz
+
+=== the host's check of the branch against the base (22:27:02)
+current: batch10/FED-2-STUDY
+ancestor=0
+count: 1
+30b9933808691c6e6cc8a1a7ea1c4c98b567f952 Seraphim batch10 seat <seat@batch10.invalid> FED-2-STUDY: add federation study notes and claims
+A	docs/research/federation-study/fed-2/claims.md
+A	docs/research/federation-study/fed-2/inspect.md
+A	docs/research/federation-study/fed-2/paperclip.md
+A	docs/research/federation-study/fed-2/project-sid.md
+A	docs/research/federation-study/fed-2/shinkaevolve.md
+diff=0
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/FED-2-STUDY-round-1/

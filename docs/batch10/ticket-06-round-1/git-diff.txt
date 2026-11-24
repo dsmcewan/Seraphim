@@ -1,0 +1,157 @@
+diff --git a/docs/research/federation-study/fed-2/claims.md b/docs/research/federation-study/fed-2/claims.md
+new file mode 100644
+index 0000000..6f3fa9c
+--- /dev/null
++++ b/docs/research/federation-study/fed-2/claims.md
+@@ -0,0 +1,15 @@
++| Project | Claim | Verdict | Mark | Note file |
++| --- | --- | --- | --- | --- |
++| Paperclip | An agent can edit its own configuration: the authorization code allows it with the reason "Allowed because the actor is updating its own agent configuration". | confirmed | PAGE READ | paperclip.md |
++| Paperclip | Every new agent that is not low-trust and not built-in, a CEO included, gets 15 default grants, including agents:configure and tasks:assign, both unscoped. | confirmed | PAGE READ | paperclip.md |
++| Paperclip | A CEO agent can change other agents' permissions (PATCH /agents/:id/permissions, "Only CEO can manage permissions"). | confirmed | PAGE READ | paperclip.md |
++| Paperclip | Hire approval is off by default on master. It was on at v2026.403.0 and v2026.416.0, and has been opt-in since v2026.428.0. | confirmed | PAGE READ | paperclip.md |
++| Inspect AI | A written log is mutable: a full write replaces the file, and a local header-only write rewrites it in place and not atomically. | confirmed | PAGE READ | inspect.md |
++| Inspect AI | Edit provenance is timestamp (caller-settable), author (required, unauthenticated free text) and an optional reason. | confirmed | PAGE READ | inspect.md |
++| Inspect AI | inspect score and eval-retry execute the task file a log names (exec_module on eval.task_file, and retry can also load a solver file the log names). A log cannot ship code but can name a file that exists locally, and both commands say 'Only run it on logs you trust'. | confirmed | PAGE READ | inspect.md |
++| ShinkaEvolve | the evaluator is launched with a plain subprocess.Popen, with no sandbox, network restriction, or memory or CPU limit. | confirmed | PAGE READ | shinkaevolve.md |
++| ShinkaEvolve | It inherits the runner's whole environment, including any exported API keys, and it loads the evolved program with importlib exec_module through the run_shinka_eval helper. | confirmed | PAGE READ | shinkaevolve.md |
++| ShinkaEvolve | The evaluator writes the verdict files the runner stores, and the results directory and the database sit on the same filesystem with no isolation code. | confirmed | PAGE READ | shinkaevolve.md |
++| Project Sid | The repository contains the technical report rather than the simulation implementation. | confirmed | PAGE READ | project-sid.md |
++| Project Sid | The abstract claims "10 – 1000+ AI agents", but runs with 1000+ agents exceeded Minecraft server computational constraints. | confirmed | PAGE READ | project-sid.md |
++| Project Sid | The collective tax experiment used 29 agents whose votes were guided by pro-tax and anti-tax influencer agents. | confirmed | PAGE READ | project-sid.md |
+diff --git a/docs/research/federation-study/fed-2/inspect.md b/docs/research/federation-study/fed-2/inspect.md
+new file mode 100644
+index 0000000..343ca36
+--- /dev/null
++++ b/docs/research/federation-study/fed-2/inspect.md
+@@ -0,0 +1,26 @@
++### C1: A written log is mutable: a full write replaces the file, and a local header-only write rewrites it in place and not atomically.
++Source: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_ai/main/src/inspect_ai/log/_recorders/eval.py
++Retrieved: 2026-11-24T22:21:20Z
++Quote: "this in-place header edit is not atomic — an interruption here can leave the zip's central directory inconsistent."
++Mark: PAGE READ
++Verdict: confirmed
++Note: Inspect AI performs local header-only updates by opening the zip archive in append mode and rewriting HEADER_JSON in place without atomic file guarantees. Full writes overwrite the file via atomic rename, but in-place edits deliberately trade atomicity for efficiency.
++
++### C2: Edit provenance is timestamp (caller-settable), author (required, unauthenticated free text) and an optional reason.
++Source: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_ai/main/src/inspect_ai/log/_edit.py
++Retrieved: 2026-11-24T22:21:20Z
++Quote: "author: str reason: str | None = Field(default=None) metadata: dict[str, Any] = Field(default_factory=dict)"
++Mark: PAGE READ
++Verdict: confirmed
++Note: ProvenanceData defines author as a plain unauthenticated string, timestamp with a default UTC factory, and an optional reason string. No cryptographic signatures or identity attestations are attached to edit operations.
++
++### C3: inspect score and eval-retry execute the task file a log names (exec_module on eval.task_file, and retry can also load a solver file the log names). A log cannot ship code but can name a file that exists locally, and both commands say 'Only run it on logs you trust'.
++Source: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_ai/main/src/inspect_ai/_cli/score.py
++Retrieved: 2026-11-24T22:21:20Z
++Quote: "This runs code named by the log (its task file and scorers) and uses the model endpoint and other settings recorded in it. Only run"
++Mark: PAGE READ
++Verdict: confirmed
++Note: The CLI documentation explicitly warns users to run the command only on logs they trust because it executes task and scorer code referenced by the log. Local files matching the names recorded in the log are loaded and executed.
++
++## The record
++Inspect AI leaves an evaluation record formatted as an `.eval` zip archive or `.json` file containing serialized `EvalLog` data. The evaluation runner or any user with write access to the filesystem or object store can write, overwrite, or mutate this record. The log files have no cryptographic digest, HMAC, or digital signature attesting their integrity. Evidence is based on source code inspection of repository commit trees and package sdist files rather than live cluster logs.
+diff --git a/docs/research/federation-study/fed-2/paperclip.md b/docs/research/federation-study/fed-2/paperclip.md
+new file mode 100644
+index 0000000..615cbc0
+--- /dev/null
++++ b/docs/research/federation-study/fed-2/paperclip.md
+@@ -0,0 +1,34 @@
++### C1: An agent can edit its own configuration: the authorization code allows it with the reason "Allowed because the actor is updating its own agent configuration".
++Source: https://raw.githubusercontent.com/paperclipai/paperclip/master/server/src/services/authorization.ts
++Retrieved: 2026-11-24T22:20:31Z
++Quote: "Allowed because the actor is updating its own agent configuration."
++Mark: PAGE READ
++Verdict: confirmed
++Note: The authorization handler explicitly grants an agent permission to update its own configuration via the allow_self reason when requiresChangeGrant is false. Agent callers face key-level restrictions on process adapters and local host commands, but general configuration updates are permitted.
++
++### C2: Every new agent that is not low-trust and not built-in, a CEO included, gets 15 default grants, including agents:configure and tasks:assign, both unscoped.
++Source: https://raw.githubusercontent.com/paperclipai/paperclip/master/server/src/lib/agent-permissions.ts
++Retrieved: 2026-11-24T22:20:45Z
++Quote: "Direct grants for newly activated standard agents. Existing agents are not backfilled."
++Mark: PAGE READ
++Verdict: confirmed
++Note: NEW_STANDARD_AGENT_DEFAULT_GRANT_KEYS lists 15 direct grants including agents:configure and tasks:assign. These grants are assigned without restriction scopes for standard newly created agents.
++
++### C3: A CEO agent can change other agents' permissions (PATCH /agents/:id/permissions, "Only CEO can manage permissions").
++Source: https://raw.githubusercontent.com/paperclipai/paperclip/master/server/src/routes/agents.ts
++Retrieved: 2026-11-24T22:20:45Z
++Quote: "res.status(403).json({ error: "Only CEO can manage permissions" });"
++Mark: PAGE READ
++Verdict: confirmed
++Note: The permissions PATCH endpoint restricts agent actors by checking that actorAgent.role is ceo before proceeding with updates. There are no checks blocking the CEO agent from modifying another agent's trust preset or permissions.
++
++### C4: Hire approval is off by default on master. It was on at v2026.403.0 and v2026.416.0, and has been opt-in since v2026.428.0.
++Source: https://raw.githubusercontent.com/paperclipai/paperclip/master/packages/db/src/schema/companies.ts
++Retrieved: 2026-11-24T22:20:45Z
++Quote: "requireBoardApprovalForNewAgents: boolean("require_board_approval_for_new_agents") .notNull() .default(false),"
++Mark: PAGE READ
++Verdict: confirmed
++Note: The database schema explicitly defaults require_board_approval_for_new_agents to false on master. This confirms that new agent hire approval is opt-in and off by default.
++
++## The record
++Paperclip records actions as PostgreSQL database rows in its activity and audit tables. The server routes write these rows whenever an agent or human operator performs actions, but rows are not cryptographically signed, hashed, or content-addressed. Any actor with database write access or server-level execution rights can alter or delete log entries without detection. The evidence is derived from static inspection of route handlers and schema files rather than a running PostgreSQL instance.
+diff --git a/docs/research/federation-study/fed-2/project-sid.md b/docs/research/federation-study/fed-2/project-sid.md
+new file mode 100644
+index 0000000..6412a4c
+--- /dev/null
++++ b/docs/research/federation-study/fed-2/project-sid.md
+@@ -0,0 +1,26 @@
++### C1: The repository contains the technical report rather than the simulation implementation.
++Source: https://raw.githubusercontent.com/altera-al/project-sid/main/README.md
++Retrieved: 2026-11-24T22:22:07Z
++Quote: "This repository contains our technical report: "Project Sid: Many-agent simulations toward AI civilization""
++Mark: PAGE READ
++Verdict: confirmed
++Note: The repository README indicates that it hosts the technical report, pointing to the paper PDF and visual abstract without including the simulation codebase. HTTP requests for common implementation paths like src/main.py return 404.
++
++### C2: The abstract claims "10 – 1000+ AI agents", but runs with 1000+ agents exceeded Minecraft server computational constraints.
++Source: https://arxiv.org/html/2411.00114v1
++Retrieved: 2026-11-24T22:22:15Z
++Quote: "We have also simulated societies with over 1000 agents, but these runs exceeded the computational constraints of our Minecraft server environment,"
++Mark: PAGE READ
++Verdict: confirmed
++Note: While the abstract claims demonstrations with 10 to 1000+ agents, Section 5.3 explains that runs exceeding 1000 agents caused agents to become sporadically unresponsive. The detailed experimental analyses were consequently restricted to a single 500-agent simulation.
++
++### C3: The collective tax experiment used 29 agents whose votes were guided by pro-tax and anti-tax influencer agents.
++Source: https://arxiv.org/html/2411.00114v1
++Retrieved: 2026-11-24T22:22:19Z
++Quote: "The complete system comprises of 29 agents: 25 constituents who participate in voting and taxation, 3 influencers who attempt at shaping public opinion,"
++Mark: PAGE READ
++Verdict: confirmed
++Note: In Section 8.3 and Section 5.2, the tax simulation is confirmed to consist of 29 agents (25 voting constituents, 3 influencers, and 1 election manager) running for 20 minutes. Feedback and constitutional voting amendments were driven by influencer agent prompts rather than spontaneous emergence.
++
++## The record
++Project Sid leaves no public simulation execution records, content digests, signed traces, or audit logs that Seraphim's checks could read. The only surviving artifacts are the research paper PDF and figures published to GitHub and arXiv by the authors at Altera. Because the underlying orchestration and simulation runtime is closed-source and proprietary, third parties cannot inspect or independently verify any execution logs. Evidence is strictly limited to the published paper and repository metadata.
+diff --git a/docs/research/federation-study/fed-2/shinkaevolve.md b/docs/research/federation-study/fed-2/shinkaevolve.md
+new file mode 100644
+index 0000000..a4c269c
+--- /dev/null
++++ b/docs/research/federation-study/fed-2/shinkaevolve.md
+@@ -0,0 +1,26 @@
++### C1: the evaluator is launched with a plain subprocess.Popen, with no sandbox, network restriction, or memory or CPU limit.
++Source: https://raw.githubusercontent.com/SakanaAI/ShinkaEvolve/main/shinka/launch/local.py
++Retrieved: 2026-11-24T22:21:44Z
++Quote: "process = subprocess.Popen( cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1,"
++Mark: PAGE READ
++Verdict: confirmed
++Note: The local execution backend runs evaluators via standard subprocess.Popen without sandboxing containers, cgroups, network namespaces, or CPU/memory limits. Wall-clock timeouts exist optionally or via an adaptive hang limit, but resource and network boundaries are absent.
++
++### C2: It inherits the runner's whole environment, including any exported API keys, and it loads the evolved program with importlib exec_module through the run_shinka_eval helper.
++Source: https://raw.githubusercontent.com/SakanaAI/ShinkaEvolve/main/shinka/core/wrap_eval.py
++Retrieved: 2026-11-24T22:21:44Z
++Quote: "sys.modules[spec.name] = module spec.loader.exec_module(module) return module"
++Mark: PAGE READ
++Verdict: confirmed
++Note: Evaluators inherit the parent environment copied via os.environ.copy() in local.py, retaining exported keys. The evolved program is then loaded directly into Python memory using importlib spec.loader.exec_module.
++
++### C3: The evaluator writes the verdict files the runner stores, and the results directory and the database sit on the same filesystem with no isolation code.
++Source: https://raw.githubusercontent.com/SakanaAI/ShinkaEvolve/main/shinka/database/run_db_path.py
++Retrieved: 2026-11-24T22:21:44Z
++Quote: "A run directory holds one program database, directly inside it: the prompt database, the meta files and the analysis helpers all look next"
++Mark: PAGE READ
++Verdict: confirmed
++Note: The run database programs.sqlite is located directly in the results directory alongside generated programs and evaluator output files. Both the runner and the uncontained evaluator process share access to this filesystem path without isolation barriers.
++
++## The record
++ShinkaEvolve records evolutionary runs as SQLite database rows in `programs.sqlite` and JSON verdict files (`metrics.json`, `correct.json`) in the results directory. Both the uncontained evaluator subprocess and the runner write these records directly without cryptographic digests, signatures, or append-only guarantees. Any actor or script with filesystem write access to the results directory can alter scores, programs, and metadata undetected. Evidence is based on static source inspection of SakanaAI/ShinkaEvolve on GitHub.

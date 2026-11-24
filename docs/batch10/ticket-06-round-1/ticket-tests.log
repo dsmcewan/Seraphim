@@ -1,0 +1,86 @@
+ok - paperclip.md exists and is readable
+ok - paperclip.md has no key patterns
+ok - paperclip.md ends with a record of at least 20 words
+ok - paperclip.md has at least three claim blocks
+ok - paperclip.md block 1 has a heading and all six fields
+ok - paperclip.md block 1 has a UTC ISO 8601 retrieval time
+ok - paperclip.md block 1 has an allowed mark and verdict
+ok - paperclip.md block 1 meets the quote rules
+ok - paperclip.md block 2 has a heading and all six fields
+ok - paperclip.md block 2 has a UTC ISO 8601 retrieval time
+ok - paperclip.md block 2 has an allowed mark and verdict
+ok - paperclip.md block 2 meets the quote rules
+ok - paperclip.md block 3 has a heading and all six fields
+ok - paperclip.md block 3 has a UTC ISO 8601 retrieval time
+ok - paperclip.md block 3 has an allowed mark and verdict
+ok - paperclip.md block 3 meets the quote rules
+ok - paperclip.md block 4 has a heading and all six fields
+ok - paperclip.md block 4 has a UTC ISO 8601 retrieval time
+ok - paperclip.md block 4 has an allowed mark and verdict
+ok - paperclip.md block 4 meets the quote rules
+ok - inspect.md exists and is readable
+ok - inspect.md has no key patterns
+ok - inspect.md ends with a record of at least 20 words
+ok - inspect.md has at least three claim blocks
+ok - inspect.md block 1 has a heading and all six fields
+ok - inspect.md block 1 has a UTC ISO 8601 retrieval time
+ok - inspect.md block 1 has an allowed mark and verdict
+ok - inspect.md block 1 meets the quote rules
+ok - inspect.md block 2 has a heading and all six fields
+ok - inspect.md block 2 has a UTC ISO 8601 retrieval time
+ok - inspect.md block 2 has an allowed mark and verdict
+ok - inspect.md block 2 meets the quote rules
+ok - inspect.md block 3 has a heading and all six fields
+ok - inspect.md block 3 has a UTC ISO 8601 retrieval time
+ok - inspect.md block 3 has an allowed mark and verdict
+ok - inspect.md block 3 meets the quote rules
+ok - shinkaevolve.md exists and is readable
+ok - shinkaevolve.md has no key patterns
+ok - shinkaevolve.md ends with a record of at least 20 words
+ok - shinkaevolve.md has at least three claim blocks
+ok - shinkaevolve.md block 1 has a heading and all six fields
+ok - shinkaevolve.md block 1 has a UTC ISO 8601 retrieval time
+ok - shinkaevolve.md block 1 has an allowed mark and verdict
+ok - shinkaevolve.md block 1 meets the quote rules
+ok - shinkaevolve.md block 2 has a heading and all six fields
+ok - shinkaevolve.md block 2 has a UTC ISO 8601 retrieval time
+ok - shinkaevolve.md block 2 has an allowed mark and verdict
+ok - shinkaevolve.md block 2 meets the quote rules
+ok - shinkaevolve.md block 3 has a heading and all six fields
+ok - shinkaevolve.md block 3 has a UTC ISO 8601 retrieval time
+ok - shinkaevolve.md block 3 has an allowed mark and verdict
+ok - shinkaevolve.md block 3 meets the quote rules
+ok - project-sid.md exists and is readable
+ok - project-sid.md has no key patterns
+ok - project-sid.md ends with a record of at least 20 words
+ok - project-sid.md has at least three claim blocks
+ok - project-sid.md block 1 has a heading and all six fields
+ok - project-sid.md block 1 has a UTC ISO 8601 retrieval time
+ok - project-sid.md block 1 has an allowed mark and verdict
+ok - project-sid.md block 1 meets the quote rules
+ok - project-sid.md block 2 has a heading and all six fields
+ok - project-sid.md block 2 has a UTC ISO 8601 retrieval time
+ok - project-sid.md block 2 has an allowed mark and verdict
+ok - project-sid.md block 2 meets the quote rules
+ok - project-sid.md block 3 has a heading and all six fields
+ok - project-sid.md block 3 has a UTC ISO 8601 retrieval time
+ok - project-sid.md block 3 has an allowed mark and verdict
+ok - project-sid.md block 3 meets the quote rules
+ok - claims.md exists and is readable
+ok - claims.md has no key patterns
+ok - claims.md has the required table header
+ok - claims.md has at least 12 data rows
+ok - claims.md row 1 has valid columns
+ok - claims.md row 2 has valid columns
+ok - claims.md row 3 has valid columns
+ok - claims.md row 4 has valid columns
+ok - claims.md row 5 has valid columns
+ok - claims.md row 6 has valid columns
+ok - claims.md row 7 has valid columns
+ok - claims.md row 8 has valid columns
+ok - claims.md row 9 has valid columns
+ok - claims.md row 10 has valid columns
+ok - claims.md row 11 has valid columns
+ok - claims.md row 12 has valid columns
+ok - claims.md row 13 has valid columns
+PASS

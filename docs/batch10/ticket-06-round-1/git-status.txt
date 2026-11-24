@@ -1,0 +1,14 @@
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/FED-2-STUDY-round-1/.seat-out-dir
+?? docs/dispatch/FED-2-STUDY-round-1/brief.md
+?? docs/dispatch/FED-2-STUDY-round-1/check-notes.mjs
+?? docs/dispatch/FED-2-STUDY-round-1/note.md
+?? docs/dispatch/FED-2-STUDY-round-1/pack-receipts.sh
+?? docs/dispatch/FED-2-STUDY-round-1/pack-receipts.sh.out
+?? docs/dispatch/FED-2-STUDY-round-1/run-checks.sh
+?? docs/dispatch/FED-2-STUDY-round-1/run-checks.sh.done
+?? docs/dispatch/FED-2-STUDY-round-1/run-checks.sh.out
+?? docs/dispatch/FED-2-STUDY-round-1/run-seat.sh
+?? docs/dispatch/FED-2-STUDY-round-1/run-seat.sh.done
+?? docs/dispatch/FED-2-STUDY-round-1/run-seat.sh.out

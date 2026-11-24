@@ -1,0 +1,67 @@
+{
+  "message": "FED-2-STUDY settled as batch slot 6 of 10 (EYE-D-BATCH10): candidate returned (28 of 28 requests answered), validated by the board writer with findings, draft pull request Seraphim#8, not accepted as written; 104 of 240 spent",
+  "schema_version": 1,
+  "tickets": [],
+  "updates": [
+    {
+      "key": "FED-2-STUDY",
+      "merge": {
+        "evidence": {
+          "batch10": {
+            "attempts": [
+              {
+                "gate": "not accepted as written: the structure check and both suites are green and 12 of 13 quotes are on the cited pages word for word, but several 'confirmed' verdicts claim more than the quote shows (F1 to F4) and one sentence is on no page read (F6); acceptance is The Eye's; no correction is attempted in this batch",
+                "held_register": "B10-23 to B10-26 (docs/batch10/register.md)",
+                "host": "one host created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000 (its session id was not recorded in what the host printed)",
+                "host_checks": "on the candidate tree: the notes' structure check PASS; npm test 296 and 337 pass on Node 22.23.5 and 24.22.3; no lint script exists in the repository",
+                "ran": "2026-11-24 22:19 to 22:27 UTC, three scripts detached (run-seat exit 0, run-checks exit 0, pack-receipts exit 0)",
+                "receipts": "docs/batch10/ticket-06-round-1/MANIFEST.md (archive 235aa086fb3a87d70fb011028f41637e11aa5674f8e4fa3b0f2ac39ac25c4923 equal to the host's; ledger 104 rows and 105 outcome lines, the earlier rows unchanged)",
+                "recipe_commit": "5fb74080d4b9cac258d46ad5e554776a3b20f007",
+                "result": "candidate returned: branch batch10/FED-2-STUDY, one commit 30b9933808691c6e6cc8a1a7ea1c4c98b567f952 over the base, five new files under docs/research/federation-study/fed-2/ (127 lines), pushed once by the host; draft pull request Seraphim#8",
+                "round": 1,
+                "seat": "role fact-checker (the fallback); 28 model requests, all answered (status 200); 27 tool calls; 214 s; the first request took 5.9 s, the longest 18.2 s; no failure",
+                "spend": "28 model requests this dispatch; the batch ledger counts 104 of 240 (47 + 26 + 3 + 28)",
+                "validation": "by the board writer, not Codex (its sandbox has no network): a script fetched each cited page again and looked for each quote (12 of 13 verbatim; Inspect C2 is stitched from three lines); four primary pages read in full against the claims; findings F1 to F7 in docs/batch10/ticket-06-round-1/VALIDATION.md"
+              }
+            ],
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 76 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "changes_from_ticket_3": "a brief of 28 KB (ticket 3's was 79 KB: its first request sat silent for 300 s three times); a seat plan fitted to a re-read of four projects, which tells the seat to keep its reasoning short and to fetch primary pages with curl, at most three per call; a host-side structure check of the notes (check-notes.mjs); a host reachability probe",
+            "claimed": "2026-11-24 about 22:15 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/brief.md",
+                "sha256": "104f07633a121c1a2827d499da201d7e63f3b57b650a23dd382cb843440acb53"
+              },
+              "check-notes.mjs": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/check-notes.mjs",
+                "sha256": "ffbd98ae1bd78cf34301ab88a9550c272138e0178645b207186a85ebd897fe04"
+              },
+              "note.md": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/note.md",
+                "sha256": "cd8b2a5313c5204d098918f0fdeec94b5d3684bdd733c6eb00433d42db6cf7e0"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/pack-receipts.sh",
+                "sha256": "1557a261455585b7b45667d1a6e48a00b5224405ac50fb4908754cca55e4e615"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/run-checks.sh",
+                "sha256": "8fe4f9d8150b05572d26ae1d054b320b95c64d3bae87737b7e7c7ae5f6dc2c9b"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/run-seat.sh",
+                "sha256": "f82d280d4b2c375e14e3b0ea5260911fcc21cc7761ec420266145eb041ed9567"
+              }
+            },
+            "prepared_by": "Codex (dispatcher), from the ticket 3 recipe; the board writer checked the three scripts as a diff against it (names, a host probe of the primary source host that exits 8 before any spend, the ticket's structure check as the ticket-tests job, no outside-cone checks, a ledger floor of 76), the eight embedded excerpts against git show f4f5c7b: by line range and blob id (equal), the ticket text against the board, and that check-notes.mjs parses; Codex ran a self-test of the checker on a good and a bad sample set",
+            "scope": "step 1 of the ticket's own order only (the four source re-reads the adviser asked for); five new note files; read-only; see the plan on the board (board/fed-2-study-plan-2026-11-24.json)",
+            "slot": "6 of 10 (EYE-D-BATCH10); tickets 4 and 5 (the two validations of fixes that returned no candidate) are unclaimed and free no slot",
+            "status": "settled (6 of 10): candidate returned, validated by the board writer with findings F1 to F7, draft pull request Seraphim#8 open and unmerged, not accepted as written; ledger 104 of 240"
+          }
+        },
+        "state": "active"
+      }
+    }
+  ]
+}
