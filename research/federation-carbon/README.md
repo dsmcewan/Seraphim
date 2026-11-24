@@ -53,8 +53,13 @@ The METR session (Claude) read 10 claims drawn at random (seed 20261124) from th
 
 **Read the result accordingly:** the cited sources usually support a claim's core but often not every detail, and one in ten pointed at an unrelated page. The five common patterns are plausible syntheses over that evidence, not established findings.
 
+## The adviser's objections
+
+The group's adversarial adviser (grok-4.7, xAI) was sent only the four domains' project names and the five patterns (`xai-split-request.txt`, listed in `xai-sends.md` row 7 before it went) and asked to argue against them. Its answer, unedited, is `xai-split-answer.md`. In short: the split is "a branding sort, not a technical partition"; pattern 1 is "the most clearly false", since AlphaFold, AlphaChip, Genie, Lean, Temporal, Cedar and Open Policy Agent are not frozen models in scaffolds; pattern 4 is the weakest, because nothing in the lists could falsify it; and a split by substrate (code-executing tool agents, search over code and prompts, trained specialists and world models, memory and retrieval, society simulations, non-model infrastructure and checkers) would show patterns 1, 3 and 5 concentrated in the agent clusters rather than common to all.
+
+**Read accordingly:** the five patterns are best taken as patterns of the code-executing and LLM-judged projects, not of all four domains. Carbon's own notes already called Temporal, Cedar, Open Policy Agent and Lean non-AI software, yet its patterns still counted them. The group's answers to each objection go in `docs/research/federation-study/adviser-responses.md` (the board's writer).
+
 ## Not done here
 
-- An adversarial reading of the split by the group's adviser (grok-4.7); the board's writer asked that any such send be listed in `xai-sends.md` first.
 - An existence check of each project beyond the specialists' reports: not needed for the partition (all 43 placed, each with cited pages), but each project's existence rests on the specialist's sources, which the sample shows are uneven.
 - Separating, per pattern, what is on the projects' own pages from Carbon's inference.
