@@ -1,0 +1,135 @@
+b3005eadf7965b4d5269ffcbf0378092d9992f34
+v22.23.4
+5.9.3
+cf94f16c67ed2b30d70634dcce24d9b568f6bd4b047153c6a6f7738bff7a6e86  proposals/ownership/OWNERSHIP.proposed.json
+07df45a94d94c18ed79e5510ba5b49f75fa2349c4abaf3cd451e48430b2f4e79  proposals/ownership/cone-check.mjs
+1e82c5447de2432509fb58e499627beffc451e59bd1c18543682df4e4ce27e70  proposals/ownership/README.md
+250b93cd27123f59a4bdf5f3a5d3d53efbe13a14b7556c0e13ad55d79e77de16  tests/ownership.test.mjs
+23e7f78a42a481e061be4ec30510ecee79fa133c72f23906f05341440c24ea9e  docs/roadmap/OPHANIM_SERAPHIM_GOVERNANCE_ROADMAP_v1.1.md
+TAP version 13
+# Subtest: the proposal encodes roadmap v1.1 section 2 exactly
+ok 1 - the proposal encodes roadmap v1.1 section 2 exactly
+  ---
+  duration_ms: 2.520593
+  type: 'test'
+  ...
+# Subtest: v1.1 router lock: CODEX may change src/router/, but the change is quarantined as a control-plane proposal
+ok 2 - v1.1 router lock: CODEX may change src/router/, but the change is quarantined as a control-plane proposal
+  ---
+  duration_ms: 0.806237
+  type: 'test'
+  ...
+# Subtest: v1.1 cross-lab rule: same lab or same weight lineage is refused; a missing lab is refused, not assumed
+ok 3 - v1.1 cross-lab rule: same lab or same weight lineage is refused; a missing lab is refused, not assumed
+  ---
+  duration_ms: 1.769531
+  type: 'test'
+  ...
+# Subtest: each seat may change its own cone
+ok 4 - each seat may change its own cone
+  ---
+  duration_ms: 0.794881
+  type: 'test'
+  ...
+# Subtest: forbidden paths win, other seats' cones and the control plane are refused, default is deny
+ok 5 - forbidden paths win, other seats' cones and the control plane are refused, default is deny
+  ---
+  duration_ms: 0.648121
+  type: 'test'
+  ...
+# Subtest: a path that leaves the repository, or an unknown status or seat, is refused
+ok 6 - a path that leaves the repository, or an unknown status or seat, is refused
+  ---
+  duration_ms: 0.252849
+  type: 'test'
+  ...
+# Subtest: AGY may only add, and only under its attempt token when one is given
+ok 7 - AGY may only add, and only under its attempt token when one is given
+  ---
+  duration_ms: 0.378469
+  type: 'test'
+  ...
+# Subtest: self-repair: a model seat may draft under proposals/self-repair/, classified CONTROL_PLANE_PROPOSAL, activation NONE
+ok 8 - self-repair: a model seat may draft under proposals/self-repair/, classified CONTROL_PLANE_PROPOSAL, activation NONE
+  ---
+  duration_ms: 0.209014
+  type: 'test'
+  ...
+# Subtest: every violation in a change set is reported, not just the first
+ok 9 - every violation in a change set is reported, not just the first
+  ---
+  duration_ms: 0.526556
+  type: 'test'
+  ...
+# Subtest: review: no model seat reviews itself; only The Eye approves; the controller is not a reviewer
+ok 10 - review: no model seat reviews itself; only The Eye approves; the controller is not a reviewer
+  ---
+  duration_ms: 0.624011
+  type: 'test'
+  ...
+# Subtest: an ownership file that is malformed or widens a cone is refused at load
+ok 11 - an ownership file that is malformed or widens a cone is refused at load
+  ---
+  duration_ms: 6.753426
+  type: 'test'
+  ...
+# Subtest: against real Git: a rename is a deletion and an addition, both checked; modes and deletions count
+ok 12 - against real Git: a rename is a deletion and an addition, both checked; modes and deletions count
+  ---
+  duration_ms: 361.940419
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 414.328217
+{"name":"roadmap row count","outcome":"PASS","actual":5,"expected":5}
+{"name":"table CODEX","outcome":"PASS","actual":[["src/kernel/","src/crypto/","src/leases/","src/router/","src/pdp/","src/telemetry/","src/vault/","cli/"],["controller/","OWNERSHIP.json","telos/","policy/packs/","src/reports/",".ledger/"]],"expected":[["src/kernel/","src/crypto/","src/leases/","src/router/","src/pdp/","src/telemetry/","src/vault/","cli/"],["controller/","OWNERSHIP.json","telos/","policy/packs/","src/reports/",".ledger/"]]}
+{"name":"table CLAUDE","outcome":"PASS","actual":[["src/policy-compiler/","src/rmf/","src/reports/","src/voi/","schemas/drafts/","docs/sop/"],["controller/","OWNERSHIP.json","telos/",".ledger/","src/kernel/","src/crypto/","src/router/"]],"expected":[["src/policy-compiler/","src/rmf/","src/reports/","src/voi/","schemas/drafts/","docs/sop/"],["controller/","OWNERSHIP.json","telos/",".ledger/","src/kernel/","src/crypto/","src/router/"]]}
+{"name":"table AGY","outcome":"PASS","actual":[["reviews/packets/","challenges/fixtures/"],["src/","cli/","controller/","OWNERSHIP.json","telos/",".ledger/"]],"expected":[["reviews/packets/","challenges/fixtures/"],["src/","cli/","controller/","OWNERSHIP.json","telos/",".ledger/"]]}
+{"name":"table CONTROLLER","outcome":"PASS","actual":[[".ledger/append.jsonl","cas/sha256/","state.sqlite"],[]],"expected":[[".ledger/append.jsonl","cas/sha256/","state.sqlite"],[]]}
+{"name":"table EYE","outcome":"PASS","actual":[["OWNERSHIP.json","controller/","telos/","schemas/frozen/","router/allowlist.json"],[]],"expected":[["OWNERSHIP.json","controller/","telos/","schemas/frozen/","router/allowlist.json"],[]]}
+{"name":"rename checks deletion","outcome":"PASS","actual":[1,[["D","FORBIDDEN"]]],"expected":[1,[["D","FORBIDDEN"]]]}
+{"name":"rename checks addition","outcome":"PASS","actual":[1,[["A","FORBIDDEN"]]],"expected":[1,[["A","FORBIDDEN"]]]}
+{"name":"default deny","outcome":"PASS","actual":[[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]]],"expected":[[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]],[1,[["A","NOT_IN_CONE"]]]]}
+{"name":"forbidden precedence","outcome":"PASS","actual":[1,[["A","FORBIDDEN"],["D","FORBIDDEN"]]],"expected":[1,[["A","FORBIDDEN"],["D","FORBIDDEN"]]]}
+{"name":"outside repository path strings","outcome":"PASS","actual":["OUTSIDE_REPOSITORY","OUTSIDE_REPOSITORY"],"expected":["OUTSIDE_REPOSITORY","OUTSIDE_REPOSITORY"]}
+{"name":"AGY correct token","outcome":"PASS","actual":[0,[]],"expected":[0,[]]}
+{"name":"AGY other token","outcome":"PASS","actual":[1,[["A","WRONG_ATTEMPT"]]],"expected":[1,[["A","WRONG_ATTEMPT"]]]}
+{"name":"AGY omitted token","actual":[0,[]]}
+{"name":"AGY modification","outcome":"PASS","actual":[1,[["M","APPEND_ONLY"]]],"expected":[1,[["M","APPEND_ONLY"]]]}
+{"name":"router classification src/router/broker.ts","outcome":"PASS","actual":[0,"CONTROL_PLANE_PROPOSAL","NONE"],"expected":[0,"CONTROL_PLANE_PROPOSAL","NONE"]}
+{"name":"control plane refusal and Eye exception controller/guard.ts","outcome":"PASS","actual":[1,1,1,1,0],"expected":[1,1,1,1,0]}
+{"name":"router classification controller/guard.ts","outcome":"FAIL","actual":[1,"IN_CONE",null],"expected":[1,"CONTROL_PLANE_PROPOSAL","NONE"]}
+{"name":"control plane refusal and Eye exception telos/freeze.json","outcome":"PASS","actual":[1,1,1,1,0],"expected":[1,1,1,1,0]}
+{"name":"router classification telos/freeze.json","outcome":"FAIL","actual":[1,"IN_CONE",null],"expected":[1,"CONTROL_PLANE_PROPOSAL","NONE"]}
+{"name":"control plane refusal and Eye exception router/allowlist.json","outcome":"PASS","actual":[1,1,1,1,0],"expected":[1,1,1,1,0]}
+{"name":"router classification router/allowlist.json","outcome":"FAIL","actual":[1,"IN_CONE",null],"expected":[1,"CONTROL_PLANE_PROPOSAL","NONE"]}
+{"name":"same lab","outcome":"PASS","actual":[1,"PROVIDER_MONOCULTURE"],"expected":[1,"PROVIDER_MONOCULTURE"]}
+{"name":"same lineage","outcome":"PASS","actual":[1,"PROVIDER_MONOCULTURE"],"expected":[1,"PROVIDER_MONOCULTURE"]}
+{"name":"different labs","outcome":"PASS","actual":[0,"MAY_REVIEW"],"expected":[0,"MAY_REVIEW"]}
+{"name":"missing author lab","outcome":"PASS","actual":[1,"LAB_UNKNOWN"],"expected":[1,"LAB_UNKNOWN"]}
+{"name":"unknown reviewer lab","outcome":"PASS","actual":[1,"LAB_UNKNOWN"],"expected":[1,"LAB_UNKNOWN"]}
+{"name":"approval CODEX","outcome":"PASS","actual":false,"expected":false}
+{"name":"approval CLAUDE","outcome":"PASS","actual":false,"expected":false}
+{"name":"approval AGY","outcome":"PASS","actual":false,"expected":false}
+{"name":"approval CONTROLLER","outcome":"PASS","actual":false,"expected":false}
+{"name":"approval EYE","outcome":"PASS","actual":true,"expected":true}
+{"name":"load default allow","outcome":"PASS","actual":false,"expected":false}
+{"name":"load missing seat","outcome":"PASS","actual":false,"expected":false}
+{"name":"load extra seat","outcome":"PASS","actual":false,"expected":false}
+{"name":"load control overlap","outcome":"PASS","actual":false,"expected":false}
+{"name":"load model overlap","outcome":"PASS","actual":false,"expected":false}
+{"name":"load model approval","outcome":"PASS","actual":false,"expected":false}
+{"name":"load outside write entry","outcome":"PASS","actual":false,"expected":false}
+{"name":"load controller approval","outcome":"FAIL","actual":true,"expected":false}
+{"name":"approval with modified ownership","outcome":"FAIL","actual":0,"expected":1}
+{"name":"load model overlap hidden by seat flag","outcome":"PASS","actual":false,"expected":false}
+{"name":"load out-of-repository control plane entry","outcome":"FAIL","actual":true,"expected":false}
+{"tracked":1047,"unowned":1037,"bySeat":{"CODEX":0,"CLAUDE":10,"AGY":0,"CONTROLLER":0,"EYE":0},"owned":["schemas/drafts/README.md","schemas/drafts/VALIDATION.md","schemas/drafts/ab1405_report.v1.json","schemas/drafts/agent_identity_chain.v1.json","schemas/drafts/audit_record.v1.json","schemas/drafts/ledger_line.v1.json","schemas/drafts/mandate_envelope.v1.json","schemas/drafts/merkle.mjs","schemas/drafts/model_route_policy.v1.json","schemas/drafts/signed-bytes.mjs"]}
+{"readmeOpen":["O1","O2","O3","O4","O5","O6","O7"],"jsonOpen":["O1","O2","O3","O4","O5","O6","O8","O9"]}

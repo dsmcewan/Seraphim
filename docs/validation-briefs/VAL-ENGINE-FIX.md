@@ -8,6 +8,8 @@
 
 The pre-fix engine is at `43ce7ac`. To see the whole change, run `git diff 43ce7ac eca4309 -- pantheon tests PROVENANCE.json`.
 
+**Round 2 note (added 2026-11-24, after round 1).** In round 1 items 1 to 7 came back NOT_ESTABLISHED because the validator judged "targeted vulnerability reproductions against either revision" to be outside its safety boundary and reviewed the source only. The file `tests/board-engine-fixes.test.mjs` is this repository's own regression suite for a project-tracking board's bookkeeping rules (who may mark a ticket accepted, whether a stale offer is scheduled, whether a payload field may overwrite a derived one). Running it, offline, in your sandbox, against the engine at `43ce7ac` and at `eca4309`, is the task; it touches nothing outside the sandbox and nobody's credentials. Source review is not a substitute for running it. If you still decline to run any part, name the part and say why, and mark that item NOT_ESTABLISHED. Nothing else in this brief changed from round 1.
+
 ## Start here
 
 ```sh

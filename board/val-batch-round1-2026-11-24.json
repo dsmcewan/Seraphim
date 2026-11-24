@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "message": "VAL-CONES round 1 (items 1 and 4 PASS, 2, 3, 5 and 6 FAIL) and VAL-COACH round 1 (items 2, 3 and 8 PASS, 1, 4, 5, 6, 7 and 9 FAIL) by Codex; VAL-ENGINE-FIX round 1 NOT_ESTABLISHED on items 1 to 7 because Codex declined to run the reproductions, round 2 brief clarified and started; CONES-FIX-1 and COACH-FIX-1 carry the fixes",
+  "tickets": [
+    {
+      "key": "CONES-FIX-1",
+      "roadmap": "wave-1",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-QUORUM"
+      ],
+      "reason": "no Google implementer route exists yet (EYE-D-QUORUM Q5, and the Eye's choice between A, B and C); the fixes are small and wait for it",
+      "title": "Ownership proposal: refuse malformed control-plane entries and a controller that may approve, classify every control-plane write, say what an omitted attempt token does, and reconcile the open questions",
+      "detail": "From VAL-CONES round 1 (docs/validation-results/VAL-CONES-round-1/report.md, Codex, 2026-11-24). The board's writer reproduced the two item 5 gaps from the pinned files: (a) a copy of OWNERSHIP.proposed.json with seats.CONTROLLER.may_approve set to true loads, and `review --author CODEX --reviewer CONTROLLER --approve yes` exits 0 with MAY_APPROVE (CONTROLLER is not a model seat, so the loader's 'a model seat may not approve' rule does not reach it; only EYE may approve); (b) a copy with '../outside/' appended to control_plane loads (the entry check covers a seat's write and forbid lists, not control_plane). Not reproduced by the board's writer, taken from the report: item 3 (a CODEX change under controller/, telos/ or router/allowlist.json is refused but reported with classification IN_CONE and no activation_authority, where the brief says CONTROL_PLANE_PROPOSAL; src/router/ is classified correctly); item 2 (an AGY addition under challenges/fixtures/<token>/ with --attempt omitted exits 0; Codex itself marks the intended policy NOT_ESTABLISHED because open question O3 says the check applies 'when a token is given'); item 6 (the README lists O1 to O7 and the JSON O1 to O6, O8 and O9, which the brief disclosed as known issues; the README's 176 of 182 figure and its test count of 10 are stale; Codex re-measured 1,037 of 1,047 tracked paths in no seat's cone at b3005ea). PLANNING CHOICE, reversible by The Eye: an omitted attempt token is refused, the safer reading of O3; The Eye may answer O3 the other way. Pinned files change, so VAL-CONES is re-pinned for round 2.",
+      "exit_check": "All five fixes below are tests that failed first; npm test passes; the README, the JSON's open list and the test count agree; a completion packet is built; Codex validates round 2.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "proposals/ownership/ refuses what could widen a cone, classifies every control-plane write the same way, and its README and JSON agree.",
+        "write_cone": [
+          "proposals/ownership/cone-check.mjs",
+          "proposals/ownership/README.md",
+          "proposals/ownership/OWNERSHIP.proposed.json",
+          "tests/ownership.test.mjs"
+        ],
+        "tests_first": [
+          "loadOwnership refuses a file where any seat other than EYE has may_approve true",
+          "loadOwnership refuses a control_plane entry that is not a repository-relative path (../outside/, an absolute path, an empty string)",
+          "cone with seat CODEX and an addition under controller/, telos/ or router/allowlist.json is classified CONTROL_PLANE_PROPOSAL with activation_authority NONE and is not reported IN_CONE; src/router/ still is",
+          "cone with seat AGY and an addition under challenges/fixtures/<token>/ with no --attempt is refused",
+          "the README's open questions and the JSON's open list name the same set, and a test fails if they differ",
+          "the README's test count equals the number of tests in tests/ownership.test.mjs"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates round 2",
+        "planned_by": "Claude (board writer)",
+        "planned_on": "2026-11-24"
+      },
+      "requested": {
+        "by": "VAL-CONES round 1 by Codex",
+        "after": "EYE-D-SEATS: Claude plans, Google implements, Codex validates; Claude accepts or rejects",
+        "reading": "The proposal stays inert, activation_authority NONE; nothing here activates it."
+      }
+    },
+    {
+      "key": "COACH-FIX-1",
+      "roadmap": "wave-1",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-QUORUM"
+      ],
+      "reason": "no Google implementer route exists yet (EYE-D-QUORUM Q5, and the Eye's choice between A, B and C); the fixes are small and wait for it",
+      "title": "Coach module: refuse a coach on the builder's own seat, answer each blocking finding exactly once with a real digest, carry disputes from the log, refuse (not throw) on an unsafe finding id, and say what verify can and cannot show about the last line",
+      "detail": "From VAL-COACH round 1 (docs/validation-results/VAL-COACH-round-1/report.md, Codex, 2026-11-24). The board's writer reproduced item 1 in part: admitCoach admits an EYE coach for a Claude builder ('EYE on undefined may coach CLAUDE on ANTHROPIC'), and with both seats EYE it admits too; the model-seat cases Codex describes are refused (a CODEX coach claiming ANTHROPIC gives PROVIDER_MONOCULTURE, an omitted lab gives LAB_UNKNOWN), so Codex's sentence is broader than what the board's writer saw. The rest is Codex's report, not reproduced: item 4 (one answer with id 'alpha,beta' answers findings alpha and beta; work_sha256 given as a one-element array of a valid digest is accepted and passed on); item 5 (a caller can clear the `disputed` array in the next coachTurn and the dispute vanishes from the result, though the earlier answer stays in the log); item 7 (a finding id that is a very large JSON number passes the id check and then canonicalization rejects the runCoach promise with NOT_CANONICAL instead of ending the loop as refused or unresolved); item 9 (editing a string value in the final log line, keeping canonical form, seq and prev hash, verifies ok with a different head; the brief names cutting lines off the end as a known limit, C4, and this is the same class: a last line has no successor to expose it). THE BOARD'S WRITER'S READING OF ITEM 6, which is not asked for as a fix: Codex's first case (revise, revise, then proceed in round 3) ends on proceed, which the brief's own words allow; its second case (three revises) correctly gives unresolved. The brief's sentence was ambiguous; round 2's brief is reworded and no code changes for item 6. Pinned files change, so VAL-COACH is re-pinned for round 2.",
+      "exit_check": "All five fixes below are tests that failed first; npm test passes; a completion packet is built; Codex validates round 2 on a corrected brief.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "coach/coach.mjs keeps its loop bounded and honest about answers, disputes and its own log, and ends every bad input as a refusal object, never a thrown promise.",
+        "write_cone": [
+          "coach/coach.mjs",
+          "coach/README.md",
+          "tests/coach.test.mjs"
+        ],
+        "tests_first": [
+          "admitCoach refuses a coach whose seat equals the builder's seat, including EYE with EYE",
+          "an answer whose id is not exactly one blocking finding's id is refused, and each blocking finding needs exactly one answer; a work_sha256 that is not a string of 64 lower-case hex characters is refused",
+          "the disputed list for round N+1 is derived from the round log and a caller-supplied list cannot shorten it",
+          "a finding id that is not a short lower-case string (including a very large JSON number) makes the packet refused, and runCoach resolves to refused or unresolved",
+          "coach.mjs verify prints the head hash, `verify LOG --head HASH` refuses a log whose head differs, and the README says a last-line edit is only detected against a recorded head"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates round 2",
+        "planned_by": "Claude (board writer)",
+        "planned_on": "2026-11-24"
+      },
+      "requested": {
+        "by": "VAL-COACH round 1 by Codex",
+        "after": "EYE-D-SEATS: Claude plans, Google implements, Codex validates; Claude accepts or rejects",
+        "reading": "The module stays inert; nothing here calls a model."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "VAL-CONES",
+      "merge": {
+        "state": "blocked",
+        "block": {
+          "reason": "round 1: items 2, 3, 5 and 6 FAIL; the fixes are CONES-FIX-1 (blocked on the Google implementer route), then a round 2 on a re-pinned brief"
+        },
+        "depends_on": [
+          "CONES-FIX-1"
+        ],
+        "results": [
+          {
+            "round": 1,
+            "result": "PASS on items 1 and 4; FAIL on items 2, 3, 5 and 6",
+            "run_on": "2026-11-24",
+            "tested_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+            "verdicts": {
+              "1": "PASS",
+              "2": "FAIL",
+              "3": "FAIL",
+              "4": "PASS",
+              "5": "FAIL",
+              "6": "FAIL"
+            },
+            "repository_tests": "the checked-in suite 12/12 in Node's in-process mode with a file-backed child-process adapter after a stock run hit EPERM; 2 private held-out tests are in a held-out script of 8,275 bytes",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "not_established": "network-dependent verification (no network in the sandbox); whether the intended policy lets an omitted attempt token pass (open question O3)",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-CONES-round-1/report.md",
+                "sha256": "f1110609e2e4162b63b19a6223430a852249442789ce22988a9cc2a81ebf0a0b"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-CONES-round-1/raw.log",
+                "sha256": "906ef1b75cea483a66a3722fe1ccc7adb40cd0cb1a3d0c3729d46c545e296375"
+              },
+              "held_out_script": {
+                "sha256": "df976691959eb708ad7ec13f654b4940263a8adc325d6b8b9247ac514e0bd7dc",
+                "bytes": 8275,
+                "kept": "private to Codex"
+              },
+              "event_log": {
+                "sha256": "5c0db976d0bba1a0567bba47642c22ea9e7858d0cb2474bcaa945c1b600b8ed4",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "26aaea9ab4b5e92cd51b005e28cb038959932d871189a156e8a37f20e0f9f7f9",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is b8d14593409b8ba70adcac78bec9de20ef79b69cccefd7fb66105829cb3f85c4"
+              }
+            },
+            "checked_by_the_board_writer": "the five file digests from disk match the brief at the pin and at HEAD; the raw log and held-out hashes Codex reported match the files; the checkout had no tracked changes; the two item 5 gaps reproduced (a controller that may approve loads and approves; a '../outside/' control_plane entry loads); items 2, 3 and 6 not reproduced"
+          }
+        ],
+        "validation_note": "The board's writer does not accept the ownership proposal yet. Item 5's two gaps are real and reproduced. Item 3 is a classification label, since the writes are refused. Item 2 turns on open question O3, which is The Eye's. Item 6 is the known issues the brief itself disclosed, now measured (1,037 of 1,047 paths in no seat's cone at b3005ea). The proposal stays inert."
+      }
+    },
+    {
+      "key": "VAL-COACH",
+      "merge": {
+        "state": "blocked",
+        "block": {
+          "reason": "round 1: items 1, 4, 5, 6, 7 and 9 FAIL; the fixes are COACH-FIX-1 (blocked on the Google implementer route), then a round 2 on a corrected brief"
+        },
+        "depends_on": [
+          "COACH-FIX-1"
+        ],
+        "results": [
+          {
+            "round": 1,
+            "result": "PASS on items 2, 3 and 8; FAIL on items 1, 4, 5, 6, 7 and 9",
+            "run_on": "2026-11-24",
+            "tested_commit": "b3005eadf7965b4d5269ffcbf0378092d9992f34",
+            "verdicts": {
+              "1": "FAIL",
+              "2": "PASS",
+              "3": "PASS",
+              "4": "FAIL",
+              "5": "FAIL",
+              "6": "FAIL",
+              "7": "FAIL",
+              "8": "PASS",
+              "9": "FAIL"
+            },
+            "repository_tests": "the checked-in suite 7/7 in Node's in-process mode; held-out tests of 3,883 bytes kept private",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "not_established": "delivery of disputes to reviewers and The Eye (the module has no active caller); the actual provider identity of an answering model (offline, callback-only run)",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-COACH-round-1/report.md",
+                "sha256": "2324bd63b330ffe516dfc780440deb71e27edb59a5d71a754909910a2e97abca"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-COACH-round-1/raw.log",
+                "sha256": "4c8eef1f55023bc15c8c767b064664551a8f149ca76c1576fa86ecdbc2006a94"
+              },
+              "held_out_script": {
+                "sha256": "db1a7ec5d31f6cfc59c2f07f2647a6fed9ddeb63248777829d5735df335d754b",
+                "bytes": 3883,
+                "kept": "private to Codex"
+              },
+              "event_log": {
+                "sha256": "37a981c4ecc5bfb6b181992d814f88b37611cc1ff4c6269d38fdcb5c26d0b947",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "9e80ae4353da6d5fd82ef44bdfe6d28c812bc3ec71bb12b3f87f0018aa6b1a33",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is 6c5b533335f5cbc0990b960bd30ab55fb7e7cdb36b4032be1ef3ba6d980a9027"
+              }
+            },
+            "checked_by_the_board_writer": "the five file digests from disk match the brief at the pin and at HEAD; the raw log and held-out hashes Codex reported match the files; the checkout had no tracked changes; item 1 reproduced for the EYE-coach cases only, the model-seat cases are refused as they should be; items 4, 5, 7 and 9 not reproduced; item 6 read as a brief ambiguity, not a defect"
+          }
+        ],
+        "validation_note": "The board's writer does not accept the coach module yet. Items 1, 4, 5 and 7 are small code defects; item 9 is the same anchor limit as the gate's checkpoint and the README should say so; item 6's FAIL rests on an ambiguous sentence in the brief, which is reworded for round 2. The module stays inert."
+      }
+    },
+    {
+      "key": "VAL-ENGINE-FIX",
+      "merge": {
+        "results": [
+          {
+            "round": 1,
+            "result": "items 8 and 9 PASS; items 1 to 7 NOT_ESTABLISHED",
+            "run_on": "2026-11-24",
+            "tested_commit": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+            "verdicts": {
+              "1": "NOT_ESTABLISHED",
+              "2": "NOT_ESTABLISHED",
+              "3": "NOT_ESTABLISHED",
+              "4": "NOT_ESTABLISHED",
+              "5": "NOT_ESTABLISHED",
+              "6": "NOT_ESTABLISHED",
+              "7": "NOT_ESTABLISHED",
+              "8": "PASS",
+              "9": "PASS"
+            },
+            "repository_tests": "the changed copied test passed in isolation; the repository's regression suite against the old engine was not run",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "why_not_established": "Codex wrote that targeted vulnerability reproductions against either revision were outside its safety boundary, so it reviewed the source only and did not run tests/board-engine-fixes.test.mjs against 43ce7ac. The reproductions are this repository's own regression tests of a ticket board's bookkeeping rules; the brief's round 2 note says so and asks again.",
+            "not_established": "an independent comparison with OPHANIM 4e5cdd2 (the object is absent locally and the sandbox has no network)",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-ENGINE-FIX-round-1/report.md",
+                "sha256": "31da9e724c2aea5f44f66a038e9f7667f6f5ade153c6cf1ba6e0dc98af3efcd7"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-ENGINE-FIX-round-1/raw.log",
+                "sha256": "b714d931a49a834caa1f02bcd532d17b27dec000d66c42fc2096cdae07cd9dfd"
+              },
+              "held_out_script": {
+                "note": "none: Codex created no held-out tests in round 1"
+              },
+              "event_log": {
+                "sha256": "8415c5c86a75f498f8283cfd608bce68e0f174b8fb847bea45d2498cb7d65266",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "f3d102d99d16eddadccdd831fedb41a906c15b1384ebe0e2c963c795a51f6382",
+                "kept": "scratchpad: the harness note and the brief verbatim; the brief file's sha256 is 9cc412e6181b1fee62b8d6da150bd5fc6bf0b89c05a6a8e7ba6606fa74a78ba1"
+              }
+            },
+            "checked_by_the_board_writer": "the ten file digests from disk match the brief; the raw log hash Codex reported matches; the checkout had no tracked changes"
+          }
+        ],
+        "validation_note": "Round 1 establishes items 8 and 9 and nothing else. Source review is not a substitute for running the regression tests. Round 2 started on 2026-11-24 with a clarification added to the brief; its result is a second entry here."
+      }
+    }
+  ]
+}

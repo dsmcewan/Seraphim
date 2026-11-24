@@ -1,0 +1,75 @@
+b3005eadf7965b4d5269ffcbf0378092d9992f34
+980162ad3f0d13c8387aea6e1c9c1f9742b86ca10775f5090a34dd18a214de2b  coach/coach.mjs
+c17461aff1377d10fc742441fb9de33bee3184dfba6f419aae3d484669731082  coach/README.md
+26ec00c810edccee7efd7ee47f08179bf87be66a83b7923712587864c022f2fe  tests/coach.test.mjs
+07df45a94d94c18ed79e5510ba5b49f75fa2349c4abaf3cd451e48430b2f4e79  proposals/ownership/cone-check.mjs
+81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5  schemas/drafts/signed-bytes.mjs
+v22.23.4
+db1a7ec5d31f6cfc59c2f07f2647a6fed9ddeb63248777829d5735df335d754b  .codex-validation/held-out.mjs
+3883 .codex-validation/held-out.mjs
+TAP version 13
+# Subtest: who may coach: another lab's model seat, never the builder, its lab, its lineage, or an unstated lab
+ok 1 - who may coach: another lab's model seat, never the builder, its lab, its lineage, or an unstated lab
+  ---
+  duration_ms: 5.098197
+  type: 'test'
+  ...
+# Subtest: a coach packet: three assessments, never approval; a blocking finding carries evidence and a correction
+ok 2 - a coach packet: three assessments, never approval; a blocking finding carries evidence and a correction
+  ---
+  duration_ms: 0.787085
+  type: 'test'
+  ...
+# Subtest: the builder answers every blocking finding exactly once, addressed or disputed with a reason
+ok 3 - the builder answers every blocking finding exactly once, addressed or disputed with a reason
+  ---
+  duration_ms: 0.420929
+  type: 'test'
+  ...
+# Subtest: the loop: revise, an answer, then proceed; the coach is a recorded contribution; the log verifies
+ok 4 - the loop: revise, an answer, then proceed; the coach is a recorded contribution; the log verifies
+  ---
+  duration_ms: 343.713558
+  type: 'test'
+  ...
+# Subtest: a dispute is carried, not overruled; escalate and the round bound never become proceed
+ok 5 - a dispute is carried, not overruled; escalate and the round bound never become proceed
+  ---
+  duration_ms: 3.176472
+  type: 'test'
+  ...
+# Subtest: nothing is taken from a refused coach, packet, model or answer
+ok 6 - nothing is taken from a refused coach, packet, model or answer
+  ---
+  duration_ms: 1.710918
+  type: 'test'
+  ...
+# Subtest: rotation (EYE-D-COACH C1): the seat or lab that coached a piece of work never validates it
+ok 7 - rotation (EYE-D-COACH C1): the seat or lab that coached a piece of work never validates it
+  ---
+  duration_ms: 1.226141
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 392.811467
+Repository suite exit: 0
+1 EYE admission: same lab, same seat, missing lab [ true, true, true ]
+4 forwarded digest type: string
+4 one comma-joined answer for two findings: proceed
+4 forwarded digest type: object
+4 array digest: proceed
+5 disputes returned: 0
+6 third round: 3 proceed
+7 malformed packet rejected promise: NOT_CANONICAL: only safe integers are signed, got 10000000000000000
+Held-out probe exit: 0
+{"ok":true,"lines":2,"head":"83857e870c932e6884b88536b1fda0efa9815c6073d07f299567d4a39f3d6a66"}
+Clean CLI exit: 0
+{"ok":true,"lines":2,"head":"d653f346fe6ed62c8c8b6ca7fa31eb40e0ea6c531e04c6c64655c6c0e93c3e09"}
+Edited CLI exit: 0

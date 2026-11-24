@@ -1,0 +1,416 @@
+eca43094cc19b40a13f4fb8401cc505ae0a05981
+bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9  pantheon/src/board/controller.mjs
+c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f  pantheon/src/board/merge.mjs
+a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af  pantheon/src/board/integrate.mjs
+b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d  pantheon/src/board/refs.mjs
+6e3ecab9fc9ce3f8d44c394a68c69471873505f0d9f4560a683b143344ed0076  pantheon/src/board/policy.mjs
+97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0  pantheon/tests/board-merge.test.mjs
+fe67a1b08243fd4f81e927cc1d9dc78770ace828d9c3b53d83b37e6e812f2c22  pantheon/tests/board-helper.mjs
+e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f  tests/board-engine-fixes.test.mjs
+0fd2e39c2f42e39cbab5c60480d510d7d0461d32bfe1b7306d03a5d10d5acf01  PROVENANCE.json
+9c4001583d778b9fd3f2c3ad6bde367572066a3c570239ed6109100344a58aa5  tests/lib/provenance.mjs
+diff --git a/pantheon/tests/board-merge.test.mjs b/pantheon/tests/board-merge.test.mjs
+index 574c27c..03f60ed 100644
+--- a/pantheon/tests/board-merge.test.mjs
++++ b/pantheon/tests/board-merge.test.mjs
+@@ -104,7 +104,7 @@ test("a fast-forward does not bypass bound-review", () => withBoard(async (board
+ 
+ test("a blocking finding blocks even alongside an approval from another vendor", () => withBoard(async (board) => {
+   const { ref, slot } = await seeded(board);
+-  const { wip, bytes } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
++  const { wip, bytes, entryCid } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
+   await review(board, { slot, rev: 1, bytes, verdict: "approve", from: wip });
+   await review(board, { slot, rev: 1, bytes, verdict: "request_changes",
+     findings: [{ severity: "block", loc: "lock.mjs:12", note: "no generation token; a slow holder still wins" }],
+@@ -115,7 +115,9 @@ test("a blocking finding blocks even alongside an approval from another vendor",
+   assert.equal(m.ok, false);
+   assert.match(m.why, /1 blocking finding/);
+ 
+-  const ap = approvalFor(board.store, board.refs.resolve(wip), { links: { bytes } });
++  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the real entry, as approvalFor's contract says. A
++  // stub carrying only links.bytes names no slot, and a critique now stands only for its own slot.
++  const ap = approvalFor(board.store, board.refs.resolve(wip), board.store.get(entryCid));
+   assert.equal(ap.critiques, 2);
+   assert.equal(ap.approvals, 1);
+   assert.equal(ap.blocks, 1);
+pantheon/src/board/controller.mjs:281:        const ap = approvalFor(store, o.commit, store.get(a.cid));
+pantheon/src/board/merge.mjs:87:export function approvalFor(store, fromCommit, artifactEntry) {
+pantheon/src/board/merge.mjs:150:        const ap = approvalFor(store, from, entry);
+ PROVENANCE.json                     |  25 ++++
+ pantheon/src/board/controller.mjs   |  45 ++++++--
+ pantheon/src/board/integrate.mjs    |   7 +-
+ pantheon/src/board/merge.mjs        |  30 ++++-
+ pantheon/src/board/refs.mjs         |  38 +++---
+ pantheon/tests/board-merge.test.mjs |   6 +-
+ tests/board-engine-fixes.test.mjs   | 224 ++++++++++++++++++++++++++++++++++++
+ 7 files changed, 346 insertions(+), 29 deletions(-)
+{
+  "packages/ledger/chain.mjs": {
+    "sha256": "sha256:feaa5a796da633d9e3c89b4779a7b00a8109d36ec7dd3b0ff4e0b59d9519e4d6",
+    "why": "A reader that catches another process mid-append read the live tail as a torn append and refused (OPHANIM CI 2026-11-21, KD2-8). read() now reads again while a live writer holds the lock, until the line is complete or lockTimeoutMs passes; a tail with no writer, a stale lock, or a writer refusing its own torn tail is still refused, and nothing is repaired or discarded. append() now loops until every byte is written, so a short write cannot leave a half line. Ported from OPHANIM PR #91 commit d58ca4b, which never landed in OPHANIM.",
+    "ticket": "KG-LEDGER-RACE"
+  },
+  "packages/ledger/tests/append.test.mjs": {
+    "sha256": "sha256:ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+    "why": "Two tests for KG-LEDGER-RACE: d58ca4b's test that a reader sees a complete signed append while a worker writer has published only the first half (and that the same missing newline with no writer is refused), and a Seraphim test that an append refuses a torn tail at once rather than waiting out the lock timeout.",
+    "ticket": "KG-LEDGER-RACE"
+  },
+  "pantheon/src/board/controller.mjs": {
+    "sha256": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+    "why": "Three of the six engine flaws in the local builder's report of 2026-11-23 (The Eye's decision EYE-D-ENGINE-FIX). BUG-BOARD-SLOT-CLOBBER: boardState's projections, and acceptanceStatus's list of a branch's artifacts, spread the payload last, so a work_item carrying {slot, cid, links} was projected as occupying a slot it does not, and an artifact naming another revision's cid borrowed that revision's passing run; the payload now goes first and the derived fields after it. BUG-BOARD-SELF-ACCEPT: artifacts are projected with their author, and acceptanceStatus treats an unknown maker as not independent instead of counting every seat's run. BUG-BOARD-OFFER-DRIFT: each offer lists the artifact slots where its ref's head no longer carries what was offered (an offered slot moved or removed, or an artifact the offer never named), and the integrate trigger drops a drifted offer. Reproductions and deliberate breaks: tests/board-engine-fixes.test.mjs.",
+    "ticket": "EYE-D-ENGINE-FIX"
+  },
+  "pantheon/src/board/integrate.mjs": {
+    "sha256": "sha256:a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+    "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): reviewAck, which ship()'s REVIEW gate reads, uses merge.mjs's standingCritiques, the same rule as approvalFor, instead of matching critiques by content digest across history.",
+    "ticket": "EYE-D-ENGINE-FIX"
+  },
+  "pantheon/src/board/merge.mjs": {
+    "sha256": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+    "why": "Two of the six engine flaws (EYE-D-ENGINE-FIX). BUG-BOARD-OURS-POLICY: the \"ours\" policy declared for the root ticket was never implemented and fell through to take-theirs; planMerge now keeps ours for such a slot whichever side moved. BUG-BOARD-APPROVAL-LAUNDER: approvalFor matched critiques by content digest across history; the new standingCritiques counts only a reviewer's current critique head in the commit's tree, for the artifact's own slot, bound to its bytes, with board visibility, and an entry that names no slot finds none. Reproductions: tests/board-engine-fixes.test.mjs.",
+    "ticket": "EYE-D-ENGINE-FIX"
+  },
+  "pantheon/src/board/refs.mjs": {
+    "sha256": "sha256:b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+    "why": "BUG-BOARD-LEASE-FENCE (EYE-D-ENGINE-FIX): the lease fence read item covers only from the tree being landed, so a seat could list a leased item's artifact under an item it leased itself, or land a tree with no items, and move the artifact. Covers now come from the landed tree, the tree it replaces and every board ref's head, and every active lease covering a changed slot must be the one presented. Reproductions: tests/board-engine-fixes.test.mjs.",
+    "ticket": "EYE-D-ENGINE-FIX"
+  },
+  "pantheon/tests/board-merge.test.mjs": {
+    "sha256": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+    "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): one call in \"a blocking finding blocks even alongside an approval from another vendor\" passed approvalFor a stub {links: {bytes}}, which approvalFor's own contract says not to do; under the standing-critique rule a stub names no slot and finds nothing. It now passes the real artifact entry; the test's four assertions (2 critiques, 1 approval, 1 block, not ok) are unchanged.",
+    "ticket": "EYE-D-ENGINE-FIX"
+  }
+}
+v22.23.4
+diff --git a/pantheon/src/board/controller.mjs b/pantheon/src/board/controller.mjs
+index 7b428bc..f60eb5a 100644
+--- a/pantheon/src/board/controller.mjs
++++ b/pantheon/src/board/controller.mjs
+@@ -27,14 +27,21 @@ export function boardState({ store, refs, runtime = null, ref }) {
+ 
+   const ticket = bySlot.ticket?.payload ?? null;
+   const plan = bySlot.plan?.payload ?? null;
++  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SLOT-CLOBBER): the payload is spread FIRST and the fields the
++  // engine derives -- slot, cid, links, bytes, author -- are written after it. Spread last, a work_item
++  // carrying {slot: "item:PUBLIC"} (the validator does not refuse extra payload fields) was projected
++  // as occupying a slot it does not. An artifact's projected slot is its key without the "artifact:"
++  // prefix, the form its payload and every critique use; it is read from the tree, not the payload.
++  // BUG-BOARD-SELF-ACCEPT: an artifact carries its author, so acceptance can tell the maker's own run
++  // from an independent one on every ref, not only when judging an offer.
+   const items = Object.entries(bySlot).filter(([s]) => s.startsWith("item:"))
+-    .map(([slot, e]) => ({ slot, cid: e.cid, links: e.links, ...e.payload }));
++    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid, links: e.links }));
+   const artifacts = Object.entries(bySlot).filter(([s]) => s.startsWith("artifact:"))
+-    .map(([slot, e]) => ({ slot, cid: e.cid, bytes: e.links.bytes, ...e.payload }));
++    .map(([slot, e]) => ({ ...e.payload, slot: slot.slice("artifact:".length), cid: e.cid, bytes: e.links.bytes, author: e.author }));
+   const decisions = Object.entries(bySlot).filter(([s]) => s.startsWith("decision:"))
+-    .map(([slot, e]) => ({ slot, cid: e.cid, ...e.payload }));
++    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid }));
+   const hypotheses = Object.entries(bySlot).filter(([s]) => s.startsWith("hypothesis:"))
+-    .map(([slot, e]) => ({ slot, cid: e.cid, visibility: e.visibility, author: e.author, ...e.payload }));
++    .map(([slot, e]) => ({ ...e.payload, slot, cid: e.cid, visibility: e.visibility, author: e.author }));
+   const critiques = commit ? entriesOfKind(store, commit, "critique") : [];
+   const evidence = commit ? ["repro", "search", "trace"].flatMap(k => entriesOfKind(store, commit, k)) : [];
+ 
+@@ -50,9 +57,21 @@ export function boardState({ store, refs, runtime = null, ref }) {
+     let at = null, parseWhy = null;
+     try { at = refs.resolve(i.offer_ref); } catch (e) { parseWhy = String(e?.message ?? e); }
+     const offered = (i.links?.offer ?? []).map(read);
++    const offeredArtifacts = offered.filter(e => e.kind === "artifact")
++      .map(e => ({ ...e.payload, cid: e.cid, bytes: e.links.bytes, author: e.author }));
++    // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OFFER-DRIFT): an offer names revisions, but integrating it
++    // merges the offer ref's CURRENT head. Every artifact slot where that head no longer carries what
++    // was offered -- an offered slot moved or removed, or an artifact the offer never named that differs
++    // from this ref's -- is drift, and an offer with drift is not integrable until it is offered again.
++    const atSlots = at ? treeSlots(store, at) : {};
++    const offeredCids = new Set(offeredArtifacts.map(a => a.cid));
++    const drifted = at ? [...new Set([
++      ...offeredArtifacts.filter(a => atSlots[`artifact:${a.slot}`] !== a.cid).map(a => `artifact:${a.slot}`),
++      ...Object.entries(atSlots).filter(([s, c]) => s.startsWith("artifact:") && !offeredCids.has(c) && slots[s] !== c).map(([s]) => s),
++    ])].sort() : [];
+     return {
+       item: i.key, ref: i.offer_ref, commit: at,
+-      artifacts: offered.filter(e => e.kind === "artifact").map(e => ({ cid: e.cid, bytes: e.links.bytes, ...e.payload })),
++      artifacts: offeredArtifacts, drifted,
+       why: at ? null : `item ${i.key} offers ${i.offer_ref}, which resolves to nothing${parseWhy ? ` (${parseWhy})` : ""}`,
+     };
+   });
+@@ -78,7 +97,9 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
+     : ["repro", "search", "trace"].flatMap(k => entriesOfKind(store, from, k));
+   const artifacts = from === undefined ? state.artifacts
+     : Object.entries(treeSlots(store, from)).filter(([s]) => s.startsWith("artifact:"))
+-        .map(([slot, cid]) => { const e = store.get(cid); return { slot, cid, ...e.payload, author: e.author }; });
++        // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SLOT-CLOBBER): derived fields after the payload here too. Spread
++        // last, an artifact whose payload named another revision's cid borrowed that revision's passing run.
++        .map(([slot, cid]) => { const e = store.get(cid); return { ...e.payload, slot: slot.slice("artifact:".length), cid, author: e.author }; });
+   const rows = state.ticket.acceptance.map(a => {
+     if (a.type === "tests") {
+       // A green run only counts if it CITES a revision in scope.
+@@ -101,7 +122,10 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
+         const maker = makerOf(target);
+         if (!h.author) return false;
+         if (h.author.mode === "controller" || h.author.vendor === "controller") return true;
+-        return !maker || h.author.vendor !== maker.vendor;
++        // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-SELF-ACCEPT): an artifact whose maker is unknown fails
++        // CLOSED. `!maker || ...` counted every seat's run as independent whenever the author was missing,
++        // which it always was on the shipping ref's projection.
++        return Boolean(maker) && h.author.vendor !== maker.vendor;
+       };
+       const pass = hits.find(h => h.payload.exit === 0 && independent(h));
+       const selfPass = hits.find(h => h.payload.exit === 0 && !independent(h));
+@@ -112,7 +136,9 @@ export function acceptanceStatus({ store, state, artifact, from = undefined }) {
+         // a brief built for a checker has to be able to show the FAILURE, and its output.
+         runs: hits.map(h => ({ cid: h.cid, exit: h.payload.exit, excerpt: h.links.excerpt ?? null })),
+         why: pass ? `exit 0 recorded by ${shortCid(pass.cid)}, run against ${shortCid(pass.links.derived_from.find(d => targets.includes(d)))}`
+-          : selfPass ? `exit 0 recorded by ${shortCid(selfPass.cid)}, but by the artifact's own author (${selfPass.author?.vendor ?? "unknown"}); the maker's green does not close the gate`
++          : selfPass ? (makerOf((selfPass.links.derived_from ?? []).find(d => targets.includes(d)))
++            ? `exit 0 recorded by ${shortCid(selfPass.cid)}, but by the artifact's own author (${selfPass.author?.vendor ?? "unknown"}); the maker's green does not close the gate`
++            : `exit 0 recorded by ${shortCid(selfPass.cid)}, but the artifact's author is unknown, so no seat's run can be shown independent of it`)
+           : hits.length ? `ran with exit ${hits[0].payload.exit}`
+           : targets.length === 0 ? `nothing in scope for \`${a.cmd}\` to have run against`
+           : unbound.length ? `${unbound.length} run(s) of \`${a.cmd}\` on the board, none of which cites ${artifact ? shortCid(artifact.cid) : "an artifact in scope"}; a pass that names no revision is a pass on nothing`
+@@ -248,6 +274,9 @@ export const TRIGGERS = [
+     needs_lease: ["tree"], writes: ["artifact:*", "item:*"],
+     when: ({ store, state }) => state.offers.flatMap(o => {
+       if (!o.commit) return [];
++      // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OFFER-DRIFT): merge_from is the whole ref, so an offer whose
++      // ref has moved past the offered revision would integrate bytes nobody offered or reviewed.
++      if (o.drifted.length) return [{ drop: `${o.ref} has moved past the offered revision (${o.drifted.join(", ")}); offer it again` }];
+       return o.artifacts.map(a => {
+         const ap = approvalFor(store, o.commit, store.get(a.cid));
+         const acc = acceptanceStatus({ store, state, artifact: a, from: o.commit });
+diff --git a/pantheon/src/board/integrate.mjs b/pantheon/src/board/integrate.mjs
+index b249d02..be0804d 100644
+--- a/pantheon/src/board/integrate.mjs
++++ b/pantheon/src/board/integrate.mjs
+@@ -16,8 +16,8 @@
+ //
+ // Output is exactly one board commit, or a no-op refusal that leaves HEAD where it was. There is no
+ // partial ship.
+-import { treeSlots, changedSlots, putTree, putCommit, entriesOfKind } from "./dag.mjs";
+-import { planMerge, mergeBase, DEFAULT_POLICY } from "./merge.mjs";
++import { treeSlots, changedSlots, putTree, putCommit } from "./dag.mjs";
++import { planMerge, mergeBase, standingCritiques, DEFAULT_POLICY } from "./merge.mjs";
+ import { boardState, boardStatus, acceptanceStatus } from "./controller.mjs";
+ import { parseRef } from "./refs.mjs";
+ import { authorClassOf, VENDORS } from "./schema.mjs";
+@@ -51,7 +51,8 @@ export function reviewAck(store, fromCommit, artifactEntry) {
+   const target = artifactEntry?.links?.bytes;
+   const maker = artifactEntry?.author?.vendor ?? null;
+   if (!target) return { ok: false, why: "the artifact has no bytes link, so nothing can be bound to it" };
+-  const bound = entriesOfKind(store, fromCommit, "critique").filter(c => c.links.target === target);
++  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the same standing-critique rule as approvalFor.
++  const bound = standingCritiques(store, fromCommit, artifactEntry);
+   const blocks = bound.filter(c => c.payload.findings.some(f => f.severity === "block"));
+   const approvals = bound.filter(c => c.payload.verdict === "approve");
+   const sameLab = approvals.filter(c => c.author.vendor === maker);
+diff --git a/pantheon/src/board/merge.mjs b/pantheon/src/board/merge.mjs
+index 464ede0..9628862 100644
+--- a/pantheon/src/board/merge.mjs
++++ b/pantheon/src/board/merge.mjs
+@@ -12,7 +12,7 @@
+ // artifact moves only with an approving critique of that exact cid" would hold for merges and not
+ // for the common case, which is the one that ships.
+ import { parseRef } from "./refs.mjs";
+-import { treeSlots, putTree, putCommit, changedSlots, entriesOfKind } from "./dag.mjs";
++import { treeSlots, putTree, putCommit, changedSlots } from "./dag.mjs";
+ import { shortCid } from "./canon.mjs";
+ 
+ import { POLICIES, DEFAULT_POLICY, policyFor } from "./policy.mjs";
+@@ -67,11 +67,27 @@ export const mergeBase = (store, a, b) => mergeBases(store, a, b)[0] ?? null;
+  * `artifactEntry` must be the real entry, not a stub carrying only `links.bytes`: the maker's vendor
+  * is what the clause is about, and a stub silently made the check unenforceable.
+  */
++/**
++ * SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the critiques that STAND for an artifact at a
++ * commit. Matching on the content digest alone, across history, let three things pass for an approval:
++ * an approval of another slot whose bytes happen to match, an approval its reviewer has since replaced
++ * (history keeps it; the tree does not), and a critique kept off the board. A standing critique is a
++ * reviewer's current head in this commit's tree, for this artifact's own slot, bound to these bytes,
++ * and visible on the board. approvalFor and integrate.mjs's reviewAck both read this one rule.
++ */
++export function standingCritiques(store, commit, artifactEntry) {
++  const target = artifactEntry?.links?.bytes, slot = artifactEntry?.payload?.slot;
++  if (!commit || !target || typeof slot !== "string") return [];
++  return Object.entries(treeSlots(store, commit))
++    .filter(([s]) => s.startsWith("critique:"))
++    .map(([, cid]) => ({ cid, ...store.get(cid) }))
++    .filter(c => c.kind === "critique" && c.payload?.target?.slot === slot && c.links?.target === target && c.visibility === "board");
++}
++
+ export function approvalFor(store, fromCommit, artifactEntry) {
+   const target = artifactEntry.links.bytes;
+   const maker = artifactEntry.author?.vendor ?? null;
+-  const critiques = entriesOfKind(store, fromCommit, "critique")
+-    .filter(c => c.links.target === target);
++  const critiques = standingCritiques(store, fromCommit, artifactEntry);
+   const approvals = critiques.filter(c => c.payload.verdict === "approve");
+   const blocks = critiques.filter(c => c.payload.findings.some(f => f.severity === "block"));
+   const crossLab = approvals.filter(c => c.author.vendor !== maker);
+@@ -119,6 +135,14 @@ export function planMerge({ store, into, from, table = DEFAULT_POLICY, only = nu
+       decisions.push({ slot, policy, action: "out-of-scope", why: `this merge carries ${only.join(", ")} only` });
+       continue;
+     }
++    // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-OURS-POLICY): "ours" was declared for the root ticket and never
++    // implemented, so it fell through to take-theirs and any merge could replace the ticket. A slot under
++    // "ours" is never taken from the incoming side, whichever side moved; it changes only by a direct write
++    // to the ref that holds it.
++    if (policy === "ours") {
++      decisions.push({ slot, policy, action: "keep-ours", why: `ours: ${slot} is never taken from the incoming side` });
++      continue;
++    }
+ 
+     const take = () => {
+       if (policy === "bound-review") {
+diff --git a/pantheon/src/board/refs.mjs b/pantheon/src/board/refs.mjs
+index 01efd43..155a8cb 100644
+--- a/pantheon/src/board/refs.mjs
++++ b/pantheon/src/board/refs.mjs
+@@ -201,25 +201,37 @@ export function openRefs(root, { runtime = null, store = null, readOnly = false,
+           const active = r => { const l = table[r]; return l && l.state === "active" && Date.parse(l.expires_at) > now ? l : null; };
+           // Artifact slots are covered by the item that lists them. Read from the tree being LANDED, so
+           // a raw caller cannot route around publish() -- both halves of the fence live here now.
++          //
++          // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-LEASE-FENCE): read from the landed tree ALONE, the cover
++          // was whatever the writer's own tree said. A seat listing another item's artifact under an item
++          // it had leased itself (sorted later, its cover replaced the holder's), or landing a tree with no
++          // items at all, moved a leased artifact. Covers now come from the tree being landed, the tree it
++          // replaces, and every board ref's head, and EVERY active lease that covers a changed slot must be
++          // the one presented: a write can present one lease, so a slot two leases cover is held, not shared.
+           const covered = new Map();
+           if (store) {
+-            for (const [slot, cid] of Object.entries(treeSlots(store, next))) {
+-              if (!slot.startsWith("item:")) continue;
+-              const l = active(slot); if (!l) continue;
+-              for (const a of store.get(cid)?.payload?.artifact_slots ?? []) covered.set(a, { resource: slot, l });
++            const heads = new Set([next, base, ...list().filter(r => r.name.startsWith("refs/board/")).map(r => r.cid)].filter(Boolean));
++            for (const head of heads) {
++              for (const [slot, cid] of Object.entries(treeSlots(store, head))) {
++                if (!slot.startsWith("item:")) continue;
++                const l = active(slot); if (!l) continue;
++                for (const a of store.get(cid)?.payload?.artifact_slots ?? []) {
++                  if (!covered.has(a)) covered.set(a, new Map());
++                  covered.get(a).set(slot, l);
++                }
++              }
+             }
+           }
+           for (const slot of changedSlots) {
+             const direct = active(slot);
+-            const via = covered.get(slot);
+-            if (!direct && !via) continue;
+-            const resource = direct ? slot : via.resource, l = direct ?? via.l;
+-            if (!lease || lease.resource !== resource) {
+-              return { ok: false, code: "LEASE_REQUIRED",
+-                why: `${slot} is ${direct ? "under" : `listed by ${resource}, which is under`} an active lease (held by ` +
+-                  `${l.holder?.seat_id ?? "?"} at gen ${l.gen}); a write that moves it must present that lease. ` +
+-                  `Omitting the lease is not a way around the fence.` };
+-            }
++            const holders = [...(direct ? [[slot, direct, true]] : []), ...[...(covered.get(slot) ?? [])].map(([r, l]) => [r, l, false])];
++            const unmet = holders.find(([resource]) => !lease || lease.resource !== resource);
++            if (!unmet) continue;
++            const [resource, l, isDirect] = unmet;
++            return { ok: false, code: "LEASE_REQUIRED",
++              why: `${slot} is ${isDirect ? "under" : `listed by ${resource}, which is under`} an active lease (held by ` +
++                `${l.holder?.seat_id ?? "?"} at gen ${l.gen}); a write that moves it must present that lease. ` +
++                `Omitting the lease is not a way around the fence.` };
+           }
+         }
+ 
+pantheon/src/board/artifacts.mjs:45:    if (!reviewAck(store, commit, art).ok ||
+pantheon/src/board/controller.mjs:281:        const ap = approvalFor(store, o.commit, store.get(a.cid));
+pantheon/src/board/integrate.mjs:50:export function reviewAck(store, fromCommit, artifactEntry) {
+pantheon/src/board/integrate.mjs:197:  const reviews = artifacts.map(a => ({ slot: a.slot, ...reviewAck(store, fromCid, a.entry) }));
+pantheon/src/board/merge.mjs:87:export function approvalFor(store, fromCommit, artifactEntry) {
+pantheon/src/board/merge.mjs:150:        const ap = approvalFor(store, from, entry);
+{
+  problems: [],
+  currentFiles: 'sha256:8cc28401ce660a56bdd691c97b0c4fd34f404ac51eac5275a751d6dde741a74e',
+  priorFiles: 'sha256:8cc28401ce660a56bdd691c97b0c4fd34f404ac51eac5275a751d6dde741a74e',
+  unchanged: true
+}
+fatal: Not a valid object name 4e5cdd2
+TAP version 13
+# Subtest: a blocking finding blocks even alongside an approval from another vendor
+ok 1 - a blocking finding blocks even alongside an approval from another vendor
+  ---
+  duration_ms: 43.102417
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.519265
+// Slot policies, in their own module so both merge.mjs (the resolver) and refs.mjs (the gate on the
+// shipping ref) can read them without importing each other.
+export const POLICIES = new Set(["ours", "union", "slot-wise", "bound-review", "record-split"]);
+
+/** Which resolver governs a slot. Longest matching prefix wins. */
+export const DEFAULT_POLICY = [
+  ["artifact:", "bound-review"],
+  ["decision:", "record-split"],
+  // A critique slot is per author (`critique:<slot>@<vendor>`), so two reviewers never contend for
+  // one slot and collecting a verdict is a plain slot-wise take. Leaving this class unclassified was
+  // caught by the strict default below refusing to merge an approval at all -- which is the default
+  // behaving correctly: an unrecognised slot class gets refused, not waved through.
+  ["critique:", "slot-wise"],
+  ["hypothesis:", "union"],
+  ["item:", "slot-wise"],
+  ["plan", "slot-wise"],
+  ["ticket", "ours"],
+];
+
+export const policyFor = (slot, table = DEFAULT_POLICY) => {
+  let best = null;
+  for (const [prefix, policy] of table) {
+    if (slot === prefix || slot.startsWith(prefix)) {
+      if (!best || prefix.length > best[0].length) best = [prefix, policy];
+    }
+  }
+  // An unrecognised slot gets the strictest resolver, not the most convenient one. A default of
+  // "take theirs" would let a slot class nobody classified move the shipping ref.
+  return best ? best[1] : "record-split";
+};
+
+/** The slots only ship() may land on a board ref: those the DEFAULT table marks bound-review. Judged
+ *  against the default table and never the caller's, or a caller could reclassify its way in. */
+export const shipOnlySlots = slots => slots.filter(s => policyFor(s, DEFAULT_POLICY) === "bound-review");
+pantheon/src/board/schema.mjs:5:// schema and that was wrong: hashing runtime chrome into a node forks the same claim every turn,
+pantheon/src/board/schema.mjs:7:// runtime.mjs, outside the DAG, keyed by resource or by the commit cid it describes.
+pantheon/src/board/schema.mjs:11:// 1. LEVEL. `notes[]` is how a discuss seat takes over a coding ticket: if every write lands in one
+pantheon/src/board/schema.mjs:34://   * A critique's slot carries its author: `critique:<slot>@<vendor>`. With one shared
+pantheon/src/board/schema.mjs:35://     `critique:<slot>` head the second reviewer of an artifact silently erases the first, and
+pantheon/src/board/schema.mjs:78:  critique:   new Set(["critique", "repro", "trace"]),
+pantheon/src/board/schema.mjs:90:  ticket: {
+pantheon/src/board/schema.mjs:129:  critique: {
+pantheon/src/board/schema.mjs:130:    level: 5, slotted: true, slot: (p, a) => `critique:${p.target.slot}@${a.vendor}`, writers: ["seat", "human"],
+pantheon/src/board/schema.mjs:254:  const mustHave = { repro: "excerpt", search: "excerpt", trace: "log", artifact: "bytes", critique: "target" };
+pantheon/src/board/schema.mjs:293:      if (!["vendor", "seat_id", "mode", "occupancy_gen", "model"].includes(f)) bad("AUTHOR", `author.${f} is not part of a seat's identity; runtime detail belongs in the side log`);
+pantheon/src/board/refs.mjs:15:import { changedSlots as diffSlots, treeSlots } from "./dag.mjs";
+pantheon/src/board/refs.mjs:43:  seat:     { writers: ["seat", "controller", "human"], slots: ["artifact:", "item:", "plan", "hypothesis:", "critique:", "decision:"], immutable: false },
+pantheon/src/board/refs.mjs:82:export function slotsAllowed(name, changedSlots) {
+pantheon/src/board/refs.mjs:85:  const bad = changedSlots.filter(s => !spec.slots.some(p => s.startsWith(p)));
+pantheon/src/board/refs.mjs:98:export function openRefs(root, { runtime = null, store = null, readOnly = false, ledger = null } = {}) {
+pantheon/src/board/refs.mjs:102:  const lockDir = join(root, "runtime", "locks");
+pantheon/src/board/refs.mjs:103:  const logPath = join(root, "runtime", "refs.log");
+pantheon/src/board/refs.mjs:131:  const swap = ({ name, expected = null, next, author, lease = null, changedSlots: claimed = [], msg = "", ship = false, from = null, reset = false }) =>
+pantheon/src/board/refs.mjs:137:      // the lease fence -- keyed on `changedSlots` as the caller supplied it, so a raw caller passing []
+pantheon/src/board/refs.mjs:146:      const changedSlots = store ? diffSlots(store, base, next) : claimed;
+pantheon/src/board/refs.mjs:175:      const slotPerm = slotsAllowed(name, changedSlots);
+pantheon/src/board/refs.mjs:185:        const only = shipOnlySlots(changedSlots);
+pantheon/src/board/refs.mjs:199:        if (runtime && authorClassOf(author) === "seat") {
+pantheon/src/board/refs.mjs:200:          const table = runtime.leases(), now = Date.now();
+pantheon/src/board/refs.mjs:217:                const l = active(slot); if (!l) continue;
+pantheon/src/board/refs.mjs:225:          for (const slot of changedSlots) {
+pantheon/src/board/refs.mjs:226:            const direct = active(slot);
+pantheon/src/board/refs.mjs:248:          if (!runtime) return { ok: false, code: "NO_RUNTIME", why: "a lease was supplied but this refs store has no runtime to verify it against" };
+pantheon/src/board/refs.mjs:249:          const v = runtime.verify({ resource: lease.resource, seat_id: author.seat_id, gen: lease.gen });
+pantheon/src/board/refs.mjs:275:        // A reflog is runtime chrome, so it lives outside the DAG and is never load-bearing: the
+pantheon/src/board/refs.mjs:282:      // ONE LOCK DOMAIN (2026-09-27 re-review, rank 11). runtime.verify() is an unlocked read and fence()
+pantheon/src/board/refs.mjs:283:      // serialises through the runtime's own lock, so verify-then-write could land after a fence that ran
+pantheon/src/board/refs.mjs:286:      return runtime?.locked ? runtime.locked(async () => land()) : land();
