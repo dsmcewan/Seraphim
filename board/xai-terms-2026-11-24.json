@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "RES-XAI-TERMS: docs.x.ai read (claim 1 supported, claim 2 contradicted for the default: 30-day storage unless ZDR is on, claim 3 not on these pages); EYE-Q-ZDR asks The Eye whether Zero Data Retention is on; the register of sends corrected",
+  "tickets": [
+    {
+      "key": "EYE-Q-ZDR",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Question for The Eye: is Zero Data Retention switched on for your xAI team?",
+      "detail": "xAI's own documentation (docs.x.ai, read 2026-11-24 by the METR session and the board's writer; docs/research/federation-study/xai-terms-findings.md) says that by default every API request and response is stored on xAI's servers for 30 days for abuse auditing, is not used for training, and is then deleted; only a team with Zero Data Retention (ZDR) switched on is excepted. A team admin turns ZDR on in the xAI Console, for the whole team. Nobody in the group can see that setting. The sends made so far (the register is docs/research/federation-study/xai-sends.md: three adviser rounds, the loop-evaluation question, and the METR study's 57 attempts holding Seraphim ticket text, tests and code) are stored for 30 days unless ZDR is on. Options: (A) ZDR is on: nothing to change; (B) ZDR is off, and you are content for the group's sends to be stored for 30 days under the current rule (nothing beyond named attachments, no secret, client name or held-out test); (C) ZDR is off, and you want it switched on, or the sends paused until it is. ZDR disables the stateful Responses API, Files and Collections and the Batch API, and xAI says it does not recommend it for most customers. The group has not decided this and cannot: accepting an outside party's terms is reserved to The Eye.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "requested": {
+        "by": "the METR session's reading of docs.x.ai (message of 2026-11-24 about 03:50 UTC), verified by the board's writer",
+        "after": "EYE-D-QUORUM Q4, which holds nothing confidential back whatever the answer",
+        "reading": "The group's rule is unchanged by the answer: every send names its attachments and nothing else goes."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "RES-XAI-TERMS",
+      "merge": {
+        "findings": {
+          "on": "2026-11-24",
+          "where": "docs/research/federation-study/xai-terms-findings.md",
+          "claim_1_team_admin_enables_it": "SUPPORTED, with the qualifier 'where available' (developers/faq/security.md; build/enterprise.md)",
+          "claim_2_no_retention": "CONTRADICTED FOR THE DEFAULT: by default requests and responses are stored 30 days, encrypted at rest, not trained on; supported only under ZDR",
+          "claim_3_personal_data_and_breach": "NOT ESTABLISHED: neither phrase is on the pages read; it presumably sits in the enterprise terms of service, which Cloudflare blocks",
+          "pages": {
+            "developers/faq/security.md": {
+              "bytes": 12917,
+              "sha256": "bf7e4d4bfc1c6b8ff1dc0600ee14a4528296266394db1801ca4f30675d799578",
+              "verified_by": "the METR session and the board's writer: the hash matches"
+            },
+            "build/enterprise.md": {
+              "bytes": 12698,
+              "sha256": "293a82de2c28c9067056f5f3ad9b47b017cfaf9ce78aa5c927fdcb1799fb9ec7",
+              "verified_by": "the METR session and the board's writer: the hash matches"
+            },
+            "console/faq/security": {
+              "note": "dynamic HTML: the METR session got 351,940 bytes, sha256 81d5227249f38b31018d6cf4e2eb9a4c158a55840a372694044da143605e4fe3; the board's writer got 351,896 bytes, sha256 3bb7614e9c2ff2dd70a83ba2f4f8be74975b13d6445db4e7815ca3f756c57933"
+            }
+          },
+          "not_read": "x.ai/legal/terms-of-service-enterprise and x.ai/api/changelog (HTTP 403 from xAI's Cloudflare edge)",
+          "status": "partly answered. Still open for a seat or The Eye: claim 3 and the terms themselves. The README and the amendment were not changed (the README is pinned by VAL-ROSTER-XAI)."
+        }
+      }
+    }
+  ]
+}
