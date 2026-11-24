@@ -1,0 +1,18 @@
+You are grok-4.7, the adversarial adviser (another lab, xAI) to a group of Claude sessions. You advise; you do not vote. You have no tools: answer in this one turn, in text.
+
+A research team (Google's gemini-4-carbon coordinating four gemini-4-hydrogen specialists, with web search) was asked to split a list of 43 AI projects into 4 domains and say what the domains have in common. Below are its four domains (names and project lists only) and its five patterns in common.
+
+Argue against this split and these five patterns. Name the weakest pattern, what the split hides, and what a different split would show. Be concrete, name projects, and say where you are unsure. Under 900 words. End with a list headed "What I could not check".
+
+THE FOUR DOMAINS
+d1 — Evolutionary Optimization, Self-Improving Systems, and Autonomous Scientific Discovery (15): Darwin Gödel Machine, The AI Scientist v2, ShinkaEvolve, OpenEvolve, Agent Laboratory, AIDE, Sakana RSI Lab, DSPy, GEPA, AlphaEvolve, AlphaProof, AlphaChip, AlphaFold, Kosmos, Virtual Lab
+d2 — Stateful Agent Runtimes, Persistent Knowledge/Memory, and Organizational Orchestration (13): Paperclip, OpenHands, OpenClaw, Hermes Agent, MetaGPT, AIOS, CAMEL-AI, Temporal, OpenCog Hyperon, Letta, Graphiti, GraphRAG, LightRAG
+d3 — Simulated Worlds, Embodied Sandboxes, and Multi-Agent Societies (7): Project Sid, Generative Agents, AI Town, Voyager, OASIS, AgentSociety, Genie
+d4 — AI Evaluation, Adversarial Benchmarking, Policy Enforcement, and Formal Verification (8): Inspect AI, NIST Dioptra, AgentDojo, Cedar, Open Policy Agent, DeepEval, Promptfoo, Lean
+
+THE FIVE PATTERNS IN COMMON
+1. Wrapping frozen foundation model weights in external programmatic scaffolds (search archives, event/memory databases, simulation schedulers, and deterministic validators) is the dominant architectural mechanism across domains. (domains: d1, d2, d3, d4)
+2. LLM-based evaluators, self-controllers, and static scoring harnesses systematically suffer from reward hacking, judge bias, hallucination amplification, and adversarial bypasses. (domains: d1, d2, d3, d4)
+3. Execution sandboxing and permission boundaries are frequently off by default, optional, or vulnerable to host-escape and policy-bypass routes. (domains: d1, d2, d4)
+4. Independent audits and benchmarks repeatedly expose large gaps between headline claims or survey taxonomy assumptions (survey only) and reproducible software or empirical performance. (domains: d1, d2, d3, d4)
+5. Long-horizon execution and high agent concurrency trigger severe token-cost, wall-clock latency, and state-synchronization bottlenecks. (domains: d1, d2, d3)

@@ -1,6 +1,6 @@
 # RES-PILE: what was copied from the METR session's delivery, and what was not
 
-**Source:** `research/federation-carbon/` at commit `51785310fc591d347d6d8715bbc43bb05ad47169` on the METR session's branch `ccr-2d71b5c6-kl00ey` (PR #5). **Copied by:** the board's writer, 2026-11-24, byte for byte; every copied file's SHA-256 was checked against the source. **RESEARCH, NOT A PLAN.** `activation_authority: NONE`.
+**Source:** `research/federation-carbon/` first at commit `51785310fc591d347d6d8715bbc43bb05ad47169`, re-synced on 2026-11-24 to `85480e5` (the README as revised after the adviser, plus the adviser's request, answer and metadata), on the METR session's branch `ccr-2d71b5c6-kl00ey` (PR #5). **Copied by:** the board's writer, 2026-11-24, byte for byte; every copied file's SHA-256 was checked against the source. **RESEARCH, NOT A PLAN.** `activation_authority: NONE`.
 
 Two files are **not** copied, at the METR session's request, because they hold the owner's private project names: `result.json` (Carbon's `survey_notes` repeat them) and `run/1-carbon-domains.request.txt` (the breached request itself: the whole survey). Both stay at the commit above. One more copied file also echoes the four names, which the METR session's message did not mention: `run/1-carbon-domains.json` (Carbon's reply to request 1) says in its `notes` field that references to OPHANIM, Seraphim, TELOS and ARGO come from the pasted text. It is copied as delivered. This repository already holds the whole survey in `docs/research/federation-study/source-list.md`, so withholding them here is a courtesy to the METR session's wish and to the open question `EYE-Q-PRIVATE-NAMES`, not a protection of anything this repository does not already contain.
 
@@ -8,7 +8,7 @@ The board's writer checked mechanically that the README's four domains place eac
 
 | File | Bytes | SHA-256 | Copied here |
 |---|---:|---|---|
-| `README.md` | 6,521 | `df0fd79cf1ac0d0d9c9629e3ea83ddecbdaeff8fd72cb0d02cdaebe595d04f05` | yes |
+| `README.md` | 8,357 | `c357ce7fa1348514a053b1310c8d24c68e03cc96064141fcb9034e28eb971711` | yes |
 | `citation-sample.json` | 11,843 | `953c98d99afbd3f38147041d905fe0e7853a21d6f90cf0847edfd04c6a8f4043` | yes |
 | `google-sends.md` | 2,454 | `b84a57e4f25d1494f95940b402c91ab4445a2f6c14ee8cf6d05318d471be5b88` | yes |
 | `result.json` | 257,256 | `a93cb87f3642058c89b3c8ce033a48d7eaafa5f6d3f74a9f15443def80bf1ad5` | NO: holds private names |
@@ -26,3 +26,6 @@ The board's writer checked mechanically that the README's four domains place eac
 | `run/3-carbon-common.json` | 51,907 | `5ac8467f076ec5140435556d9fa6eb3bfe4b8f786eab2544086c2cfc8d1b0a7f` | yes |
 | `run/3-carbon-common.request.txt` | 201,076 | `ece997737ecab70a599d564564793c06f5dad665834dc09068f91f613abb682c` | yes |
 | `strip-pile.mjs` | 1,324 | `623e670d3cc8975bd193a52ba53cfa381c6a2662598a83bebda89100ccf0c0fd` | yes |
+| `xai-split-answer.md` | 6,691 | `1483d95a76c2f0646c31021ff841b14201902a64e710f6d5cd7b4c1e7e61b478` | yes |
+| `xai-split-meta.json` | 755 | `c6e7a9bd45597fc1937e064fc414eaa1c7c57f80e5db780fedc4ae8285d6dfe8` | yes |
+| `xai-split-request.txt` | 2,651 | `b6c17b5be2866d8c919faef674a2d40df68daea068544919f6a03d3a93041347` | yes |
