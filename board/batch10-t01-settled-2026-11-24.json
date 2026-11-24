@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "message": "SHARED-CHECKER-FIX settled as batch slot 1 of 10 (EYE-D-BATCH10): candidate validated by Codex with findings, board writer's reproduction green, draft pull request Seraphim#7, not accepted; 47 of 240 spent",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "attempts": [
+              {
+                "cause": "the brief told the seat to run the full npm test; the seat spent its calls reading, running it and polling it. View and search tools returned under 40 characters on 8 of 8 uses",
+                "checks": "ticket tests 5 of 5 (tests already present at the base; the new test file was never written); npm test 295 of 296 on Node 22 and on Node 24, the one failure the board replay test because the host's clone lacked history; the 10,000-case fuzz did not run (host shell killed as it started, cause not established)",
+                "dispatch_files": {
+                  "brief.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/brief.md",
+                    "sha256": "67f34ccf1b84979c57598ba955b45ce2d8a9e56fd868c5640a9ef4374dc48965"
+                  },
+                  "note.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/note.md",
+                    "sha256": "d8f7efedf521bd2596913d50f86c1e44c6e261e6ae654bf0e0cccd48a17ca939"
+                  },
+                  "run.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/run.sh",
+                    "sha256": "45994e563a4593e36ac6d73d9a48898485471f75e12c566ecace57ad6640fdb5"
+                  }
+                },
+                "gate": "not met: nothing to validate",
+                "held_register": "B10-6 to B10-11 (docs/batch10/register.md)",
+                "host": "session_01Kw7DEgfgugmpuv2MKQch3e (the one permitted retry of the host; the first host failed at init, no call made)",
+                "ran": "2026-11-24 19:34 to 19:43 UTC, run.sh once, unchanged, in the host's foreground shell",
+                "receipts": "docs/batch10/ticket-01-round-2/MANIFEST.md (every file with its sha256, all equal to the host's)",
+                "result": "returned: no candidate",
+                "round": 2,
+                "seat": "stop_reason StopReason.MAX_MODEL_CALLS_EXCEEDED, 27 tool calls, 266.6 s, 1,336,298 tokens; wrote no file; no branch batch10/SHARED-CHECKER-FIX, no commit, no draft PR",
+                "spend": "40 of 240 (ledger 40 rows, gateway admitted 40, outcomes 40 forwarded, token totals agree; one further request for another model refused by the gateway, never sent or charged)"
+              },
+              {
+                "authority": "the owner's word 'B' (about 19:55 UTC, 2026-11-24): one more dispatch of this ticket, same slot, same 240 cap",
+                "caps": "40 model calls for this dispatch (--max-model-calls 40), --gemini-api-primary 240 over the one ledger (which already counts 40), metered failover off, seat time limit 420 s",
+                "changes_from_round_2": "the seat runs only the named test files (no npm test, no polling, no background process); the four source files and the ticket text are inside the brief (no read calls); the seat commits with explicit git identity flags; scripts split in three (seat, checks, pack), each run detached with a .done marker; step 0 unshallows the clone and checks three commits before any model call; the full suites and the 10,000-case fuzz run on the host in parallel with a 600 s timeout each; the ledger and git evidence travel inside the receipts archive",
+                "dispatch_files": {
+                  "brief.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/brief.md",
+                    "sha256": "3053131ee2394c56f6079ac9d418752d5eca9190f5ea6cb79c808b814ef86042"
+                  },
+                  "note.md": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/note.md",
+                    "sha256": "99de82a8a36c9cc82f4798d4a17d03bf965e1a7f34695aa2031e1680978792df"
+                  },
+                  "pack-receipts.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/pack-receipts.sh",
+                    "sha256": "d2837bc0233134253aef5fbc0af69081db65304575cab92f79e187b5f2f442b2"
+                  },
+                  "run-checks.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/run-checks.sh",
+                    "sha256": "14ce0bb833bfefc38ae83ce614db0e7c3afaf520da212a1724b33f49e58dc5f5"
+                  },
+                  "run-seat.sh": {
+                    "path": "docs/dispatch/SHARED-CHECKER-FIX-round-3/run-seat.sh",
+                    "sha256": "d9e55e635d03ec2b06997b23ae673f5f0b0e4aa0e1ee29fd8162ad83b4981fec"
+                  }
+                },
+                "gate": "not accepted: candidate returned with findings (items 4 and 5); the ticket's measure is met on the evidence; acceptance is The Eye's; no fix is attempted in this batch",
+                "held_register": "B10-6 to B10-16 (docs/batch10/register.md); B10-14 to B10-16 are the gate's findings",
+                "host": "session_01Kw7DEdAxBRtGAboByJewNJ (one host, created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000)",
+                "host_checks": "the host's own runs, not a validation: ticket tests 9 of 9; npm test 300 and 337 pass on Node 22.23.5 and on Node 24.22.3; the 10,000-case fuzz 0 disagreements",
+                "prepared_by": "Codex (dispatcher), two runs: the recipe, then six changes the board's writer asked for after reading all five files; the board's writer checked the embedded sources and the ticket text against the base commit and the board (equal), ran bash -n on the three scripts, and read every line of the scripts",
+                "ran": "2026-11-24 20:22 to 20:31 UTC, three scripts detached (run-seat, run-checks, pack-receipts), all exit 0",
+                "receipts": "docs/batch10/ticket-01-round-3/MANIFEST.md (every file with its sha256, all equal to the host's; the branch's diff equals the host's git-diff.txt)",
+                "recipe_commit": "9322a98242c59429a3e5026cc3bbc20366aaa0d1",
+                "result": "candidate produced and validated with findings: one commit 1a610bbd980a2e222978ae2ee97d61cd961eeb8f on batch10/SHARED-CHECKER-FIX (base f4f5c7bb4e687959a90413a90afb7795e360bb43), 4 files in the write cone, +121 -4; draft pull request Seraphim#7",
+                "round": 3,
+                "seat": "stop_reason StopReason.UNSPECIFIED (not the call cap), launcher exit 0, 6 tool calls, 241.5 s, 286,104 tokens; role fact-checker (the fallback)",
+                "spend": "7 model calls this dispatch; the batch ledger counts 47 of 240 (40 round 2 + 7 round 3); gateway admitted 7, refused 0; served model gemini-3.8-flash for the requested gemini-3.7-flash",
+                "validation": {
+                  "by": "Codex (validator), brief docs/validation-briefs/VAL-SHARED-CHECKER-FIX.md",
+                  "results": "docs/validation-results/SHARED-CHECKER-FIX-gate-round-1/ (report.md and validation-raw.log unedited; README.md is the board writer's reading)",
+                  "items": "1, 2, 3, 8, 9 PASS; 4 FAIL (a lone surrogate inside a non-string signature field passes signedBytes, reproduced); 5 FAIL on one test (the Python-comparison test passes on the base); 6, 7, 10 not run in Codex's sandbox (EPERM spawning git, cp, mkfifo; its own short limits)",
+                  "reproduction": "board writer, outside that sandbox, clean checkout of 1a610bb: npm test 300 and 337 passing on Node 22.23.4 and 24.22.1; fuzz 10,000 cases on seeds 1 and 2, 0 disagreements on seven schemas (docs/validation-results/SHARED-CHECKER-FIX-gate-round-1/reproduction/)"
+                },
+                "pull_request": {
+                  "number": 7,
+                  "url": "https://github.com/dsmcewan/Seraphim/pull/7",
+                  "state": "draft, unmerged",
+                  "head": "batch10/SHARED-CHECKER-FIX at 1a610bbd980a2e222978ae2ee97d61cd961eeb8f",
+                  "base": "claude/kg-core-import"
+                }
+              }
+            ],
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger), --max-model-calls 40 per dispatch, metered_gemini_failover off, no automatic retries",
+            "claimed": "2026-11-24 about 19:20 UTC, when the dispatch recipe was handed to the session titled Ophanim to run",
+            "slot": "1 of 10 (EYE-D-BATCH10)",
+            "status": "settled (1 of 10): candidate returned with findings, draft pull request Seraphim#7 open and unmerged, not accepted; ledger 47 of 240"
+          }
+        }
+      }
+    }
+  ]
+}

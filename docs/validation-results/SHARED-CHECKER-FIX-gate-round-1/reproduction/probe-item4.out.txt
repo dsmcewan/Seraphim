@@ -1,0 +1,6 @@
+string sig with lone surrogate -> throws NOT_CANONICAL: lone surrogate in signature field
+array sig with lone surrogate -> returns 45 bytes
+object sig with lone surrogate key -> returns 45 bytes
+covered field with lone surrogate -> throws NOT_CANONICAL: string contains lone surrogate
+covered key with lone surrogate -> throws NOT_CANONICAL: string contains lone surrogate
+ordinary record -> returns 45 bytes
