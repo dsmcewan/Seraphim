@@ -129,7 +129,7 @@ for spec in A.models.split(","):
         text = prompt(t)
         for k in range(A.runs):
             path = f"{RUN}/attempts/{t['id']}__{model}__{k}.json"
-            if os.path.exists(path): continue
+            if os.path.exists(path) and "passed" in json.load(open(path)): continue   # a scored attempt; errors are retried
             if A.dry: print(f"DRY {t['id']} {model} run {k}: prompt {len(text)} chars"); break
             rec = {"task": t["id"], "vendor": vendor, "model": model, "run": k, "prompt_sha256": hashlib.sha256(text.encode()).hexdigest()}
             try:
@@ -142,5 +142,5 @@ for spec in A.models.split(","):
                 rec["error"] = repr(e)[:400]
             json.dump(rec, open(path, "w"), indent=1)
             print(f"{t['id']} {model} run {k}: {'ERROR ' + rec['error'][:120] if 'error' in rec else ('PASS' if rec['passed'] else 'fail')}", flush=True)
-            if "error" in rec and ("401" in rec["error"] or "403" in rec["error"] or "blocked" in rec["error"]):
+            if "error" in rec and any(k in rec["error"] for k in ("401", "403", "blocked", "API_KEY_INVALID", "API key not valid")):
                 os.remove(path); sys.exit(f"stopping: {vendor} credential or network refused")

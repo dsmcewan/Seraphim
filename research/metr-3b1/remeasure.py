@@ -17,9 +17,16 @@ def ols(x, y):
     r2 = 1 - np.sum((y - (a + b * x)) ** 2) / np.sum((y - y.mean()) ** 2)
     return a, b, r2
 
+def midranks(v):
+    """Ranks with ties given their average rank, as Spearman's rho needs."""
+    v = np.asarray(v, float); order = np.argsort(v, kind="mergesort"); r = np.empty(len(v)); i = 0
+    while i < len(v):
+        j = i
+        while j + 1 < len(v) and v[order[j + 1]] == v[order[i]]: j += 1
+        r[order[i:j + 1]] = (i + j) / 2; i = j + 1
+    return r
 def spearman(x, y):
-    rx = np.argsort(np.argsort(x)); ry = np.argsort(np.argsort(y))
-    return np.corrcoef(rx, ry)[0, 1]
+    return np.corrcoef(midranks(x), midranks(y))[0, 1]
 
 print("== Claim 1 (Fig 5): human task time and Lifecycle Cost are correlated, R2 = 0.82")
 f5 = load("33944de0e3ca08e7"); rows = table(f5, 0, "tasks"); pub = table(f5, 0, "fitted line")[0]
@@ -46,7 +53,9 @@ dev = np.max(np.abs(np.log(ratio_mine[common]) - np.log([pubratio[keys[i]] for i
 print(f"  my cost-over-predicted ratio vs published: max |log diff| {dev:.2e}")
 # outlier rule: drop > 3 robust SD (1.48*MAD) from median of log ratio
 lr = np.log2(ratio_mine); med = np.median(lr); rsd = 1.48 * np.median(np.abs(lr - med))
-exc = np.array([r["excess_success_rate_given_task_time"] for r in table(f6, 1, "tasks")])
+p1 = table(f6, 1, "tasks")
+assert [(r["task"], r["score_threshold"]) for r in p1] == [(r["task"], r["score_threshold"]) for r in all227], "Fig 6 panels 0 and 1 list different tasks"
+exc = np.array([r["excess_success_rate_given_task_time"] for r in p1])
 for k in (None, 3, 2):
     keep = np.ones(len(lr), bool) if k is None else np.abs(lr - med) <= k * rsd
     a, b, r2 = ols(lr[keep], exc[keep])

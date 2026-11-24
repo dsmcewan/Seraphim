@@ -1,0 +1,44 @@
+[
+ {
+  "id": "excess-success-inf-filter-bug",
+  "severity": "blocking",
+  "claim": "analyse.py claims to average excess success over models whose 50% time horizon is within 8x of task length, but horizon(w) returns inf whenever logistic slope w[1] >= 0 and line 57 explicitly accepts math.isinf(h). Models with zero or inverted slopes (including all-pass, all-fail, or single-task models like fable) unconditionally bypass the 8x filter for every task, whereas models with a tiny negative slope and huge finite horizon are excluded.",
+  "evidence": "research/metr-3b1/analyse.py lines 6-7, line 32 (def horizon(w): return 2 ** (-w[0] / w[1]) if w[1] < 0 else float(\"inf\")), and lines 55-58 (if (i, m) in S and (math.isinf(h) or T[i] / 8 <= h <= T[i] * 8):).",
+  "correction": "Remove math.isinf(h) or in analyse.py line 57 so only finite positive horizons within [T[i] / 8, T[i] * 8] are included; if no models qualify on a task, leave excess success undefined for that task and report the resulting sample size."
+ },
+ {
+  "id": "reference-import-leak",
+  "severity": "blocking",
+  "claim": "attempt.py leaks design choices from the reference commit into the model prompt: context_files(t) loads show(t['commit'], f) for every file in t['impl'], extracts relative imports and path literals from the finished reference solution, and supplies those files in the prompt alongside the exact list of new target file paths created by the commit, contradicting README.md and build_tasks.py.",
+  "evidence": "research/metr-3b1/attempt.py lines 25-37 (sources = list(tests.items()) + [(f, show(c, f)) for f in t[\"impl\"]] + ...), vs research/metr-3b1/README.md line 32 and research/metr-3b1/build_tasks.py lines 2-3.",
+  "correction": "Remove [(f, show(c, f)) for f in t['impl']] from sources in attempt.py line 30 so read-only context discovery inspects only tests, test_helpers, and parent-state starting files, or explicitly disclose reference-import and target-path hints in README.md."
+ },
+ {
+  "id": "worktree-checked-out-at-commit",
+  "severity": "blocking",
+  "claim": "Both build_tasks.py and attempt.py create the scoring worktree at t['commit'] (the solved commit) rather than t['commit']^, reverting only paths matched by is_impl(). Any other file changed in the commit (such as package.json, docs/*, board/*, .md, .sh, or extensionless scripts) stays in its solved state during scoring, and git HEAD in the test worktree points to the reference commit itself.",
+  "evidence": "research/metr-3b1/build_tasks.py lines 27-29 and 40-48 (git(\"worktree\", \"add\", \"--detach\", WT, commit)) and research/metr-3b1/attempt.py lines 96-103 (subprocess.run([\"git\", \"worktree\", \"add\", \"--detach\", wt, t[\"commit\"]], ...)).",
+  "correction": "Check out t['commit'] + '^' when creating scoring worktrees in build_tasks.py and attempt.py, copy in only t['tests'] and t['test_helpers'] from t['commit'], and write candidate t['impl'] files over that clean parent worktree."
+ },
+ {
+  "id": "pooled-heterogeneous-runs",
+  "severity": "blocking",
+  "claim": "README.md Section 4 states codex-gpt-6.2-sol is an agent run 'reported beside the others, not as the same condition', yet the headline regression (+4.5 points, R2 0.008, 19 tasks x 10 models) pools that multi-step CLI agent directly with single-call API runs, Claude subagent runs, fable (1 of 19 tasks), and gemini-4-carbon (9 of 19 tasks before connection drops and key refusal).",
+  "evidence": "research/metr-3b1/README.md lines 66, 93-112 (analyse.py --exclude-tasks 10d6a911 --exclude-models grok-4.7 -> Seraphim (19 tasks, 10 models)) and research/metr-3b1/analyse.py lines 16-21.",
+  "correction": "Exclude incomplete runs (fable, gemini-4-carbon) and agentic runs (codex-gpt-6.2-sol) from the primary single-call analysis via --exclude-models, and report agentic or partial-model numbers strictly separately."
+ },
+ {
+  "id": "halves-cost-ratio-unadjusted",
+  "severity": "blocking",
+  "claim": "README.md Section 4 reports 1.23x as 'Cost of the costlier half, for its length', comparing it against METR's 2.9x length-matched cost ratio, but analyse.py computes the ratio of raw unadjusted Lifecycle Costs gm(C_hi)/gm(C_lo) rather than relative-to-length costs gm(rel_hi)/gm(rel_lo).",
+  "evidence": "research/metr-3b1/README.md lines 111 and 118 vs research/metr-3b1/analyse.py line 68 (cost x{gm([C[i] for i in hi])/gm([C[i] for i in lo]):.2f}).",
+  "correction": "Compute gm([rel[i] for i in hi]) / gm([rel[i] for i in lo]) in analyse.py alongside raw cost and time ratios, and report the relative-cost ratio in README.md."
+ },
+ {
+  "id": "spearman-ties-broken-by-order",
+  "severity": "blocking",
+  "claim": "lifecycle.py and remeasure.py compute Spearman rank correlation using np.argsort(np.argsort(x)), which breaks ties by array index instead of assigning midranks (average ranks) and omits tie-adjusted variance. Discrete human-minute estimates and rounded dollar totals have ties, making the reported rho inaccurate and dependent on row sort order.",
+  "evidence": "research/metr-3b1/lifecycle.py line 23 (rho = np.corrcoef(np.argsort(np.argsort(x)), np.argsort(np.argsort(y)))[0, 1]) and research/metr-3b1/remeasure.py lines 19-21.",
+  "correction": "Replace np.argsort(np.argsort(...)) in both scripts with proper midrank computation for tied values before computing Pearson correlation on the ranks, and update affected tables in README.md."
+ }
+]
