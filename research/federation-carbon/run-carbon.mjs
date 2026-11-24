@@ -7,6 +7,7 @@
 // sent to Google. The key is never read here: the network proxy adds it.
 // Run: NODE_USE_ENV_PROXY=1 node research/federation-carbon/run-carbon.mjs <path to source-list.md>
 import { planEffort, guardRunNode, yieldOf, servedModelMismatches } from "../optimize.mjs";
+import { stripPile } from "./strip-pile.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -14,7 +15,10 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, "run");
 mkdirSync(OUT, { recursive: true });
-const PILE = readFileSync(process.argv[2], "utf8");
+// Only project names and one-line ambitions go to Google (RES-PILE condition 2). The first run, before this condition
+// was given, sent the whole source list; see google-sends.md.
+const PILE = stripPile(readFileSync(process.argv[2], "utf8"));
+const BUDGET = 6;   // requests, stated to the board's writer before the run (RES-PILE condition 1); no retries
 const COORD = "gemini-4-carbon", SPEC = "gemini-4-hydrogen";
 const sha = s => createHash("sha256").update(s, "utf8").digest("hex");
 const nodes = [];
@@ -103,7 +107,9 @@ ${JSON.stringify(reports, null, 1)}`);
 const common = json(c2.text);
 nodes.push(node(c2, "coordinator", { round: 2, report: { sources: c2.grounding.map(g => ({ ref: g.uri })), observations: [] } }));
 
-const result = { schema: "seraphim.federation-carbon/v1", owner_words: "Research it. Have Carbon do a deep search on the pile then split into 4 domains and what they have in common.",
+const result = { schema: "seraphim.federation-carbon/v1",
+  status: "RESEARCH, NOT A PLAN. What the four domains have in common is a finding. Nothing here opens a plan, a design or a trial ticket while EYE-D-FED-READING is open (the adviser's stop rule).",
+  budget_requests: BUDGET, owner_words: "Research it. Have Carbon do a deep search on the pile then split into 4 domains and what they have in common.",
   pile_sha256: sha(PILE), coordinator: COORD, specialist: SPEC, plan: { kind: plan.kind, max_specialists: plan.max_specialists },
   admitted: guard.admitted.map(a => a.id), refused: guard.refused, domains: domains.domains, unplaced: domains.unplaced ?? [], survey_notes: domains.notes ?? null,
   reports, common, yield: yieldOf(nodes), served_model_mismatches: servedModelMismatches(nodes),
