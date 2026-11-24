@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "message": "Reflection cycle 6: the two research proposals are done; their notes recorded, with what was re-read and recomputed",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "REFLECT-CYCLE-6",
+      "merge": {
+        "research_results": {
+          "on": "2026-11-24",
+          "ran_by": "read-only research helpers on a smaller Claude tier (EYE-D-AB-NONINF C), re-read and recomputed by the planner",
+          "deferral_measurement": {
+            "note": "docs/research/escalation-measurement/README.md",
+            "sha256": "1cc041536baee1872750d8a4ebb0ef57a453d808017a3e4674a250f507354cc2",
+            "re_read": "four headline figures by a second helper; two overstatements corrected"
+          },
+          "blind_scoring_design": {
+            "note": "docs/research/escalation-measurement/blind-scoring.md",
+            "sha256": "de4009d62136ace1667c6fb85c304f172b284378d32573d073994d9e475fdddc",
+            "recomputed": "worked examples, power at 20 and 40 tasks and the 130-pair figure match; the 10%-discordance sample size is 74 against the helper's 77",
+            "script": "docs/research/escalation-measurement/tango_check.py"
+          },
+          "finding": "a 0.10 pass-rate margin cannot be shown at 20 to 40 tasks (power 22 to 56%); it needs about 75 to 130 pairs; escalation can be tested at pilot size, no-worse cannot",
+          "not_reviewed_by": "Google's research team"
+        }
+      }
+    }
+  ]
+}
