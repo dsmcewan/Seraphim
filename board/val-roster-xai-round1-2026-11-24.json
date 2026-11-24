@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "message": "VAL-ROSTER-XAI round 1 by Codex: items 1 to 4 PASS, item 5 (xAI's documentation and terms) NOT_ESTABLISHED because the sandbox has no network; RES-XAI-TERMS for a seat that can reach the pages",
+  "tickets": [
+    {
+      "key": "RES-XAI-TERMS",
+      "roadmap": "coordination",
+      "seat": "Google (research team)",
+      "state": "ready",
+      "title": "Read and keep xAI's enterprise terms and console changelog, with digests and quoted passages",
+      "detail": "VAL-ROSTER-XAI item 5 stayed NOT_ESTABLISHED for the second time: the amendments README makes three claims about xAI's enterprise terms (console enablement by a team admin; no retention of user content after processing; personal data only through the zero-retention API, other use being a material breach), and the terms page and the console changelog have no recorded digest, length or excerpt. The first attempt (IMP-XAI-TERMS) could not fetch them from a limited-network container, and Codex's sandbox has no network. The Google research team works from the Seraphim environment, which has unrestricted network. It reads https://x.ai/legal/terms-of-service-enterprise and the console changelog, keeps each page's SHA-256 and length with verbatim passages for each of the three claims, and says where a page cannot be read, such as behind a login. It writes the record in the shape of proposals/router-allowlist/amendments/xai-sources-2026-11-23.json. It does not change the README or the amendment: a seat proposes, and the amendment is the control plane's.",
+      "exit_check": "A source record for each page in the same shape as xai-sources-2026-11-23.json, committed, with each of the three claims marked supported by a quoted passage, contradicted, or NOT_ESTABLISHED with why; Codex re-fetches or re-derives one digest.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "The xAI enterprise-terms claims in the amendments README are each supported by a kept page, contradicted, or marked NOT_ESTABLISHED with a reason.",
+        "write_cone": [
+          "proposals/router-allowlist/amendments/xai-terms-2026-11-24.json"
+        ],
+        "planned_by": "Claude (planner)",
+        "planned_on": "2026-11-24",
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates"
+      },
+      "requested": {
+        "by": "VAL-ROSTER-XAI round 1, item 5, and EYE-D-XAI-SEAT question 4 (xAI's data terms)",
+        "reading": "Claude's reading; this answers the open data-terms question with evidence, so that The Eye's decision does not rest on a README that nobody has been able to check"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "VAL-ROSTER-XAI",
+      "merge": {
+        "state": "done",
+        "results": [
+          {
+            "round": 1,
+            "result": "PASS on items 1 to 4; item 5 NOT_ESTABLISHED",
+            "run_on": "2026-11-24",
+            "tested_commit": "10d6a911249508a701d39adf6b1497b98efa9c94",
+            "verdicts": {
+              "1": "PASS",
+              "2": "PASS",
+              "3": "PASS",
+              "4": "PASS",
+              "5": "NOT_ESTABLISHED"
+            },
+            "repository_tests": "8 repository tests and 2 private held-out tests passed (10/10 in the raw log), no skips",
+            "item_5_why": "the sandbox had no network: the current page digests, passage persistence and the xAI enterprise terms could not be fetched; offline, the five kept records are consistent, and the enterprise terms and the console changelog have no recorded digest, length or excerpt, so the README's three enterprise-terms claims (console enablement by a team admin, no retention of user content after processing, personal data only through the zero-retention API) are NOT_ESTABLISHED",
+            "provider_lab": "OPENAI",
+            "model_id": null,
+            "model_id_why": "the Codex CLI did not report which model ran",
+            "transport": "Codex CLI 0.170.0 in this cloud session, on the owner's ChatGPT sign-in, sandbox workspace-write with no network, in a detached checkout of the tested commit",
+            "evidence": {
+              "report": {
+                "path": "docs/validation-results/VAL-ROSTER-XAI-round-1/report.md",
+                "sha256": "910b6018b814ca1d301bdbc9cfa61ba14f661dd64de5a0bac163460a338501fd"
+              },
+              "raw_log": {
+                "path": "docs/validation-results/VAL-ROSTER-XAI-round-1/raw.log",
+                "sha256": "4bd82a042f082fc5dacc74e787d25f0e096eac249dd1c3f62ddff62238c6ec14"
+              },
+              "held_out_script": {
+                "sha256": "d5fab8bac803716f937d9f1c69cbd97da6e41e0dce6b1a1e4229ef7640816332",
+                "bytes": 4283,
+                "kept": "private to Codex"
+              },
+              "event_log": {
+                "sha256": "f7a8c750d664d3171192b4ef443444ec64f81281da3c697df3f5893ead03e194",
+                "kept": "not committed: it may contain the held-out tests"
+              },
+              "prompt": {
+                "sha256": "0075a1f095a30ce2d4e933986a9efd472ee58ef0e5f90f9c493480883302c1bf",
+                "kept": "scratchpad: the harness note and the brief verbatim"
+              }
+            },
+            "checked_by_the_board_writer": "the seven file digests from disk match the brief; the raw log and held-out hashes Codex reported match the files; the checkout had no tracked changes"
+          }
+        ],
+        "validation_note": "Items 1 to 4 pass. Item 5 is NOT_ESTABLISHED and is carried by RES-XAI-TERMS. This validates the draft's mechanics and does not accept the amendment: signing it is The Eye's (ROSTER-XAI waits on EYE-02-SIGN)."
+      }
+    },
+    {
+      "key": "EYE-D-XAI-SEAT",
+      "merge": {
+        "evidence": {
+          "plan": "docs/plans/2026-11-24-xai-review-seat.md",
+          "plan_commit": "624d576",
+          "intervals": "exact binomial (Clopper-Pearson), computed by the board's writer on 2026-11-24",
+          "metr_session": {
+            "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+            "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+            "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+          },
+          "terms_check": "VAL-ROSTER-XAI round 1 (2026-11-24): item 5 NOT_ESTABLISHED, no network in Codex's sandbox; the README's three enterprise-terms claims have no kept page. RES-XAI-TERMS carries it. Question 4's recommended answer A (nothing confidential through the seat until the terms are checked) still stands."
+        }
+      }
+    }
+  ]
+}

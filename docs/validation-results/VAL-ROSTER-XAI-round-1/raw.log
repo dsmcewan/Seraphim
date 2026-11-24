@@ -1,0 +1,87 @@
+10d6a911249508a701d39adf6b1497b98efa9c94
+v22.23.4
+69b7605d0bbdb8af6f0096fdfa7e778460a6d889f7e0232d5739f97dc3f7f501  proposals/router-allowlist/amend.mjs
+04b9e22cfb40f8632d0be6802def089cbc725bc53fdaafbb256c260f1862ee51  proposals/router-allowlist/allowlist.mjs
+aa45267e488f04e69043124371bbb23c049a42b0ff94975e9c7b3e51ea3eacd0  proposals/router-allowlist/amendments/xai.lab.json
+fa2e83dd561200969228d51e656a4c264a23dde4fe180ac5e71217ce659673ac  proposals/router-allowlist/amendments/README.md
+667cfa1931004f7534280bd0d99ae5e386be09ac0cf24d393688e36ed2a54799  proposals/router-allowlist/amendments/xai-sources-2026-11-23.json
+d9a375bfff525db5b5d15fab68257251f0f203e3118e3e913f05ce2a909eed13  tests/router-allowlist-amend.test.mjs
+df2f42593406bc3bb283eb5faf10e3cd51896cb4ec73de9eceab8f5f3a10eab4  tests/router-allowlist-xai-sources.test.mjs
+Signed fixture residual blockers: ["task_domains: none listed, so no route policy can name a domain; The Eye lists the domains in use"]
+TAP version 13
+# Subtest: entry, quorum, signature-inclusive chaining and both CLI checks
+ok 1 - entry, quorum, signature-inclusive chaining and both CLI checks
+  ---
+  duration_ms: 206.29008
+  type: 'test'
+  ...
+# Subtest: refuses unsigned and altered signatures, existing labs, malformed results and non-increasing times
+ok 2 - refuses unsigned and altered signatures, existing labs, malformed results and non-increasing times
+  ---
+  duration_ms: 9.17267
+  type: 'test'
+  ...
+# Subtest: the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+ok 3 - the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+  ---
+  duration_ms: 0.248494
+  type: 'test'
+  ...
+# Subtest: amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+ok 4 - amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+  ---
+  duration_ms: 3.545589
+  type: 'test'
+  ...
+# Subtest: once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+ok 5 - once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+  ---
+  duration_ms: 3.377449
+  type: 'test'
+  ...
+# Subtest: amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+ok 6 - amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+  ---
+  duration_ms: 6.498547
+  type: 'test'
+  ...
+# Subtest: the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+ok 7 - the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+  ---
+  duration_ms: 203.135308
+  type: 'test'
+  ...
+# Subtest: every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+ok 8 - every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+  ---
+  duration_ms: 0.917712
+  type: 'test'
+  ...
+# Subtest: what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+ok 9 - what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+  ---
+  duration_ms: 0.71583
+  type: 'test'
+  ...
+# Subtest: the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+ok 10 - the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+  ---
+  duration_ms: 0.7851
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 481.396452
+{"url":"https://docs.x.ai/developers/quickstart","bytes":449440,"sha256":"e6db2b482d770619cdcaf1de9546c90401facfceb929f7904c3608d21535694c","digestLength":64,"passageBytes":[31,59]}
+{"url":"https://docs.x.ai/developers/advanced-api-usage/regions","bytes":409537,"sha256":"00ac1fe597779586bd61b0241b3954b084bef5f0839f414524e50e0948dbc62c","digestLength":64,"passageBytes":[137,74,107,119,80]}
+{"url":"https://docs.x.ai/developers/grok-4-7","bytes":393761,"sha256":"1431ed55e5ffa239b5bfeda617c6c06c98ba6ce0e7a42f9506edb94ca604dd1b","digestLength":64,"passageBytes":[84]}
+{"url":"https://docs.x.ai/build/enterprise","bytes":323034,"sha256":"94a950668871d23660dd247cea8d9679d3e03957a634c1042c87b1914fc9627b","digestLength":64,"passageBytes":[34,88]}
+{"url":"https://docs.x.ai/developers/advanced-api-usage/websocket-mode","bytes":437291,"sha256":"9c17948b326925924ffeb6360409fc9b91d557bef055bf75934efa7246ace6a7","digestLength":64,"passageBytes":[41,62,75]}
+{"url":"https://x.ai/legal/terms-of-service-enterprise","bytes":null,"sha256":null,"passageBytes":[]}
+{"url":"https://x.ai/api/changelog","bytes":null,"sha256":null,"passageBytes":[]}

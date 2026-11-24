@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "message": "FED-1-SCREEN offered for review with its completion packet; FED-2-STUDY and FED-ADV-2-SCREEN are its reviews and become ready",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "FED-1-SCREEN",
+      "merge": {
+        "state": "offered_review",
+        "offer_ref": "claude/kg-core-import",
+        "evidence": {
+          "source": "docs/research/federation-study/source-list.md",
+          "screen": "docs/research/federation-study/screen.md",
+          "screen_sha256": "7d0ea2da5611a7ef1248249fb907142b2accca7d42b8b5109fcf4e1ae791ee84",
+          "candidate_commit": "83d391c4d5f77548f4e38e4b6fb86a7c133e6fec",
+          "completion_packet": {
+            "commit_sha": "83d391c4d5f77548f4e38e4b6fb86a7c133e6fec",
+            "tree_sha256": "f24d5f12d9c8d57b57e321e7f7bebd12d5cdf5291c4456003721f53ec5896018",
+            "provider_lab": "ANTHROPIC",
+            "model_id": null,
+            "cas_digests": {
+              "docs/research/federation-study/helper-notes/h1-dgm-shinka.md": "sha256:57bb2dbf834d7daeebc14f2c902e98a9d803d09f8f4e162197f97da9e1081794",
+              "docs/research/federation-study/helper-notes/h2-paperclip-openhands.md": "sha256:5b8e5b2f5afbf67650df9b20ef91c812b12d13955671df7dde191ea03139795f",
+              "docs/research/federation-study/helper-notes/h3-inspect-dspy.md": "sha256:8abd0b3fdaf37e82651012a1f6abbe0771ae195f68e0d84adde5783b497b3203",
+              "docs/research/federation-study/helper-notes/h4-graphiti-hyperon.md": "sha256:98bdc408b537b752506a1884eb4d28132096b54bf08d5f9195511b09220bb937",
+              "docs/research/federation-study/helper-notes/h5-sid-lean.md": "sha256:be25f0d13ec91d8536db242a6bf8c1cfe14498fd90db202a5c1060c8878ceda5",
+              "docs/research/federation-study/helper-notes/h6-agentdojo-temporal.md": "sha256:ca8ad3892f12e8ad0b124e3302f0b1cdf303a569de3eae6ca55416ae05be2bb0",
+              "docs/research/federation-study/helper-notes/h7-cedar-opa.md": "sha256:1329d30f1629e460ba80b4472b78eaef5124fe34c862ed75130919551a4e8bd8",
+              "docs/research/federation-study/helper-notes/v1-verify.md": "sha256:ed58c918705b536bb0fec5a2e9355b92d81855124da099cba8cf26cc6565c8be",
+              "docs/research/federation-study/helper-notes/v2-verify.md": "sha256:254cdac46586ab31e38b6af5cef84bac5c126fb218d84e5704d9d9c49cbd6c69",
+              "docs/research/federation-study/helper-notes/v3-verify.md": "sha256:3232c238c2616953eaad14e6ba679e8c9cca050788fa446c1f28490fb030ff41",
+              "docs/research/federation-study/helper-notes/v4-verify.md": "sha256:f173d14cee039e1446046e00a11ca7e25ccc7f3014026f9282164fe161195a33",
+              "docs/research/federation-study/screen.md": "sha256:7d0ea2da5611a7ef1248249fb907142b2accca7d42b8b5109fcf4e1ae791ee84",
+              "docs/research/federation-study/source-list.md": "sha256:5b963974dda8646709b1f58c58fa959ca5b1cdfa95db39754b43f7dfc747d764"
+            },
+            "quarantined_items": [
+              {
+                "item": "model_id",
+                "status": "QUARANTINED",
+                "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+              },
+              {
+                "item": "the screen's verdicts as validated findings",
+                "status": "NOT_ESTABLISHED",
+                "why": "one lab's reading by Claude helpers on a smaller tier, re-read by two further helper pairs on the claims it leans on most; no other lab has read it"
+              },
+              {
+                "item": "repository commits, issues and releases on github.com",
+                "status": "NOT_ESTABLISHED",
+                "why": "github.com web pages and the API were blocked from the container; such facts are summarised or read through raw files"
+              },
+              {
+                "item": "review and validation",
+                "status": "NOT_ESTABLISHED",
+                "why": "offered for review; Anthropic does not review or validate its own work: FED-2-STUDY and FED-ADV-2-SCREEN read it, and Codex validates a sample"
+              }
+            ],
+            "tickets": [
+              "FED-1-SCREEN"
+            ]
+          },
+          "reviewed_by": null,
+          "first_readers": "seven read-only helpers on a smaller Claude tier, fourteen projects, done 2026-11-24",
+          "second_readers": "four helpers re-fetched claims from primary sources: ten projects, 21 items (14 confirmed as written, 5 with a wording or precision fix, 2 corrected); four added projects, 16 claims (one reading reversed: AgentDojo's error rows count as attack successes; the rest wording or scope fixes). No verdict on a survey line was overturned",
+          "reach": "github.com web pages and the API blocked from this container; the first five strands launched without a reach test (the planning session pointed it out); the added two after one",
+          "not_established": "Codex's validation sample; any reading by another lab; the other 29 unranked projects",
+          "reviews": [
+            "FED-2-STUDY",
+            "FED-ADV-2-SCREEN"
+          ]
+        }
+      }
+    },
+    {
+      "key": "FED-2-STUDY",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "block": null,
+        "review_of": "FED-1-SCREEN, offered for review with its packet; this ticket is the second lab's reading and also takes the study forward"
+      }
+    },
+    {
+      "key": "FED-ADV-2-SCREEN",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "block": null,
+        "review_of": "FED-1-SCREEN, offered for review with its packet; this ticket is the adversarial read from the third lab",
+        "evidence": {
+          "brief": "docs/research/federation-study/xai-advisor-brief-2.md",
+          "sent": false
+        }
+      }
+    },
+    {
+      "key": "FED-3-ARCHITECTURE",
+      "merge": {
+        "block": {
+          "reason": "waits on FED-2-STUDY (a second lab's reading of the screen) and FED-ADV-2-SCREEN (a third lab's adversarial read)"
+        }
+      }
+    }
+  ]
+}
