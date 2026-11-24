@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "message": "Reflection cycle 6 recorded (RF1); the C-then-B case becomes DECISION-CLASH-FLAG's first test; two research proposals run on The Eye's GO, three wait",
+  "tickets": [
+    {
+      "key": "REFLECT-CYCLE-6",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "state": "done",
+      "title": "Reflection cycle 6 (RF1): graph, research and seats, on the work since cycle 5",
+      "detail": "The team reflections for the board across the seat change, the engagement research, and EXP-PLANNER-AB pilot 1. A reflection is the planner's own report; another lab or The Eye weighs it. It activates nothing (reflect/README.md). Per EYE-D-LOOP-PRINCIPLE, only improvements that answer something that went wrong are applied.",
+      "evidence": {
+        "file": "docs/reflections/2026-11-24-cycle-6.json",
+        "sha256": "d4a3e84c44d7b5d78796c7f624cb971976c106f3373b5910334ed54cde59e7f4",
+        "check": "node reflect/reflect.mjs check: valid for graph, research and seats; 6 experiment proposals, activation_authority NONE",
+        "teams": {
+          "graph": "3 improvements, 1 alternative",
+          "research": "1 improvement, 2 alternatives",
+          "seats": "2 improvements, 2 alternatives"
+        }
+      },
+      "approval": {
+        "words": "GO RESEARCH and improvement n",
+        "on": "2026-11-24",
+        "by": "The Eye",
+        "reading": "Claude's reading: the message was cut off at 'n' and was taken as 'now': run the research and improvement of a reflection cycle now. It is read as picking the two research proposals to run (RF2) and approving the improvements below; the other three experiments wait for The Eye."
+      },
+      "improvements_applied": [
+        "graph/clash-first-test: the C-then-B case is now the first test in DECISION-CLASH-FLAG's plan",
+        "graph/seat-sweep-by-title and graph/ordering-in-prose and research/reach-before-launch and seats/rubric-asked-the-unknown and seats/refuse-and-report-merged: kept as practices in the check-in's prompt, no code"
+      ],
+      "experiments": {
+        "run_now": [
+          "research/deferral-measurement",
+          "research/blind-scoring-design"
+        ],
+        "waiting_for_the_eye": [
+          "graph/ordering-lint",
+          "seats/pilot-2",
+          "seats/sweep-tier"
+        ]
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "DECISION-CLASH-FLAG",
+      "merge": {
+        "plan": {
+          "goal": "An import that sets a decision on a ticket whose recorded decision has a different option or content is refused, naming what is already recorded, so the clash goes back to The Eye. No friction when there is no clash.",
+          "measure": "npm test green on Node 22 and 24; removing the check turns the first test red",
+          "not_established": [
+            "whether a decision recorded in a new ticket, not an update, can clash: new tickets cannot already hold one, so only updates are checked"
+          ],
+          "notes": [
+            "scripts/board.mjs is pinned by VAL-BOARD-TOOL-FIELDS's brief, which already has known drift; re-pin it after this lands"
+          ],
+          "planned_by": "Claude (planner)",
+          "planned_on": "2026-11-24",
+          "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+          "team": "one Neon lead with one agent",
+          "tests_first": [
+            "an update setting decision.option B on a ticket whose decision records option C (the EYE-D-AB-NONINF case of 2026-11-24, recorded at ccc8004) is refused, naming the recorded option, its owner_words and its date",
+            "the same option again, or the same decision with added fields such as a confirmation, passes",
+            "a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes",
+            "a ticket with no decision yet takes one with no refusal"
+          ],
+          "write_cone": [
+            "scripts/board.mjs",
+            "tests/board-decision-clash.test.mjs"
+          ],
+          "revised": "2026-11-24, from reflection cycle 6 (graph/clash-first-test)"
+        }
+      }
+    }
+  ]
+}

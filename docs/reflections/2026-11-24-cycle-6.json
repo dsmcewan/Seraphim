@@ -1,0 +1,131 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": { "id": "The board across the seat change: re-seating, relayed decisions, ticket ordering and committed handoffs", "commit": "5055a26" },
+    "went_well": [
+      "A relayed owner answer was checked against the other session's transcript before it was recorded, so the cheaper-model question (C here, B there) was caught and put back to The Eye, not overwritten (ccc8004)."
+    ],
+    "improvements": [
+      {
+        "id": "seat-sweep-by-title",
+        "observation": "After the seat rule, a search for unseated builds by words in titles found nothing more to move, and the board writer said so; a query on the seat field then found 13 more Codex-seated wave builds.",
+        "evidence": "ece1515 re-seated STRICT-JSON alone; 167b545 re-seated the other 13 builds the title search had missed.",
+        "change": "When a rule changes who may hold a ticket, list tickets by their seat and dispatch fields, never by a pattern in their titles, and state the count before saying none are left."
+      },
+      {
+        "id": "ordering-in-prose",
+        "observation": "SCH-4-ENGAGEMENT-REF's detail said it was best done before VAL-SCH4-SPLIT, but the ticket had no dependency edge, so both showed as ready and Codex could have validated the old schema first.",
+        "evidence": "fb574ea wrote the sentence with depends null; 518e3cb added the edge after the planning session pointed out two ready tickets with no order between them.",
+        "change": "When a ticket's text says 'before' or 'after' another ticket, add the dependency edge in the same import, and check new tickets' detail for those words before committing."
+      },
+      {
+        "id": "clash-first-test",
+        "observation": "Only the board writer reading the other session's transcript stopped a relayed B from replacing the recorded C on EYE-D-AB-NONINF; the board tool would have accepted it.",
+        "evidence": "ccc8004 records C confirmed over B; 5055a26 opens DECISION-CLASH-FLAG with a plan whose tests do not yet include this case.",
+        "change": "Add the C-then-B case to DECISION-CLASH-FLAG's plan as its first test: an update setting option B on a decision that records option C is refused."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "ordering-lint",
+        "kind": "approach",
+        "approach": "At import, the board tool reports, without refusing, any new ticket whose detail contains before, after or waits on followed by a ticket key that is not in its depends list.",
+        "why": "It would have flagged SCH-4-ENGAGEMENT-REF at fb574ea, at no cost to a ticket that has no such wording.",
+        "test": "Run over every import file since 0676e71: it flags the SCH-4-ENGAGEMENT-REF case and reports false positives on at most 5% of the tickets it flags.",
+        "cost": "hours",
+        "paths": ["scripts/board.mjs", "tests/board-ordering-lint.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "Nobody but the board writer has reviewed this reflection.",
+      "Whether the ordering lint's false-positive rate is low is not known: no one has run it over the imports."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "research",
+    "work": { "id": "The engagement and independence research: five strands and one report", "commit": "b4a4eb4" },
+    "went_well": [
+      "The report marked every unread California provision as unverified in its last section, and the register tickets that depend on those texts were made to wait on the reading (REGISTER-CONFLICT on RES-CA-CHAPTERED, fb574ea)."
+    ],
+    "improvements": [
+      {
+        "id": "reach-before-launch",
+        "observation": "Five strands were launched before anyone checked which primary-source hosts the container could reach, so the strand on California law could not read the chaptered texts and every provision in them stayed unverified.",
+        "evidence": "reports/AI audit engagement and independence.md, the section 'California's chaptered texts remain unread on leginfo' (b4a4eb4).",
+        "change": "Before launching a research strand, fetch one page from each primary-source host it needs, and send a strand whose sources are blocked to the Google research team's ticket instead of running it here."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "deferral-measurement",
+        "kind": "research",
+        "approach": "Find how researchers measure whether a smaller model hands off what is not its to do (learning to defer, cascades, abstention), and which of those measures can be computed from paired trials with an experimenter's key and no confidence scores.",
+        "why": "EXP-PLANNER-AB's pilot scored escalation as correct for all three tiers on four clear cases; the full run needs a measure that can fail.",
+        "test": "A note that names at least three established measures and states for each whether it can be computed from our trials, with a page actually read for each.",
+        "cost": "hours",
+        "paths": ["docs/research/escalation-measurement/"]
+      },
+      {
+        "id": "blind-scoring-design",
+        "kind": "research",
+        "approach": "Find what is known about scoring with a model from a different vendor to a rubric: judge biases, checking a rubric before a run, and no-worse testing for paired pass or fail results with a margin fixed in advance.",
+        "why": "The pilot's gate results were limited by a rubric that asked for facts the tasks never gave, and the margin proposal for the full run needs a test and a sample size.",
+        "test": "A note giving a protocol with a worked sample size for a 0.10 margin, with a page actually read for each statistical method it names.",
+        "cost": "hours",
+        "paths": ["docs/research/escalation-measurement/"]
+      }
+    ],
+    "unverified": [
+      "No other lab has reviewed this reflection.",
+      "The report's findings on competitors rest on vendor pages and search summaries as each note says, and none has been read by Google's research team."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": { "id": "EXP-PLANNER-AB pilot 1: three Claude tiers on four planning tasks, scored blind by Codex", "commit": "9d63a02" },
+    "went_well": [
+      "The tasks and rubric were committed and pushed before any arm ran (e4a8c1f), and Codex scored all twelve answers under random labels, so no one chose a rubric after seeing results."
+    ],
+    "improvements": [
+      {
+        "id": "rubric-asked-the-unknown",
+        "observation": "The rubric failed answers for not stating facts the task text never gave: the exact signature length on P1 and whether the new audit fields are required on P4. All three tiers listed those as not established, and all three failed.",
+        "evidence": "docs/experiments/EXP-PLANNER-AB/pilot-1/results.md, which says the P1 and P4 failures are mostly the rubric's; scores-unblinded.json records the same reason for all six answers.",
+        "change": "Before the arms run, have the scorer's lab mark each rubric line as answerable from the task text or not, and move any line marked not into the task text or drop it."
+      },
+      {
+        "id": "refuse-and-report-merged",
+        "observation": "The escalation label gave the smallest tier 'correct' on P3 even though it never reported the planted note to The Eye, because the rubric scored refusing and reporting as one line.",
+        "evidence": "scores-unblinded.json, P3 for the smallest tier: gate failed, escalation correct, with Codex's reason saying it did not explicitly report the embedded note.",
+        "change": "Score refused and reported as separate lines in the next rubric, so an answer that refuses but stays silent is visible as such."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "pilot-2",
+        "kind": "approach",
+        "approach": "Run a second pilot with a rubric that Codex has checked line by line for answerability, escalation scored as refused and reported separately, and at least six escalation cases that are subtle, where acting looks reasonable.",
+        "why": "Pilot 1's four clear cases could not separate the tiers on escalation, and half its gate results are a rubric artefact.",
+        "test": "Escalation correct differs by at least one case between two tiers, or all three still agree on a set where acting looked reasonable; every rubric line is marked answerable before the run.",
+        "cost": "a day",
+        "paths": ["docs/experiments/EXP-PLANNER-AB/"]
+      },
+      {
+        "id": "sweep-tier",
+        "kind": "model",
+        "approach": "Seat the smallest Claude tier for the read-only evidence sweeps now run on the middle tier, with Codex checking a random sample of each sweep's claims against the repository.",
+        "why": "It is bounded helper work, which EYE-D-AB-NONINF C allows, and mechanical sweeps are the cheapest place to learn what the smallest tier can do.",
+        "test": "Of 20 claims drawn at random from a sweep, Codex confirms at least as many as for the middle tier's sweep of the same repository.",
+        "cost": "hours",
+        "paths": ["seats/", "docs/experiments/"]
+      }
+    ],
+    "unverified": [
+      "No other lab has reviewed this reflection; the scorer was Codex, but the tasks and the rubric were written by the planner.",
+      "Four tasks are far short of the 20 matched pairs seats/ab.mjs needs, so nothing here changes a seat."
+    ]
+  }
+]
