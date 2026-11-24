@@ -1,0 +1,12 @@
+# SHARED-CHECKER-FIX round 2 dispatch notes
+
+Run [run.sh](run.sh) from the repository root at the commit pinned in [brief.md](brief.md). The host needs the Seraphim credential-injecting proxy, a Node 22 release that honors `NODE_USE_ENV_PROXY`, Node 24 with npm, working bubblewrap namespaces, Git author identity, and the repository's installed test dependencies. Preflight reports the actual Node versions and paths. It checks the reported Node 24 location under `/opt/nvm` and also checks `/opt/node24/bin`. If the host needs jsonschema, the script installs it in a separate test venv.
+
+Preserve `docs/batch10/gemini-usage.jsonl` across all ten dispatches. Admitted requests count even when they fail. The batch cap is 240 and this launch caps model calls at 40. The proxy can return a 502 after about 300 seconds without bytes. A seat failure or recorded transport failure ends the run with a receipt. On a successful seat exit, the host saves the focused tests, full suites on both Node versions, and the 10,000-case differential fuzz output. The host handles any push and draft pull request after reviewing the receipts.
+
+## NOT_ESTABLISHED
+
+- **Implementation within the cap.** The launcher still uses the single-seat `fact-checker` fallback because it has no implementer role. Its role card describes direct checks. Round 1 made no edit and stopped with `MAX_MODEL_CALLS_EXCEEDED` after eight model calls and five tool calls. There is no evidence that the fallback can finish this tests-first implementation, commit, and return a completion packet within 40 calls.
+- **Round 2 live execution.** Proxy substitution, upstream model availability, jail and tool execution on the target host, and the tests and differential fuzz on the resulting commit remain unverified. A stopped seat may leave partial work. Inspect the printed output directory for the launcher log, gateway receipt, relay outcomes, and any seat response.
+- **Write cone and pins.** The launcher binds the workspace writable. The audit reports Git-visible changes, including commits and newly visible untracked paths. Ignored files, changes to pre-existing untracked files, and edits restored before exit can escape that audit. The two validation brief pins still require re-pinning after the fix commit.
+- **External consumers.** The ticket leaves open whether consumers outside this repository rely on lone surrogates passing through `signed-bytes.mjs`.

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "message": "SHARED-CHECKER-FIX claimed as ticket 1 of 10 (EYE-D-BATCH10): round 2 dispatch recipe committed, cap 40 model calls, batch ledger 240",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SHARED-CHECKER-FIX",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "slot": "1 of 10 (EYE-D-BATCH10)",
+            "claimed": "2026-11-24 about 19:20 UTC, when the dispatch recipe was handed to the session titled Ophanim to run",
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/brief.md",
+                "sha256": "67f34ccf1b84979c57598ba955b45ce2d8a9e56fd868c5640a9ef4374dc48965"
+              },
+              "note.md": {
+                "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/note.md",
+                "sha256": "d8f7efedf521bd2596913d50f86c1e44c6e261e6ae654bf0e0cccd48a17ca939"
+              },
+              "run.sh": {
+                "path": "docs/dispatch/SHARED-CHECKER-FIX-round-2/run.sh",
+                "sha256": "45994e563a4593e36ac6d73d9a48898485471f75e12c566ecace57ad6640fdb5"
+              }
+            },
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger), --max-model-calls 40 for this dispatch, metered_gemini_failover off, no automatic retries",
+            "prepared_by": "Codex (dispatcher), in this session; its process ended during its own baseline test run and sent no final report; the board's writer read all three files, ran bash -n on run.sh and compared the brief with the ticket's plan (verbatim), and says so here",
+            "status": "claimed, not yet dispatched"
+          }
+        }
+      }
+    }
+  ]
+}
