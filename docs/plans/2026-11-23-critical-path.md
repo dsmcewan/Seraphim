@@ -29,6 +29,39 @@ The router (W1-C1) still waits on the freeze and the signed roster, and Wave 1 c
 
 **Not decided:** the launch date, and whether "each wave waits on the previous wave's gate" is a rule or a default.
 
+## Where the path stands now (board at `ec24721e`, 178 tickets, on PR #4's branch)
+
+Read on 2026-11-23 from `claude/kg-core-import` at `8a3b9e0`, with the same script as the tables below. **That branch is not merged**, so the default branch's board is still the 163-ticket one. The sections after this one were written earlier and are kept for the record; where they differ from this section, this one is current.
+
+**Codex failed two validations, and the path moved.** Round 1 of VAL-ALLOWLIST and of VAL-SCH-V11 both failed and are recorded with their evidence. Each now waits on a fix:
+
+| Fix ticket | Seat | Fixes |
+|---|---|---|
+| SHARED-CHECKER-FIX | Google | The shared schema checker's inherited-property lookup, and the canonicalizer. Both validations wait on it. |
+| ALLOWLIST-FIX-V1 | Google | The allowlist, for VAL-ALLOWLIST items 2, 4, 5, 8, 9. Waits on the decisions EYE-D-AL1 and EYE-D-AL3, both now made. |
+| SCH-FIX-V11 | Google | The five schema drafts, for VAL-SCH-V11 items 6, 11, 12, 13, 17. Waits on EYE-D-M4-STRICT and EYE-D-M3-PATHS, both now made. |
+
+| Target | Unfinished before it, was | Now | Longest chain, was | Now |
+|---|---|---|---|---|
+| Schema freeze | 11 | 14 | 5 | 6 |
+| Wave 1 certified | 21 | 24 | 8 | 9 |
+| SCH-4 freeze | 10 | 13 | 5 | 6 |
+| Launch (W6-EYE) | 57 | 66 | 24 | 25 |
+
+The longest chain now starts with a Google ticket:
+
+SHARED-CHECKER-FIX → VAL-ALLOWLIST → EYE-02-SIGN → ROSTER-XAI → REVIEW-3LAB-SCH → SCH-FREEZE → W1-C1 → W1-AGY → W1-GATE → …
+
+- **The key ceremony (EYE-03) is no longer the first step of the longest chain, but it still gates EYE-02-SIGN.** The path now has two things to finish before the roster can be signed: the fix and re-validation, and the key. The fix and re-validation is the longer of the two, because VAL-ALLOWLIST must pass before the key can sign anything useful.
+- **All three fixes are Google's, and no Google seat can run yet** (no Gemini key, COORD-CARBON). Nothing on the freeze path can move until one can. The 38 tickets Google now holds before launch (it was 30) wait on the same thing.
+- **VAL-SCH-V11 no longer goes first.** It is blocked on SCH-FIX-V11 and SHARED-CHECKER-FIX, so the four early Wave 1 builds stay blocked until the schemas pass.
+- **Codex has 12 validations ready, not 15.** The order by tickets behind each is VAL-ROSTER-XAI (38), VAL-GATE (32), then ten that each unblock one ticket or none (VAL-CONES, VAL-COACH, VAL-RESEARCH-CHECKER, VAL-BOARD-TOOL-FIELDS, VAL-ENGINE-FIX, VAL-REFLECT, VAL-REFLECT-2, VAL-RESEARCH-OPT, VAL-SEAT-AB, VAL-KG). VAL-ROSTER-XAI has the roster amendment to check; it can run today. The order is Codex's call.
+- **Seat names settled.** The six W*-AGY tickets now belong to xAI (adversarial review), and the eight local-builder tickets to Google (implementer). The navigator design's open point 4 is answered.
+- **The board's writer made both changes I raised:** VAL-SCH4-SPLIT now waits on SCH-4-ENGAGEMENT-REF, and W4-GATE waits on REGISTER-ACCESS.
+- **Decisions waiting on The Eye (ready):** EYE-D-REGISTER, EYE-01, COUNSEL-AB1405, EYE-04, and the new EYE-D-AB-NONINF (may a cheaper model replace a seat's model when it is shown no worse, not better; it unblocks EXP-PLANNER-AB).
+
+**What this means for the Gemini key.** It was already the thing that stops Google working. It is now also the first step on the path to the schema freeze, which makes adding it the most useful single action after the device for EYE-03.
+
 ## What PR #4 changes (its board at `b679efb7`, 169 tickets; open, not merged)
 
 PR #4 records the client and engagement register ([plan](2026-11-23-client-engagement-register.md)). It adds six tickets, makes W4-L2 wait on REGISTER-CONFLICT, and makes SCH-4-FREEZE wait on SCH-4-ENGAGEMENT-REF. I ran the same count on its board at `fb574ea`. The same script reproduces this plan's figures on the default branch's board, so the two columns are comparable.
