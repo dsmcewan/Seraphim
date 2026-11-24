@@ -4,6 +4,8 @@
 activation_authority: NONE
 ```
 
+**APPLIED SINCE, AS A DRAFT:** the owner said to apply it, and it is draft pull request #10 (branch `fix/gateway-keepalive`, commit `c75f6fe`), with the divergence recorded and both suites green on Node 22 and 24 (300 and 337). What follows is the record as first written.
+
 **A PATCH FILE, NOT A CHANGE.** The owner asked the METR session on 2026-11-24 to "diagnose and repair" after the comparison of the two projects' runs. The fault is in `pantheon/src/antigravity/gateway.mjs`, a file copied from OPHANIM and pinned in `PROVENANCE.json`. Changing it needs a recorded divergence with a ticket, which is the owner's to open, so the repair is delivered here as a patch with its test. Nothing on any branch is changed by it, and no dispatch is affected.
 
 ## Diagnosis
@@ -30,7 +32,7 @@ Every cut request is still charged against the batch's cap (held item B10-21), s
 - Each outcome row records `thought_summaries`: `gateway` (added here), `runtime` (already asked for) or `off`.
 - A new test file, `tests/gateway-keepalive.test.mjs`, drives the gateway against a fake provider on loopback. No real provider is called.
 
-## Receipts (a scratch copy of `360c9de5112b0be16ffb3b132889e7a2f9ba1883` with the patch applied, Node 24.22.3)
+## Receipts (a scratch copy of `360c9de5112b0be16ffb3b132889e7a2f9ba1883` with the patch applied, Node 22.23.5; an earlier version of this page said Node 24 in error)
 
 - `node --test tests/gateway-keepalive.test.mjs`: 4 tests, 4 pass.
 - `npm test`, first stage: 300 tests, 298 pass, 2 fail.
