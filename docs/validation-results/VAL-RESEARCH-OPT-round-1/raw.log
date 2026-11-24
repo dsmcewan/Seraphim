@@ -1,0 +1,114 @@
+b3005eadf7965b4d5269ffcbf0378092d9992f34
+v22.23.4
+10d474c7911c435d6120459bdc8ed0c985605710a2e26e1774b8a9b73ddf465b  research/optimize.mjs
+4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026  research/README.md
+e26258518d8f5cb1373f016655f25dc0d3e68a5ebd6728b77a3e21328366c3b6  tests/research-optimize.test.mjs
+855243e7d0c58f27a2fcf21960e0ff69ce4337015449826217aa3f1e8493c1d5  docs/research/research-on-research.md
+10a05d43cbc08b08dd828ef99e30d91c310d39b428f0464d19f138f2f0d1f38a  pantheon/src/antigravity/research.mjs
+Tracked diff exit code 0
+TAP version 13
+# Subtest: the effort rule: a fact gets none, a comparison one per subject, an investigation the ceiling; never above the ceiling
+ok 1 - the effort rule: a fact gets none, a comparison one per subject, an investigation the ceiling; never above the ceiling
+  ---
+  duration_ms: 3.841011
+  type: 'test'
+  ...
+# Subtest: overlap: the same question over the same scope is a duplicate; another scope or another question is not
+ok 2 - overlap: the same question over the same scope is a duplicate; another scope or another question is not
+  ---
+  duration_ms: 1.493649
+  type: 'test'
+  ...
+# Subtest: yield: distinct evidence pieces per billed request, per round; failed nodes and repeats add nothing
+ok 3 - yield: distinct evidence pieces per billed request, per round; failed nodes and repeats add nothing
+  ---
+  duration_ms: 2.119933
+  type: 'test'
+  ...
+# Subtest: through the real team: a fifth specialist and a repeated question are refused before any session or billed request
+ok 4 - through the real team: a fifth specialist and a repeated question are refused before any session or billed request
+  ---
+  duration_ms: 13.583187
+  type: 'test'
+  ...
+# Subtest: tool-call tiers: a fact's coordinator and a comparison's specialists are held to the sources' tiers, never raised
+ok 5 - tool-call tiers: a fact's coordinator and a comparison's specialists are held to the sources' tiers, never raised
+  ---
+  duration_ms: 1.332225
+  type: 'test'
+  ...
+# Subtest: yield per token, marginal stop, and which model answered
+ok 6 - yield per token, marginal stop, and which model answered
+  ---
+  duration_ms: 1.064592
+  type: 'test'
+  ...
+# Subtest: citation integrity: attribution, faithfulness and their harmonic mean; a read source that does not support the claim is listed
+ok 7 - citation integrity: attribution, faithfulness and their harmonic mean; a read source that does not support the claim is listed
+  ---
+  duration_ms: 0.92448
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.568963
+Shipped exit code 0
+..X...X.X
+
+Failed tests:
+
+✖ identical question with no retained keywords in identical scope (0.681047ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-opt/.codex-validation/held-out.test.mjs:34:3)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Object],
+    operator: 'rejects',
+    diff: 'simple'
+  }
+✖ model fallback remains visible when the response failed report validation (1.192791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   {
+  -     asked: 'requested',
+  -     id: 's',
+  -     served: 'fallback'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-opt/.codex-validation/held-out.test.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+✖ different one-letter comparison subjects survive shared wording (0.623174ms)
+  Error: DUPLICATE_DELEGATION: repeats first: same scope, 100% of the same question
+      at Object.guarded [as runNode] (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-opt/research/optimize.mjs:89:76)
+      at invoke (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-opt/.codex-validation/held-out.test.mjs:7:53)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-opt/.codex-validation/held-out.test.mjs:101:22)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    code: 'DUPLICATE_DELEGATION'
+  }
+Held-out exit code 1

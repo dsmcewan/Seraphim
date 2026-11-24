@@ -1,0 +1,136 @@
+b3005eadf7965b4d5269ffcbf0378092d9992f34
+6b7259d188a6bc6e49feba1c077c47cc0a49c538f50b8de4fc13eb09233577d6  seats/ab.mjs
+d00436992148ba9a0979a385ca7208ead8340eec1490642cdf7ab6c7f0ae8c74  seats/README.md
+893f0dab9a3dc173b6b03182f5b49c900b3cb52e15a3afd0c71bd79fe711443c  tests/seats-ab.test.mjs
+v22.23.4
+TAP version 13
+# Subtest: the sign test is exact
+ok 1 - the sign test is exact
+  ---
+  duration_ms: 1.223787
+  type: 'test'
+  ...
+# Subtest: a challenger is promoted only on an established lead; everything else keeps the incumbent
+ok 2 - a challenger is promoted only on an established lead; everything else keeps the incumbent
+  ---
+  duration_ms: 4.105901
+  type: 'test'
+  ...
+# Subtest: cost never promotes: a far cheaper challenger with no lead stays the challenger
+ok 3 - cost never promotes: a far cheaper challenger with no lead stays the challenger
+  ---
+  duration_ms: 0.536725
+  type: 'test'
+  ...
+# Subtest: only matched, live, honestly served, independently judged trials count
+ok 4 - only matched, live, honestly served, independently judged trials count
+  ---
+  duration_ms: 2.418563
+  type: 'test'
+  ...
+# Subtest: not_established is not a pass, and is counted on its own
+ok 5 - not_established is not a pass, and is counted on its own
+  ---
+  duration_ms: 0.373707
+  type: 'test'
+  ...
+# Subtest: inputs and run order
+ok 6 - inputs and run order
+  ---
+  duration_ms: 3.543831
+  type: 'test'
+  ...
+# Subtest: a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+ok 7 - a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+  ---
+  duration_ms: 4.493242
+  type: 'test'
+  ...
+# Subtest: in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+ok 8 - in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+  ---
+  duration_ms: 170.228854
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 219.610479
+Repository test exit: 0
+Schedule change with identical completed trials: finished promote per-look alpha: 0.01 0.05 p: 0.031250000000000014
+TAP version 13
+# Subtest: matched accounting
+ok 1 - matched accounting
+  ---
+  duration_ms: 3.301845
+  type: 'test'
+  ...
+# Subtest: trial eligibility and common judge
+ok 2 - trial eligibility and common judge
+  ---
+  duration_ms: 2.037039
+  type: 'test'
+  ...
+# Subtest: gate and cost accounting
+ok 3 - gate and cost accounting
+  ---
+  duration_ms: 0.440577
+  type: 'test'
+  ...
+# Subtest: decision against binomial oracle and documented defaults
+ok 4 - decision against binomial oracle and documented defaults
+  ---
+  duration_ms: 128.856228
+  type: 'test'
+  ...
+# Subtest: order varies and is stable
+ok 5 - order varies and is stable
+  ---
+  duration_ms: 1.862319
+  type: 'test'
+  ...
+# Subtest: sequential schedule, prefix and split
+ok 6 - sequential schedule, prefix and split
+  ---
+  duration_ms: 1.117958
+  type: 'test'
+  ...
+# Subtest: sequential preregistration is enforced
+not ok 7 - sequential preregistration is enforced
+  ---
+  duration_ms: 4.029355
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-seat-ab/.codex-validation/heldout.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: 'after-the-fact schedule is accepted and changes the verdict'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'promote'
+  actual: 'promote'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-seat-ab/.codex-validation/heldout.test.mjs:121:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.10998
+Held-out test exit: 1
+{"equalPeek":{"rate":0.05733333333333333,"pairs":97.01833333333333},"equalPlanned":{"rate":0.008166666666666666,"pairs":99.72333333333333},"equalFinal":{"rate":0.019,"pairs":100}}
+Simulation exit: 0

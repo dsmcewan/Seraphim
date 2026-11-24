@@ -1,0 +1,196 @@
+eca43094cc19b40a13f4fb8401cc505ae0a05981
+v22.23.4
+bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9  pantheon/src/board/controller.mjs
+c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f  pantheon/src/board/merge.mjs
+a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af  pantheon/src/board/integrate.mjs
+b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d  pantheon/src/board/refs.mjs
+6e3ecab9fc9ce3f8d44c394a68c69471873505f0d9f4560a683b143344ed0076  pantheon/src/board/policy.mjs
+97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0  pantheon/tests/board-merge.test.mjs
+fe67a1b08243fd4f81e927cc1d9dc78770ace828d9c3b53d83b37e6e812f2c22  pantheon/tests/board-helper.mjs
+e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f  tests/board-engine-fixes.test.mjs
+0fd2e39c2f42e39cbab5c60480d510d7d0461d32bfe1b7306d03a5d10d5acf01  PROVENANCE.json
+9c4001583d778b9fd3f2c3ad6bde367572066a3c570239ed6109100344a58aa5  tests/lib/provenance.mjs
+TAP version 13
+# Subtest: a blocking finding blocks even alongside an approval from another vendor
+ok 1 - a blocking finding blocks even alongside an approval from another vendor
+  ---
+  duration_ms: 53.847912
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112.605153
+copied test exit=0
+TAP version 13
+# Subtest: every copied file matches the SHA-256 recorded in PROVENANCE.json
+ok 1 - every copied file matches the SHA-256 recorded in PROVENANCE.json
+  ---
+  duration_ms: 22.965733
+  type: 'test'
+  ...
+# Subtest: what PROVENANCE.json says was copied is unchanged
+ok 2 - what PROVENANCE.json says was copied is unchanged
+  ---
+  duration_ms: 1.359184
+  type: 'test'
+  ...
+# Subtest: the copy is from one pinned OPHANIM commit and no CI workflow was copied
+ok 3 - the copy is from one pinned OPHANIM commit and no CI workflow was copied
+  ---
+  duration_ms: 0.366139
+  type: 'test'
+  ...
+# Subtest: the test manifest names copied test files and tests that exist, each with a reason the runner applies
+ok 4 - the test manifest names copied test files and tests that exist, each with a reason the runner applies
+  ---
+  duration_ms: 4.182344
+  type: 'test'
+  ...
+# Subtest: OPHANIM's records stay frozen copies: all 107 are listed, and none is recorded as diverged
+ok 5 - OPHANIM's records stay frozen copies: all 107 are listed, and none is recorded as diverged
+  ---
+  duration_ms: 0.41162
+  type: 'test'
+  ...
+# Subtest: an unchanged copy passes
+ok 6 - an unchanged copy passes
+  ---
+  duration_ms: 0.666569
+  type: 'test'
+  ...
+# Subtest: a changed copy with no diverged entry is named, with both digests
+ok 7 - a changed copy with no diverged entry is named, with both digests
+  ---
+  duration_ms: 0.604819
+  type: 'test'
+  ...
+# Subtest: a changed copy recorded in diverged, with why and ticket, passes
+ok 8 - a changed copy recorded in diverged, with why and ticket, passes
+  ---
+  duration_ms: 0.431969
+  type: 'test'
+  ...
+# Subtest: a diverged entry without why or ticket is refused
+ok 9 - a diverged entry without why or ticket is refused
+  ---
+  duration_ms: 1.389637
+  type: 'test'
+  ...
+# Subtest: a diverged entry whose digest does not match the file is refused
+ok 10 - a diverged entry whose digest does not match the file is refused
+  ---
+  duration_ms: 0.917647
+  type: 'test'
+  ...
+# Subtest: a diverged entry for a path the record never copied is refused
+ok 11 - a diverged entry for a path the record never copied is refused
+  ---
+  duration_ms: 0.686324
+  type: 'test'
+  ...
+# Subtest: filesDigest does not depend on key order, and changes with any digest
+ok 12 - filesDigest does not depend on key order, and changes with any digest
+  ---
+  duration_ms: 0.32336
+  type: 'test'
+  ...
+# Subtest: a diverged entry without a well-formed sha256 is refused, even when the file is unchanged
+ok 13 - a diverged entry without a well-formed sha256 is refused, even when the file is unchanged
+  ---
+  duration_ms: 0.908396
+  type: 'test'
+  ...
+# Subtest: a copy recorded as a symlink passes while it is that symlink
+ok 14 - a copy recorded as a symlink passes while it is that symlink
+  ---
+  duration_ms: 0.523837
+  type: 'test'
+  ...
+# Subtest: a copy recorded as a symlink is refused when it becomes a regular file or points elsewhere, even with the same bytes
+ok 15 - a copy recorded as a symlink is refused when it becomes a regular file or points elsewhere, even with the same bytes
+  ---
+  duration_ms: 1.654261
+  type: 'test'
+  ...
+# Subtest: a symlink the record lists as a regular file, or a symlink entry for a path never copied, is refused
+ok 16 - a symlink the record lists as a regular file, or a symlink entry for a path never copied, is refused
+  ---
+  duration_ms: 0.852105
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.390807
+provenance test exit=0
+diff --git a/PROVENANCE.json b/PROVENANCE.json
+index 59afaba..7082225 100644
+--- a/PROVENANCE.json
++++ b/PROVENANCE.json
+@@ -505,6 +505,31 @@
+       "sha256": "sha256:ad87b52f58f276830da938a77f57d342b4bccbb8d3d33963c3e24e98597d489d",
+       "why": "Two tests for KG-LEDGER-RACE: d58ca4b's test that a reader sees a complete signed append while a worker writer has published only the first half (and that the same missing newline with no writer is refused), and a Seraphim test that an append refuses a torn tail at once rather than waiting out the lock timeout.",
+       "ticket": "KG-LEDGER-RACE"
++    },
++    "pantheon/src/board/controller.mjs": {
++      "sha256": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
++      "why": "Three of the six engine flaws in the local builder's report of 2026-11-23 (The Eye's decision EYE-D-ENGINE-FIX). BUG-BOARD-SLOT-CLOBBER: boardState's projections, and acceptanceStatus's list of a branch's artifacts, spread the payload last, so a work_item carrying {slot, cid, links} was projected as occupying a slot it does not, and an artifact naming another revision's cid borrowed that revision's passing run; the payload now goes first and the derived fields after it. BUG-BOARD-SELF-ACCEPT: artifacts are projected with their author, and acceptanceStatus treats an unknown maker as not independent instead of counting every seat's run. BUG-BOARD-OFFER-DRIFT: each offer lists the artifact slots where its ref's head no longer carries what was offered (an offered slot moved or removed, or an artifact the offer never named), and the integrate trigger drops a drifted offer. Reproductions and deliberate breaks: tests/board-engine-fixes.test.mjs.",
++      "ticket": "EYE-D-ENGINE-FIX"
++    },
++    "pantheon/src/board/integrate.mjs": {
++      "sha256": "sha256:a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
++      "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): reviewAck, which ship()'s REVIEW gate reads, uses merge.mjs's standingCritiques, the same rule as approvalFor, instead of matching critiques by content digest across history.",
++      "ticket": "EYE-D-ENGINE-FIX"
++    },
++    "pantheon/src/board/merge.mjs": {
++      "sha256": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
++      "why": "Two of the six engine flaws (EYE-D-ENGINE-FIX). BUG-BOARD-OURS-POLICY: the \"ours\" policy declared for the root ticket was never implemented and fell through to take-theirs; planMerge now keeps ours for such a slot whichever side moved. BUG-BOARD-APPROVAL-LAUNDER: approvalFor matched critiques by content digest across history; the new standingCritiques counts only a reviewer's current critique head in the commit's tree, for the artifact's own slot, bound to its bytes, with board visibility, and an entry that names no slot finds none. Reproductions: tests/board-engine-fixes.test.mjs.",
++      "ticket": "EYE-D-ENGINE-FIX"
++    },
++    "pantheon/src/board/refs.mjs": {
++      "sha256": "sha256:b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
++      "why": "BUG-BOARD-LEASE-FENCE (EYE-D-ENGINE-FIX): the lease fence read item covers only from the tree being landed, so a seat could list a leased item's artifact under an item it leased itself, or land a tree with no items, and move the artifact. Covers now come from the landed tree, the tree it replaces and every board ref's head, and every active lease covering a changed slot must be the one presented. Reproductions: tests/board-engine-fixes.test.mjs.",
++      "ticket": "EYE-D-ENGINE-FIX"
++    },
++    "pantheon/tests/board-merge.test.mjs": {
++      "sha256": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
++      "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): one call in \"a blocking finding blocks even alongside an approval from another vendor\" passed approvalFor a stub {links: {bytes}}, which approvalFor's own contract says not to do; under the standing-critique rule a stub names no slot and finds nothing. It now passes the real artifact entry; the test's four assertions (2 critiques, 1 approval, 1 block, not ok) are unchanged.",
++      "ticket": "EYE-D-ENGINE-FIX"
+     }
+   }
+ }
+diff --git a/pantheon/tests/board-merge.test.mjs b/pantheon/tests/board-merge.test.mjs
+index 574c27c..03f60ed 100644
+--- a/pantheon/tests/board-merge.test.mjs
++++ b/pantheon/tests/board-merge.test.mjs
+@@ -104,7 +104,7 @@ test("a fast-forward does not bypass bound-review", () => withBoard(async (board
+ 
+ test("a blocking finding blocks even alongside an approval from another vendor", () => withBoard(async (board) => {
+   const { ref, slot } = await seeded(board);
+-  const { wip, bytes } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
++  const { wip, bytes, entryCid } = await writeRev(board, { slot, rev: 1, body: "// contested\n" });
+   await review(board, { slot, rev: 1, bytes, verdict: "approve", from: wip });
+   await review(board, { slot, rev: 1, bytes, verdict: "request_changes",
+     findings: [{ severity: "block", loc: "lock.mjs:12", note: "no generation token; a slow holder still wins" }],
+@@ -115,7 +115,9 @@ test("a blocking finding blocks even alongside an approval from another vendor",
+   assert.equal(m.ok, false);
+   assert.match(m.why, /1 blocking finding/);
+ 
+-  const ap = approvalFor(board.store, board.refs.resolve(wip), { links: { bytes } });
++  // SERAPHIM (EYE-D-ENGINE-FIX, BUG-BOARD-APPROVAL-LAUNDER): the real entry, as approvalFor's contract says. A
++  // stub carrying only links.bytes names no slot, and a critique now stands only for its own slot.
++  const ap = approvalFor(board.store, board.refs.resolve(wip), board.store.get(entryCid));
+   assert.equal(ap.critiques, 2);
+   assert.equal(ap.approvals, 1);
+   assert.equal(ap.blocks, 1);

@@ -1,0 +1,278 @@
+8fe96b4201a1d40b27bbc3d6fea5eeda834b5112
+v22.23.4
+34bd1bc4d1f6581461665ebba0fcc32f5ac1bbb811fde39f6771f26afb3e17d5  research/claim-checker.mjs
+5621e17d83570013ae3a4054d52cd99c104f91952ea4dafe5fc24cd20e198630  research/fixtures/claim-check-eval.json
+0552d4aa8e6ddc2c996441f5a6503fbe07b000faaa77977122c0e7cfaa30d19e  research/fixtures/claim-check-answers.json
+4d0322e5de00c83d527366cf058c176fff963d857b75b137c45955bd9b4be026  research/README.md
+96ec3acabc1965cb75c16a3c94acebe830b6d5634400bcbb95ee76838df418fd  tests/research-claim-checker.test.mjs
+10d474c7911c435d6120459bdc8ed0c985605710a2e26e1774b8a9b73ddf465b  research/optimize.mjs
+07df45a94d94c18ed79e5510ba5b49f75fa2349c4abaf3cd451e48430b2f4e79  proposals/ownership/cone-check.mjs
+TAP version 13
+# Subtest: the evaluation set: 20 findings, 5 planted unsupported claims, every cited source present, every true quote verbatim in its source
+ok 1 - the evaluation set: 20 findings, 5 planted unsupported claims, every cited source present, every true quote verbatim in its source
+  ---
+  duration_ms: 1.220634
+  type: 'test'
+  ...
+# Subtest: what a checker is shown carries no answers: the answers are a separate file, pinned by digest
+ok 2 - what a checker is shown carries no answers: the answers are a separate file, pinned by digest
+  ---
+  duration_ms: 1.964456
+  type: 'test'
+  ...
+# Subtest: the checker's turn is given the claim and its source's text, and nothing else
+ok 3 - the checker's turn is given the claim and its source's text, and nothing else
+  ---
+  duration_ms: 2.082394
+  type: 'test'
+  ...
+# Subtest: only a seat from another lab may check: never the researcher's lab or lineage, and an unstated lab is refused
+ok 4 - only a seat from another lab may check: never the researcher's lab or lineage, and an unstated lab is refused
+  ---
+  duration_ms: 1.122496
+  type: 'test'
+  ...
+# Subtest: a refused checker is never called, and nothing is billed
+ok 5 - a refused checker is never called, and nothing is billed
+  ---
+  duration_ms: 0.481491
+  type: 'test'
+  ...
+# Subtest: with a checker that answers truly, all 5 planted claims are listed and nothing else is
+ok 6 - with a checker that answers truly, all 5 planted claims are listed and nothing else is
+  ---
+  duration_ms: 2.040882
+  type: 'test'
+  ...
+# Subtest: the measure is not blind: a checker that calls everything supported, with real quotes, misses all 5
+ok 7 - the measure is not blind: a checker that calls everything supported, with real quotes, misses all 5
+  ---
+  duration_ms: 0.613409
+  type: 'test'
+  ...
+# Subtest: support needs a verbatim quote from the cited source: an invented, edited or borrowed quote is unverifiable
+ok 8 - support needs a verbatim quote from the cited source: an invented, edited or borrowed quote is unverifiable
+  ---
+  duration_ms: 1.674111
+  type: 'test'
+  ...
+# Subtest: the measure lists exactly what citationIntegrity calls unsupported: partial support is not listed
+ok 9 - the measure lists exactly what citationIntegrity calls unsupported: partial support is not listed
+  ---
+  duration_ms: 0.469258
+  type: 'test'
+  ...
+# Subtest: an uncited claim is not sent; an unreadable source costs nothing; a failed or malformed answer is never support
+ok 10 - an uncited claim is not sent; an unreadable source costs nothing; a failed or malformed answer is never support
+  ---
+  duration_ms: 0.955178
+  type: 'test'
+  ...
+# Subtest: one claim, several sources: a contradiction is never hidden behind support
+ok 11 - one claim, several sources: a contradiction is never hidden behind support
+  ---
+  duration_ms: 0.468053
+  type: 'test'
+  ...
+# Subtest: malformed input is refused before any request
+ok 12 - malformed input is refused before any request
+  ---
+  duration_ms: 0.457633
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.310664
+Repository suite exit 0
+TAP version 13
+# Subtest: four restricted model identities make zero source and checker calls
+ok 1 - four restricted model identities make zero source and checker calls
+  ---
+  duration_ms: 5.109286
+  type: 'test'
+  ...
+# Subtest: cross-lab restrictions also apply to EYE
+not ok 2 - cross-lab restrictions also apply to EYE
+  ---
+  duration_ms: 3.189246
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          'unstated lab',
+    +     true,
+    +     1
+    -     false,
+    -     0
+        ],
+        [
+          'same lab',
+    +     true,
+    +     1
+    -     false,
+    -     0
+        ],
+        [
+          'same lineage',
+    +     true,
+    +     1
+    -     false,
+    -     0
+        ],
+        [
+          'same seat',
+    +     true,
+    +     1
+    -     false,
+    -     0
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'unstated lab'
+      1: false
+      2: 0
+    1:
+      0: 'same lab'
+      1: false
+      2: 0
+    2:
+      0: 'same lineage'
+      1: false
+      2: 0
+    3:
+      0: 'same seat'
+      1: false
+      2: 0
+  actual:
+    0:
+      0: 'unstated lab'
+      1: true
+      2: 1
+    1:
+      0: 'same lab'
+      1: true
+      2: 1
+    2:
+      0: 'same lineage'
+      1: true
+      2: 1
+    3:
+      0: 'same seat'
+      1: true
+      2: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:44:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every grounded verdict enforces substring and length boundaries
+ok 3 - every grounded verdict enforces substring and length boundaries
+  ---
+  duration_ms: 3.48259
+  type: 'test'
+  ...
+# Subtest: a quote must be found in UTF-8 source bytes
+not ok 4 - a quote must be found in UTF-8 source bytes
+  ---
+  duration_ms: 0.729179
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'supported'
+    - 'unverifiable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unverifiable'
+  actual: 'supported'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:69:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: returned unreadability and invalid or failed responses yield unverifiable
+ok 5 - returned unreadability and invalid or failed responses yield unverifiable
+  ---
+  duration_ms: 1.866578
+  type: 'test'
+  ...
+# Subtest: a source-reader exception yields an unreadable record without dispatch
+not ok 6 - a source-reader exception yields an unreadable record without dispatch
+  ---
+  duration_ms: 0.742085
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: 'read denied'
+  code: 'EACCES'
+  stack: |-
+    readSource (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:92:51)
+    checkClaims (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/research/claim-checker.mjs:71:26)
+    run (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:10:31)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/val-research-checker/.codex-validation/held-out.test.mjs:91:24)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: contradiction wins from each source position against every other verdict
+ok 7 - contradiction wins from each source position against every other verdict
+  ---
+  duration_ms: 1.893459
+  type: 'test'
+  ...
+# Subtest: answer pin, answer-free turn payloads, and byte-exact fixture quotes
+ok 8 - answer pin, answer-free turn payloads, and byte-exact fixture quotes
+  ---
+  duration_ms: 1.58397
+  type: 'test'
+  ...
+# Subtest: scorers agree on exact claim identities for all verdicts
+ok 9 - scorers agree on exact claim identities for all verdicts
+  ---
+  duration_ms: 0.841377
+  type: 'test'
+  ...
+# Subtest: indiscriminate grounded support fails recall while indiscriminate neutrality exposes the recall-only threshold
+ok 10 - indiscriminate grounded support fails recall while indiscriminate neutrality exposes the recall-only threshold
+  ---
+  duration_ms: 1.33355
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.43761
+Held-out suite exit 1
+8fe96b4 IMP-EVAL-ANSWERS: the claim checker's answers apart from what it is shown
+309b85b RESEARCH-CHECKER: the claim checker (RO3), and its evaluation set
+Historical fixture reproduces planted IDs and truth: true
+research/README.md:42:wrong number, an overreach, a reversed effect, a misattribution, an invented date
