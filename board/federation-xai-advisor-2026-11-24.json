@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-FED-ADVISOR: the xAI seat stays in the federation project as the group's adversarial advisor; FED-ADV-1-DIRECTION ready (brief written, not sent), FED-ADV-2-SCREEN waits on the screen, and the architecture plan waits on it",
+  "tickets": [
+    {
+      "key": "EYE-D-FED-ADVISOR",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "The xAI seat stays involved in the federation as the group's adversarial advisor",
+      "amends": "EYE-D-FEDERATION",
+      "decision": {
+        "content": "The xAI seat takes part in the federation project from its start and through every phase as the group's adversarial advisor: it argues against the direction, the screen, the study and the plan before they reach The Eye. Its output is argument, never evidence. It advises; it does not accept, validate or decide.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-24",
+        "owner_words": [
+          "GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR"
+        ],
+        "reading": "Claude's reading, which The Eye can correct. The words are addressed to the xAI model, and they reached the board writer's session, so they are read as a standing role for the xAI seat, not as a message Claude has sent to anyone. 'Adversely advisor' is read as adversarial advisor. 'Stay involved' is read as: from now on and through every phase, not only as a late reviewer. The roster in OPHANIM's copy of the code (pantheon/src/role/seating.mjs) already seats the xai lab's grok-4.7 as the hard-band reviewer, the explorer and the advocate, with the note that an advocate's output is argument, never evidence.",
+        "constraints": [
+          "Argument, never evidence: a claim the advisor makes about a project counts only after a seat that did not make it has read the source (EYE-D-SEATS).",
+          "The advisor advises. Codex validates, Claude accepts or rejects after validation, The Eye decides.",
+          "The control plane is still The Eye's (AGENTS.md rule 4). The advisor proposes and changes nothing.",
+          "The xAI roster amendment is still unsigned (ROSTER-XAI waits on EYE-02-SIGN, which waits on the key ceremony EYE-03, and on VAL-ROSTER-XAI). This record signs nothing.",
+          "Nothing is sent to xAI by this record. Sending the brief is an outbound call that uses The Eye's xAI key; Codex dispatches it when The Eye says so. xAI's enterprise terms are still open for The Eye."
+        ],
+        "later_text_only": "xAI's adversarial read of the architecture plan before it goes to The Eye, and of each bounded trial's plan. They become tickets when each is planned, not before.",
+        "environment_fact": {
+          "as_of": "2026-11-24",
+          "what": "The cloud environment named Seraphim. holds network secrets for the hosts api.x.ai and api.xai.com (header Authorization) and generativelanguage.googleapis.com. The values were not seen and the xAI key has not been tried. The API host named in xAI's own documentation is api.x.ai (proposals/router-allowlist/amendments/xai-sources-2026-11-23.json).",
+          "source": "get_environment on that environment, 2026-11-24; names and hosts only"
+        },
+        "recorded_by": "Claude"
+      }
+    },
+    {
+      "key": "FED-ADV-1-DIRECTION",
+      "roadmap": "coordination",
+      "seat": "xAI (adversarial advisor)",
+      "state": "ready",
+      "depends": [
+        "EYE-D-FED-ADVISOR"
+      ],
+      "title": "Argue against the federation direction: the strongest case against, the likeliest trap, the weakest sentence, three ways it fails, one stop condition",
+      "detail": "The first adversarial round, before the screen is done, so its objections are on the table when the screen is read. The brief is docs/research/federation-study/xai-advisor-brief-1.md. It points the advisor at AGENTS.md, the survey (unverified), the federation tickets and the two loop evaluations, and asks six questions. It was written by Claude and has not been sent to anyone. Codex dispatches it from a session that holds the xAI key, when The Eye says so; The Eye's go-ahead to send it is not on the board yet, and xAI's enterprise terms are still open. The answer comes back as text; Claude records it unedited under docs/research/federation-study/ and reads it against the screen.",
+      "exit_check": "xAI's answer to the six questions, committed unedited, each claim marked SOURCE or OPINION; Claude's note of which objections the screen answers and which stay open.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "evidence": {
+        "brief": "docs/research/federation-study/xai-advisor-brief-1.md",
+        "brief_sha256": "90fdeb7b54bc3108f48ece90530831fed6f6319dadea06c0b407067989228ad5",
+        "sent": false
+      },
+      "requested": {
+        "words": "GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR",
+        "where": "this session, 2026-11-24",
+        "decision": "EYE-D-FED-ADVISOR"
+      }
+    },
+    {
+      "key": "FED-ADV-2-SCREEN",
+      "roadmap": "coordination",
+      "seat": "xAI (adversarial advisor)",
+      "state": "blocked",
+      "depends": [
+        "FED-1-SCREEN"
+      ],
+      "reason": "waits on FED-1-SCREEN: the advisor reads the finished screen, with its helper notes and what each claim rests on",
+      "title": "Argue against the screen: which verdicts are weakest, and which rest on summaries",
+      "detail": "The screen is the work of Claude and its helpers, all one lab, and no Anthropic seat reviews its own work. Google's research team rereads it in FED-2-STUDY. This is the second, adversarial read from a third lab. The brief is written when the screen exists, and names the screen's verdicts, the helper notes' reading status (page read, summarised, snippet only, inference) and the survey's disputed sentences. Argument, never evidence: what it finds is checked by another seat against the page before it counts.",
+      "exit_check": "xAI's answer committed unedited; for each objection, Claude's note of whether the screen was corrected, the objection stands open, or a seat that did not make it checked it and found it wrong.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "requested": {
+        "words": "GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR",
+        "where": "this session, 2026-11-24",
+        "decision": "EYE-D-FED-ADVISOR"
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "FED-3-ARCHITECTURE",
+      "merge": {
+        "depends_on": [
+          "FED-2-STUDY",
+          "FED-ADV-2-SCREEN"
+        ],
+        "depends_on_before": [
+          "FED-2-STUDY"
+        ],
+        "block": {
+          "reason": "waits on FED-2-STUDY (a second lab's reading of the screen) and FED-ADV-2-SCREEN (a third lab's adversarial read), so the plan is written only about projects that two other labs have read (EYE-D-FED-ADVISOR)"
+        }
+      }
+    }
+  ]
+}
