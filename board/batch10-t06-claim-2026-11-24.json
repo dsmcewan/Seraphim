@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "message": "FED-2-STUDY claimed as ticket 6 of 10 (EYE-D-BATCH10): dispatch recipe committed (step 1 only, read-only), cap 40 model calls, batch ledger 240 (76 counted)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "FED-2-STUDY",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "slot": "6 of 10 (EYE-D-BATCH10); tickets 4 and 5 (the two validations of fixes that returned no candidate) are unclaimed and free no slot",
+            "claimed": "2026-11-24 about 22:15 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 76 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "scope": "step 1 of the ticket's own order only (the four source re-reads the adviser asked for); five new note files; read-only; see the plan on the board (board/fed-2-study-plan-2026-11-24.json)",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/brief.md",
+                "sha256": "104f07633a121c1a2827d499da201d7e63f3b57b650a23dd382cb843440acb53"
+              },
+              "note.md": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/note.md",
+                "sha256": "cd8b2a5313c5204d098918f0fdeec94b5d3684bdd733c6eb00433d42db6cf7e0"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/run-seat.sh",
+                "sha256": "f82d280d4b2c375e14e3b0ea5260911fcc21cc7761ec420266145eb041ed9567"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/run-checks.sh",
+                "sha256": "8fe4f9d8150b05572d26ae1d054b320b95c64d3bae87737b7e7c7ae5f6dc2c9b"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/pack-receipts.sh",
+                "sha256": "1557a261455585b7b45667d1a6e48a00b5224405ac50fb4908754cca55e4e615"
+              },
+              "check-notes.mjs": {
+                "path": "docs/dispatch/FED-2-STUDY-round-1/check-notes.mjs",
+                "sha256": "ffbd98ae1bd78cf34301ab88a9550c272138e0178645b207186a85ebd897fe04"
+              }
+            },
+            "prepared_by": "Codex (dispatcher), from the ticket 3 recipe; the board writer checked the three scripts as a diff against it (names, a host probe of the primary source host that exits 8 before any spend, the ticket's structure check as the ticket-tests job, no outside-cone checks, a ledger floor of 76), the eight embedded excerpts against git show f4f5c7b: by line range and blob id (equal), the ticket text against the board, and that check-notes.mjs parses; Codex ran a self-test of the checker on a good and a bad sample set",
+            "changes_from_ticket_3": "a brief of 28 KB (ticket 3's was 79 KB: its first request sat silent for 300 s three times); a seat plan fitted to a re-read of four projects, which tells the seat to keep its reasoning short and to fetch primary pages with curl, at most three per call; a host-side structure check of the notes (check-notes.mjs); a host reachability probe",
+            "status": "claimed, not yet dispatched"
+          }
+        }
+      }
+    }
+  ]
+}
