@@ -1,0 +1,71 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": {
+      "id": "The Seraphim environment: starting host sessions, diagnosing it, the setup script and the fresh-container test",
+      "commit": "fc6f6a1"
+    },
+    "went_well": [
+      "Before the first paid dispatch I extracted the committed recipe, checked its three digests and read the run script in full; the fresh-container test then ran read-only, made no model call and changed no file."
+    ],
+    "improvements": [
+      {
+        "id": "needs-not-listed",
+        "observation": "I started the first host without listing what the recipe needs from the container (bubblewrap, a Node 24, jsonschema, history). The environment's setup script had been removed, so a fresh container had no bwrap and the host had to install it by hand.",
+        "evidence": "get_environment showed has_setup_script false when the first host failed at init; the retry host's report says its first apt-get install failed on an empty index and it ran apt-get update.",
+        "change": "Before creating a host, read the environment, list each tool the recipe needs, and check each one in my own container."
+      },
+      {
+        "id": "installed-what-existed",
+        "observation": "I told the host to install Node 24 with nvm because it had none under /opt/nvm. Node 24 was already on the image at /opt/node24, which run.sh also searches.",
+        "evidence": "My diagnosis found /opt/node24/bin/node v24.22.3; the host reported running nvm install 24.22.1.",
+        "change": "Before telling a host to install a tool, look in every path the recipe itself searches."
+      },
+      {
+        "id": "long-run-in-foreground",
+        "observation": "The host ran run.sh in its foreground shell. The shell was killed at the ten-minute cap (exit 137) before the Node 24 suite and the 10,000-case fuzz finished.",
+        "evidence": "The host's report: exit 137 at about 19:43, an empty schema-fuzz-10000.log and a Node 24 log with no summary. I advised running long checks in the background only after the run.",
+        "change": "A host prompt names the ten-minute cap and requires any step that may exceed it to run detached and be polled."
+      },
+      {
+        "id": "default-clone-depth",
+        "observation": "Hosts are created with a clone depth of 50 by default, so the replay test failed for want of two commits.",
+        "evidence": "The host's npm test log: NO_COMMIT 5b14723 and 739c107 not a commit; create_session documents a default clone_depth of 50.",
+        "change": "Set clone_depth explicitly when creating a host, and have the host print whether the clone is shallow before it runs anything."
+      },
+      {
+        "id": "followup-by-message",
+        "observation": "I asked the test session for three more read-only checks by message after its task had ended. It declined, because a message from a peer session is not the owner's instruction.",
+        "evidence": "The test session's reply at 20:07 UTC; I answered the writer from the tool's documented default instead of a measurement.",
+        "change": "Put every check I will want into the first prompt of a test session; do not rely on a follow-up message."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "host-preflight",
+        "kind": "approach",
+        "approach": "A short read-only preflight printed at the start of every host: required tools, Node paths, shallow or full history, free disk, and whether each commit the recipe names exists, refusing to go on if a need is unmet.",
+        "why": "It would have shown the missing bwrap, the unneeded Node install and the missing commits before any request was spent.",
+        "test": "On the fresh container it reports bwrap, Node 22 and 24, and a shallow clone; with a commit the clone lacks it names that commit and stops.",
+        "cost": "hours",
+        "paths": ["scripts/host-preflight.mjs", "tests/host-preflight.test.mjs"]
+      },
+      {
+        "id": "detached-run",
+        "kind": "approach",
+        "approach": "A small wrapper that starts a command detached, writes its output to a file, and lets the host poll it, with a hard limit I choose.",
+        "why": "The ten-minute foreground cap killed the host's shell during the last two checks.",
+        "test": "A fifteen-minute dummy command run through it finishes and its output is complete; the same command in the foreground is killed.",
+        "cost": "hours",
+        "paths": ["scripts/run-detached.mjs", "tests/run-detached.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The cause of the first host's init failure is not known; the transient-race reading is my guess.",
+      "Whether the new setup script itself ran in the fresh container is likely, not proven: its own output was not visible.",
+      "Whether a fresh clone is shallow is from the documented default, not measured.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  }
+]
