@@ -9,14 +9,18 @@
 export const DOMAIN = "seraphim-sig-v1";
 
 export function canonical(v) {
-  if (v === null || typeof v === "boolean" || typeof v === "string") return JSON.stringify(v);
+  if (v === null || typeof v === "boolean") return JSON.stringify(v);
+  if (typeof v === "string") {
+    if (!v.isWellFormed()) throw Error("NOT_CANONICAL: string contains lone surrogate");
+    return JSON.stringify(v);
+  }
   if (typeof v === "number") {
     if (!Number.isSafeInteger(v)) throw Error(`NOT_CANONICAL: only safe integers are signed, got ${v}`);
     return String(v);
   }
   if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
   // Object keys sort by UTF-16 code units, which is JavaScript's default string order (RFC 8785 section 3.2.3).
-  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
+  if (typeof v === "object") return `{${Object.keys(v).sort().map(k => `${canonical(k)}:${canonical(v[k])}`).join(",")}}`;
   throw Error(`NOT_CANONICAL: ${typeof v} has no canonical form`);
 }
 
@@ -25,6 +29,7 @@ export function signedBytes(schema, record) {
   const a = schema?.["x-seraphim-signature"];
   if (!a || typeof a.field !== "string" || typeof schema.$id !== "string") throw Error("UNSIGNED_SCHEMA: the schema names no signature field");
   if (!record || typeof record !== "object" || Array.isArray(record)) throw Error("NOT_A_RECORD: a record is a JSON object");
+  if (typeof record[a.field] === "string" && !record[a.field].isWellFormed()) throw Error("NOT_CANONICAL: lone surrogate in signature field");
   const { [a.field]: _sig, ...rest } = record;
   return Buffer.from(`${DOMAIN}\n${schema.$id}\n${canonical(rest)}`, "utf8");
 }

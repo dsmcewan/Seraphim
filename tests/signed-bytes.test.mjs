@@ -81,3 +81,38 @@ test("a second, Python construction of the bytes agrees on every case", { skip: 
   const py = JSON.parse(run.stdout);
   for (const c of cases) assert.equal(py[c.name], c.node, c.name);
 });
+
+test("canonical() throws on lone surrogates and serializes valid surrogate pairs", () => {
+  assert.throws(() => canonical("\ud800"), /NOT_CANONICAL/);
+  assert.throws(() => canonical("\udc00"), /NOT_CANONICAL/);
+  assert.throws(() => canonical("prefix\ud800suffix"), /NOT_CANONICAL/);
+  assert.throws(() => canonical("prefix\udc00suffix"), /NOT_CANONICAL/);
+  assert.throws(() => canonical({ a: "\ud800" }), /NOT_CANONICAL/);
+  assert.throws(() => canonical({ ["\ud800"]: "v" }), /NOT_CANONICAL/);
+  assert.throws(() => canonical(["\udc00"]), /NOT_CANONICAL/);
+
+  // Valid surrogate pair (e.g. U+1F600 😀: \uD83D\uDE00)
+  const pair = "\ud83d\ude00";
+  assert.equal(canonical(pair), JSON.stringify(pair));
+  assert.equal(canonical({ emoji: pair }), `{"emoji":${JSON.stringify(pair)}}`);
+});
+
+test("a record holding a lone surrogate cannot be signed or verified through signed-bytes.mjs", () => {
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const s = load("mandate_envelope.v1.json");
+
+  for (const bad of ["\ud800", "\udc00", "bad\ud800str"]) {
+    const badRecord = { ...record, mandate_id: bad };
+    assert.throws(() => signedBytes(s, badRecord), /NOT_CANONICAL/);
+    assert.throws(() => sign(null, signedBytes(s, badRecord), privateKey));
+    assert.throws(() => verify(null, signedBytes(s, badRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
+
+    const badKeyRecord = { ...record, [bad]: "value" };
+    assert.throws(() => signedBytes(s, badKeyRecord), /NOT_CANONICAL/);
+    assert.throws(() => sign(null, signedBytes(s, badKeyRecord), privateKey));
+    assert.throws(() => verify(null, signedBytes(s, badKeyRecord), publicKey, Buffer.from(record.originator_sig_ed25519, "hex")));
+
+    const badSigRecord = { ...record, originator_sig_ed25519: bad };
+    assert.throws(() => signedBytes(s, badSigRecord), /NOT_CANONICAL/);
+  }
+});

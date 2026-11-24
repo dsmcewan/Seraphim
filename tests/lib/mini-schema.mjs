@@ -46,9 +46,9 @@ export function check(schema, value, path = "$") {
     if (schema.items) value.forEach((v, i) => errors.push(...check(schema.items, v, `${path}[${i}]`)));
   }
   if (t === "object") {
-    for (const r of schema.required ?? []) if (!(r in value)) errors.push(`${path}: missing ${r}`);
+    for (const r of schema.required ?? []) if (!Object.hasOwn(value, r)) errors.push(`${path}: missing ${r}`);
     for (const [k, v] of Object.entries(value)) {
-      const sub = schema.properties?.[k];
+      const sub = schema.properties && Object.hasOwn(schema.properties, k) ? schema.properties[k] : undefined;
       if (sub) errors.push(...check(sub, v, `${path}.${k}`));
       else if (schema.additionalProperties === false) errors.push(`${path}: unexpected field ${k}`);
     }
