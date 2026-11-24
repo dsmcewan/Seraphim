@@ -530,6 +530,11 @@
       "sha256": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
       "why": "BUG-BOARD-APPROVAL-LAUNDER (EYE-D-ENGINE-FIX): one call in \"a blocking finding blocks even alongside an approval from another vendor\" passed approvalFor a stub {links: {bytes}}, which approvalFor's own contract says not to do; under the standing-critique rule a stub names no slot and finds nothing. It now passes the real artifact entry; the test's four assertions (2 critiques, 1 approval, 1 block, not ok) are unchanged.",
       "ticket": "EYE-D-ENGINE-FIX"
+    },
+    "pantheon/src/antigravity/gateway.mjs": {
+      "sha256": "sha256:16a1a669089f6a1ad95d534d045b381f9f32bf6be0e5ca16767fc92fa5a7bda3",
+      "why": "A model that thinks for minutes sends no byte on a streamed request until it answers, and the cloud environment's network proxy cuts a connection silent for 300 s (batch 10 ticket 3: HTTP 502 at 300.5 s and 300.4 s, both charged; the METR study: 502 at 300.3 s). The gateway now adds generationConfig.thinkingConfig.includeThoughts: true to a streamed request that leaves it unset, so the provider streams thought summaries while it thinks. A value the runtime set is never changed, a request that is not a stream is forwarded untouched, keepAlive: false switches it off, and each outcome row records thought_summaries. Not from OPHANIM: written in Seraphim.",
+      "ticket": "GATEWAY-KEEPALIVE"
     }
   }
 }

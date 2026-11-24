@@ -123,8 +123,24 @@ export async function providerAvailability({ upstream = SDK_CONFIG.api.base_url,
 
 /** Rows kept for callers without the session token (each further one is counted only). */
 const MAX_UNAUTHORIZED_ROWS = 20;
+/**
+ * The body to forward for a streamed request, with thought summaries asked for when the runtime did not say either way:
+ * {raw, added}. A model that thinks for minutes sends no byte until it answers, and a network path that cuts a silent
+ * connection (seen: HTTP 502 at 300 s, three dispatches) ends the request although the provider was still working; with
+ * `generationConfig.thinkingConfig.includeThoughts` the provider streams summaries while it thinks, so the connection is
+ * not silent. A value the runtime set (true or false) is never changed, and the body is otherwise forwarded byte for byte.
+ */
+export function keepAliveBody(body, raw) {
+  const tc = body?.generationConfig?.thinkingConfig;
+  if (tc !== undefined && (tc === null || typeof tc !== "object" || Array.isArray(tc) || tc.includeThoughts !== undefined)) return { raw, added: false };
+  const gc = body?.generationConfig;
+  if (gc !== undefined && (gc === null || typeof gc !== "object" || Array.isArray(gc))) return { raw, added: false };
+  const next = { ...body, generationConfig: { ...(gc ?? {}), thinkingConfig: { ...(tc ?? {}), includeThoughts: true } } };
+  return { raw: Buffer.from(JSON.stringify(next), "utf8"), added: true };
+}
+
 export async function startModelGateway({ upstream = SDK_CONFIG.api.base_url, apiKey, keyHeader = SDK_CONFIG.api.key_header, root, subagents = { model: null, ceiling: 0, markers: {} }, admit = () => {},
-  signal = null, fetchImpl = fetch, requestTimeoutMs = 10 * 60_000, maxBodyBytes = MAX_BODY, port = 0,
+  signal = null, fetchImpl = fetch, requestTimeoutMs = 10 * 60_000, keepAlive = true, maxBodyBytes = MAX_BODY, port = 0,
   maxRequests = null, maxConcurrent = null, idleMs = null, lifetimeMs = null, outcomes = null, outcomeTag = null, status = null } = {}) {
   // No key, or one that cannot be a header value: the one refusal (keyRefusal covers both).
   { const bad = keyRefusal(apiKey); if (bad) throw Object.assign(new Error(`the gateway was given a key that is not usable as a key (${bad}); ${SDK_CONFIG.api.key_env} is held by the controller only, and nothing was sent`), { code: "NO_API_KEY" }); }
@@ -263,7 +279,10 @@ export async function startModelGateway({ upstream = SDK_CONFIG.api.base_url, ap
       headers[keyHeader] = apiKey;
       // A REDIRECT IS NOT FOLLOWED: the upstream was checked when the gateway started (UPSTREAM), and a redirect would carry
       // the real key to an origin nobody checked (independent review of f4bd6bc, finding 1). The session is given the 3xx.
-      const up = await fetchImpl(`${base}${url.pathname}${url.search}`, { method: "POST", headers, body: raw, signal: ac.signal, redirect: "manual" });
+      // KEEP A THINKING STREAM ALIVE: see keepAliveBody above. Only a stream is touched, and only a field the runtime left unset.
+      const sent = keepAlive && rec.verb === "streamGenerateContent" ? keepAliveBody(body, raw) : { raw, added: false };
+      rec.thought_summaries = rec.verb === "streamGenerateContent" ? (sent.added ? "gateway" : (body?.generationConfig?.thinkingConfig?.includeThoughts === true ? "runtime" : "off")) : null;
+      const up = await fetchImpl(`${base}${url.pathname}${url.search}`, { method: "POST", headers, body: sent.raw, signal: ac.signal, redirect: "manual" });
       rec.forwarded = true; rec.status = up.status;
       res.writeHead(up.status, { "content-type": up.headers.get("content-type") ?? "application/json", "cache-control": "no-cache" });
       const dec = new TextDecoder();
