@@ -1,0 +1,143 @@
+=== run-seat.sh.out
+Checking checkout and batch budget
+Node 22 v22.23.5 (/opt/node22/bin/node)
+Batch requests already counted: 47 / 240
+Checking free space in /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G  8.9G   60G  13% /
+Seat output directory /tmp/seraphim-sch-fix-v11.AF881Iqb/output
+Step 0: preparing repository history and tooling
+git rev-parse --is-shallow-repository exit 0: false
+Running git cat-file -e 5b1472344c25023af43b90783c1157168929c7fb^{commit}
+git cat-file exit 0
+Running git cat-file -e 739c10709434513bf5cca531fc91a529aa7e49ce^{commit}
+git cat-file exit 0
+Running git cat-file -e 0676e717a9adc0ead6244fc090a642cc7ff84f0b^{commit}
+git cat-file exit 0
+Node 24 v24.22.3 (/opt/node24/bin/node)
+Checking the agent and host Python environments
+Running python3 -m venv /tmp/seraphim-sch-fix-v11.AF881Iqb/scratch/agy-venv
+Tool exit 0, log /tmp/seraphim-sch-fix-v11.AF881Iqb/output/agy-venv.log
+Running /tmp/seraphim-sch-fix-v11.AF881Iqb/scratch/agy-venv/bin/python -m pip --retries 0 install google-antigravity==0.1.24
+Tool exit 0, log /tmp/seraphim-sch-fix-v11.AF881Iqb/output/agy-install.log
+Launching the seat once with a 40-call cap and a 420-second limit
+Seat exit status 124
+Collecting seat receipts
+Transport failure recorded
+result.json stop_reason unavailable: ENOENT
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl lines 73 first used_before 0 last remaining_after 167
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl.outcomes.jsonl lines 74 first used_before (absent) last remaining_after (absent)
+Workspace status, diff stat and branch
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/SCH-FIX-V11-round-1/
+Changed paths outside the write cone
+Seat output directory contents (/tmp/seraphim-sch-fix-v11.AF881Iqb/output)
+/tmp/seraphim-sch-fix-v11.AF881Iqb/output:
+total 204
+drwxr-xr-x 2 root root  4096 Nov 24 21:15 .
+drwx------ 4 root root  4096 Nov 24 21:07 ..
+-rw-r--r-- 1 root root 11935 Nov 24 21:08 agy-install.log
+-rw-r--r-- 1 root root     0 Nov 24 21:07 agy-venv.log
+-rw-r--r-- 1 root root   349 Nov 24 21:08 check-environment.txt
+-rw-r--r-- 1 root root 33047 Nov 24 21:15 gateway-session.json
+-rw-r--r-- 1 root root 73174 Nov 24 21:15 launcher.log
+-rw-r--r-- 1 root root 14326 Nov 24 21:15 new-outcomes.jsonl
+-rw-r--r-- 1 root root 46535 Nov 24 21:15 progress.jsonl
+run-seat.sh exit 124
+=== run-seat.sh.done
+124
+=== run-checks.sh.out
+Loading the seat output directory and test environment
+Node 22 v22.23.5, Node 24 v24.22.3
+Starting ticket-tests.log
+Starting npm-test-node22.log
+Starting npm-test-node24.log
+Waiting for all host check jobs
+ticket-tests.log exit 0
+# tests 26
+# pass 26
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 1900.266181
+npm-test-node22.log exit 0
+# tests 296
+# pass 296
+# fail 0
+# tests 337
+# pass 337
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 20912.02336
+npm-test-node24.log exit 0
+ℹ tests 296
+ℹ pass 296
+ℹ fail 0
+ℹ tests 337
+ℹ pass 337
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19906.010223
+run-checks.sh exit 0
+=== run-checks.sh.done
+0
+=== pack-receipts.sh.out
+Loading the seat output directory
+Scanning output files
+Recording the workspace diff and status
+Creating receipts.tgz
+Splitting the encoded archive into 15000-byte parts
+Receipt files in /tmp/seraphim-sch-fix-v11.AF881Iqb
+9c6874d10a48830dbcc4d3aa42501d23c104c6adeb7f96a5623ba6474c3f1825  receipts.tgz
+86931 bytes receipts.tgz
+01d4cd018eead9b5763122496c8bb8b472fc1013ccd2609fb91f6710d3b1d00e  gemini-usage.jsonl
+69670 bytes gemini-usage.jsonl
+847e996cda1d051c67e0a809d10b8b51468b9776362361e518cc62f930675068  gemini-usage.jsonl.outcomes.jsonl
+40778 bytes gemini-usage.jsonl.outcomes.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  git-diff.txt
+0 bytes git-diff.txt
+7d637df2a0b67fcc0ffb11e28d5ee566d6b902c479d9185e2df489864796560f  git-status.txt
+657 bytes git-status.txt
+287cb3325c504602ecc7100df9e44d56628221af051ad055d647551eeb7471a0  receipts.b64.part-01
+15000 bytes receipts.b64.part-01
+878fe071b1b5f2a84f0ad6cb55c07fe79966df5fac8bc6828e9fa976afa8308b  receipts.b64.part-02
+15000 bytes receipts.b64.part-02
+8631850f65268fb6225d153d84ffad56536662557ec626e7b2489d8ed72bf401  receipts.b64.part-03
+15000 bytes receipts.b64.part-03
+d8c9f9ffac88d08fe5a03329216a80cd3e5197f5ec55fe512bd4e61f5ea39136  receipts.b64.part-04
+15000 bytes receipts.b64.part-04
+13e920186c567c6ee2252dc62019eb28d7294f0d9ed9fa0a916e3e9ee663ba80  receipts.b64.part-05
+15000 bytes receipts.b64.part-05
+5e66f7afc81b9ae0e0dcf374d5b1e8a0dd48c1c4f2683bdff92b0eac6ed4db77  receipts.b64.part-06
+15000 bytes receipts.b64.part-06
+ae6517191180c24a9f7af7dafcb3cd77f348e86a18f75d6d28017681eec3349f  receipts.b64.part-07
+15000 bytes receipts.b64.part-07
+092ebb04aec302abe514712ba8465230d64a17f26eeee43616d214902181b476  receipts.b64.part-08
+12434 bytes receipts.b64.part-08
+receipts.b64.part-01: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-01
+receipts.b64.part-02: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-02
+receipts.b64.part-03: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-03
+receipts.b64.part-04: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-04
+receipts.b64.part-05: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-05
+receipts.b64.part-06: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-06
+receipts.b64.part-07: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-07
+receipts.b64.part-08: cat /tmp/seraphim-sch-fix-v11.AF881Iqb/receipts.b64.part-08
+pack-receipts.sh exit 0
+=== pack-receipts.sh.done
+0
+total 468
+drwxr-xr-x 2 root root   4096 Nov 24 21:15 .
+drwx------ 4 root root   4096 Nov 24 21:18 ..
+-rw-r--r-- 1 root root  11935 Nov 24 21:08 agy-install.log
+-rw-r--r-- 1 root root      0 Nov 24 21:07 agy-venv.log
+-rw-r--r-- 1 root root    349 Nov 24 21:08 check-environment.txt
+-rw-r--r-- 1 root root  33047 Nov 24 21:15 gateway-session.json
+-rw-r--r-- 1 root root  73174 Nov 24 21:15 launcher.log
+-rw-r--r-- 1 root root  14326 Nov 24 21:15 new-outcomes.jsonl
+-rw-r--r-- 1 root root 179084 Nov 24 21:18 npm-test-node22.log
+-rw-r--r-- 1 root root  81373 Nov 24 21:18 npm-test-node24.log
+-rw-r--r-- 1 root root  46535 Nov 24 21:15 progress.jsonl
+-rw-r--r-- 1 root root   7051 Nov 24 21:15 ticket-tests.log

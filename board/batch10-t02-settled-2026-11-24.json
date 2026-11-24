@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "message": "SCH-FIX-V11 settled as batch slot 2 of 10 (EYE-D-BATCH10): seat ran 26 requests in 420 s and wrote nothing; no candidate; 73 of 240 spent; not retried",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SCH-FIX-V11",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 47 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 420 s, no automatic retries",
+            "changes_from_ticket_1": "seat plan requires each new test to be confirmed red for a reason in the document or code under test before the fix (the weakness Codex found in ticket 1's Python-comparison test); no fuzz job (the measure does not name one); the README (27 KB) and the four in-scope schemas are inside the brief",
+            "claimed": "2026-11-24 about 21:05 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/brief.md",
+                "sha256": "deef8d7b79ff4e8b1af58f628a775ec7900f8575c192d4ea43dc1f3cf3a18cd4"
+              },
+              "note.md": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/note.md",
+                "sha256": "47f678caaaef65342fe41028493783c9363f841262589d4106b56ba9e616e3fa"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/pack-receipts.sh",
+                "sha256": "04a04df7ed69a1f18da50394a9da62cbe051d53f6b35ff1b17b0ef2113b32911"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/run-checks.sh",
+                "sha256": "0792ba743709fd6b218e439df85447b3d89f13f9663628c274217af9bd7bd090"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/run-seat.sh",
+                "sha256": "bb1a2a58dc52d09f0dca1eaae68750d6bb0e14d114a21ea75b99168d3e82bc07"
+              }
+            },
+            "prepared_by": "Codex (dispatcher) from the finished ticket 1 recipe (docs/dispatch/SHARED-CHECKER-FIX-round-3/); the board writer read the three scripts as a diff against it (only names, the ledger floor of 47, the ticket's test command and the absence of a fuzz job changed), checked the six embedded sources against git show f4f5c7b: (blob ids and bytes equal) and the ticket text against the board (equal), and added the text of the two decisions the ticket applies (EYE-D-M4-STRICT A, EYE-D-M3-PATHS A) to the brief from the board, verbatim",
+            "slot": "2 of 10 (EYE-D-BATCH10)",
+            "status": "settled (2 of 10): returned, no candidate; ledger 73 of 240",
+            "attempts": [
+              {
+                "round": 1,
+                "recipe_commit": "ced9079fd0c672bb47c22acce8cce71e0bca43a8",
+                "host": "session_01Kw7DEgoGZqs6nV9UTqMhzN (one host, created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000)",
+                "ran": "2026-11-24 21:07 to 21:19 UTC, three scripts detached (run-seat exit 124, run-checks exit 0, pack-receipts exit 0)",
+                "result": "returned: no candidate",
+                "seat": "role fact-checker (the fallback); 26 model requests (25 answered, the 26th PANTHEON_UPSTREAM_FAILED, charged); 25 tool calls, all searches, no file written; the fixed 420 s limit ended it (exit 124) with 14 of 40 calls unused; no branch, no commit, no pull request",
+                "spend": "26 model requests this dispatch; the batch ledger counts 73 of 240 (40 + 7 + 26)",
+                "host_checks": "on the unchanged base tree, a baseline and not a result: ticket tests 26 of 26; npm test 296 and 337 pass on Node 22.23.5 and 24.22.3",
+                "receipts": "docs/batch10/ticket-02-round-1/MANIFEST.md (archive and ledger hashes equal to the host's)",
+                "gate": "not met: nothing to validate; not retried (the owner's B covered ticket 1 only)",
+                "held_register": "B10-17 to B10-19 (docs/batch10/register.md)"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
