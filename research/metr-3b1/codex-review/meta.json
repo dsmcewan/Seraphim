@@ -1,0 +1,7 @@
+{"requested_by":"owner, 2026-11-24: \"Have Codex review the METR results\"",
+ "seat":"CODEX","lab":"OPENAI","tool":"codex-cli 0.171.0, codex exec --sandbox read-only, ChatGPT sign-in",
+ "served_model":"gpt-6.2-sol","tokens_used":42854,"exit":0,
+ "sent":"a copy of research/metr-3b1 (README, the seven scripts, run/analysis*.txt, lifecycle.json, the judge, attempt and lifecycle prompts, coaching/README) with the six private names and the owner's handle replaced by placeholders; checked clean of names and keys before sending. Not sent: tasks.json, attempts, judgments, advisor and coaching logs.",
+ "packet_sha256_of_manifest":"a1779f06ab0160750059d8604efe2ad30cffab215b37c421ceb484ee9428b47d",
+ "request_sha256":"196dd5eb36896dad6685175617908471e32ef76a0cd93d438c4c66a9909ca525",
+ "verdict":"revise","status":"findings not yet answered by the builder"}

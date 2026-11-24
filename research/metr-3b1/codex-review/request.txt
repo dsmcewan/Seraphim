@@ -1,0 +1,11 @@
+You are an independent reviewer from a different lab than the team that did this work. The folder you are in holds a study that re-measures METR's Q4 2026 capability-update finding 3.B.1 ("models perform worse on tasks that are costlier to turn into RL training environments, even after controlling for task length") and then repeats the measurement on 20 small coding tasks taken from one repository's commit history. Private project names have been replaced with placeholders (the-repo, the-sibling-project); ignore that. Some files the README mentions (tasks.json, attempts/, judgments/, advisor and coaching logs) are not included.
+
+Read README.md first, then the code (remeasure.py, lifecycle.py, analyse.py, attempt.py, build_tasks.py, score_answers.py) and the outputs in run/. You may run the Python files only if they need nothing missing; do not modify files, do not use the network.
+
+Review the METR results as a skeptical statistician and evaluation engineer:
+1. Does the re-measurement of METR's own figures actually check what it claims?
+2. Is the method on the 20 tasks sound (time-horizon logistic fit, excess success, relative cost, the 8x filter, halves split, permutation test, Lifecycle Cost judging)? Find bugs, not style.
+3. Do the README's conclusions follow from the numbers in run/analysis*.txt, or do they overstate or understate? Is "no effect" the right reading, or "no power to detect one"?
+4. Are the disclosed limits complete? Name anything undisclosed that would change a reader's conclusion.
+
+Return a report in Markdown: a verdict line (proceed / revise / reject), then findings ranked most-severe first, each with file and line or output line, what is wrong, why it matters, and the fix. Say plainly where you checked something and found it correct. Do not invent results you did not compute.
