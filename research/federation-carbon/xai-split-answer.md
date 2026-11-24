@@ -1,0 +1,33 @@
+The four domains are a branding sort, not a technical partition. They group by poster vocabulary (evolve, remember, simulate, evaluate) and then treat that grouping as if the same mechanisms recur. Several lists are internally incoherent, so the five “patterns in common” are mostly artifacts of the sort.
+
+**Misfiles.** d1 staples different machines under one banner. AlphaEvolve, Darwin Gödel Machine, ShinkaEvolve, and OpenEvolve search over code. AlphaFold is a trained structure model; it does not evolve a scaffold or run an outer scientific-agent loop. AlphaChip (placement RL) and AlphaProof (RL plus a formal prover) are specialist solvers, not Gödel machines. DSPy and GEPA optimize programs or prompts. Listing Sakana RSI Lab beside Darwin Gödel Machine, AI Scientist v2, and ShinkaEvolve inflates one lab’s portfolio into a “domain” of 15.
+
+d2 glues code-executing runtimes (OpenHands, MetaGPT, CAMEL-AI, AIOS) to retrieval libraries (GraphRAG, LightRAG, Graphiti, Letta) and to non-AI systems: Temporal is a durable-workflow engine; OpenCog Hyperon is a cognitive architecture. d3’s Voyager accumulates a skill library — closer to AlphaEvolve than to OASIS or AgentSociety. If Genie is DeepMind’s generative world model, it is a trained interactive model, not a multi-agent society. d4 mixes eval harnesses (Inspect AI, Promptfoo, DeepEval, AgentDojo, NIST Dioptra) with Cedar and Open Policy Agent, which do not evaluate models, and with Lean, the proof assistant AlphaProof calls. Splitting the prover from its client cuts one stack in half.
+
+**Patterns.** Pattern 1 is the most clearly false. Frozen foundation-model weights plus an external scaffold do not describe AlphaFold, AlphaChip, Genie (if it is the world model), Lean, Temporal, Cedar, or Open Policy Agent. It is also a bad description of Darwin Gödel Machine and AlphaEvolve, whose editable artifact is code. It is plausible for OpenHands, Generative Agents, and AI Scientist-style loops — a subset, not a dominant mechanism across d1–d4.
+
+Pattern 2 overextends a real LLM-as-judge failure. Reward hacking and judge bias show up where the score is itself a model: AI Scientist review loops, GEPA-style optimizers, Promptfoo or DeepEval judges. They do not systematically afflict Lean, AlphaFold’s structure metrics, Cedar, OPA, Temporal, or GraphRAG. AlphaProof exists partly to replace informal judging with Lean. Tagging d4 as suffering judge bias while d4 contains that antidote is the split arguing with itself.
+
+Pattern 3 names a real bug class and assigns it to the wrong span. Host-escape and default-off sandboxing matter for code-executing agents: OpenHands, Darwin Gödel Machine, AI Scientist code loops, Voyager’s interpreter. Those sit in d1, d2, and d3 — yet d3 is omitted and d4 is included. Cedar and OPA are permission systems, not agents whose sandbox is off. AlphaFold has no host-escape story of this kind.
+
+Pattern 5 is half-real and mis-bounded. Token cost and sync pain are severe for OASIS-scale sims, long AI Scientist or Agent Laboratory runs, and concurrent OpenHands-style workers. They are not the bottleneck story for AlphaFold, GraphRAG, or Lean. Temporal is built to fix long-running state sync; listing it under the bottleneck inverts the dependency. Excluding d4 is arbitrary: Inspect and AgentDojo campaigns are long-horizon token burn.
+
+**Weakest pattern: 4.** It is not a property of these systems. It is a generic claim that headlines outrun reproduction, with a “(survey only)” escape hatch. It does not distinguish this split from any hyped literature. It fits poorly where claims were cashed out (AlphaFold at CASP) and poorly where the artifact is not a headline model (Lean, Temporal, OPA, Cedar). Patterns 1–3 and 5 at least name mechanisms true of some named projects. Pattern 4 cannot be falsified from the lists given.
+
+**What the split hides.** The Alpha* fallacy: shared branding, four substrates. Non-AI infrastructure (Temporal, Cedar, OPA, Lean) whose presence manufactures false universality for patterns 1–3. Couplings: Lean with AlphaProof; AgentDojo with the tool-agents it attacks; DSPy and GEPA as optimizers of d2 scaffolds; Voyager’s skill library with AlphaEvolve and Darwin Gödel Machine; MetaGPT’s org chart with Project Sid and AgentSociety. Lab double-counting on the Sakana side. And the fact that “evaluation” is a measurement layer on the other lists, so tagging d4 as independently sharing their failure modes double-counts.
+
+**A different split, by substrate.** Code-executing tool agents (OpenHands, AI Scientist v2, Agent Laboratory, AIDE, MetaGPT, CAMEL-AI, Voyager). Outer-loop search over code or prompts (Darwin Gödel Machine, AlphaEvolve, ShinkaEvolve, OpenEvolve, GEPA, DSPy). Trained specialists and world models (AlphaFold, AlphaChip, Genie, AlphaProof’s learned policy). Memory and retrieval (Letta, Graphiti, GraphRAG, LightRAG). Society sims (Project Sid, Generative Agents, AI Town, OASIS, AgentSociety). Non-model infrastructure and checkers (Temporal, Cedar, OPA, Lean), with Inspect, Dioptra, Promptfoo, DeepEval, and AgentDojo held as instruments, not a fourth AI domain.
+
+That cut shows pattern 1 defining the tool-agent cluster, not the field; pattern 3 concentrated in code execution and measured by AgentDojo, not in AlphaFold or OPA; pattern 5 concentrated in society sims and long tool loops; pattern 2 concentrated where the judge is an LLM and absent where the judge is Lean or a physical metric. Formal checkers and policy engines are proposed patches for the agent clusters, not peers that share their bugs.
+
+If Paperclip, OpenClaw, Kosmos, or Virtual Lab are different systems than assumed, some d1/d2 counts shift. AlphaFold, Lean, Temporal, Cedar, OPA, and Genie-as-world-model are enough to break patterns 1 and 3 regardless.
+
+What I could not check
+- Exact identities of Paperclip, OpenClaw, Kosmos, Virtual Lab, AIDE, GEPA, ShinkaEvolve, OpenEvolve, Hermes Agent, and Project Sid
+- Whether “Genie” is DeepMind Genie, “Lean” is the theorem prover, “Temporal” is Temporal.io, and “Cedar” is AWS Cedar
+- Which of Darwin Gödel Machine, AI Scientist v2, AlphaEvolve, and DSPy finetune versus wrap frozen weights
+- Whether published audits exist for each named project or only for a subset the patterns generalize from
+- AlphaChip and AlphaProof reproducibility status versus headline claims
+- Whether NIST Dioptra executes untrusted agent code
+- Token-cost figures for OASIS, AgentSociety, and Agent Laboratory versus GraphRAG and AlphaFold
+- How the 43-project list was defined, and whether near-duplicate Sakana entries were separated on purpose
