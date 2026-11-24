@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+ok 1 - the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+  ---
+  duration_ms: 3.666432
+  type: 'test'
+  ...
+# Subtest: the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+ok 2 - the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+  ---
+  duration_ms: 2.841392
+  type: 'test'
+  ...
+# Subtest: a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+ok 3 - a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+  ---
+  duration_ms: 15.261914
+  type: 'test'
+  ...
+# Subtest: everything that could widen dispatch is refused
+ok 4 - everything that could widen dispatch is refused
+  ---
+  duration_ms: 31.857893
+  type: 'test'
+  ...
+# Subtest: a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+ok 5 - a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+  ---
+  duration_ms: 1.291208
+  type: 'test'
+  ...
+# Subtest: an amendment chains to the exact signed version it replaces
+ok 6 - an amendment chains to the exact signed version it replaces
+  ---
+  duration_ms: 3.004153
+  type: 'test'
+  ...
+# Subtest: a leading or trailing line ending on any patterned value is refused, at every depth
+ok 7 - a leading or trailing line ending on any patterned value is refused, at every depth
+  ---
+  duration_ms: 41.489003
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and the Node checker agree on every schema case
+ok 8 - Python jsonschema and the Node checker agree on every schema case
+  ---
+  duration_ms: 249.131887
+  type: 'test'
+  ...
+# Subtest: the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+ok 9 - the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+  ---
+  duration_ms: 218.409237
+  type: 'test'
+  ...
+# Subtest: a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+ok 10 - a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+  ---
+  duration_ms: 5.534255
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 818.460627

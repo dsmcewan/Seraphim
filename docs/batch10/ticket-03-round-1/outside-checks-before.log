@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+ok 1 - the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+  ---
+  duration_ms: 1.216841
+  type: 'test'
+  ...
+# Subtest: amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+ok 2 - amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+  ---
+  duration_ms: 8.678891
+  type: 'test'
+  ...
+# Subtest: once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+ok 3 - once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+  ---
+  duration_ms: 2.564323
+  type: 'test'
+  ...
+# Subtest: amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+ok 4 - amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+  ---
+  duration_ms: 6.12167
+  type: 'test'
+  ...
+# Subtest: the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+ok 5 - the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+  ---
+  duration_ms: 117.675605
+  type: 'test'
+  ...
+# Subtest: every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+ok 6 - every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+  ---
+  duration_ms: 1.7401
+  type: 'test'
+  ...
+# Subtest: what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+ok 7 - what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+  ---
+  duration_ms: 0.214738
+  type: 'test'
+  ...
+# Subtest: the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+ok 8 - the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+  ---
+  duration_ms: 0.207471
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 195.6562
