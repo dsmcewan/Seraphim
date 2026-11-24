@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-LOOP-BORED decided by the three-session vote ((a) C, (b) fenced) and its two documents unblocked; the xAI seat plan's four decisions (EYE-D-XAI-SEAT) and tickets XAI-1 to XAI-4; the federation tickets updated after the second reading, the planning session's four changes and the METR session's evidence",
+  "tickets": [
+    {
+      "key": "EYE-D-XAI-SEAT",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: the xAI review seat. Which model, what may leave the repository, the pass line, and xAI's data terms",
+      "detail": "The planning session's plan (docs/plans/2026-11-24-xai-review-seat.md, 624d576) builds a governed xAI review seat in seats/xai/ so that xAI, the fourth lab, can do adversarial review and advise the federation project (EYE-D-FED-ADVISOR). Four questions are The Eye's. (1) Which model starts in the seat. A: grok-4.7. The Eye named it for the advisor; the METR session reports the key reaches it; the plan's list of models on the key leaves it out. B: grok-4.6, the adapter's default and the one the harness has actually called (2026-09-27). C: grok-4.20-multi-agent-0309. Claude recommends A, with XAI-4's corpus and a later A/B test (seats/ab.mjs) deciding whether to change it. The METR session adds that grok-4.7 answers like an agent ('I'll inspect...') when it has no tools, in 13 of 19 one-turn tasks, so the role card must say: no tools, answer in one turn. (2) What may leave the repository. A: the plan's deny list, meaning no secret, no client name or client-register id, no held-out test body (a digest and length are allowed), checked before a brief leaves, and each brief names its attachments. B: an allow list only. Claude recommends A. The METR session reports that it has already put the Seraphim loop evaluation to grok-4.7 at The Eye's request. (3) The pass line for XAI-4. A: find at least 8 of 10 planted faults and flag at most 1 of 10 clean controls, the plan's starting point. B: record the counts and set no pass line until the corpus is larger. Claude recommends B. With 10 cases, 8 found has an exact 95% range of 44% to 97%, and one clean control flagged has a range of 0.3% to 44%. A reviewer that truly finds 70% of faults passes an 8-of-10 line 38% of the time, and one that finds 60% passes it 17% of the time. The line would be mostly noise, which is friction without information (EYE-D-LOOP-PRINCIPLE). (4) xAI's data terms. A: nothing confidential goes to xAI through the seat until VAL-ROSTER-XAI has checked the zero-retention terms in proposals/router-allowlist/amendments/README.md against xAI's current documentation. B: The Eye accepts the stated terms now for non-secret internal text. Claude recommends A for the seat. Routing stays closed until the roster is signed (EYE-02-SIGN), so a review on xAI before then is a smoke test marked unrouted and cannot count as the cross-lab review the wave gates require.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "requested": {
+        "by": "the planning session's plan, 624d576 (docs/plans/2026-11-24-xai-review-seat.md), which asks the board's writer to put XAI-1 to XAI-4 on the board and its four decisions to The Eye",
+        "after": "The Eye's 'GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR' (EYE-D-FED-ADVISOR)",
+        "reading": "The owner pointed the METR session at the plan. This session has not shown the plan to the owner; the tickets wait on The Eye's decisions."
+      },
+      "evidence": {
+        "plan": "docs/plans/2026-11-24-xai-review-seat.md",
+        "plan_commit": "624d576",
+        "intervals": "exact binomial (Clopper-Pearson), computed by the board's writer on 2026-11-24",
+        "metr_session": {
+          "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+          "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+          "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+        }
+      }
+    },
+    {
+      "key": "XAI-1",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-XAI-SEAT"
+      ],
+      "reason": "waits on The Eye's decisions on the xAI seat plan (EYE-D-XAI-SEAT)",
+      "title": "The xAI launcher: budget, usage file, and a proxy guard",
+      "detail": "From the planning session's plan, docs/plans/2026-11-24-xai-review-seat.md (624d576). One new directory, seats/xai/, with no change to any copied or pinned file. Nothing is built until The Eye answers EYE-D-XAI-SEAT.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS",
+        "adversarial_review": "not xAI: this is xAI's own seat, so a review by xAI would be self-review"
+      },
+      "plan": {
+        "goal": "seats/xai/xai-seat.mjs runs one review turn from a brief file and writes result.json. It requires --xai-budget N and refuses before any request without it, appends the usage row before each request and the outcome after, sets NODE_USE_ENV_PROXY=1 itself and refuses to run if it cannot reach the API through the proxy, and uses the existing client (pantheon/src/sdk/adapter.mjs and the model client) with no new HTTP code. The reviewer gets text and no tools.",
+        "write_cone": [
+          "seats/xai/",
+          "tests/xai-*.test.mjs"
+        ],
+        "tests_first": [
+          "Refuses with no budget",
+          "Refuses a second request past a budget of one",
+          "Writes the usage row before sending",
+          "Refuses to run when the proxy is not in use",
+          "A recorded request that failed is logged and not counted as a pass"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planning session)",
+        "planned_on": "2026-11-24",
+        "plan_doc": "docs/plans/2026-11-24-xai-review-seat.md"
+      },
+      "requested": {
+        "by": "the planning session's plan, 624d576 (docs/plans/2026-11-24-xai-review-seat.md), which asks the board's writer to put XAI-1 to XAI-4 on the board and its four decisions to The Eye",
+        "after": "The Eye's 'GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR' (EYE-D-FED-ADVISOR)",
+        "reading": "The owner pointed the METR session at the plan. This session has not shown the plan to the owner; the tickets wait on The Eye's decisions."
+      },
+      "evidence": {
+        "metr_session": {
+          "proxy": "the network proxy cuts a connection that is silent for 300 s (HTTP 502 at 300.3 s) and does not cap a long request: a streamed call that kept sending ran 523 s and finished",
+          "streaming": "grok-4.7 streams its reasoning (1,716 events, longest gap 4 s), so the launcher should stream",
+          "key": "the proxy adds the key to a placeholder header for api.x.ai"
+        },
+        "source": {
+          "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+          "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+          "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+        }
+      }
+    },
+    {
+      "key": "XAI-2",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-XAI-SEAT"
+      ],
+      "reason": "waits on The Eye's decisions on the xAI seat plan (EYE-D-XAI-SEAT)",
+      "title": "The xAI reviewer's role card and the review result schema",
+      "detail": "From the planning session's plan, docs/plans/2026-11-24-xai-review-seat.md (624d576). One new directory, seats/xai/, with no change to any copied or pinned file. Nothing is built until The Eye answers EYE-D-XAI-SEAT.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS",
+        "adversarial_review": "not xAI: this is xAI's own seat, so a review by xAI would be self-review"
+      },
+      "plan": {
+        "goal": "seats/xai/adversarial-reviewer.md is the role card: given a candidate (a commit, the files and the claims made for it) it tries to break it and returns findings, each with a severity, a reproduction another seat can run, and the file and line it rests on; it states what it could not check; it never edits and never rules on acceptance. seats/xai/review_result.v1.json is a JSON Schema in the repository's conventions (anchored patterns, closed objects) carrying the candidate's commit and file digests, the lab and model that answered (the served model must equal the model asked for), the findings, the budget used, and activation_authority NONE.",
+        "write_cone": [
+          "seats/xai/",
+          "tests/xai-*.test.mjs"
+        ],
+        "tests_first": [
+          "The schema accepts a valid result",
+          "The schema refuses a result with a missing digest",
+          "The schema refuses an extra field",
+          "The schema refuses a served model that differs from the one asked for",
+          "The role card says the reviewer has no tools and must answer in one turn"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planning session)",
+        "planned_on": "2026-11-24",
+        "plan_doc": "docs/plans/2026-11-24-xai-review-seat.md"
+      },
+      "requested": {
+        "by": "the planning session's plan, 624d576 (docs/plans/2026-11-24-xai-review-seat.md), which asks the board's writer to put XAI-1 to XAI-4 on the board and its four decisions to The Eye",
+        "after": "The Eye's 'GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR' (EYE-D-FED-ADVISOR)",
+        "reading": "The owner pointed the METR session at the plan. This session has not shown the plan to the owner; the tickets wait on The Eye's decisions."
+      },
+      "evidence": {
+        "metr_session": {
+          "key_reaches": "the key reaches grok-4.7, which the plan's model list leaves out",
+          "agent_like": "given a one-turn coding task, grok-4.7 answers like an agent ('I'll inspect...') with no file in 13 of 19 of the METR run; asked a plain question with no tools it answers in full",
+          "so": "the role card should say the reviewer has no tools and must answer in one turn"
+        },
+        "source": {
+          "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+          "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+          "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+        }
+      }
+    },
+    {
+      "key": "XAI-3",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "EYE-D-XAI-SEAT"
+      ],
+      "reason": "waits on The Eye's decisions on the xAI seat plan (EYE-D-XAI-SEAT)",
+      "title": "The xAI independence guard and the deny list for what leaves the repository",
+      "detail": "From the planning session's plan, docs/plans/2026-11-24-xai-review-seat.md (624d576). One new directory, seats/xai/, with no change to any copied or pinned file. Nothing is built until The Eye answers EYE-D-XAI-SEAT.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS",
+        "adversarial_review": "not xAI: this is xAI's own seat, so a review by xAI would be self-review"
+      },
+      "plan": {
+        "goal": "seats/xai/guard.mjs refuses a review of work xAI built, coached or validated, by calling the COACH_VALIDATES rule in coach/coach.mjs and the cross-lab rule in proposals/ownership/cone-check.mjs and not restating them; never sends Codex's held-out tests (only their digest and length); and checks a brief against a deny list of secrets, client names and client-register ids before it leaves.",
+        "write_cone": [
+          "seats/xai/",
+          "tests/xai-*.test.mjs"
+        ],
+        "tests_first": [
+          "Refuses xAI reviewing xAI's own work",
+          "Refuses a brief containing a held-out test body",
+          "Refuses a brief containing a key-shaped string",
+          "Refuses a brief containing a client-register id",
+          "Allows a held-out test's digest"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planning session)",
+        "planned_on": "2026-11-24",
+        "plan_doc": "docs/plans/2026-11-24-xai-review-seat.md"
+      },
+      "requested": {
+        "by": "the planning session's plan, 624d576 (docs/plans/2026-11-24-xai-review-seat.md), which asks the board's writer to put XAI-1 to XAI-4 on the board and its four decisions to The Eye",
+        "after": "The Eye's 'GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR' (EYE-D-FED-ADVISOR)",
+        "reading": "The owner pointed the METR session at the plan. This session has not shown the plan to the owner; the tickets wait on The Eye's decisions."
+      }
+    },
+    {
+      "key": "XAI-4",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "blocked",
+      "depends": [
+        "XAI-1",
+        "XAI-2",
+        "XAI-3",
+        "EYE-D-XAI-SEAT"
+      ],
+      "reason": "waits on the launcher, the role card and schema, the guard (XAI-1 to XAI-3) and The Eye's decisions (EYE-D-XAI-SEAT)",
+      "title": "The fault-finding test: does the reviewer find faults this repository really had",
+      "detail": "From the planning session's plan, docs/plans/2026-11-24-xai-review-seat.md (624d576). One new directory, seats/xai/, with no change to any copied or pinned file. Nothing is built until The Eye answers EYE-D-XAI-SEAT.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS",
+        "adversarial_review": "not xAI: this is xAI's own seat, so a review by xAI would be self-review"
+      },
+      "plan": {
+        "goal": "A corpus of faults this repository really had, run through the reviewer with a budget: the mandate glob that admitted path traversal, the allowlist URL pattern that accepted '..' and hosts like 0x7f.0.0.1, the six Pantheon board-engine faults reported on 2026-11-23 at their pre-fix commits, the gate's missing 'checkpoint not verified in replay' case, and the same candidates after their fixes as clean controls. The measure is how many planted faults it finds, how many clean controls it wrongly flags, and how often a finding's reproduction actually fails when run. The corpus is committed and the result recorded; a later model change is an A/B test (seats/ab.mjs).",
+        "write_cone": [
+          "seats/xai/",
+          "tests/xai-*.test.mjs"
+        ],
+        "tests_first": [
+          "A finding's reproduction that hangs counts as a fail, and its output is kept before scoring",
+          "Fix commits are kept out of the brief",
+          "A 'found' fault that is only a quote of the fix does not count",
+          "The result records the planted faults found and the clean controls flagged"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planning session)",
+        "planned_on": "2026-11-24",
+        "plan_doc": "docs/plans/2026-11-24-xai-review-seat.md",
+        "notes": [
+          "About ten cases is what the repository's own history gives. It is small, and the result is a smoke test of the reviewer, not a measure of it. The pass line is The Eye's (EYE-D-XAI-SEAT question 3); Claude recommends recording counts with no line."
+        ]
+      },
+      "requested": {
+        "by": "the planning session's plan, 624d576 (docs/plans/2026-11-24-xai-review-seat.md), which asks the board's writer to put XAI-1 to XAI-4 on the board and its four decisions to The Eye",
+        "after": "The Eye's 'GROK 4.7 STAY  INVOLVED  YOU ARE THE GROUPS ADVERSELY ADVISOR' (EYE-D-FED-ADVISOR)",
+        "reading": "The owner pointed the METR session at the plan. This session has not shown the plan to the owner; the tickets wait on The Eye's decisions."
+      },
+      "evidence": {
+        "metr_session": {
+          "hang": "a reproduction can hang: a grok-4.3 answer hung its tests for 600 s, so count a hang as a fail and keep the output before scoring",
+          "leak": "keep fix commits out of the brief, and check a 'found' fault is not just a quote of the fix"
+        },
+        "source": {
+          "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+          "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+          "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+        }
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "EYE-D-LOOP-BORED",
+      "merge": {
+        "state": "done",
+        "decision": {
+          "content": "(a) C: limit friction to gaps that have caused trouble, and treat every gap that has caused none as left open on purpose, because that keeps the loop going. (b) A, fenced: the loop principle applies to the loops' conventions (handoffs, reflection, what gets written down) and not to the control plane. A gap in the control plane that has caused trouble is closed, and one that has not is still not left open for the loop's sake.",
+          "option": {
+            "a": "C",
+            "b": "A"
+          },
+          "decided_by": "A vote of three Claude sessions, delegated by The Eye",
+          "decided_ts": "2026-11-24",
+          "delegation": {
+            "owner_words": [
+              "Ok you three vote on it. of its not catastrophic."
+            ],
+            "reading": "Claude's reading, which The Eye can correct: 'you three' are the three Claude sessions (the board's writer, the planning session and the METR session). This was said to The Eye in this session on 2026-11-24 and The Eye has not corrected it.",
+            "rule": "Two of three per question. A 'not fenced' vote, or a 1-1-1 split, returns to The Eye."
+          },
+          "votes": [
+            {
+              "voter": "the board's writer (this session)",
+              "a": "C",
+              "b": "A, fenced",
+              "reason": "(a) C follows from both of the owner's lines and makes LOOP-OPEN-LIST the working half of the principle. (b) AGENTS.md rule 4 already makes the control plane The Eye's, and a gap in something that must hold every time is not a source of motion."
+            },
+            {
+              "voter": "the planning session",
+              "a": "C",
+              "b": "A, fenced",
+              "reason": "(a) The owner's two lines together mean limit friction to gaps that have caused trouble (A) and, for every gap that has caused none, leave it open on purpose because that keeps the loop going (B); neither alone covers both. (b) The acceptance gate, signatures, the cross-lab review rule, the router allowlist and the write cones must hold every time, so a gap there is closed when it has caused trouble and is never left open for the loop's sake. It judged (b) B the only potentially catastrophic option."
+            },
+            {
+              "voter": "the METR session",
+              "a": "A",
+              "b": "A, fenced",
+              "reason": "(a) 'just enough friction' sets a ceiling on friction where gaps have caused trouble; nothing in the owner's words makes every untroubled gap deliberately open, which C would make a standing rule that could excuse known gaps (S1 unrecorded seats, S2 unsigned decisions) until they fail. (b) The control plane must hold every time, and its gaps stay silent until something goes through them (it saw two: the network proxy silently cutting long calls, and the cross-lab rule correctly refusing Claude as coach of Claude's work). It judged (b) B potentially catastrophic, and (a) C not catastrophic on its own but so with (b) B."
+            }
+          ],
+          "tally": {
+            "a": {
+              "C": 2,
+              "A": 1,
+              "B": 0
+            },
+            "b": {
+              "A (fenced)": 3,
+              "B (not fenced)": 0
+            }
+          },
+          "not_catastrophic": "The one combination all three voters called potentially catastrophic, (b) B, received no vote. (a) C passes with (b) fenced.",
+          "advice_not_a_vote": {
+            "from": "grok-4.7 (xAI), put the same question with the Seraphim loop evaluation and without any vote by the METR session at The Eye's request; relayed by that session",
+            "a": "A ('Bored' sits in the friction clause, so it is a ceiling, friction only on a gap that has already caused trouble, not a duty to keep gaps open)",
+            "b": "A ('that ceiling is about conventions; a quiet gap in the control plane is not left open so the loop stays uneven')",
+            "catastrophic": "(b) B, and (a) B or C applied to the control plane",
+            "status": "advice only, relayed, not checked by the board's writer; The Eye named xAI the group's adversarial advisor afterwards (EYE-D-FED-ADVISOR)"
+          },
+          "dissent_and_answer": "The METR session and the advisor read (a) as A and fear C could excuse known gaps until they fail. Claude's reading of why that does not follow: the gaps they name (S1 seats are text, S2 unsigned decisions) are control-plane gaps (the write cones, the ownership map and signatures are on the list in question (b)), so (b) fenced puts them outside the left-open list. LOOP-OPEN-LIST names, for each gap it leaves open, the event that would make closing it worth it, and lists no control-plane gap.",
+          "limits": [
+            "All three voters are one lab. This is agreement among them, not an independent check. The Eye was told this when the vote was called.",
+            "The METR session says The Eye told it in its own session to work with the other sessions on questions like this. The board's writer did not check that. The outcome does not depend on its vote: the planning session and the board's writer already give (a) C and (b) fenced by two of three.",
+            "Claude's reading that S1 and S2 are control-plane gaps is its own and has not been checked by another seat."
+          ],
+          "overrule": "The Eye can overrule this at any time. A decision by The Eye replaces it.",
+          "recorded_by": "Claude"
+        }
+      }
+    },
+    {
+      "key": "LOOP-FRICTION-TEST",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "block": null,
+        "decided": "EYE-D-LOOP-BORED decided on 2026-11-24 by a vote of three Claude sessions: (a) C, (b) A fenced. The planning session writes this document.",
+        "wording": "Reading (a) C: the test limits new friction to a named trouble; the left-open list (LOOP-OPEN-LIST) carries the other half. The fence (b) A: the test applies to the loops' conventions and not to the control plane."
+      }
+    },
+    {
+      "key": "LOOP-OPEN-LIST",
+      "merge": {
+        "state": "ready",
+        "depends_on": [],
+        "block": null,
+        "decided": "EYE-D-LOOP-BORED decided on 2026-11-24 by a vote of three Claude sessions: (a) C, (b) A fenced. The planning session writes this document.",
+        "wording": "Under (b) fenced it lists no control-plane gap (the write cones, signatures, the acceptance gate, the allowlist, the cross-lab rule). For each gap it leaves open it names the event that would make closing it worth it. The METR session and the advisor warned that 'left open on purpose' can excuse a known gap until it fails; the event column is the answer to that."
+      }
+    },
+    {
+      "key": "FED-1-SCREEN",
+      "merge": {
+        "exit_check": "docs/research/federation-study/screen.md exists and holds, for each of the ten ranked projects and for the four added at the planning session's suggestion (AgentDojo, Cedar, Open Policy Agent, Temporal), a verdict on the survey's one-line claim based on a page actually read, an eight-step map, a named trouble from our record or the words 'none: leave on the list', a fence risk, and what Seraphim already has that does this; the helper notes are committed beside it; a second helper has re-read the headline claims and the corrections are shown. The screen is a reading, not a validated result: FED-2 rereads it, xAI argues against it (FED-ADV-2-SCREEN), and Codex validates a random sample of its claims before FED-3 relies on it.",
+        "evidence": {
+          "source": "docs/research/federation-study/source-list.md",
+          "screen": "docs/research/federation-study/screen.md (draft, not final until the added strands land)",
+          "first_readers": "five read-only helpers on a smaller Claude tier, ten projects, done 2026-11-24",
+          "second_readers": "two helpers re-fetched 21 items from the primary sources: 14 confirmed as written, 5 confirmed with a wording or precision fix, 2 corrected, none overturned a verdict on the survey's lines",
+          "added_strands": "two more helpers, four projects the planning session named (AgentDojo and Temporal; Cedar and Open Policy Agent), launched after a reach test of each host; running when this was recorded",
+          "reach": "github.com web pages and the API are blocked from this container, so repository facts are mostly SUMMARISED or read through raw.githubusercontent.com; the first five strands were launched without a reach test, which the planning session pointed out",
+          "not_established": "the notes from the added strands; Codex's validation sample; any reading by another lab",
+          "record_field": "the planning session's request for a 'what record does it leave that our checks could read, and who can write it' field is carried by FED-2-STUDY and the two added strands; the first five strands were not asked for it, so the screen covers it only in its finding on tamper-evident records"
+        }
+      }
+    },
+    {
+      "key": "FED-2-STUDY",
+      "merge": {
+        "detail": "Google runs the research team (AGENTS.md seat table). It rereads the headline claims of docs/research/federation-study/screen.md against the primary sources, reports where it differs, and studies in depth the projects the screen suggests keeping: the actual loop, who holds authority in it, what would conflict with the control plane, and what a bounded trial would cost. For each surviving project it reports what record the project leaves that Seraphim's checks could read (a digest, a signed line, a log, a database row) and who can write it; without that field FED-3 cannot state the federation's claim as a measurable test. The screen's helpers could not reach github.com web pages or the API, so every claim it marks SUMMARISED about a repository's commits, issues or releases is reread directly where this lab's environment can reach them (the 'Seraphim.' environment has unrestricted network). Sources a seat cannot reach are marked, and reading them is sent to a seat that can. Nothing is installed or run.",
+        "exit_check": "A study note per surviving project under docs/research/federation-study/, each marking every claim as page read, summarised, snippet only or inference, and each carrying the record field above; a list of the screen's claims it confirmed, corrected or could not check. Validation by Codex of a sample of its claims, as for the screen."
+      }
+    },
+    {
+      "key": "FED-ADV-1-DIRECTION",
+      "merge": {
+        "detail": "The first adversarial round, before the screen is done, so its objections are on the table when the screen is read. The brief is docs/research/federation-study/xai-advisor-brief-1.md. It is self-contained: the model gets no tools and no files, because the METR session found that grok-4.7 answers like an agent ('I'll inspect...') when it has no tools unless told, and the plan gives the xAI reviewer text only. The brief carries the owner's words, the limits and our troubles S1 to S10 and O1 to O9 inline, and the dispatcher appends two attachments (the survey, and the federation tickets' text) and nothing else. It was written by Claude and has not been sent. Sending it is an outbound call that uses The Eye's xAI key and sends this repository's text to xAI. The METR session reports that it has already put the Seraphim loop evaluation to grok-4.7 at The Eye's request, and a one-call streamed script for api.x.ai exists in that session's work (PR #5). Whether Codex or another session sends it is The Eye's call; xAI's data terms are still open (EYE-D-XAI-SEAT question 4). The answer comes back as text; Claude records it unedited under docs/research/federation-study/ and reads it against the screen.",
+        "evidence": {
+          "brief": "docs/research/federation-study/xai-advisor-brief-1.md",
+          "brief_sha256": "93a93dd4bda1e1d99603ea63c47a4d066680dcbb989bb3630faf0ef483e49cac",
+          "sent": false,
+          "brief_changed": "rewritten on 2026-11-24 to be self-contained with no tools, after the METR session's report; the first version (sha256 90fdeb7b54bc3108f48ece90530831fed6f6319dadea06c0b407067989228ad5) told the model to read files and run commands, which an API call cannot do"
+        }
+      }
+    }
+  ]
+}
