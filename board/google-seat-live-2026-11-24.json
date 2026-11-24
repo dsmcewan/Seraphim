@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "message": "GOOGLE-SEAT-LIVE recorded (the key works from the Seraphim environment, with what every Google dispatch needs); EYE-D-ROLE-CARDS opened and PROVENANCE-ROLE-CARDS planned for the seven copied role cards",
+  "tickets": [
+    {
+      "key": "GOOGLE-SEAT-LIVE",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "state": "done",
+      "title": "The Google seat runs from the Seraphim cloud environment: the key works, and what every Google dispatch needs",
+      "detail": "Checked by the planning session on 2026-11-24 with the owner's go-ahead ('DO WHAT UOU NEED TO', 00:31 UTC, confirmed in that session's transcript). A transport check, not a validation; Codex still dispatches and validates every Google ticket.",
+      "evidence": {
+        "key": "the Seraphim environment holds a network secret for generativelanguage.googleapis.com under x-goog-api-key; the proxy replaces a placeholder with the real key, and no seat sees the value",
+        "checks": [
+          "the models list returned HTTP 200 (50 models)",
+          "pantheon/bin/agy-seat.mjs, google-antigravity 0.1.24, scout role, budget 1: exit 0, one request admitted, the reply recorded, the repository clean",
+          "a direct generation call returned HTTP 200"
+        ],
+        "by": "the planning session on ccr-731cf5c5-fu8h7g, 2026-11-24 about 00:28 to 00:31 UTC"
+      },
+      "dispatch_requirements": [
+        "run in a session on the Seraphim environment, the one that holds the key",
+        "NODE_USE_ENV_PROXY=1, or Node's fetch skips the proxy and Google answers API_KEY_INVALID (three runs failed this way)",
+        "GEMINI_API_KEY set to a placeholder such as dummy-placeholder: the proxy supplies the real key",
+        "a Python venv with google-antigravity==0.1.24, named in PANTHEON_AGY_PYTHON",
+        "bubblewrap installed (the environment's setup script installs it on a fresh container)"
+      ],
+      "launcher_note": "pantheon/bin/agy-seat.mjs is a copied OPHANIM file pinned by a brief, so the proxy setting stays in the dispatch requirements rather than in the launcher",
+      "not_established": [
+        "whether a Carbon lead with subagents runs this way: only a single scout turn was run",
+        "the xAI secret on the Seraphim environment is on api.xai.com; the API is api.x.ai, so it is never sent"
+      ]
+    },
+    {
+      "key": "EYE-D-ROLE-CARDS",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Final Decision: restore the two role-card lines byte for byte, or keep the placeholder and record the divergence?",
+      "detail": "The planning session copied OPHANIM's seven pantheon role cards into pantheon/.agents/agents/ (373e263), then replaced an example model name with <model> in two description lines (7b1e749), as the owner had asked. None of the seven is in PROVENANCE.json, and rule 6 of the start file says a copied file changes only under The Eye's decision, recorded in PROVENANCE.json's diverged map. Revised rule 8 now allows a model name where a record or configuration needs it. Options: (A) restore the two lines, so all seven are byte-identical to OPHANIM 4e5cdd2 and need no diverged entry; (B) keep <model>, and record the two files as diverged under this decision. Claude recommends A: byte-identical copies are the simplest to verify, and the earlier reason for the change no longer holds.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "files": [
+        "pantheon/.agents/agents/pantheon-fact-checker/agent.md",
+        "pantheon/.agents/agents/pantheon-implementer/agent.md",
+        "pantheon/.agents/agents/pantheon-planner/agent.md",
+        "pantheon/.agents/agents/pantheon-reviewer-agent/agent.md",
+        "pantheon/.agents/agents/pantheon-reviewer/agent.md",
+        "pantheon/.agents/agents/pantheon-scout/agent.md",
+        "pantheon/.agents/agents/pantheon-unit-worker/agent.md"
+      ]
+    },
+    {
+      "key": "PROVENANCE-ROLE-CARDS",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "depends": [
+        "EYE-D-ROLE-CARDS"
+      ],
+      "reason": "waits on EYE-D-ROLE-CARDS, which decides whether two of the seven files are restored or recorded as diverged",
+      "title": "Record the seven copied pantheon role cards in PROVENANCE.json",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "Every copied role card is listed in PROVENANCE.json with its OPHANIM 4e5cdd2 source and SHA-256, as EYE-D-ROLE-CARDS decides.",
+        "team": "one Neon lead with one agent",
+        "write_cone": [
+          "PROVENANCE.json",
+          "pantheon/.agents/agents/pantheon-fact-checker/agent.md",
+          "pantheon/.agents/agents/pantheon-implementer/agent.md",
+          "pantheon/.agents/agents/pantheon-planner/agent.md",
+          "pantheon/.agents/agents/pantheon-reviewer-agent/agent.md",
+          "pantheon/.agents/agents/pantheon-reviewer/agent.md",
+          "pantheon/.agents/agents/pantheon-scout/agent.md",
+          "pantheon/.agents/agents/pantheon-unit-worker/agent.md"
+        ],
+        "tests_first": [
+          "the provenance check fails while the seven files are unlisted, and passes once they are",
+          "under option A, each file's SHA-256 equals OPHANIM 4e5cdd2's; under option B, the two changed files appear in diverged with this ticket, and the other five match"
+        ],
+        "measure": "npm test green; the provenance check passes",
+        "notes": [
+          "PROVENANCE.json is pinned by VAL-KG's brief, so that brief is re-pinned after this lands",
+          "card files change only under option A, by restoring the two lines from OPHANIM 4e5cdd2"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planner)",
+        "planned_on": "2026-11-24"
+      }
+    }
+  ],
+  "updates": []
+}
