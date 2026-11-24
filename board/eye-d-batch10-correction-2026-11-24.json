@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-BATCH10: correct the dispatch bound before any dispatch (the primary-budget flag is the explicit cap; metered failover stays off)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-BATCH10",
+      "merge": {
+        "detail": "Recorded by the board's writer from the owner's message of 2026-11-24 (the first genuine owner message in this session since the 03:30 UTC return that other sessions relayed). It is the owner's own words, recorded verbatim in decision.owner_words. IT NARROWS EYE-D-QUORUM: condition 4 says 'federation' and 'quorum' apply strictly to advisory research triage, and model consensus never satisfies a gate, alters policy or substitutes for the owner's offline keys. From this record on, no quorum vote decides anything; the quorum's earlier decisions stay on the board as recorded, as advice, and are re-examined by The Eye. THE TEN, declared before ticket 1 starts and not swappable: 1 SHARED-CHECKER-FIX, 2 SCH-FIX-V11, 3 ALLOWLIST-FIX-V1, 4 VAL-SCH-V11, 5 VAL-ALLOWLIST, 6 FED-2-STUDY, 7 SCH-4-ENGAGEMENT-REF, 8 VAL-SCH4-SPLIT, 9 DECISION-CLASH-FLAG, 10 BUG-REPLAY-BASE. A declared ticket that cannot start because an earlier one did not settle stays unclaimed and is reported as such; an unclaimed ticket does not free a slot for another. Dispatch cap, set by the board's writer because the owner said 'explicit' and gave no number: at most 40 model calls per Google dispatch (agy-seat.mjs --max-model-calls 40), at most 240 over the whole batch, metered_gemini_failover OFF (nothing in this batch enables it). CORRECTION made before any dispatch: the batch declaration first said gemini_api_primary would also stay off, which was wrong. agy-seat.mjs refuses to spawn the seat unless --gemini-api-primary N is given (GEMINI_PRIMARY_DISABLED), and N is the budget of billed requests counted cumulatively over the --gemini-usage file. So the explicit total cap is --gemini-api-primary 240 over ONE shared usage file for the whole batch (that is this repository's --total-provider-calls), with --max-model-calls 40 per dispatch. The repository has no scheduler entry point taking --item or --total-provider-calls; the one dispatch tool is pantheon/bin/agy-seat.mjs, whose --max-model-calls is the matching cap, and one ticket is dispatched at a time. Each code change stops at an unmerged DRAFT pull request on branch batch10/<ticket-id> with the raw test output; this repository has no lint script, which the table says in the Suite & Lint column rather than reporting a lint pass. Newly found gaps go to docs/batch10/register.md as held register items (B10-n) and no ticket is created for execution. The terminal table goes on Seraphim issue #6 after the tenth ticket settles; then every seat stops.",
+        "decision": {
+          "content": "Execute at most 10 existing tickets, declared up front, then stop completely; the six conditions are hard bounds.",
+          "decided_by": "The Eye (the owner)",
+          "decided_ts": "2026-11-24",
+          "declared_ten": [
+            "SHARED-CHECKER-FIX",
+            "SCH-FIX-V11",
+            "ALLOWLIST-FIX-V1",
+            "VAL-SCH-V11",
+            "VAL-ALLOWLIST",
+            "FED-2-STUDY",
+            "SCH-4-ENGAGEMENT-REF",
+            "VAL-SCH4-SPLIT",
+            "DECISION-CLASH-FLAG",
+            "BUG-REPLAY-BASE"
+          ],
+          "limits": [
+            "Unsigned, like every decision on this board, until EYE-03.",
+            "The dispatch cap numbers are the board's writer's, not the owner's; the owner may change them.",
+            "Correction before any dispatch: the explicit total cap is --gemini-api-primary 240 over one shared usage file for the batch, not 'primary off'; metered_gemini_failover stays off."
+          ],
+          "narrows": [
+            "EYE-D-QUORUM"
+          ],
+          "owner_words": [
+            "Owner Authorization: 10-Ticket Bounded Batch & Hard Stop\n​You are authorized to execute at most 10 existing tickets from the current 232-ticket board, then stop completely. All six conditions below are hard bounds:\n​1. Declare the 10 IDs before Ticket 1 starts: Post the ordered list of 10 ticket IDs up front (launch-critical fixes and FED-2-STUDY reconciliation first; native capability implementations remain Not started). No mid-batch swaps.\n​2. 10 touched means 10 total (no refunds): Every ticket claimed or dispatched counts as 1 of the 10, whether it reaches a draft PR, blocks on capacity/evidence, or fails a gate. A blocked or returned ticket does not free a slot to pull an 11th.\n​3. Zero child-ticket execution: Log newly discovered gaps as held register items or unscheduled issues only. Do not claim or run follow-up tickets created during this batch.\n​4. No quorum authority: \"Federation\" and \"quorum\" apply strictly to advisory research triage. Model consensus never satisfies a gate, alters policy, or substitutes for offline owner keys (KG-4, status/ledger, The Eye). Every code change stops at an unmerged draft PR with raw test and lint receipts.\n​5. Execution & spend bounds: Do not run watch, serve, or unscoped tick. Dispatch strictly one declared --item <id> at a time under an explicit --total-provider-calls cap with metered_gemini_failover off (L-136).\n​6. Terminal handoff after Ticket 10: Once the 10th ticket settles, post one summary table on Seraphim #6 (# | Ticket ID | Frozen SHA / Draft PR | Suite & Lint | Gate Status | Open Register ID) and halt all seats. Nothing dispatches after #10 without a new owner directive."
+          ],
+          "recorded_by": "Claude (the board's writer)"
+        }
+      }
+    }
+  ]
+}

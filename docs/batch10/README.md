@@ -21,7 +21,7 @@ A declared ticket that cannot start because an earlier one did not settle stays 
 
 ## Bounds the board's writer set
 
-- Dispatch tool: `pantheon/bin/agy-seat.mjs` (the repository has no scheduler entry point that takes `--item` or `--total-provider-calls`). One declared ticket at a time. `--max-model-calls 40` per dispatch, **240 for the whole batch**. No `--gemini-api-primary` flag, so `metered_gemini_failover` and `gemini_api_primary` stay off (L-136).
+- Dispatch tool: `pantheon/bin/agy-seat.mjs` (the repository has no scheduler entry point that takes `--item` or `--total-provider-calls`). One declared ticket at a time. `--max-model-calls 40` per dispatch, **240 for the whole batch**. `metered_gemini_failover` stays off (L-136). **Corrected before any dispatch:** the launcher refuses to spawn the seat unless `--gemini-api-primary N` is given, and N is the billed-request budget counted cumulatively over one `--gemini-usage` file; so the explicit total cap is `--gemini-api-primary 240` over ONE shared usage file (`docs/batch10/gemini-usage.jsonl`) for the whole batch. The first version of this file said both settings stay off, which was wrong.
 - Host: a session on the cloud environment that holds the Gemini key as a network secret (`env_018EvYCWEFM9S6s49Zz9L1yK`, shown as "PaRATY GRO"), running a Codex-written brief and command unchanged.
 - Each code change stops at an unmerged **draft** pull request on `batch10/<ticket-id>` with the raw test output. The repository has no lint script; the table says so.
 - New gaps: `register.md` here, as held items `B10-n`. No ticket is created for execution.
