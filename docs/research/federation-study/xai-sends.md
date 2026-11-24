@@ -18,6 +18,12 @@
 
 The send of the loop evaluation that the METR session made earlier on 2026-11-24 at The Eye's request is row 4 below, found after the first version of this register.
 
+## What "the survey" held in rows 1 and 2 (added 2026-11-24, after RES-PILE's breach)
+
+Rows 1 and 2 say "the survey (`source-list.md`)". That was the whole file. Besides the six tables of projects it holds prose that names the owner's private projects (OPHANIM, Seraphim, TELOS and ARGO, on about seven lines, with "your work" and "your ecosystem") and says what the survey thinks the owner is building. The briefs named the file as an attachment, the group counted a named attachment as covered by the rule, and nobody read the file for private names before it went. The same whole file went to Google's gemini-4-carbon on 2026-11-24 about 04:00 UTC as request 1 of RES-PILE, before the board's writer's condition reached the METR session; that is recorded on `RES-PILE`. The names had already reached xAI and Google inside the repository code and ticket text of the METR study (rows 4 to 6), under The Eye's "Live run" choice for that study (relayed), so the names are not a new category. The survey's prose, which speaks to the owner, is. No key, client name or client-register id was in any of it.
+
+**The gap:** `EYE-D-QUORUM` Q2 says a send names its attachments and nothing else goes. It was followed and still let this through, because a named attachment is not a clean attachment. Changing the rule is reserved to The Eye, so the gap is on `EYE-Q-PRIVATE-NAMES`. Meanwhile, as a safe-default practice that only narrows what is sent: any send of survey content uses `source-list-tables.md` (sha256 `17c7190c2251b7e85625a917cee293f66d6445f64431b731c482322885b7ef19`), which holds the six tables and the ranked list and nothing else, and the sender reads any attachment for the owner's private names before it goes.
+
 **Rule from now on** (the quorum's, `EYE-D-QUORUM`): a send needs a standing decision of The Eye that covers it, each request names its attachments and the guard refuses anything else, and each send is added to this register before the next one is made. Until the terms are kept, nothing confidential goes. What counts as confidential is not a label the sender applies: anything beyond the named attachments does not go.
 
 ## Sends the first version of this register missed

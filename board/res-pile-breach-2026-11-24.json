@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "message": "RES-PILE: budget declared (6 requests) and the breach of condition 2 recorded (the whole survey, naming the owner's private projects, went to Google in request 1; the same file went to xAI as an attachment in adviser rounds 1 and 2); EYE-Q-PRIVATE-NAMES asks The Eye whether that matters and what outside labs may see",
+  "tickets": [
+    {
+      "key": "EYE-Q-PRIVATE-NAMES",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "ready",
+      "title": "Question for The Eye: the survey you pasted names OPHANIM, Seraphim, TELOS and ARGO and speaks to you directly. The whole file has gone to Google once and to xAI twice. Does that matter, and what may outside labs see?",
+      "detail": "WHAT HAPPENED. The survey of 43 projects that The Eye pasted is saved whole at docs/research/federation-study/source-list.md. Beyond its six tables it holds prose that names the owner's projects (OPHANIM, Seraphim, TELOS and ARGO, in about seven lines, with 'your work' and 'your ecosystem') and says what the survey thinks they need. (1) xAI: the adviser briefs of rounds 1 and 2 named that file as an attachment, and the METR session sent it with them (register rows 1 and 2 in docs/research/federation-study/xai-sends.md). The group counted the file as an attachment and did not read it for private names before the send. (2) Google: RES-PILE's request 1 (2026-11-24, run started 03:59:02 UTC) sent the whole file to gemini-4-carbon. The board's writer had set the condition that only the project names and one-line ambitions go, and that condition reached the METR session at 04:00:32 UTC, after the send. The METR session reported it itself and asked for it to be recorded. Neither send held a key, a client name, a client-register id, board text, repository code, or a Codex held-out test (the METR session's scan, relayed). WHAT THIS IS AND IS NOT. The same project names have already reached xAI and Google inside the repository code and ticket text sent in the METR 3.B.1 study (register rows 4 to 6 and the METR session's counts), which went under The Eye's 'Live run' choice for that study, so the names are not a new category. What is new is that the survey's prose, which addresses The Eye by name of project and says what it thinks they are building, went out under no decision about content. The group's rule (EYE-D-QUORUM Q2: every send names its attachments, nothing else goes) was followed to the letter and still let it through, because a named attachment is not a clean attachment. That is a gap in the rule, and changing the rule is reserved to The Eye. WHAT CANNOT BE UNDONE. Neither send can be recalled. xAI stores requests for 30 days by default unless the team has Zero Data Retention on (EYE-Q-ZDR). Google's retention terms for the key used have not been read. WHAT THE GROUP DOES MEANWHILE (a safe-default practice, not a rule change, and it only narrows what is sent): the board's writer derived docs/research/federation-study/source-list-tables.md from the survey (sha256 17c7190c2251b7e85625a917cee293f66d6445f64431b731c482322885b7ef19): the six tables and the ranked list only, with the two headings that address the owner neutralised and every prose paragraph dropped. The METR session proposed a strip step for future Google sends and the board's writer agrees (two of three votes; the planning session has not been heard). Any later send of survey content to any outside lab uses that file. OPTIONS FOR THE EYE: (A) it does not matter: project names and the survey's prose may go to outside labs; say so, and the stricter practice is dropped; (B) project names are fine but the survey's prose, which speaks about the owner, is not; keep the tables-only practice and make it the rule; (C) project names themselves are confidential: say which labs may see them, and the METR study's earlier sends are then listed as a breach of that decision; (D) something else.",
+      "exit_check": "Operator decision reserved for The Eye; no seat may decide it.",
+      "requested": {
+        "by": "the METR session's report of 2026-11-24 about 04:04 UTC (RES-PILE condition 2), and the board's writer's reading of the register",
+        "after": "EYE-D-QUORUM Q2 and Q4, which are unchanged by the answer: every send names its attachments, and from now on a named attachment is also read for private names before it goes",
+        "reading": "The question is about the owner's projects and the owner's words, which are the owner's to place. The group does not guess."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "key": "RES-PILE",
+      "merge": {
+        "evidence": {
+          "budget": "6 requests, declared by the METR session before the first: 1 Carbon grounded, 4 Hydrogen (one per domain), 1 synthesis. A seventh (an existence check) only after asking the board's writer. Never topped up. Run started 2026-11-24 03:59:02 UTC; runner research/federation-carbon/run-carbon.mjs at METR commit cb72965 (relayed, not checked by the board's writer).",
+          "breach": "CONDITION 2 BREACHED, reported by the METR session. The whole docs/research/federation-study/source-list.md (11,631 characters) went to gemini-4-carbon in request 1, before the conditions reached that session at 04:00:32 UTC. It names OPHANIM twice, Seraphim three times, TELOS twice, ARGO three times, 'your work' and 'your ecosystem', plus the survey's citations, closing and ranking (the METR session's counts, relayed). No repository text, board text, key, token or client name was in it. It cannot be recalled. The same file had already gone to xAI as an attachment in adviser rounds 1 and 2 (xai-sends.md rows 1 and 2), on the board's writer's briefs, and that is recorded here too. The Eye's question is EYE-Q-PRIVATE-NAMES.",
+          "going_forward": "Every later send of survey content to an outside lab uses docs/research/federation-study/source-list-tables.md (sha256 17c7190c2251b7e85625a917cee293f66d6445f64431b731c482322885b7ef19), which holds the six tables and the ranked list and nothing else. The METR session writes a strip step into its runner and logs a 'sent' hash for each request in research/federation-carbon/google-sends.md. Its first sends of 'Hydrogen' requests are checked against that file before they go.",
+          "not_established": "whether the Carbon route reaches Google Search grounding on the key the proxy holds; whether the four-domain split holds; every claim in the output until sampled; Google's retention terms for this key"
+        },
+        "research_not_a_plan": "Whatever Carbon returns is research. It opens no plan, design or trial ticket (the adviser's stop rule, EYE-D-FED-READING)."
+      }
+    }
+  ]
+}
