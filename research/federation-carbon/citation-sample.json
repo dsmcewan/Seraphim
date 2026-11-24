@@ -1,0 +1,137 @@
+{
+ "checker": "the METR session (Claude, lab ANTHROPIC): a check by a lab other than the one that did the work (Google), and one lab's",
+ "drawn": "10 claims at random (Python random, seed 20261124) from the 438 specialist citations that appear in their call's search grounding",
+ "verdicts": [
+  {
+   "project": "Open Policy Agent",
+   "domain": "d4",
+   "claim": "OPA is a CNCF Graduated project (2021), though its commercial support ecosystem shifted in August 2025 when Apple hired OPA's original creators (Styra's founders) and Styra's commercial DAS offering was sunset in favor of community maintenance.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpUN5I_XSkr2g9hMCMpZYjCMeonHS-JiJmSbAIqragTI2EMyw1ckCwHuuSmfwvE4puBXI5sqnL5Q0x2hMNVtUxHTuOT7EDx5WbhFnUiOB6wrcQwB63mYg_AU_RTvQbk-z7ZAvIQLYABrAGrjPvGopHxffwk7laDcB7aopZ",
+   "resolved": "https://safeguard.sh/resources/blog/open-policy-agent-rego-fundamentals",
+   "http": "200",
+   "page_sha256": "3f0d4b5f44e3630da1a42635aab5d4d3e02fca8fc5fc3328be96b865a9ba8e28",
+   "verdict": "partially_supported",
+   "why": "the cited page has 'CNCF Graduated' and '2021'; the August 2025 Apple and Styra events are not on it"
+  },
+  {
+   "project": "AlphaChip",
+   "domain": "d1",
+   "claim": "AlphaChip's 2021 Nature paper remains the subject of an unresolved replication dispute: Nature issued a 2022 code correction, a Sept 2023 Editor's Note, and a Sept 2024 Addendum clarifying undocumented initial placements and removing the Editor's Note, yet independent assessments (Markov's 2024 CACM meta-analysis and Cheng & Kahng's 2025/2026 IEEE TCAD evaluations using the released 2024 checkpoint) still find simulated annealing and commercial/human baselines superior, while Google attributes failures to under-resourced runs and cites proprietary TPU/Axion/MediaTek deployments.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWzFGtrS9Pqq0DRQjx7LHnsXCey8NIio1yBTeoQq8kbbn_3h1Bk8F4sFBP43rpeQb46jol-18SNfpgLnCsmp9FhnbA3OfT0b-BP_ZLhKbnSozxNLNHXedPjQ==",
+   "resolved": "https://arxiv.org/html/2302.11014v3",
+   "http": "200",
+   "page_sha256": "6aab2a12cac0cddcfb89f60728026509ab587b3302f085b3ae88d8bfbcc1556b",
+   "verdict": "supported",
+   "why": "arXiv 2302.11014v3 has the Nature paper, the 2022 correction, the 2023 Editor's Note and the 2024 Addendum"
+  },
+  {
+   "project": "Genie",
+   "domain": "d3",
+   "claim": "Genie 2 (Dec 2024) generated 360p 3D worlds for 10-20 seconds from a single image prompt, while Genie 3 (Aug 2025) generates 720p at 24 FPS with ~1 minute of memory and promptable world events, and Genie 4 (Oct 2026) adds native audio and up to ~2 minutes consistency for trusted testers with SynthID watermarking,,.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmix1Z44CM22arLzJ9dXEzvOiKpczyoh01hUgUkBUftkqczqPu8T3JMpyWX0_42SAm4PFOs4pXizeFeyBxLX3hM9yCvLKFHoifOpkGsqBSJBhvnO_KTBa8u7L64teTE1cXoJWX9tk=",
+   "resolved": "https://en.wikipedia.org/wiki/Genie_(world_model)",
+   "http": "200",
+   "page_sha256": "131cb404d03b89cba3c0919e30a5bfaea9a8cd0ec7cac5fbba9259ab5da5c4d6",
+   "verdict": "partially_supported",
+   "why": "Wikipedia has the Genie 2 and Genie 3 details; the Genie 4 part was not checked"
+  },
+  {
+   "project": "Darwin Gödel Machine",
+   "domain": "d1",
+   "claim": "DGM keeps its underlying foundation model weights frozen and evolves an archive of Python coding agents by mutating its own codebase, prompts, editing tools, and workflows, selecting parents from all compiling agents using a score-and-novelty heuristic (`sigma(10*(score - 0.5)) * 1/(1 + children)`) and gating updates on coding benchmarks.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHYbcB6bTrLlm336HGsn36eDo4OouVeELofZ5XGEXykel_RJMMeu-BHybx2sk4joyI8rV1BvkA_TBHnnorHbyEniDJRM2axnQ8n3g==",
+   "resolved": "https://syncric.app/",
+   "http": "200",
+   "page_sha256": "8daf8a557adcfa269952e26f6affb1fc4f4ba2bcc5d681127b741771b875224f",
+   "verdict": "neutral",
+   "why": "the cited page (syncric.app) is not about the Darwin Gödel Machine; the claim may be true but this source does not support it"
+  },
+  {
+   "project": "ShinkaEvolve",
+   "domain": "d1",
+   "claim": "Accepted at ICLR 2026, ShinkaEvolve improved circle packing (n=26, sum of radii 2.635983 under relaxed tolerance; 2.6359777 under exact constraints), AIME reasoning harnesses, ALE-Bench programming tasks, and small-scale MoE load-balancing losses; external usage includes Team Unagi's 10x SAT-encoding speedup in the ICFP 2025 contest and comparative benchmarks in CodeEvolve and LEVI, though independent evaluations note relaxed-tolerance circle-packing gaps (<1e-6 slack) and AIME contamination/MoE scale caveats.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKrmdfluHsXeFaUDpzfaBigDgy_egrOP1g7XzM6N_QKfkm5-5lxHr34iwfiHjJa5nnmc4glVKuhvRgH_iUf2aFba0pMIEUi9_ZuZbpx7vbpJy90XfcmVvgtYxYdJnB",
+   "resolved": "https://github.com/SakanaAI/shinkaevolve",
+   "http": "403",
+   "page_sha256": "b3e03aaaff81d68730d67392a135ac3fdfdf022880c66632ab188d2fe084cda3",
+   "verdict": "partially_supported",
+   "why": "read via the repository README (raw.githubusercontent.com) because the cited GitHub page gave HTTP 403: ICLR 2026 and circle packing are there; the exact scores, AIME, ALE-Bench and MoE are not"
+  },
+  {
+   "project": "Genie",
+   "domain": "d3",
+   "claim": "Genie 1 (arXiv:2402.15391, 11B parameters) is a spatiotemporal transformer + video tokenizer + unsupervised latent action model trained on 200k hours of internet video (30k hours 2D platformers) and robotics video, generating 2D worlds at ~1 FPS and evaluated via FVD, delta-t PSNR controllability, and CoinRun latent-action behavior-cloning transfer,,,,.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAmDWop2qGS7m3bA5BpMPIUY5xVz70edSLwcsors1gukahs9hu-TB9EscH0N4pvZt5bwTum6iJRTFL35YYrsmElE_7af-2DqjU486MY_OfnWaK9X6Fa446yGMcEkJxTcBJVE0NW2gSHG11z3RmIeCDW8RoGy8tzoTnX7p7j4Ullylz1pd4_82bKF4=",
+   "resolved": "http://www.cs.cmu.edu/~mgormley/courses/10423-f25//slides/lecture26-world-models.pdf",
+   "http": "000",
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "verdict": "unverifiable",
+   "why": "the cited host (www.cs.cmu.edu) does not resolve from this environment"
+  },
+  {
+   "project": "Cedar",
+   "domain": "d4",
+   "claim": "Cedar's 'verification-guided development' relies on executable Lean formal models (~10x smaller than the Rust code) paired with millions of differential random tests (5 µs in Lean vs. 7 µs in Rust) and property-based tests rather than verified code extraction; Disselkoen et al. (FSE '24) report that proofs uncovered 4 bugs in Cedar's validator while DRT and PBT caught 21 additional bugs.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTb0QN7oW6J8dc5n1ZpYu-M7gDiEyfyJ4nxqR8v7sLgfl3Peu-8i4fRRmYPzJNvq9uJHmH0p4TERHVjtgsNytAiBfvhsSidDBLR6cqiwTGbhRNYEEAsQ==",
+   "resolved": "https://arxiv.org/abs/2407.01688",
+   "http": "200",
+   "page_sha256": "52bdd048ab987aace4982307aa2cb215a23c2ba2aea184d7646b87a26ad39f19",
+   "verdict": "partially_supported",
+   "why": "the arXiv 2407.01688 abstract page supports verification-guided development with Lean models and differential testing; the timing figures were not seen"
+  },
+  {
+   "project": "Inspect AI",
+   "domain": "d4",
+   "claim": "Inspect AI checks target models through Python Task objects pairing datasets, composable solvers (including multi-turn tool-using agents running inside Docker or extension-API Kubernetes, Modal, Proxmox, and Vagrant sandboxes), and scorers spanning deterministic exact/numeric/regex matchers (exact, f1, includes, pattern) and LLM-as-a-judge scorers (model_graded_qa, model_graded_fact) that report accuracy and standard error by default.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI6D-tcQOxmojdXxqrrr-VqOCZb7O70t57bNd1kpA40ML3qRRVnFs5Glf73bEfMaKTAA37qE2os5AuyfnBX12FChdJoMyhE5ds6JNf6kwQexeBSSAYhY6NU06kOgp8iqFqqFrY8Gnff7KpJNLOBJuRfJX13-yUPQ==",
+   "resolved": "https://casrai.org/guides/inspect-ai-evaluation-framework-uk-aisi",
+   "http": "200",
+   "page_sha256": "a5a1c1d14e268ce21dc8971add65d74055daf3b2f0fbc34948c3b03ad95b8e63",
+   "verdict": "supported",
+   "why": "the cited secondary page lists Task, solvers, Docker, Kubernetes, Modal, Proxmox and Vagrant sandboxes, and scorers"
+  },
+  {
+   "project": "AlphaEvolve",
+   "domain": "d1",
+   "claim": "AlphaEvolve pairs frozen Gemini Flash/Pro ensembles with an evolutionary MAP-Elites and island-model program database, mutating algorithms via code diffs against cascaded, machine-checkable automated evaluators executed in Docker sandboxes (which DeepMind warns cannot eliminate all untrusted LLM-code risks).",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLi6ftqgn_zSZyW0FSGN1SCbe6VnGE3gsIV5Lu8hqKnEjlVJut1e9FWS7WyCWi878GSR8NTDFUBG_5ww8kwID7WqT6huAGivOrs3X098J1k83B8e-bWsbNxq5nVe08",
+   "resolved": "https://ai.miraheze.org/wiki/AlphaEvolve",
+   "http": "403",
+   "page_sha256": "3b22e271d490b5db0c21ae2006eebe73e01bf1c982545a45a5d934569db36bb7",
+   "verdict": "unverifiable",
+   "why": "the cited page gave HTTP 403"
+  },
+  {
+   "project": "OASIS",
+   "domain": "d3",
+   "claim": "OASIS (camel-ai/oasis, arXiv:2411.11581) is open-source (PyPI package camel-oasis), combining a Twitter/Reddit environment server, SQLite state logging, 21-23 discrete social actions, interest- and hot-score-based recommendation systems (RecSys), a temporal activation engine, and vLLM/OpenAI inference,,,.",
+   "cited_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZq3EFkhHQOZ8HMLe2Uba8UGQmBK9nPKA9Gzg37wmS6hcx1crD6bzZvrEXm23w-L5w1vjd9bIKvxK1X1dDK7pUVJGeu7SR2KSMMFbPVY46pPcZSgI4Mg==",
+   "resolved": "https://github.com/camel-ai/oasis",
+   "http": "403",
+   "page_sha256": "b3e03aaaff81d68730d67392a135ac3fdfdf022880c66632ab188d2fe084cda3",
+   "verdict": "partially_supported",
+   "why": "read via the repository README because the cited GitHub page gave HTTP 403: arXiv 2411.11581, camel-oasis, Twitter and Reddit, 23 actions, interest and hot-score recommendation are there; SQLite was not seen"
+  }
+ ],
+ "citation_integrity": {
+  "claims": 10,
+  "claim_attribution": 1,
+  "citation_faithfulness": 0.45,
+  "citation_integrity": 0.621,
+  "unsupported": [
+   {
+    "claim": "DGM keeps its underlying foundation model weights frozen and evolves an archive of Python coding agents by mutating its own codebase, prompts, editing tools, and workflows, selecting parents from all compiling agents using a score-and-novelty heuristic (`sigma(10*(score - 0.5)) * 1/(1 + children)`) and gating updates on coding benchmarks.",
+    "verdict": "neutral"
+   },
+   {
+    "claim": "Genie 1 (arXiv:2402.15391, 11B parameters) is a spatiotemporal transformer + video tokenizer + unsupervised latent action model trained on 200k hours of internet video (30k hours 2D platformers) and robotics video, generating 2D worlds at ~1 FPS and evaluated via FVD, delta-t PSNR controllability, and CoinRun latent-action behavior-cloning transfer,,,,.",
+    "verdict": "unverifiable"
+   },
+   {
+    "claim": "AlphaEvolve pairs frozen Gemini Flash/Pro ensembles with an evolutionary MAP-Elites and island-model program database, mutating algorithms via code diffs against cascaded, machine-checkable automated evaluators executed in Docker sandboxes (which DeepMind warns cannot eliminate all untrusted LLM-code risks).",
+    "verdict": "unverifiable"
+   }
+  ],
+  "note": "over the 10 sampled claims only; faithfulness counts supported as 1 and partially supported as 0.5"
+ }
+}

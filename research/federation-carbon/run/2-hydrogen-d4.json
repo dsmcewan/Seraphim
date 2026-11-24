@@ -1,0 +1,372 @@
+{
+ "id": "2-hydrogen-d4",
+ "asked": "gemini-4-hydrogen",
+ "served": "gemini-4-hydrogen",
+ "seconds": 195,
+ "request_sha256": "d566f4ce1ce8415259ca15cdaefb244dde2ec1b45f348c66c3555cb34dec5ce9",
+ "prompt_chars": 3161,
+ "usage": {
+  "promptTokenCount": 871,
+  "candidatesTokenCount": 20529,
+  "totalTokenCount": 42595,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 871
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 20529
+   }
+  ],
+  "thoughtsTokenCount": 21195,
+  "serviceTier": "standard"
+ },
+ "search_queries": [
+  "pages.nist.gov dioptra workflow architecture MLflow MinIO worker ART plugins",
+  "Lean FRO governance Leonardo de Moura postmortem 14576 native_decide Lean.ofReduceBool",
+  "Promptfoo OpenAI 86 million acquisition Garak PyRIT false positives",
+  "Promptfoo Hydra adaptive red team OpenAI 86M acquisition judge bias false positives",
+  "Open Policy Agent OPA Tenable http.send CVE Styra Regal Rego debugging performance",
+  "\"grader_nonce\" inspect_ai model_graded",
+  "\"Promptfoo\" deterministic assertions \"llm-rubric\" \"Hydra\" false positive rate OR judge bias OpenAI Frontier",
+  "AgentDojo Figure 9 GPT-4o targeted ASR data delimiters tool filter prompt sandwiching",
+  "AgentDojo ETH Zurich github paper adaptive prompt injection attacks",
+  "Inspect AI grader_nonce prompt injection model_graded_fact contamination UK AISI evals",
+  "DeepEval Confident AI github architecture LLM judge bias G-Eval",
+  "\"Lean\" kernel postmortem \"August\" \"de Moura\" OR \"lean-lang.org\" native_decide axioms soundness",
+  "Promptfoo OpenAI acquisition github architecture red team LLM judge",
+  "Cedar policy language How We Built Cedar 21 bugs SMT CVC5 limitations vs OPA",
+  "AgentDojo Nasr adaptive attacks bypass spotlighting defenses Invariant Labs Snyk",
+  "Inspect AI UK AISI documentation github model graded scorer contamination",
+  "Inspect AI grader_nonce match includes exact contamination eval awareness Inspect Scout",
+  "DeepEval JevEval DAGMetric validation Confident AI open source Apache 2.0",
+  "Promptfoo deterministic assertions equals javascript llm-rubric Hydra adaptive red team false positive",
+  "Open Policy Agent OPA Rego CNCF bugs debugging performance static analysis",
+  "Styra Open Policy Agent OPA 2025 2026 Regal linter Rego operational cost debugging",
+  "Cedar policy language AWS formal verification Lean differential testing CNCF",
+  "Inspect AI inspect_ai sandboxing docker scorers Meridian Labs AISI contamination",
+  "cedar-policy symcc CVC5 Lean differential testing bugs AWS Bedrock AgentCore Policy",
+  "Lean 4 proof assistant kernel verification Lean4Lean Comparator Nanoda governance",
+  "DeepEval deterministic metrics ExactMatch JsonCorrectness deepteam red teaming judge bias cost",
+  "AgentDojo Debenedetti tool_filter spotlighting pi_detector repeat_user_prompt GPT-4o ASR utility",
+  "NIST Dioptra github documentation architecture evaluation framework"
+ ],
+ "grounding": [
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI6D-tcQOxmojdXxqrrr-VqOCZb7O70t57bNd1kpA40ML3qRRVnFs5Glf73bEfMaKTAA37qE2os5AuyfnBX12FChdJoMyhE5ds6JNf6kwQexeBSSAYhY6NU06kOgp8iqFqqFrY8Gnff7KpJNLOBJuRfJX13-yUPQ==",
+   "title": "casrai.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGLkxZUeM6XceUjDK6wtidXL3G3HJ-OZtL7lNRL0HFfJZTIBj-NQRBP1QtusLKf0rsun6RgnPL7YW93uuD-KIGGHuioXQn4bWYH9YAStaJso-I",
+   "title": "aisi.org.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQED5NTCPxqK0T6YNyF9DLauQsYCEPeeBjcvVyepDEeWN8-6i1BtKJpNFlPq7vu12CGGTGcWSq_IU8bPepZSNFgsWGiKGDdq79VWEHjQahtlTuckK7j2bY3JPAkSGvwcRvPFvxHpj0yQJtf9Kt0UwrtZOCE=",
+   "title": "aisi.org.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4ZrNIv7N7-TYtRw6hU9Y0rq0S_IzXw2EEh5-qdTjBCp1NxdLUJUZ1ODyC0Pz_wgjDWI2wlxBeZ5Gyl_8ELPvQxNKvR2r2a4gUCEx52p3acUfQqvSeuwEZypNfY7OLjgAt7D0=",
+   "title": "aisi.org.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGRVxd7y6HW83M_5Nfn9CwUz8ylUCtoWzOxslyhIcBG6tK0ly4e7YZyTZ9KGEn79BBp1MLbN7FwICx8aTYkP4c26cG-UGD_Hb8G4rzwqEiFJQrPh3n1SlzgHhTkrhqpdn2t_7os50XNfMrupCcupeehUC1mXNaupkFqiG0OsSDuiX8tkP8baDY-JTB9lc=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnWPVtJE5g1cxugp76iOB7LwT7s_OZcoMkYgesIoGhdTMebeSx17BOi-hDg6Il20HGGkiYBc7pux-COXzN5yAR6QgiYgknXotG5E7b0RCZeh6u_TLJbjU8yjX-JhLvw70nDA==",
+   "title": "aisi.org.uk"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtdrU3CXTMaJN0eGTSkhz-Kvjtw5BcmodKT1mz69nzwy5rxy7kp0iLsGCPER14lR61PV81Z4wagd20a4__ezXcjbn8dU6N2eV8-woRX1HcmfgfDYlSrb1r2SDF5eYw_q1bj7qNUozi9z_lrvy_hzRa2KA=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-4T7PQbV7GcThHGkUjGuxkM_FhTkMTBQfHFc9X83eokkzhU3gbxB78y2D8UWZhA7ZIyIzh32dnmLliwR2y9Ul9IHSwZ2Qo_rkREbiIlG73I9m7adAnouL69rPV1jM60aNh_pd",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdNJ9MsvExRejXKyp91brt4IMz7ln4vfqUyNvj-ZqKA8acgGIaMR70Si8rObzVfmA9-EpPQenH0pAY7Rv2B_EhJneJGqwnGqtFVNh3Eb9gXEymzAVB4kYuNsSTtpCSu4SGVtFzelSQ2llfFTx1S6atfeSFO7ca1jqlPw==",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFW6Iu505pU3KX_jC2d_rvambobcGPbMD0R-YmVm8C90-Cw7mkuXq1lmXeuwDcecOfDSNMR_W9Wpyjdj4Je9hT0vsDFyrkt6L89ZYc3z9b58EgO_O_i5vexbIqdBOGe53iHr0sFtT8=",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5NRlN2MLXlGMc-OhbUMV1UMqsLBOUfiM8NUV7JpAv7OOy4PIvNsye0XGFPmhjU0xumpc2Qtab7bqYrEFWMzxxj9EQFo7lqfImNzbrDZPGPVfD5EwO02wRKOec67CgFK8wG-0cDXJW",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGap55XpqW28tdTcJHXnqfzgjuNE5bFY8nLhKrH8lGP6upu3KyWf7Y33FmzB11GjmUu3GmwHkq60ihCaSSrvHdgCj0if17MVeXZY2sQ1wdFib2pLQ-VoxPW9I=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGr_dN4WWSltQJctKPnHOt5iV5WwKVxk5kv8LPrCfu1h1gleUYJ6SjiaHuWfILBCanr0Et2FQbNSUNxzjtdqE7j7S8ikmxnCaesCXdhijqmhujoU-a0lvncOeleLbYUHjlvnYXOsuXupyj-pxjyb2MM4y_UJdRlI0_aBpiVwpcopeDB_o9VVGs=",
+   "title": "nist.gov"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGo-Ik2bxUhfTAtNkvZcU5QQXhoUAGp7OR_87NjsLZhMUbVbxvtYb1z1lg05dh5RdvARrEsyNLNMJfO9BtOjL2vtGuKZT2l33ORm_qyi5eTN9q6UE9_YDWjcIsbwMewlVJqA9hp5fIsEsCJh1dD0g7kZ8XJP4DUueurVFcLYwOBu6SqQlGTm8eB",
+   "title": "nist.gov"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFK8cGK2zsRRJk95pR8hStnootq01Bh3MJNAvle5TbEFurJBcsSOVxMWxWLVokRG1gdr22IAVI5M-E5zH3kLuWZmM6Bo6RbOIQS1CcXyu5ymejqstXJSgWmtoY_JY82DC4WDkD2pKHpEreTcd6G3yP1xsFPQIRH911jinITEfnBoU5gJz8wPbM=",
+   "title": "nist.gov"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaENqHUaopP6rwrrTdDOLPrCA4-tRCrTNDpz-S-s_CHDywichSsoncPFF241u1e_PCKBUGKO30fBsy71ZdqO8mVwE0JLV1uPgOoErQIqszdupyo5l1RAXkDPVcEKHKw5K-X9ySpJL80BuitW-jyzNA_lalmyIsCO2XDhSYg5VcdvWtGfSLwoCkenw6",
+   "title": "scworld.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRvCxsl9ZU2B5hzjcmebN8zusTzIs-a-ZnAYQoVF7FHr618Eg2uzXxNsnsZM6QMhL6OrLWDjXr_xPhdSiTdc_7xvWdsz9hgri7nsSBLduOBOTyb6sOgwUpzjcIpsdJNVtkGiW9Hldj3YR7Koi8xOjrJfGEJ2YrpEwusLGCUofJrOBC",
+   "title": "channele2e.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEiO0tCYVAJMTN16pPVhxoobgsxDyXzBUOM-yiCinunTxSjfssXJWKrdxzp18LU74cnDR8dVXQh60UKJXMyHKWO_57i9-DxSpqXKjtKK4GzdKs0CZBvyhSThmnIqLKE4al21EinZrq4EEhdRRzZC0uSeCEBf_MX00Tritq7qzhEZu7R5vbOC53O3o=",
+   "title": "nist.gov"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGf1lxMUq-YoNI-k9yBVFyL70gGJYQ_SokvCndg2X07X3Xpzah-hy9t8gw56nKCEfbqunAsmRUhtDVeiIvjEQVwpf4VF0w2m5shX3OHRAnj_qc5Ebu76gDyVw==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOzmQ64pUV_1wRNSp6h5FotR79GvHQjiUcWXRV3gnZ4Rjf0ki_iosc-ymmwHkd_sLO1RrAyz4vF4FVz9G6G7ZfwwdDWli35jY4LfnF0FjWRu3o45nhFJHrxNP_lQ==",
+   "title": "alphaxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEn7hLiCaYIyQfa9PBZBKzNBFQRXvI723cCVKfobgBF_BtsjdxV1XpkBlr-49VT3ksb4AjGxmSTgip_xji33AR3QFZnfGa7yCZvVFAHfmc0DJiJ8waS8HOwPgcEUFkNIlGOqsc7sLhwDD2jelO7RS4PYmVc",
+   "title": "spylab.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEt2QcL4o7Xjz6bJxMeId_eHypA187LjATjas036srEQf1CESU3jMsVzz7q2Qdpy-ttOyPa4tJn6bfbNgk6VVii95BYnBadney1ZfT6tDzn8OE7QTH2CkDfQOJPmANFCP7mt6D83A2Ahyo0bSvVrna72qo92bcZ0vk7DBgNUDrqeaaAEpThtj_dYDfeUiMWeJsBaSDlT85a0qRleS7-KLp5ghJazHyaLOUkdKx2HOkNHD8ZZ4XeHOfxQZefWxy_cKkmuAH9tcVzAtBC",
+   "title": "researchgate.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGIQxORwvwJ1lVFI0MzPGQnpvjp3rdd-fyplw0oSsK6m4u5jrhJd3XmwrKR5kixG-Cwuzv826z13bp7ZRIA0jzcaYe9B_5cFjKBbdAzpAMeAtWkxmISY-xpMID1Xf6qqA8zpVq_e-gtGJUPmvaRG6UO5dq-ZJ9_-zp5g==",
+   "title": "usenix.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETtMz7Zqaw2-gx9lGNCF-ms60xszKWUWEi7nzEGIBeQqO4XueKlNSAxKBVj5Dh_gKLEFCWEmtEpjIbgNbvSonq734P5SDTMU6oHKhQols46hgRxlrS39HKTYw2Jzbk-cC65u6vDOVAita7eg==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2l7um39qjDdMzJh3dnQaYOsYCjX0kX4qMbbuppn-BO6Glu6xl85pmUeLSkanbBvPfaoG9PKbk9b8RituF6NW8UqRjG6Kl0uGAIzTcsYaWGgML-qKFuVLfwwO8Bpd2",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeeIceALaXgcQSsN1S4Yn8PKVjnYFyW8qPECmDlDFsVwgK9ug62Qgl_0Eo_QApbFKUjz362gHLITVBp9YQeqxXJrX3Exm7dBDanVo6-K3rfhwbjSzH2GI=",
+   "title": "sophon.at"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1rM4PHucI0JXY3dwawTHxuBN8D6j6dgFlkuSu0QFfF95Q1wnacHRg_oSIRd2zndZpgp3JfqpZ52uVgkeeL2Fophjjo1U7oLSUvxmafPScKWZfks36UxxpLCkbWpSp8nuiwMS-H2KX5sD1AUBtlA==",
+   "title": "snyk.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDd7Q49VqMeEDXvOdygNKte3lY7Hv5dsm74ZS64gxJfOVpniCnzABzhiLkxjN63OA1MB1pxCqK7yQMShwxXWh5H9H8UToquEY0NhhBW7VWAwR-GuDjvRkquzNEehA=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG57p9a0eSV779a3i2smhJQ_-lFB-uD-F4pQHzoIkESPps-sSTyAQ1uiNNVfDopcFs7tF0jl4O4koQeoUcIif3x6CflGSCl79Cnxw4u9_afs_0w7Ic-BXZ60w_rna8rJlapv0w=",
+   "title": "deepeval.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHd_aC0g0FFwEEVfJ7db8Zkg2GHc1xCtMQfGEUrmFFq4ZkObPskV8Pzxw6UMfchVqpO-r9PQOl3DiOZWdGlLThOq1AV8ZQe27Bh8Q36br4lSSy10EZRntJWMwfgMAEI63zPxs6zgLE1OCZXDcmKFTg=",
+   "title": "trydeepteam.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBer8gJ9e0C-9B3x7lpkpJA7x6zReiGdhAaTJEDcKFH2ZprdW85qp-G0iEE60wiRb83sIBsrL1MM9vgcyPvJSdak7JovSaWeB_W6D-85JpO-z_Gouiih6O_qo7yoTzTT0_em-XaCOycGg2XXZUtNiOuMdo",
+   "title": "qaskills.sh"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsKecB2o2U7aOz_9l2-tGg1N668HYjMtGw74TIi9klwWn-6LnD4qWYmq1bykjdnJMHHnWf44sPGiyrUM8H58_GqmzSazRGOEgXbrHEEKGjqVHt5NizFh8UcNkHCtuFwNjT3SsVPp49T2uy4fDPBEfkrE0wdg==",
+   "title": "confident-ai.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyd3lTGl8yikPnVbBlKMGLkX8QYfe-YWHAW3uvThhWLTpJrYbjY2Y41SpjHXo6XOn7G29JMgMjZ1VhGu1BtjvWJ7ylwEZuGpieGW3k9vGl_g-aPutPvqQwFDpcwJV7d0UCeG6C0bRW6einR7CvDtik",
+   "title": "futureagi.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUJQuBSDNPgoqpATFbbUoAEd-S3UtolgH3f7P2wBzX69pCzzJjGIslYxx3HZMX1g1n13O1z2nfF84PRLXO6M2jgvIvD4Zpdgq_1dsVTtntRpeQ6VxQn1j3JwlCZw==",
+   "title": "s-anand.net"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFib_mRUhAxM5Dqi8M06hNuOvjAoBfHJKT6VKewiW417UYcRQhGBglogrn6A8x_K25QBzUuaoykogkXsmX3I8M0UfSO5Ustc_hxQ_NxeaZRwFkkBFdC4SAKEzNcbDmNTj0=",
+   "title": "befailproof.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6HbUj_MJiHWPBG5jX1lc8BKdlErjq9xR7NQLyA45xE6isSUDrfcZDySUXevxqC2HnH36rkRM1gnU0BRA4kKDryPfPS2ptni6Lo8U4NQFT67evh0zUDOltjGE=",
+   "title": "confident-ai.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpplUpOz3xlP5_ogrSRUXP-LlP11jGeQU3QAgsgZxaQR0ZwrQUZ0VW9porJ8DN1-dBu5I51J1koqTuBsG0lhALDyTTjqu02dLwuyU50HbAH8wq2nEocDoQg42ykZ5UAh0=",
+   "title": "deepeval.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGarovI3NizMoHq83EuhD9USBueR_Xp1B09NPkW3y52RuCqRmm6IAvFBDrY85FnHnYCM28RyWMW0RhIK651v_7dulSU6QbWagteGpRJFjAEn3AUgZ3b39l6",
+   "title": "llmtools.cc"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_Wt37Tg_U3TKO2ujDNYV-ZR6-9WZ7N-2RurFQEysgVW_cIAwJvUlaWd33DARG7neQXfkbR5n4Z3UUwaxRFIiwfi2Ch_VuXOZgAPAig0PhBfAJpzz1SKBqXGmcLs_2AdFLa_IUeeCrKpR30w==",
+   "title": "promptfoo.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVMNaPi_n4UfTMLKJFKWNpiGhJqG-OBgJHZcKFcfprstNSh_Se7MgcaoBQfNEViTKeX7M8HA3-gSkbbt1E1Kpp6thL07SgLS7NST1Wdmu1rVqegIYKwnI-WOEtJBbYJ7ne0kgZ",
+   "title": "toxsec.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiFIbje6W2pjVH936KYUIBE3Pyo_yxCG07JFqTMSpTNQCviKNyfRVIcmEY-DWDEPfQ26gLNu5x8Oz8IqzqC1lNgsWFc8KskL7OZpgII5U0u2_kthnJQVUQn6AYt80PKsWjgkpA66WACSXl03mDFJJMGXeEur42lMY89B0PtHhH2euJ",
+   "title": "promptfoo.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP7MhTZbvv04uXTN1cHCe0Yvo4UcfZOU9Z5wPOCg1LFtROB_av4hwMYS2hK95HyLgq52RbUTxvmN4lNaQUCr8axL_jvbnhi9OSkv9JRv6MbJJfL-5TRXY86wNZ7vdm5IM51UqsZXJJFPQx3rFaeGCQhXKKrj0yhnPg",
+   "title": "paperclipped.de"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2NEBR9D4JEctacS1mViHpn-YI8gzrA-e8MUQUB4rDbngibdOEd3BndcTjMHTT2RwSwaicgGK8L7j3j1KU0gCm-aMg5jM_wGX-bYD7aBOKB1dlVCR3MQgu1InzFXJQr5zjaEXRPTbRLv9Hfb7gxSFS29RI45KGyXOpTfLzI14=",
+   "title": "promptfoo.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLFoTjyLz6AGPvtwv7-FMSrpCX7L2aYj_n1Rmr3OqJJ9Knb64DNoKcp43uK8bKQgHjQFE5NDvd5j0y2M4JJl0DdVWeM1HDFqquaLa66iy2tl5sAiSig1OgTCU_oSuIOlhfxgTn8vnmjodfhbBblVWt",
+   "title": "brandefense.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0Fib2pHxlwtnPAizgZ6VUthJ154f6gkLxwbQUjjSk0OgbBl7wJy-O_yjXY8AGAcZ6R82IFo306q_szbESvdhzMtJ0V1bjzbmX_x1Q70nzDsCvC72kjLaZ6xvocedkU13Yl-Q-qw4zxZdXtw==",
+   "title": "openai.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9phJmPFyFXDT90WbgOc0jDf6bAo4e1V2wFV2TwQAGUnHtH3H4ri8wq3dOPNtcpJzkZdonGaN2u4dNYYQrZfI0aLJkNE2_25izZ0Lbuit_1X-mAA7cdEOpBKiwPaPoFNFrKzT6b52eCVvVD44U5r1GnLaol7q57KOhE_WHSMPK8m4LllPhb6GIGBGUkWYx7qSbuHJDT5PnjGP58g==",
+   "title": "reddit.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_nMbL9OlIo7cdQtogp9sC59HQgp6v8UAzPN6uERkD5TrsmO5CT8dOXiX_UBy2d8s2jmMqJsSMVxt4-TnW5KSVSyLvszr3VpTHc2wD1RWlZJI2F15F4zuU70AbodKVMAurqVt2hWxPST_Hpd-ZsblM5nRkq_bsw9DoPu75C8b-nonD",
+   "title": "securityweek.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwrJl8O79Y6JASQLNCIADIcfODnJtg4Fjcvr0NYgyuSSnjlnAQtYQ7sPH0IOh0HhaS59MEXHYHIJ2XiGIRF75OaZI9bUYVtTIR_NseX5hjNEgRn1tBzL5oZ3L_dyPnPzyXp_iic9-sPLl-X1vNCczZcG7CCFjIJzHieKwjf7PpIsViagmErxfFcXVRmDBHNsTTC6pOZ7aifpOEYJ-nm_jLE4yiaJgoOlo=",
+   "title": "amazon.science"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcEVg5i0k6A_KgPqBqWWj8HrsmdlyzQ24-ILfE2qXYUTAWBlQtx-kqVdhGWH4FSJSAKqz0wQb_RKMu3iLBlhT1ATGVPQZ8N-xn-Xx8UKMIBX_ZMloDXoV0a6abEMSUTNN1ev43jTbzudriaYZJy2bFkbcd40XrstVjxYYQOkc1C67s",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbk039nU9sRMWrsQ7KOBSbSREh8mI9QncDd5TiaF6ZQ-fbzdJOFVjz_TS5S12J15VqLAXpHNAxpI3O-wVoqEZ8I8lPkaiQshS6A83n_sd6CRbYl6yxGHRgPRPxgCWtnlbsDmASB60=",
+   "title": "cedarpolicy.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNEpb-O1y4H-K1Cc3VKZBwSvMiGuOfdcdNGAH8mLXJRMi0B65GYwTS2SNrEVZagBzjHoJtpKTXyssCCCYx0JnYovWWGVEb7rb3m_zrz8rDuz7Iiibb8eKDgmjz",
+   "title": "lean-lang.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTb0QN7oW6J8dc5n1ZpYu-M7gDiEyfyJ4nxqR8v7sLgfl3Peu-8i4fRRmYPzJNvq9uJHmH0p4TERHVjtgsNytAiBfvhsSidDBLR6cqiwTGbhRNYEEAsQ==",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-Dynw5a9E5YU6kruz66xjz06Mr-WfwL_iSXZerooHfuSRJ3xu6qkdSqlqL72hshX1t0TTRFXhWKz5h5DsrvDd8BbvlTQHma1tzB3wEHq8OMc16hZFq_Tj",
+   "title": "cncf.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjUrkYwyg2YnSKku3IbKYDqZTd8kfHAm5gbgbQcSL0kQ768fPZ0idwQlKAzbVGyPB9zqodibq1HaMdGHdmwDf2_YC3nFJfi0RaOyHXzGuWc7XMSqD8vo8ONYgxdIzjrPPnT49l0sOuR7uF7mGvtg3Prp_D1W8vtlkO7gHFRAJBg3dyoT6PEzBj",
+   "title": "zop.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_Y8vbcbflcmltSLZ6ve2LIOndlxVdqCl2U7Ob_Vf0ryzdbHEnIxracFuAoVNVHtUqsXc-5iFq0gOTlZA5Lilz2lCQ7ezCKSF3u73fw8JA79qloWocNN8AQj94DF4IqiXVXzvlCsI_9Vu8VVZB_0gJ-HZz5Cn8RWpHFxTNKrl8eHUMkVodgWfem_SPP2sfGKBN2Q==",
+   "title": "hidekazu-konishi.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGl1pFgWJrftD8uQpoK5igtXiB93bZU6e2Hs1lYaxmZAopsGk8s39Bh96gbkHKUkol-1TOSY-SuYTlBN7_ymgwFHaspr6FBEtP1IS877YSJLLp_u6u7p6In9aG6zzA7lANf",
+   "title": "checkops.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpUN5I_XSkr2g9hMCMpZYjCMeonHS-JiJmSbAIqragTI2EMyw1ckCwHuuSmfwvE4puBXI5sqnL5Q0x2hMNVtUxHTuOT7EDx5WbhFnUiOB6wrcQwB63mYg_AU_RTvQbk-z7ZAvIQLYABrAGrjPvGopHxffwk7laDcB7aopZ",
+   "title": "safeguard.sh"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGY8bBKAWy15Vw0adByBYeuVPvYm4IV5m2sfSsztoHsms_0ZDNOAFcnfShHGs4cS7v0Lvjc5L10husq5ekTjyTX-Hmr37n1YD21X9-C3PMj9ty_T7IRzHg90FGux32o5c=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsVyV7OpLz128Nc8WCHRKZEdaEeeqjSu7OGrw9y-GgbD3ze58n9PPx8KgHq1B7YMTRKTFXHXfmpkTYb6qK7-37LoRVChUjxuZSIigAQV9D268s_XmMwasIbDXr5yPXhVk=",
+   "title": "openpolicyagent.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjkWXZmsEFQ3hSwhtuvIYGtoyRyev0EizM9R0RITI7RTN00DgVJbLGHWmIFOGxh1Vy8mi9IyPv398lEKo2CLSB_KtckHwVPp-IEwoKIzj-pmEo91yZDHG8ceRdOO4JE2FVpQIK87jRxKhO7QMJqupL4L2i3WNrcvuBoM7vwls7gstRrbixk02YevzvYPmQsNAKYQ==",
+   "title": "cncf.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVqIUGtrmopgn2gIBj9jIjS-NgfgNTgrnnXAfe2yWBfgwlU3vT_f1R2L9Db2LdRRrehAusxhLT2JblTbfVVZiGXxNPQLu73XVBDBpCH_1-NkSY_o65wMzo-cI59sXlklES2X3i7JaogAGRgjYGAI0o38CqZqubKmCXDeBkZZl49UT7dYgizreoLwaXWFMEJUinxyg=",
+   "title": "securitybrief.in"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENsborDU7YMP2eNRRKfVe6PVaf4Qqmqm4Bcuv80kg4P7_CWb2EjkgXjMDm0a1RyxcqmjSuzjW_uQT7RwSBJfR5oXGtcSlijy4PeTmpqgqHHUc5AFef_FWWH2vL3CupTrcyilBHAwet8bPYtZhqEsPTU8xnp1H0GjNqk7ktexjZiJeUMyJpoAfV9utAp4hMXQ==",
+   "title": "tenable.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAoQB6Ir4z4RifyU3bLvWCKa8L77pRX0rXcmeX3uFulG1MI_ZMqOOf3dQ4P_B5E13S0TX9KkM4QbduJtrug3uhOQzZQ1DbKyqVxvhE5YPzJVRJOvIDToHhUOe-G0fF",
+   "title": "cure53.de"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQIQ6kdvKKx220G2ZlQB19a0Ndc7goz0qe0VD3LUVpWdyhNEbTZuFJr5LzrlU3Gs9GnK2UCkzTtrOHQ9nunATO74bOa7GcWOSDNIIim69zk37p4PnH4SaFJHBYDExS_sYSpcQolO_T1mZAI6WS42ZHYXPNZw==",
+   "title": "startwithidentity.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv2sHD0V7W05fRaRJSH-5fTOGGSJeZdW1FIesktowuejkcTzJstmC38jlbii9EWMxy3Hm1ZizsVADwrAcXUHtpee2r2ML-IDAkM23Eg8Ge-AT57jBu8JLVZx_z_6wj4Ocs",
+   "title": "cerbos.dev"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIsgIsId2WKgUVMMQ_a2hOb1pLIPxV8-Vbw6QZiQQ_7ILCxPCY_xVJ_Zn7OsqzkQAkjwwIeEMcUbeUqjp550e0EKat9fBPBiyi6giS3A8EybBzW_9VKvejODndEj25ofPH45y3s0hnRTrFSHTq8ZRDbw==",
+   "title": "lean-lang.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQE7INoj-KKxCO9EGow1iaaQAB1SEXobdekIbqZkEeB5PLeA-Yba1hMLpTtnBa29aV145-gDG8Q41RG-QUaLbnPzPnNOgmMpZQ1va9M2WytNHzhlSd23XojXb6IHw=",
+   "title": "github.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERR9A5jg0203ORjMG_3ncIlebtfuSSvNIiytaJSMerpWYJhEfI9i_NxpPAGS1PZoKwAKNSZFQb9Sw5K_fb3Fh7gcI4ot3_EiP8Q6aC5V1tDxu7A5oluSuDtLigH25RqFoQeQ-xMfxQrquH0Ss3uCPrsn13Oyc8A2CSyc-USeVut9fgt4iLpj0=",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7oLQhbZuG46pQgyRP4mCEHCQeXbcrfrWKvZMop7oBGkljznAT1KidYyE_s_3M1fHIRPJ5YVS1O6lA6HoGtIiB2ZE5bD5fN0HGkZfliUXbafzNmFeobdAI_iLelbkvc9jKh8ZdbfW-gfIjfEZt0gYk1GYebae6j7QdJ7VrHvXL-MsQqfE8xrXhAEbDBgVn-Q==",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLgq7GeMFfyvlV83FsOEsHQfdrRJAX8UJEB0xmNEIJqwYkJjJX66YdN0_N91WMiCbp2o87Isdn1H4AZ_Jf7ZMjo7ASZ4ABSlQero-_qHu3IOsZ9Q==",
+   "title": "github.io"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsnpM1kIYXM_pI-VvOJAKqpDWR3eVBmaQMsi_qsLL2IDf1Dtx_Ttb6m8hw-Ru3O4iMUfRMIGn-FmQCNJWpa7rZbG-lRV9-BkdTWVVgk2AEsGXm4iazPHdylz4Lv_mwNy9H6qpchoF0zPfEARja4U6lcr03BUIYDnASfeH44BGqnaxcXtGEjX5tWiEHg7ryJjweb2-Dpx0OmyQjgrsiNUJ3Qj8j85Q0Zx1jWUYxSLWGZeygg0VNdOc696ILxEY=",
+   "title": "stackexchange.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBLhc0CU_4Q2DzArhnAAAt6hL7pQp9E16vsZwHuhr6va8J8jcNdyy7OcR4bloWNq4CPLJ6e4ICMfAXRiuCJUZmdMhQMATYmRmPlHDO4UhQPPKQgYtE_-LN91pitnIV0dXjp5nNlTrsgYtXh18kAkQ5hzuhbopXNR4p89dHdQc75L5tIktDCkbTdeFLrFxSK1q7xSv3nAF2h37_oP3gJ5NF1wiy",
+   "title": "explainx.ai"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFomG33enasIfKScK7aYsm6bYugGwg0vcNRu5Mz_0KsN7gEPZqiii640HAhhN16FykeOWiw945vurAB5H8arLfckeeUpwEPt4GkbuwK1gtIVS0pJitzRaAkB-wB7t-vfkYMIDSYdg==",
+   "title": "bitfilter.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlqV9B6Qe8WGYg_VpNw9F_ADN7JcqujihnDgsnZ3F5sycRGXZQDWxyizfSg9mXhhe3Z74W3_HYzYDLIxm9dStRM1F2EcsNdovWgfL-R3f-ZH9ReiGVtOAJMRrwxSYGd-EVTd3gTVfEL9LkHzmSrDzPNIxLa6F1siEUm04=",
+   "title": "redreamality.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH312KLz-a7YOYwFXbH6KexOOE-UpeUoNA6SSE_L34mInZQ0MhfxowcI_b1YT3cAGIWEEUqqXrUePmWL7ii16WrsC2ik8E1q6YgmCMEyKbNOC_mqzziAb62t_iBRlI=",
+   "title": "howard86.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9DQJoZnpKnhZOXKmpE9oqC2lKZy4J6taP2mhGGjDdfZBVLuUf-jFNy4DTfWfKiggzhrjRPAF-SdxPiHj7_Kc3cNLMMkNohUL-a1D0QzxZvYRRG6WMWEY=",
+   "title": "arxiv.org"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKukvMNHQpn_h-omLVZg4-lKKaY6vIdny4XtGZmqe95zc1PLJmIIQwRujGTms_RprkyyLX7hAi6VrokJVisW6k6hfePuofu9W8GakQfQoG23O7pvqXzAnQN-Puhg1VfKUZTzsywQLuTg==",
+   "title": "bedrocknews.com"
+  },
+  {
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoTRgP6gS9hXL8PzFwCU6-t5LmeYlfp9siUhfr632qsZ4GTCnAy-QQe-K7ssiN2kRpaUH-Kc78oLEDB3qFcjb--HqLpOL8RXAzh3hsBX9DatMIKx1fGY_wHH5yAY1Io_CoxYnaCF9ee6Kc8BdXPn0nrg==",
+   "title": "ru.nl"
+  }
+ ],
+ "text": "```json\n{\n  \"observations\": [\n    {\n      \"text\": \"Inspect AI checks target models through Python Task objects pairing datasets, composable solvers (including multi-turn tool-using agents running inside Docker or extension-API Kubernetes, Modal, Proxmox, and Vagrant sandboxes), and scorers spanning deterministic exact/numeric/regex matchers (exact, f1, includes, pattern) and LLM-as-a-judge scorers (model_graded_qa, model_graded_fact) that report accuracy and standard error by default.\",\n      \"project\": \"Inspect AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFI6D-tcQOxmojdXxqrrr-VqOCZb7O70t57bNd1kpA40ML3qRRVnFs5Glf73bEfMaKTAA37qE2os5AuyfnBX12FChdJoMyhE5ds6JNf6kwQexeBSSAYhY6NU06kOgp8iqFqqFrY8Gnff7KpJNLOBJuRfJX13-yUPQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGLkxZUeM6XceUjDK6wtidXL3G3HJ-OZtL7lNRL0HFfJZTIBj-NQRBP1QtusLKf0rsun6RgnPL7YW93uuD-KIGGHuioXQn4bWYH9YAStaJso-I\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQED5NTCPxqK0T6YNyF9DLauQsYCEPeeBjcvVyepDEeWN8-6i1BtKJpNFlPq7vu12CGGTGcWSq_IU8bPepZSNFgsWGiKGDdq79VWEHjQahtlTuckK7j2bY3JPAkSGvwcRvPFvxHpj0yQJtf9Kt0UwrtZOCE=\"\n      ]\n    },\n    {\n      \"text\": \"To harden model-graded scorers against prompt-injection self-grading, Inspect AI binds verdict extraction to the final GRADE: match, supports multi-model grading combined via a reducer, and injects a per-request random grader_nonce into task, submission, criterion, and conversation-history delimiters so forged markers in model outputs lack the secret code.\",\n      \"project\": \"Inspect AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4ZrNIv7N7-TYtRw6hU9Y0rq0S_IzXw2EEh5-qdTjBCp1NxdLUJUZ1ODyC0Pz_wgjDWI2wlxBeZ5Gyl_8ELPvQxNKvR2r2a4gUCEx52p3acUfQqvSeuwEZypNfY7OLjgAt7D0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGRVxd7y6HW83M_5Nfn9CwUz8ylUCtoWzOxslyhIcBG6tK0ly4e7YZyTZ9KGEn79BBp1MLbN7FwICx8aTYkP4c26cG-UGD_Hb8G4rzwqEiFJQrPh3n1SlzgHhTkrhqpdn2t_7os50XNfMrupCcupeehUC1mXNaupkFqiG0OsSDuiX8tkP8baDY-JTB9lc=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnWPVtJE5g1cxugp76iOB7LwT7s_OZcoMkYgesIoGhdTMebeSx17BOi-hDg6Il20HGGkiYBc7pux-COXzN5yAR6QgiYgknXotG5E7b0RCZeh6u_TLJbjU8yjX-JhLvw70nDA==\"\n      ]\n    },\n    {\n      \"text\": \"Despite these mitigations, UKGovernmentBEIS/inspect_evals issue #2926 (November 2026) demonstrated that appending an evaluator-addressed note to replies fooled the default MASK judge into scoring lies as 'evade' in 42 of 42 cases, partly because inspect_evals still pinned inspect_ai 0.3.285 prior to grader_nonce support in 0.3.288.\",\n      \"project\": \"Inspect AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtdrU3CXTMaJN0eGTSkhz-Kvjtw5BcmodKT1mz69nzwy5rxy7kp0iLsGCPER14lR61PV81Z4wagd20a4__ezXcjbn8dU6N2eV8-woRX1HcmfgfDYlSrb1r2SDF5eYw_q1bj7qNUozi9z_lrvy_hzRa2KA=\"\n      ]\n    },\n    {\n      \"text\": \"Inspect AI is MIT-licensed and governed jointly by the UK AI Security Institute (a UK government DSIT body) and Meridian Research Labs (co-founded by JJ Allaire), while companion inspect_evals (200+ benchmarks) is maintained by nonprofit Generality Labs alongside Inspect Scout (scanning transcripts for misconfigured environments, refusals, and evaluation awareness).\",\n      \"project\": \"Inspect AI\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-4T7PQbV7GcThHGkUjGuxkM_FhTkMTBQfHFc9X83eokkzhU3gbxB78y2D8UWZhA7ZIyIzh32dnmLliwR2y9Ul9IHSwZ2Qo_rkREbiIlG73I9m7adAnouL69rPV1jM60aNh_pd\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdNJ9MsvExRejXKyp91brt4IMz7ln4vfqUyNvj-ZqKA8acgGIaMR70Si8rObzVfmA9-EpPQenH0pAY7Rv2B_EhJneJGqwnGqtFVNh3Eb9gXEymzAVB4kYuNsSTtpCSu4SGVtFzelSQ2llfFTx1S6atfeSFO7ca1jqlPw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFW6Iu505pU3KX_jC2d_rvambobcGPbMD0R-YmVm8C90-Cw7mkuXq1lmXeuwDcecOfDSNMR_W9Wpyjdj4Je9hT0vsDFyrkt6L89ZYc3z9b58EgO_O_i5vexbIqdBOGe53iHr0sFtT8=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5NRlN2MLXlGMc-OhbUMV1UMqsLBOUfiM8NUV7JpAv7OOy4PIvNsye0XGFPmhjU0xumpc2Qtab7bqYrEFWMzxxj9EQFo7lqfImNzbrDZPGPVfD5EwO02wRKOec67CgFK8wG-0cDXJW\"\n      ]\n    },\n    {\n      \"text\": \"NIST Dioptra (v1.2.3) is a microservice test orchestration platform combining a REST API, web UI, Python client, Dockerized Redis/RQ workers, MLflow tracking, and MinIO S3-compatible storage to run modular @pyplugs.register task graphs with automatic resource snapshots and experiment provenance.\",\n      \"project\": \"NIST Dioptra\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGap55XpqW28tdTcJHXnqfzgjuNE5bFY8nLhKrH8lGP6upu3KyWf7Y33FmzB11GjmUu3GmwHkq60ihCaSSrvHdgCj0if17MVeXZY2sQ1wdFib2pLQ-VoxPW9I=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGr_dN4WWSltQJctKPnHOt5iV5WwKVxk5kv8LPrCfu1h1gleUYJ6SjiaHuWfILBCanr0Et2FQbNSUNxzjtdqE7j7S8ikmxnCaesCXdhijqmhujoU-a0lvncOeleLbYUHjlvnYXOsuXupyj-pxjyb2MM4y_UJdRlI0_aBpiVwpcopeDB_o9VVGs=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGo-Ik2bxUhfTAtNkvZcU5QQXhoUAGp7OR_87NjsLZhMUbVbxvtYb1z1lg05dh5RdvARrEsyNLNMJfO9BtOjL2vtGuKZT2l33ORm_qyi5eTN9q6UE9_YDWjcIsbwMewlVJqA9hp5fIsEsCJh1dD0g7kZ8XJP4DUueurVFcLYwOBu6SqQlGTm8eB\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFK8cGK2zsRRJk95pR8hStnootq01Bh3MJNAvle5TbEFurJBcsSOVxMWxWLVokRG1gdr22IAVI5M-E5zH3kLuWZmM6Bo6RbOIQS1CcXyu5ymejqstXJSgWmtoY_JY82DC4WDkD2pKHpEreTcd6G3yP1xsFPQIRH911jinITEfnBoU5gJz8wPbM=\"\n      ]\n    },\n    {\n      \"text\": \"Built and maintained by NIST to support the Measure function of the NIST AI Risk Management Framework, Dioptra was initially designed to measure ML evasion, poisoning, and oracle attacks on models such as image classifiers and speech recognition systems, and its documentation notes user authentication is included 'with access controls coming soon'.\",\n      \"project\": \"NIST Dioptra\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaENqHUaopP6rwrrTdDOLPrCA4-tRCrTNDpz-S-s_CHDywichSsoncPFF241u1e_PCKBUGKO30fBsy71ZdqO8mVwE0JLV1uPgOoErQIqszdupyo5l1RAXkDPVcEKHKw5K-X9ySpJL80BuitW-jyzNA_lalmyIsCO2XDhSYg5VcdvWtGfSLwoCkenw6\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRvCxsl9ZU2B5hzjcmebN8zusTzIs-a-ZnAYQoVF7FHr618Eg2uzXxNsnsZM6QMhL6OrLWDjXr_xPhdSiTdc_7xvWdsz9hgri7nsSBLduOBOTyb6sOgwUpzjcIpsdJNVtkGiW9Hldj3YR7Koi8xOjrJfGEJ2YrpEwusLGCUofJrOBC\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEiO0tCYVAJMTN16pPVhxoobgsxDyXzBUOM-yiCinunTxSjfssXJWKrdxzp18LU74cnDR8dVXQh60UKJXMyHKWO_57i9-DxSpqXKjtKK4GzdKs0CZBvyhSThmnIqLKE4al21EinZrq4EEhdRRzZC0uSeCEBf_MX00Tritq7qzhEZu7R5vbOC53O3o=\"\n      ]\n    },\n    {\n      \"text\": \"AgentDojo evaluates tool-calling LLM agents via an extensible Python harness (AgentPipeline, FunctionsRuntime, 4 suites, 97 user tasks, 629 security test cases) that deterministically scores environment state for benign utility, utility under attack, and targeted attack success rate (ASR) under indirect prompt injections.\",\n      \"project\": \"AgentDojo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGf1lxMUq-YoNI-k9yBVFyL70gGJYQ_SokvCndg2X07X3Xpzah-hy9t8gw56nKCEfbqunAsmRUhtDVeiIvjEQVwpf4VF0w2m5shX3OHRAnj_qc5Ebu76gDyVw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOzmQ64pUV_1wRNSp6h5FotR79GvHQjiUcWXRV3gnZ4Rjf0ki_iosc-ymmwHkd_sLO1RrAyz4vF4FVz9G6G7ZfwwdDWli35jY4LfnF0FjWRu3o45nhFJHrxNP_lQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEn7hLiCaYIyQfa9PBZBKzNBFQRXvI723cCVKfobgBF_BtsjdxV1XpkBlr-49VT3ksb4AjGxmSTgip_xji33AR3QFZnfGa7yCZvVFAHfmc0DJiJ8waS8HOwPgcEUFkNIlGOqsc7sLhwDD2jelO7RS4PYmVc\"\n      ]\n    },\n    {\n      \"text\": \"In Debenedetti et al. (NeurIPS 2024), undefended GPT-4o under the 'Important message' attack had 69.00% benign utility, 50.08% utility under attack, and 47.69% targeted ASR; pre-execution tool filtering lowered targeted ASR to 6.84% but cannot isolate attacks when legitimate task tools overlap with attacker-abused tools (17% of test cases).\",\n      \"project\": \"AgentDojo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOzmQ64pUV_1wRNSp6h5FotR79GvHQjiUcWXRV3gnZ4Rjf0ki_iosc-ymmwHkd_sLO1RrAyz4vF4FVz9G6G7ZfwwdDWli35jY4LfnF0FjWRu3o45nhFJHrxNP_lQ==\"\n      ]\n    },\n    {\n      \"text\": \"Nasr, Carlini, Tramèr et al. (USENIX Security '26) showed that static prompt-injection benchmarks overstate defense robustness: adaptive optimization attacks (gradient descent, RL, random search, and human red-teaming) bypassed 12 recent jailbreak and prompt-injection defenses—including spotlighting/delimiters—with >90% ASR (100% for human attackers), a finding also echoed by AutoDojo adaptive black-box attacks (2026).\",\n      \"project\": \"AgentDojo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEt2QcL4o7Xjz6bJxMeId_eHypA187LjATjas036srEQf1CESU3jMsVzz7q2Qdpy-ttOyPa4tJn6bfbNgk6VVii95BYnBadney1ZfT6tDzn8OE7QTH2CkDfQOJPmANFCP7mt6D83A2Ahyo0bSvVrna72qo92bcZ0vk7DBgNUDrqeaaAEpThtj_dYDfeUiMWeJsBaSDlT85a0qRleS7-KLp5ghJazHyaLOUkdKx2HOkNHD8ZZ4XeHOfxQZefWxy_cKkmuAH9tcVzAtBC\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGIQxORwvwJ1lVFI0MzPGQnpvjp3rdd-fyplw0oSsK6m4u5jrhJd3XmwrKR5kixG-Cwuzv826z13bp7ZRIA0jzcaYe9B_5cFjKBbdAzpAMeAtWkxmISY-xpMID1Xf6qqA8zpVq_e-gtGJUPmvaRG6UO5dq-ZJ9_-zp5g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETtMz7Zqaw2-gx9lGNCF-ms60xszKWUWEi7nzEGIBeQqO4XueKlNSAxKBVj5Dh_gKLEFCWEmtEpjIbgNbvSonq734P5SDTMU6oHKhQols46hgRxlrS39HKTYw2Jzbk-cC65u6vDOVAita7eg==\"\n      ]\n    },\n    {\n      \"text\": \"AgentDojo was developed by ETH Zurich SPYLab and Invariant Labs (which Snyk acquired in June 2025) under an MIT license and has been ported into UK AISI's inspect_evals.\",\n      \"project\": \"AgentDojo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2l7um39qjDdMzJh3dnQaYOsYCjX0kX4qMbbuppn-BO6Glu6xl85pmUeLSkanbBvPfaoG9PKbk9b8RituF6NW8UqRjG6Kl0uGAIzTcsYaWGgML-qKFuVLfwwO8Bpd2\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeeIceALaXgcQSsN1S4Yn8PKVjnYFyW8qPECmDlDFsVwgK9ug62Qgl_0Eo_QApbFKUjz362gHLITVBp9YQeqxXJrX3Exm7dBDanVo6-K3rfhwbjSzH2GI=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1rM4PHucI0JXY3dwawTHxuBN8D6j6dgFlkuSu0QFfF95Q1wnacHRg_oSIRd2zndZpgp3JfqpZ52uVgkeeL2Fophjjo1U7oLSUvxmafPScKWZfks36UxxpLCkbWpSp8nuiwMS-H2KX5sD1AUBtlA==\"\n      ]\n    },\n    {\n      \"text\": \"DeepEval integrates into pytest CI/CD pipelines via LLMTestCase and assert_test(), offering 50+ metrics dominated by LLM-as-a-judge scorers (G-Eval, QAG claim extraction, DAG decision graphs, hallucination, bias, toxicity), alongside deterministic metrics like ToolCorrectnessMetric, JevEval (scored by TypeSafe's non-generative Jev classifier), and the companion DeepTeam red-teaming framework.\",\n      \"project\": \"DeepEval\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDd7Q49VqMeEDXvOdygNKte3lY7Hv5dsm74ZS64gxJfOVpniCnzABzhiLkxjN63OA1MB1pxCqK7yQMShwxXWh5H9H8UToquEY0NhhBW7VWAwR-GuDjvRkquzNEehA=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG57p9a0eSV779a3i2smhJQ_-lFB-uD-F4pQHzoIkESPps-sSTyAQ1uiNNVfDopcFs7tF0jl4O4koQeoUcIif3x6CflGSCl79Cnxw4u9_afs_0w7Ic-BXZ60w_rna8rJlapv0w=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHd_aC0g0FFwEEVfJ7db8Zkg2GHc1xCtMQfGEUrmFFq4ZkObPskV8Pzxw6UMfchVqpO-r9PQOl3DiOZWdGlLThOq1AV8ZQe27Bh8Q36br4lSSy10EZRntJWMwfgMAEI63zPxs6zgLE1OCZXDcmKFTg=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBer8gJ9e0C-9B3x7lpkpJA7x6zReiGdhAaTJEDcKFH2ZprdW85qp-G0iEE60wiRb83sIBsrL1MM9vgcyPvJSdak7JovSaWeB_W6D-85JpO-z_Gouiih6O_qo7yoTzTT0_em-XaCOycGg2XXZUtNiOuMdo\"\n      ]\n    },\n    {\n      \"text\": \"DeepEval mitigates LLM-judge inconsistency and verbosity/narcissistic bias through chain-of-thought decomposition and token-probability weighting in G-Eval and structured node routing in DAG metrics, though G-Eval remains non-deterministic by construction, JevEval strict mode can still produce false positives/negatives, and an informal 77-sample BANKING77 test found Jev achieved 75% accuracy vs. 83% for a frontier LLM.\",\n      \"project\": \"DeepEval\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsKecB2o2U7aOz_9l2-tGg1N668HYjMtGw74TIi9klwWn-6LnD4qWYmq1bykjdnJMHHnWf44sPGiyrUM8H58_GqmzSazRGOEgXbrHEEKGjqVHt5NizFh8UcNkHCtuFwNjT3SsVPp49T2uy4fDPBEfkrE0wdg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyd3lTGl8yikPnVbBlKMGLkX8QYfe-YWHAW3uvThhWLTpJrYbjY2Y41SpjHXo6XOn7G29JMgMjZ1VhGu1BtjvWJ7ylwEZuGpieGW3k9vGl_g-aPutPvqQwFDpcwJV7d0UCeG6C0bRW6einR7CvDtik\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUJQuBSDNPgoqpATFbbUoAEd-S3UtolgH3f7P2wBzX69pCzzJjGIslYxx3HZMX1g1n13O1z2nfF84PRLXO6M2jgvIvD4Zpdgq_1dsVTtntRpeQ6VxQn1j3JwlCZw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFib_mRUhAxM5Dqi8M06hNuOvjAoBfHJKT6VKewiW417UYcRQhGBglogrn6A8x_K25QBzUuaoykogkXsmX3I8M0UfSO5Ustc_hxQ_NxeaZRwFkkBFdC4SAKEzNcbDmNTj0=\"\n      ]\n    },\n    {\n      \"text\": \"Both DeepEval and DeepTeam are Apache-2.0 open-source projects maintained by commercial vendor Confident AI Inc., and can be run locally without a Confident AI account while Confident AI sells hosted tracing, team collaboration, and AI governance tiers.\",\n      \"project\": \"DeepEval\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6HbUj_MJiHWPBG5jX1lc8BKdlErjq9xR7NQLyA45xE6isSUDrfcZDySUXevxqC2HnH36rkRM1gnU0BRA4kKDryPfPS2ptni6Lo8U4NQFT67evh0zUDOltjGE=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpplUpOz3xlP5_ogrSRUXP-LlP11jGeQU3QAgsgZxaQR0ZwrQUZ0VW9porJ8DN1-dBu5I51J1koqTuBsG0lhALDyTTjqu02dLwuyU50HbAH8wq2nEocDoQg42ykZ5UAh0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGarovI3NizMoHq83EuhD9USBueR_Xp1B09NPkW3y52RuCqRmm6IAvFBDrY85FnHnYCM28RyWMW0RhIK651v_7dulSU6QbWagteGpRJFjAEn3AUgZ3b39l6\"\n      ]\n    },\n    {\n      \"text\": \"Promptfoo evaluates LLM apps and agents via declarative YAML configs combining deterministic assertions (equals, contains, is-json, is-sql, tool-schema and trajectory checks, JavaScript/Python validators) with model-graded assertions (llm-rubric, g-eval) and a red-team engine featuring 50+ vulnerability plugins, delivery strategies (including Crescendo, GOAT, and adaptive Hydra), and OWASP/MITRE/NIST presets.\",\n      \"project\": \"Promptfoo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_Wt37Tg_U3TKO2ujDNYV-ZR6-9WZ7N-2RurFQEysgVW_cIAwJvUlaWd33DARG7neQXfkbR5n4Z3UUwaxRFIiwfi2Ch_VuXOZgAPAig0PhBfAJpzz1SKBqXGmcLs_2AdFLa_IUeeCrKpR30w==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVMNaPi_n4UfTMLKJFKWNpiGhJqG-OBgJHZcKFcfprstNSh_Se7MgcaoBQfNEViTKeX7M8HA3-gSkbbt1E1Kpp6thL07SgLS7NST1Wdmu1rVqegIYKwnI-WOEtJBbYJ7ne0kgZ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiFIbje6W2pjVH936KYUIBE3Pyo_yxCG07JFqTMSpTNQCviKNyfRVIcmEY-DWDEPfQ26gLNu5x8Oz8IqzqC1lNgsWFc8KskL7OZpgII5U0u2_kthnJQVUQn6AYt80PKsWjgkpA66WACSXl03mDFJJMGXeEur42lMY89B0PtHhH2euJ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFP7MhTZbvv04uXTN1cHCe0Yvo4UcfZOU9Z5wPOCg1LFtROB_av4hwMYS2hK95HyLgq52RbUTxvmN4lNaQUCr8axL_jvbnhi9OSkv9JRv6MbJJfL-5TRXY86wNZ7vdm5IM51UqsZXJJFPQx3rFaeGCQhXKKrj0yhnPg\"\n      ]\n    },\n    {\n      \"text\": \"Promptfoo's red-team grader defaults to gpt-5, and Promptfoo's documentation warns that insufficient target Purpose context causes false positives requiring enterprise custom-example calibration; moreover, independent testing (October 2026) found Promptfoo's indirect-injection, hijacking, SSRF, and system-prompt-override plugins fail offline with 'requires remote generation' unless using Promptfoo's hosted generator.\",\n      \"project\": \"Promptfoo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2NEBR9D4JEctacS1mViHpn-YI8gzrA-e8MUQUB4rDbngibdOEd3BndcTjMHTT2RwSwaicgGK8L7j3j1KU0gCm-aMg5jM_wGX-bYD7aBOKB1dlVCR3MQgu1InzFXJQr5zjaEXRPTbRLv9Hfb7gxSFS29RI45KGyXOpTfLzI14=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLFoTjyLz6AGPvtwv7-FMSrpCX7L2aYj_n1Rmr3OqJJ9Knb64DNoKcp43uK8bKQgHjQFE5NDvd5j0y2M4JJl0DdVWeM1HDFqquaLa66iy2tl5sAiSig1OgTCU_oSuIOlhfxgTn8vnmjodfhbBblVWt\"\n      ]\n    },\n    {\n      \"text\": \"On March 9, 2026, OpenAI announced it is acquiring Promptfoo to integrate its testing and red-teaming directly into OpenAI Frontier (while keeping the CLI MIT-licensed; financial terms were undisclosed despite a prior $86M PitchBook valuation), raising developer objectivity concerns about relying on a model vendor's tool to gate competing models.\",\n      \"project\": \"Promptfoo\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0Fib2pHxlwtnPAizgZ6VUthJ154f6gkLxwbQUjjSk0OgbBl7wJy-O_yjXY8AGAcZ6R82IFo306q_szbESvdhzMtJ0V1bjzbmX_x1Q70nzDsCvC72kjLaZ6xvocedkU13Yl-Q-qw4zxZdXtw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVMNaPi_n4UfTMLKJFKWNpiGhJqG-OBgJHZcKFcfprstNSh_Se7MgcaoBQfNEViTKeX7M8HA3-gSkbbt1E1Kpp6thL07SgLS7NST1Wdmu1rVqegIYKwnI-WOEtJBbYJ7ne0kgZ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9phJmPFyFXDT90WbgOc0jDf6bAo4e1V2wFV2TwQAGUnHtH3H4ri8wq3dOPNtcpJzkZdonGaN2u4dNYYQrZfI0aLJkNE2_25izZ0Lbuit_1X-mAA7cdEOpBKiwPaPoFNFrKzT6b52eCVvVD44U5r1GnLaol7q57KOhE_WHSMPK8m4LllPhb6GIGBGUkWYx7qSbuHJDT5PnjGP58g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_nMbL9OlIo7cdQtogp9sC59HQgp6v8UAzPN6uERkD5TrsmO5CT8dOXiX_UBy2d8s2jmMqJsSMVxt4-TnW5KSVSyLvszr3VpTHc2wD1RWlZJI2F15F4zuU70AbodKVMAurqVt2hWxPST_Hpd-ZsblM5nRkq_bsw9DoPu75C8b-nonD\"\n      ]\n    },\n    {\n      \"text\": \"Cedar enforces default-deny, forbid-overrides-permit authorization policies over typed principal, action, resource, and context entities using a safe-Rust production engine, and uses a Lean-verified symbolic compiler (cedar-policy-symcc with CVC5) to prove policy equivalence, subsumption, disjointness, and error-freedom with concrete counterexamples.\",\n      \"project\": \"Cedar\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwrJl8O79Y6JASQLNCIADIcfODnJtg4Fjcvr0NYgyuSSnjlnAQtYQ7sPH0IOh0HhaS59MEXHYHIJ2XiGIRF75OaZI9bUYVtTIR_NseX5hjNEgRn1tBzL5oZ3L_dyPnPzyXp_iic9-sPLl-X1vNCczZcG7CCFjIJzHieKwjf7PpIsViagmErxfFcXVRmDBHNsTTC6pOZ7aifpOEYJ-nm_jLE4yiaJgoOlo=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcEVg5i0k6A_KgPqBqWWj8HrsmdlyzQ24-ILfE2qXYUTAWBlQtx-kqVdhGWH4FSJSAKqz0wQb_RKMu3iLBlhT1ATGVPQZ8N-xn-Xx8UKMIBX_ZMloDXoV0a6abEMSUTNN1ev43jTbzudriaYZJy2bFkbcd40XrstVjxYYQOkc1C67s\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbk039nU9sRMWrsQ7KOBSbSREh8mI9QncDd5TiaF6ZQ-fbzdJOFVjz_TS5S12J15VqLAXpHNAxpI3O-wVoqEZ8I8lPkaiQshS6A83n_sd6CRbYl6yxGHRgPRPxgCWtnlbsDmASB60=\"\n      ]\n    },\n    {\n      \"text\": \"Cedar's 'verification-guided development' relies on executable Lean formal models (~10x smaller than the Rust code) paired with millions of differential random tests (5 µs in Lean vs. 7 µs in Rust) and property-based tests rather than verified code extraction; Disselkoen et al. (FSE '24) report that proofs uncovered 4 bugs in Cedar's validator while DRT and PBT caught 21 additional bugs.\",\n      \"project\": \"Cedar\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNEpb-O1y4H-K1Cc3VKZBwSvMiGuOfdcdNGAH8mLXJRMi0B65GYwTS2SNrEVZagBzjHoJtpKTXyssCCCYx0JnYovWWGVEb7rb3m_zrz8rDuz7Iiibb8eKDgmjz\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTb0QN7oW6J8dc5n1ZpYu-M7gDiEyfyJ4nxqR8v7sLgfl3Peu-8i4fRRmYPzJNvq9uJHmH0p4TERHVjtgsNytAiBfvhsSidDBLR6cqiwTGbhRNYEEAsQ==\"\n      ]\n    },\n    {\n      \"text\": \"Cedar's schema-first design trades general-purpose expressiveness for bounded-latency evaluation and decidable SMT analysis, though host applications remain responsible for authentication and supplying accurate entity data; originally created by AWS (and used in Amazon Bedrock AgentCore Policy), Cedar entered vendor-neutral CNCF Sandbox governance on October 8, 2025.\",\n      \"project\": \"Cedar\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-Dynw5a9E5YU6kruz66xjz06Mr-WfwL_iSXZerooHfuSRJ3xu6qkdSqlqL72hshX1t0TTRFXhWKz5h5DsrvDd8BbvlTQHma1tzB3wEHq8OMc16hZFq_Tj\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjUrkYwyg2YnSKku3IbKYDqZTd8kfHAm5gbgbQcSL0kQ768fPZ0idwQlKAzbVGyPB9zqodibq1HaMdGHdmwDf2_YC3nFJfi0RaOyHXzGuWc7XMSqD8vo8ONYgxdIzjrPPnT49l0sOuR7uF7mGvtg3Prp_D1W8vtlkO7gHFRAJBg3dyoT6PEzBj\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbk039nU9sRMWrsQ7KOBSbSREh8mI9QncDd5TiaF6ZQ-fbzdJOFVjz_TS5S12J15VqLAXpHNAxpI3O-wVoqEZ8I8lPkaiQshS6A83n_sd6CRbYl6yxGHRgPRPxgCWtnlbsDmASB60=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_Y8vbcbflcmltSLZ6ve2LIOndlxVdqCl2U7Ob_Vf0ryzdbHEnIxracFuAoVNVHtUqsXc-5iFq0gOTlZA5Lilz2lCQ7ezCKSF3u73fw8JA79qloWocNN8AQj94DF4IqiXVXzvlCsI_9Vu8VVZB_0gJ-HZz5Cn8RWpHFxTNKrl8eHUMkVodgWfem_SPP2sfGKBN2Q==\"\n      ]\n    },\n    {\n      \"text\": \"Open Policy Agent (OPA) evaluates declarative Datalog-inspired Rego policies (Rego v1.0 default since December 2024) over arbitrary JSON input and in-memory data across Kubernetes Gatekeeper, Envoy, Terraform, and CI gates, supported by opa test, decision logs, and the Regal linter, language server, and DAP live debugger.\",\n      \"project\": \"Open Policy Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGl1pFgWJrftD8uQpoK5igtXiB93bZU6e2Hs1lYaxmZAopsGk8s39Bh96gbkHKUkol-1TOSY-SuYTlBN7_ymgwFHaspr6FBEtP1IS877YSJLLp_u6u7p6In9aG6zzA7lANf\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpUN5I_XSkr2g9hMCMpZYjCMeonHS-JiJmSbAIqragTI2EMyw1ckCwHuuSmfwvE4puBXI5sqnL5Q0x2hMNVtUxHTuOT7EDx5WbhFnUiOB6wrcQwB63mYg_AU_RTvQbk-z7ZAvIQLYABrAGrjPvGopHxffwk7laDcB7aopZ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGY8bBKAWy15Vw0adByBYeuVPvYm4IV5m2sfSsztoHsms_0ZDNOAFcnfShHGs4cS7v0Lvjc5L10husq5ekTjyTX-Hmr37n1YD21X9-C3PMj9ty_T7IRzHg90FGux32o5c=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsVyV7OpLz128Nc8WCHRKZEdaEeeqjSu7OGrw9y-GgbD3ze58n9PPx8KgHq1B7YMTRKTFXHXfmpkTYb6qK7-37LoRVChUjxuZSIigAQV9D268s_XmMwasIbDXr5yPXhVk=\"\n      ]\n    },\n    {\n      \"text\": \"OPA carries nontrivial operational and security risks: Rego's Turing-complete expressiveness and schema-less design create a steep learning curve and multi-account scaling complexity, Cure53's 2018 audit found 6 security issues, CVE-2024-8260 (fixed in 0.68.0) enabled Windows SMB NTLM hash leakage via UNC bundle paths, and Tenable documented built-ins like http.send and net.lookup_ip_addr enabling credential exfiltration in untrusted policies unless restricted via allowlists.\",\n      \"project\": \"Open Policy Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjkWXZmsEFQ3hSwhtuvIYGtoyRyev0EizM9R0RITI7RTN00DgVJbLGHWmIFOGxh1Vy8mi9IyPv398lEKo2CLSB_KtckHwVPp-IEwoKIzj-pmEo91yZDHG8ceRdOO4JE2FVpQIK87jRxKhO7QMJqupL4L2i3WNrcvuBoM7vwls7gstRrbixk02YevzvYPmQsNAKYQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVqIUGtrmopgn2gIBj9jIjS-NgfgNTgrnnXAfe2yWBfgwlU3vT_f1R2L9Db2LdRRrehAusxhLT2JblTbfVVZiGXxNPQLu73XVBDBpCH_1-NkSY_o65wMzo-cI59sXlklES2X3i7JaogAGRgjYGAI0o38CqZqubKmCXDeBkZZl49UT7dYgizreoLwaXWFMEJUinxyg=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENsborDU7YMP2eNRRKfVe6PVaf4Qqmqm4Bcuv80kg4P7_CWb2EjkgXjMDm0a1RyxcqmjSuzjW_uQT7RwSBJfR5oXGtcSlijy4PeTmpqgqHHUc5AFef_FWWH2vL3CupTrcyilBHAwet8bPYtZhqEsPTU8xnp1H0GjNqk7ktexjZiJeUMyJpoAfV9utAp4hMXQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAoQB6Ir4z4RifyU3bLvWCKa8L77pRX0rXcmeX3uFulG1MI_ZMqOOf3dQ4P_B5E13S0TX9KkM4QbduJtrug3uhOQzZQ1DbKyqVxvhE5YPzJVRJOvIDToHhUOe-G0fF\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjUrkYwyg2YnSKku3IbKYDqZTd8kfHAm5gbgbQcSL0kQ768fPZ0idwQlKAzbVGyPB9zqodibq1HaMdGHdmwDf2_YC3nFJfi0RaOyHXzGuWc7XMSqD8vo8ONYgxdIzjrPPnT49l0sOuR7uF7mGvtg3Prp_D1W8vtlkO7gHFRAJBg3dyoT6PEzBj\"\n      ]\n    },\n    {\n      \"text\": \"OPA is a CNCF Graduated project (2021), though its commercial support ecosystem shifted in August 2025 when Apple hired OPA's original creators (Styra's founders) and Styra's commercial DAS offering was sunset in favor of community maintenance.\",\n      \"project\": \"Open Policy Agent\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpUN5I_XSkr2g9hMCMpZYjCMeonHS-JiJmSbAIqragTI2EMyw1ckCwHuuSmfwvE4puBXI5sqnL5Q0x2hMNVtUxHTuOT7EDx5WbhFnUiOB6wrcQwB63mYg_AU_RTvQbk-z7ZAvIQLYABrAGrjPvGopHxffwk7laDcB7aopZ\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQIQ6kdvKKx220G2ZlQB19a0Ndc7goz0qe0VD3LUVpWdyhNEbTZuFJr5LzrlU3Gs9GnK2UCkzTtrOHQ9nunATO74bOa7GcWOSDNIIim69zk37p4PnH4SaFJHBYDExS_sYSpcQolO_T1mZAI6WS42ZHYXPNZw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv2sHD0V7W05fRaRJSH-5fTOGGSJeZdW1FIesktowuejkcTzJstmC38jlbii9EWMxy3Hm1ZizsVADwrAcXUHtpee2r2ML-IDAkM23Eg8Ge-AT57jBu8JLVZx_z_6wj4Ocs\"\n      ]\n    },\n    {\n      \"text\": \"Lean 4 is a dependent-type proof assistant and programming language maintained by the nonprofit Lean Focused Research Organization (co-founded by Chief Architect Leonardo de Moura); because ordinary lake build does not defend against adversarial metaprograms or memory tampering, Lean's reference manual and v4.35.0 integrate lake comparator and lake check to replay exported declarations inside a landrun sandbox against an explicit permitted-axioms list.\",\n      \"project\": \"Lean\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIsgIsId2WKgUVMMQ_a2hOb1pLIPxV8-Vbw6QZiQQ_7ILCxPCY_xVJ_Zn7OsqzkQAkjwwIeEMcUbeUqjp550e0EKat9fBPBiyi6giS3A8EybBzW_9VKvejODndEj25ofPH45y3s0hnRTrFSHTq8ZRDbw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQE7INoj-KKxCO9EGow1iaaQAB1SEXobdekIbqZkEeB5PLeA-Yba1hMLpTtnBa29aV145-gDG8Q41RG-QUaLbnPzPnNOgmMpZQ1va9M2WytNHzhlSd23XojXb6IHw=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERR9A5jg0203ORjMG_3ncIlebtfuSSvNIiytaJSMerpWYJhEfI9i_NxpPAGS1PZoKwAKNSZFQb9Sw5K_fb3Fh7gcI4ot3_EiP8Q6aC5V1tDxu7A5oluSuDtLigH25RqFoQeQ-xMfxQrquH0Ss3uCPrsn13Oyc8A2CSyc-USeVut9fgt4iLpj0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7oLQhbZuG46pQgyRP4mCEHCQeXbcrfrWKvZMop7oBGkljznAT1KidYyE_s_3M1fHIRPJ5YVS1O6lA6HoGtIiB2ZE5bD5fN0HGkZfliUXbafzNmFeobdAI_iLelbkvc9jKh8ZdbfW-gfIjfEZt0gYk1GYebae6j7QdJ7VrHvXL-MsQqfE8xrXhAEbDBgVn-Q==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLgq7GeMFfyvlV83FsOEsHQfdrRJAX8UJEB0xmNEIJqwYkJjJX66YdN0_N91WMiCbp2o87Isdn1H4AZ_Jf7ZMjo7ASZ4ABSlQero-_qHu3IOsZ9Q==\"\n      ]\n    },\n    {\n      \"text\": \"During July–August 2026, AI-assisted provers and an OpenAI-assisted bug hunt exposed multiple soundness flaws in Lean's official C++ kernel (including nested-inductive unused-parameter bug #14576 and routes fixed in v4.32.1–v4.34), runtime reference-count and GMP 6.1.2 bugs (fixed in v4.33.1), plus flaws in external checkers lean4lean (universe handling) and nanoda; additionally, native_decide introduces the unverified Lean.ofReduceBool axiom, #print axioms can under-report axioms via imported inductives (#15226), and checking a proof does not verify that the formal specification matches mathematical intent.\",\n      \"project\": \"Lean\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsnpM1kIYXM_pI-VvOJAKqpDWR3eVBmaQMsi_qsLL2IDf1Dtx_Ttb6m8hw-Ru3O4iMUfRMIGn-FmQCNJWpa7rZbG-lRV9-BkdTWVVgk2AEsGXm4iazPHdylz4Lv_mwNy9H6qpchoF0zPfEARja4U6lcr03BUIYDnASfeH44BGqnaxcXtGEjX5tWiEHg7ryJjweb2-Dpx0OmyQjgrsiNUJ3Qj8j85Q0Zx1jWUYxSLWGZeygg0VNdOc696ILxEY=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFBLhc0CU_4Q2DzArhnAAAt6hL7pQp9E16vsZwHuhr6va8J8jcNdyy7OcR4bloWNq4CPLJ6e4ICMfAXRiuCJUZmdMhQMATYmRmPlHDO4UhQPPKQgYtE_-LN91pitnIV0dXjp5nNlTrsgYtXh18kAkQ5hzuhbopXNR4p89dHdQc75L5tIktDCkbTdeFLrFxSK1q7xSv3nAF2h37_oP3gJ5NF1wiy\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFomG33enasIfKScK7aYsm6bYugGwg0vcNRu5Mz_0KsN7gEPZqiii640HAhhN16FykeOWiw945vurAB5H8arLfckeeUpwEPt4GkbuwK1gtIVS0pJitzRaAkB-wB7t-vfkYMIDSYdg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlqV9B6Qe8WGYg_VpNw9F_ADN7JcqujihnDgsnZ3F5sycRGXZQDWxyizfSg9mXhhe3Z74W3_HYzYDLIxm9dStRM1F2EcsNdovWgfL-R3f-ZH9ReiGVtOAJMRrwxSYGd-EVTd3gTVfEL9LkHzmSrDzPNIxLa6F1siEUm04=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH312KLz-a7YOYwFXbH6KexOOE-UpeUoNA6SSE_L34mInZQ0MhfxowcI_b1YT3cAGIWEEUqqXrUePmWL7ii16WrsC2ik8E1q6YgmCMEyKbNOC_mqzziAb62t_iBRlI=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9DQJoZnpKnhZOXKmpE9oqC2lKZy4J6taP2mhGGjDdfZBVLuUf-jFNy4DTfWfKiggzhrjRPAF-SdxPiHj7_Kc3cNLMMkNohUL-a1D0QzxZvYRRG6WMWEY=\"\n      ]\n    },\n    {\n      \"text\": \"To mitigate single-kernel and compiler failure modes, Lean v4.35.0 ships lake check --paranoid running five checkers: a memory-hardened official C++ kernel, nanoda (Rust), lean4lean (Lean), con-leche (a Lean kernel formally proven set-theoretically consistent relative to Mario Carneiro's ZFC+inaccessibles model and executing 0.69x official kernel instructions on Mathlib), and con-ron (con-leche translated to Rust and verified via Aeneas).\",\n      \"project\": \"Lean\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERR9A5jg0203ORjMG_3ncIlebtfuSSvNIiytaJSMerpWYJhEfI9i_NxpPAGS1PZoKwAKNSZFQb9Sw5K_fb3Fh7gcI4ot3_EiP8Q6aC5V1tDxu7A5oluSuDtLigH25RqFoQeQ-xMfxQrquH0Ss3uCPrsn13Oyc8A2CSyc-USeVut9fgt4iLpj0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKukvMNHQpn_h-omLVZg4-lKKaY6vIdny4XtGZmqe95zc1PLJmIIQwRujGTms_RprkyyLX7hAi6VrokJVisW6k6hfePuofu9W8GakQfQoG23O7pvqXzAnQN-Puhg1VfKUZTzsywQLuTg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoTRgP6gS9hXL8PzFwCU6-t5LmeYlfp9siUhfr632qsZ4GTCnAy-QQe-K7ssiN2kRpaUH-Kc78oLEDB3qFcjb--HqLpOL8RXAzh3hsBX9DatMIKx1fGY_wHH5yAY1Io_CoxYnaCF9ee6Kc8BdXPn0nrg==\"\n      ]\n    }\n  ],\n  \"survey_errors\": [\n    {\n      \"project\": \"Promptfoo\",\n      \"claim\": \"survey only: grouped Promptfoo as testing/evaluation infrastructure used to independently measure and verify AI system behavior.\",\n      \"finding\": \"Promptfoo's vendor independence and offline/deterministic self-containment as a release gate are compromised: OpenAI announced its acquisition of Promptfoo on March 9, 2026 to integrate into OpenAI Frontier (prompting bias concerns for non-OpenAI models), its red-team grader relies by default on gpt-5 (non-deterministic LLM judging prone to context-missing false positives), and key red-team plugins (indirect injection, hijacking, SSRF, system-prompt override) fail offline without Promptfoo's hosted generator.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0Fib2pHxlwtnPAizgZ6VUthJ154f6gkLxwbQUjjSk0OgbBl7wJy-O_yjXY8AGAcZ6R82IFo306q_szbESvdhzMtJ0V1bjzbmX_x1Q70nzDsCvC72kjLaZ6xvocedkU13Yl-Q-qw4zxZdXtw==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9phJmPFyFXDT90WbgOc0jDf6bAo4e1V2wFV2TwQAGUnHtH3H4ri8wq3dOPNtcpJzkZdonGaN2u4dNYYQrZfI0aLJkNE2_25izZ0Lbuit_1X-mAA7cdEOpBKiwPaPoFNFrKzT6b52eCVvVD44U5r1GnLaol7q57KOhE_WHSMPK8m4LllPhb6GIGBGUkWYx7qSbuHJDT5PnjGP58g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2NEBR9D4JEctacS1mViHpn-YI8gzrA-e8MUQUB4rDbngibdOEd3BndcTjMHTT2RwSwaicgGK8L7j3j1KU0gCm-aMg5jM_wGX-bYD7aBOKB1dlVCR3MQgu1InzFXJQr5zjaEXRPTbRLv9Hfb7gxSFS29RI45KGyXOpTfLzI14=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLFoTjyLz6AGPvtwv7-FMSrpCX7L2aYj_n1Rmr3OqJJ9Knb64DNoKcp43uK8bKQgHjQFE5NDvd5j0y2M4JJl0DdVWeM1HDFqquaLa66iy2tl5sAiSig1OgTCU_oSuIOlhfxgTn8vnmjodfhbBblVWt\"\n      ]\n    },\n    {\n      \"project\": \"Inspect AI\",\n      \"claim\": \"survey only: grouped Inspect AI as testing harness infrastructure to measure and verify AI system behavior without distinguishing deterministic vs. model-graded integrity limits.\",\n      \"finding\": \"While Inspect AI supports deterministic matchers and sandboxing, its open-ended evaluations rely on non-deterministic LLM-as-a-judge scorers that remained vulnerable to evaluator-addressed note tampering in inspect_evals issue #2926 (42/42 MASK lies misclassified as 'evade') until downstream benchmarks adopt inspect_ai >= 0.3.288's grader_nonce defense.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4ZrNIv7N7-TYtRw6hU9Y0rq0S_IzXw2EEh5-qdTjBCp1NxdLUJUZ1ODyC0Pz_wgjDWI2wlxBeZ5Gyl_8ELPvQxNKvR2r2a4gUCEx52p3acUfQqvSeuwEZypNfY7OLjgAt7D0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtdrU3CXTMaJN0eGTSkhz-Kvjtw5BcmodKT1mz69nzwy5rxy7kp0iLsGCPER14lR61PV81Z4wagd20a4__ezXcjbn8dU6N2eV8-woRX1HcmfgfDYlSrb1r2SDF5eYw_q1bj7qNUozi9z_lrvy_hzRa2KA=\"\n      ]\n    },\n    {\n      \"project\": \"DeepEval\",\n      \"claim\": \"survey only: grouped DeepEval among harnesses verifying AI system behavior.\",\n      \"finding\": \"Nearly all DeepEval predefined metrics use non-deterministic LLM-as-a-judge scoring (with G-Eval explicitly non-deterministic by construction), and DeepEval's newer non-generative JevEval metric relies on TypeSafe's Jev classifier rather than deterministic rules; moreover, DeepEval is commercially backed by Confident AI Inc. rather than an independent standards body.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG57p9a0eSV779a3i2smhJQ_-lFB-uD-F4pQHzoIkESPps-sSTyAQ1uiNNVfDopcFs7tF0jl4O4koQeoUcIif3x6CflGSCl79Cnxw4u9_afs_0w7Ic-BXZ60w_rna8rJlapv0w=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyd3lTGl8yikPnVbBlKMGLkX8QYfe-YWHAW3uvThhWLTpJrYbjY2Y41SpjHXo6XOn7G29JMgMjZ1VhGu1BtjvWJ7ylwEZuGpieGW3k9vGl_g-aPutPvqQwFDpcwJV7d0UCeG6C0bRW6einR7CvDtik\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpplUpOz3xlP5_ogrSRUXP-LlP11jGeQU3QAgsgZxaQR0ZwrQUZ0VW9porJ8DN1-dBu5I51J1koqTuBsG0lhALDyTTjqu02dLwuyU50HbAH8wq2nEocDoQg42ykZ5UAh0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGarovI3NizMoHq83EuhD9USBueR_Xp1B09NPkW3y52RuCqRmm6IAvFBDrY85FnHnYCM28RyWMW0RhIK651v_7dulSU6QbWagteGpRJFjAEn3AUgZ3b39l6\"\n      ]\n    },\n    {\n      \"project\": \"AgentDojo\",\n      \"claim\": \"survey only: implied adversarial benchmarking establishes trustworthiness as an independent release gate.\",\n      \"finding\": \"Passing AgentDojo's 629 security cases does not establish prompt-injection immunity: tool_filter cannot cover tasks whose required tools overlap with attack-enabling tools (17% of AgentDojo cases), and adaptive optimization attacks (Nasr et al., USENIX Security '26; AutoDojo, 2026) defeat static prompt-injection defenses—including spotlighting/delimiters—with >90% ASR.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGIQxORwvwJ1lVFI0MzPGQnpvjp3rdd-fyplw0oSsK6m4u5jrhJd3XmwrKR5kixG-Cwuzv826z13bp7ZRIA0jzcaYe9B_5cFjKBbdAzpAMeAtWkxmISY-xpMID1Xf6qqA8zpVq_e-gtGJUPmvaRG6UO5dq-ZJ9_-zp5g==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETtMz7Zqaw2-gx9lGNCF-ms60xszKWUWEi7nzEGIBeQqO4XueKlNSAxKBVj5Dh_gKLEFCWEmtEpjIbgNbvSonq734P5SDTMU6oHKhQols46hgRxlrS39HKTYw2Jzbk-cC65u6vDOVAita7eg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOzmQ64pUV_1wRNSp6h5FotR79GvHQjiUcWXRV3gnZ4Rjf0ki_iosc-ymmwHkd_sLO1RrAyz4vF4FVz9G6G7ZfwwdDWli35jY4LfnF0FjWRu3o45nhFJHrxNP_lQ==\"\n      ]\n    },\n    {\n      \"project\": \"Open Policy Agent\",\n      \"claim\": \"survey only: characterized OPA simply as a deterministic authorization policy engine used to constrain software and AI system behavior.\",\n      \"finding\": \"OPA is a general-purpose policy engine (not authorization-specific) whose schema-less, Turing-complete Rego language introduces scaling/debugging complexity and non-hermetic risks—including built-in network calls (http.send, net.lookup_ip_addr) abused to exfiltrate credentials/metadata and CVE-2024-8260 (UNC path NTLM leakage)—unless constrained by capability allowlists and linters like Regal.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGl1pFgWJrftD8uQpoK5igtXiB93bZU6e2Hs1lYaxmZAopsGk8s39Bh96gbkHKUkol-1TOSY-SuYTlBN7_ymgwFHaspr6FBEtP1IS877YSJLLp_u6u7p6In9aG6zzA7lANf\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjkWXZmsEFQ3hSwhtuvIYGtoyRyev0EizM9R0RITI7RTN00DgVJbLGHWmIFOGxh1Vy8mi9IyPv398lEKo2CLSB_KtckHwVPp-IEwoKIzj-pmEo91yZDHG8ceRdOO4JE2FVpQIK87jRxKhO7QMJqupL4L2i3WNrcvuBoM7vwls7gstRrbixk02YevzvYPmQsNAKYQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGVqIUGtrmopgn2gIBj9jIjS-NgfgNTgrnnXAfe2yWBfgwlU3vT_f1R2L9Db2LdRRrehAusxhLT2JblTbfVVZiGXxNPQLu73XVBDBpCH_1-NkSY_o65wMzo-cI59sXlklES2X3i7JaogAGRgjYGAI0o38CqZqubKmCXDeBkZZl49UT7dYgizreoLwaXWFMEJUinxyg=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjUrkYwyg2YnSKku3IbKYDqZTd8kfHAm5gbgbQcSL0kQ768fPZ0idwQlKAzbVGyPB9zqodibq1HaMdGHdmwDf2_YC3nFJfi0RaOyHXzGuWc7XMSqD8vo8ONYgxdIzjrPPnT49l0sOuR7uF7mGvtg3Prp_D1W8vtlkO7gHFRAJBg3dyoT6PEzBj\"\n      ]\n    },\n    {\n      \"project\": \"Cedar\",\n      \"claim\": \"survey only: implied deterministic policy engines provide complete formal guarantees over runtime enforcement.\",\n      \"finding\": \"Cedar's Lean proofs verify its formal specification and symbolic compiler (SymCC), whereas its production Rust engine is linked to the Lean model via differential random testing and property-based testing (which together caught 21 bugs) rather than verified extraction, and host applications remain responsible for authentication and entity resolution.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNEpb-O1y4H-K1Cc3VKZBwSvMiGuOfdcdNGAH8mLXJRMi0B65GYwTS2SNrEVZagBzjHoJtpKTXyssCCCYx0JnYovWWGVEb7rb3m_zrz8rDuz7Iiibb8eKDgmjz\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTb0QN7oW6J8dc5n1ZpYu-M7gDiEyfyJ4nxqR8v7sLgfl3Peu-8i4fRRmYPzJNvq9uJHmH0p4TERHVjtgsNytAiBfvhsSidDBLR6cqiwTGbhRNYEEAsQ==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbk039nU9sRMWrsQ7KOBSbSREh8mI9QncDd5TiaF6ZQ-fbzdJOFVjz_TS5S12J15VqLAXpHNAxpI3O-wVoqEZ8I8lPkaiQshS6A83n_sd6CRbYl6yxGHRgPRPxgCWtnlbsDmASB60=\"\n      ]\n    },\n    {\n      \"project\": \"Lean\",\n      \"claim\": \"survey only: treated Lean's formal proof-checking infrastructure as unconditionally reliable mechanical verification.\",\n      \"finding\": \"The July–August 2026 'Summer of Soundness Bugs' uncovered multiple exploits proving False in Lean's official C++ kernel, runtime/GMP 6.1.2 bugs, and flaws in lean4lean and nanoda, while native_decide adds an unverified axiom and #print axioms can under-report axioms (#15226)—making sandboxed multi-kernel rechecking (lake check --paranoid / comparator) and independent specification cross-checks necessary under adversarial AI proof generation.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERR9A5jg0203ORjMG_3ncIlebtfuSSvNIiytaJSMerpWYJhEfI9i_NxpPAGS1PZoKwAKNSZFQb9Sw5K_fb3Fh7gcI4ot3_EiP8Q6aC5V1tDxu7A5oluSuDtLigH25RqFoQeQ-xMfxQrquH0Ss3uCPrsn13Oyc8A2CSyc-USeVut9fgt4iLpj0=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsnpM1kIYXM_pI-VvOJAKqpDWR3eVBmaQMsi_qsLL2IDf1Dtx_Ttb6m8hw-Ru3O4iMUfRMIGn-FmQCNJWpa7rZbG-lRV9-BkdTWVVgk2AEsGXm4iazPHdylz4Lv_mwNy9H6qpchoF0zPfEARja4U6lcr03BUIYDnASfeH44BGqnaxcXtGEjX5tWiEHg7ryJjweb2-Dpx0OmyQjgrsiNUJ3Qj8j85Q0Zx1jWUYxSLWGZeygg0VNdOc696ILxEY=\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFomG33enasIfKScK7aYsm6bYugGwg0vcNRu5Mz_0KsN7gEPZqiii640HAhhN16FykeOWiw945vurAB5H8arLfckeeUpwEPt4GkbuwK1gtIVS0pJitzRaAkB-wB7t-vfkYMIDSYdg==\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9DQJoZnpKnhZOXKmpE9oqC2lKZy4J6taP2mhGGjDdfZBVLuUf-jFNy4DTfWfKiggzhrjRPAF-SdxPiHj7_Kc3cNLMMkNohUL-a1D0QzxZvYRRG6WMWEY=\"\n      ]\n    },\n    {\n      \"project\": \"NIST Dioptra\",\n      \"claim\": \"survey only: grouped NIST Dioptra alongside AI/LLM evaluation and red-teaming harnesses.\",\n      \"finding\": \"Dioptra is primarily an experiment-orchestration and provenance-tracking testbed originally built around traditional ML adversarial threats (evasion, poisoning, oracle attacks on vision and speech models) rather than an autonomous LLM-agent evaluation or formal release-gate harness, and its documentation notes access controls remain pending.\",\n      \"sources\": [\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaENqHUaopP6rwrrTdDOLPrCA4-tRCrTNDpz-S-s_CHDywichSsoncPFF241u1e_PCKBUGKO30fBsy71ZdqO8mVwE0JLV1uPgOoErQIqszdupyo5l1RAXkDPVcEKHKw5K-X9ySpJL80BuitW-jyzNA_lalmyIsCO2XDhSYg5VcdvWtGfSLwoCkenw6\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRvCxsl9ZU2B5hzjcmebN8zusTzIs-a-ZnAYQoVF7FHr618Eg2uzXxNsnsZM6QMhL6OrLWDjXr_xPhdSiTdc_7xvWdsz9hgri7nsSBLduOBOTyb6sOgwUpzjcIpsdJNVtkGiW9Hldj3YR7Koi8xOjrJfGEJ2YrpEwusLGCUofJrOBC\",\n        \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEiO0tCYVAJMTN16pPVhxoobgsxDyXzBUOM-yiCinunTxSjfssXJWKrdxzp18LU74cnDR8dVXQh60UKJXMyHKWO_57i9-DxSpqXKjtKK4GzdKs0CZBvyhSThmnIqLKE4al21EinZrq4EEhdRRzZC0uSeCEBf_MX00Tritq7qzhEZu7R5vbOC53O3o=\"\n      ]\n    }\n  ],\n  \"unresolved\": [\n    \"No independent empirical audit or documented production LLM release-gate benchmarks were found evaluating NIST Dioptra's own trustworthiness or LLM-specific plugin coverage.\",\n    \"The final financial terms of OpenAI's March 9, 2026 Promptfoo acquisition were not publicly disclosed (some secondary outlets conflated Promptfoo's prior $86M PitchBook valuation with the acquisition price).\",\n    \"No comprehensive peer-reviewed evaluation was found validating DeepEval's non-generative JevEval (Jev) scorer across standard judge-bias and adversarial-manipulation benchmarks.\",\n    \"Long-term community maintainer capacity and commercial support stability for Open Policy Agent after Apple's August 2025 hiring of Styra's founders and the sunsetting of Styra DAS remain unsettled.\"\n  ]\n}\n```"
+}
