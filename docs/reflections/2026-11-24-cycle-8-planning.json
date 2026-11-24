@@ -1,0 +1,82 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "The group-project first commit: copying files to another repository, and restating a rule",
+      "commit": "c0f8865"
+    },
+    "went_well": [
+      "The board writer's read found the private-names problem before anything was pushed, and holding every adviser file back by the safe default meant nothing had to be unpublished (c0f8865)."
+    ],
+    "improvements": [
+      {
+        "id": "scan-before-copy",
+        "observation": "I copied the adviser's answer byte for byte on the board writer's description that one line quoted the survey. The file actually names all four of the owner's private projects, and the request file next to it held the whole survey.",
+        "evidence": "At c0f8865 a grep for the project names found 5 hits in answer.md and 21 in request.txt; the first-commit README at 0d8a60e had 4. The board writer had reported only one line in answer.md.",
+        "change": "Before copying any file into another repository, grep it for the owner's private project names myself and put the count in the commit message, whatever anyone says it contains."
+      },
+      {
+        "id": "rule-paraphrased",
+        "observation": "The README restated the group's rules in my own words, and by the time it was read they differed from the adopted rule: it said two hours of silence, the rule said the next scheduled check-in.",
+        "evidence": "0d8a60e README against board entry EYE-D-QUORUM at 3bec171; c0f8865 replaced the paraphrase with the rule text verbatim.",
+        "change": "When a document restates a rule that lives elsewhere, quote it verbatim and say the source is right if they differ."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "private-name-scan",
+        "kind": "approach",
+        "approach": "A small script that scans a folder for a list of private names read from an environment variable, never stored in the repository, and fails with the file and count of each hit.",
+        "why": "It would have shown the 5 and 21 hits at the first commit instead of a person finding them later.",
+        "test": "Run on the first-commit folder at 0d8a60e it reports hits in the request and answer files; at c0f8865 it reports zero.",
+        "cost": "hours",
+        "paths": ["scripts/private-names.mjs", "tests/private-names.test.mjs"]
+      }
+    ],
+    "unverified": [
+      "The hit counts are from my own grep at that commit, not recounted by anyone else.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  },
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "seats",
+    "work": {
+      "id": "Preparing Batch 10: advice on the first three plans and taking the dispatch handover",
+      "commit": "fc6f6a1"
+    },
+    "went_well": [
+      "Before starting a host session I extracted the committed recipe, checked its three digests against the board writer's figures and read the run script in full, so the one paid run starts from files I had seen."
+    ],
+    "improvements": [
+      {
+        "id": "own-plan-contradiction",
+        "observation": "My ALLOWLIST-FIX-V1 plan allows a fallback that records a chain head in a new file beside the allowlist, while its write cone lists four other files. I found it only when I reread the plan for the batch, a day after writing it.",
+        "evidence": "The plan's notes and write_cone on the board entry for ALLOWLIST-FIX-V1; my advice to the board writer on 2026-11-24 named it as item 6.",
+        "change": "When a plan says to write a file under some condition, check that file against the write cone before the plan is sent."
+      },
+      {
+        "id": "refusal-known-not-written",
+        "observation": "I knew from my own seat run that the launcher refuses without its budget flag, but the batch README had been drafted on the opposite assumption because I had not written it down where the group would read it.",
+        "evidence": "The README at d04e4f6 said no such flag; my run earlier showed GEMINI_PRIMARY_DISABLED; f4f5c7b corrected the cap after my advice.",
+        "change": "When I learn how a tool refuses, write it in a short note the group reads, not only in a chat message."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "launcher-facts-note",
+        "kind": "approach",
+        "approach": "A short committed note listing each seat launcher's flags, refusals and required environment, checked against a recipe before it is run.",
+        "why": "It would have caught the missing budget flag and the proxy variable before a plan assumed otherwise.",
+        "test": "Check round 1's run.sh against the note: it reports the missing budget flag and the base commit that cannot match; round 2's reports none.",
+        "cost": "hours",
+        "paths": ["docs/handoffs/"]
+      }
+    ],
+    "unverified": [
+      "Round 2 has not run yet, so whether the corrections are enough is not known.",
+      "Nobody but the planning session has reviewed this reflection."
+    ]
+  }
+]
