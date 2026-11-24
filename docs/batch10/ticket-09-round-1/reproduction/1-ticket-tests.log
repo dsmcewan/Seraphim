@@ -1,0 +1,12 @@
+✔ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date (426.213726ms)
+✔ the same option again, or the same decision with added fields such as a confirmation, passes (468.66725ms)
+✔ a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes (424.431132ms)
+✔ a ticket with no decision yet takes one with no refusal (391.373933ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1826.762867

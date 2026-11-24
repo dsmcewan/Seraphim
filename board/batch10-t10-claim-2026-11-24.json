@@ -1,0 +1,54 @@
+{
+  "message": "BUG-REPLAY-BASE claimed as ticket 10 of 10 (EYE-D-BATCH10): dispatch recipe committed, cap 40 model calls, batch ledger 240 (120 counted); the board's block is recorded and the ticket made active for the batch dispatch",
+  "schema_version": 1,
+  "tickets": [],
+  "updates": [
+    {
+      "key": "BUG-REPLAY-BASE",
+      "merge": {
+        "block": null,
+        "evidence": {
+          "batch10": {
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "block_note": "the board's block on this ticket (a route decision it waited on) is recorded, not lifted by the board: the owner's EYE-D-BATCH10 authorization dispatches it through the fact-checker fallback route, which this claim applies; the claim clears the block field and sets the state to active so the ticket's state matches that dispatch",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 120 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "changes_from_ticket_9": "a test-only ticket: the write cone is tests/board-replay.test.mjs alone; the brief's plan runs the replay file once at the end with WaitMsBeforeAsync 400000 (about two minutes on its own) and the quick tests by a name pattern; 18 KB brief (the smallest of the batch)",
+            "claimed": "2026-11-24 about 23:55 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/brief.md",
+                "sha256": "61789ae1bdc4463f414c764d29b47130ac5279cc94dad951b02968f55604472b"
+              },
+              "note.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/note.md",
+                "sha256": "2a2ab0ca8a2c1673b4b879e3ccb976c54c6423a70541be0e1bac5aaa69504525"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/pack-receipts.sh",
+                "sha256": "6e517ac4594c6135822c8b87bb46bc379c89b221739e15e06c07705d20ba7ac5"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/run-checks.sh",
+                "sha256": "a818bf987bb1a51fcc05fef625e591c31db11baf5f822df81c4f9fbb1ba3cac1"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/run-seat.sh",
+                "sha256": "77e9183224ebfb7cb27bc6f5b633c61d5b7555638fe6019320ae0494fe137f4f"
+              }
+            },
+            "former_block": {
+              "reason": "no Google implementer route exists yet (the launcher has no implementer role; EYE-D-QUORUM Q5 and the Eye's choice between A, B and C). The fix is small and waits for that route."
+            },
+            "prepared_by": "Codex (dispatcher), in the same run as the ticket 9 recipe, amended once (the free key probe and the short-reasoning sentence); the board writer checked the scripts parse (bash -n), the two embedded sources against git show f4f5c7b: by blob id and bytes (equal), that every one of 13 ticket strings (title, detail, exit check, the board block, every plan field) is in the brief verbatim from the board (the title section added by the board writer), the ledger floor (120) and both ledger digests, the free key probe (exit 9 before any spend), the wider key scan in pack-receipts.sh, and that no key pattern is in the files; the launch line in note.md uses env -u PANTHEON_AGY_PYTHON",
+            "risk": "the replay test is itself the long test (about two minutes); the seat could be cut by the 300-second silent-connection limit on its first request, as in ticket 3; not established what decides it",
+            "slot": "10 of 10 (EYE-D-BATCH10), the last declared ticket; tickets 4 and 5 are unclaimed and free no slot",
+            "status": "claimed, not yet dispatched"
+          },
+          "evaluation": "docs/loop-evaluations/seraphim-2026-11-24.md row S10 and line 75",
+          "host_report": "tests 296, pass 295, fail 1 at tests/board-replay.test.mjs:29, relayed by the host session; the host did not investigate"
+        },
+        "state": "active"
+      }
+    }
+  ]
+}

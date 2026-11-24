@@ -1,0 +1,119 @@
+✔ the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file (27.026309ms)
+✖ the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket (128647.382332ms)
+✔ a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan (3599.991022ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132420.604185
+
+✖ failing tests:
+
+test at tests/board-replay.test.mjs:29:1
+✖ the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket (128647.382332ms)
+  AssertionError [ERR_ASSERTION]: every file replays
+  + actual - expected
+  
+  + [
+  +   {
+  +     file: 'board/final-decisions-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update EYE-D-COACH: decision clashes with recorded option "undefined" (, )'
+  +   },
+  +   {
+  +     file: 'board/roster-xai-draft-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update ROSTER-XAI: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/val-briefs-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/reflect-2-offered-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/reflect-3-decision-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: ticket SCH-DATE-REAL: depends on EYE-D-DATES, which is neither on the board nor earlier in the file'
+  +   },
+  +   {
+  +     file: 'board/reflect-3-offered-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update SCH-DATE-REAL: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/replay-offered-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update VAL-REFLECT-2: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/seats-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update EXP-PYTHON-GRAMMAR: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/seats-rationale-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update EYE-D-SEATS: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/dispatch-order-2026-11-23.json',
+  +     status: 2,
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/val-roster-xai-round1-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/quorum-decided-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update RES-XAI-TERMS: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/quorum-q3-amendment-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update EYE-D-QUORUM: decision clashes with recorded option "undefined" (AN AGENT GROUP IS ONLY AS GOOD AS ITS LEADERSHIP BY CONTINUING TOGETHER IN MY ABSENCE — own decisions as a quorum, not solo and not waiting on me., )'
+  +   },
+  +   {
+  +     file: 'board/xai-terms-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update RES-XAI-TERMS: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/val-reflect2-round1-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update VAL-REFLECT-2: no such ticket on the board'
+  +   },
+  +   {
+  +     file: 'board/eye-d-batch10-correction-2026-11-24.json',
+  +     status: 2,
+  +     why: 'board: update EYE-D-BATCH10: decision clashes with recorded option "undefined" (Owner Authorization: 10-Ticket Bounded Batch & Hard Stop\n' +
+  +       '​You are authorized to execute at most 10 existing tickets from the current 232-ticket board, then stop completely. All six conditions below are hard bounds:\n' +
+  +       '​1. Declare the 10 IDs before Ticket 1 starts: Post the ordered list of 10 ticket IDs up front (launch-critical fixes and FED-2-STUDY reconciliation first; native capability implementations remain Not star'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t9/tests/board-replay.test.mjs:34:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'board/final-decisions-2026-11-23.json', status: 2, why: 'board: update EYE-D-COACH: decision clashes with recorded option "undefined" (, )' }, { file: 'board/roster-xai-draft-2026-11-23.json', status: 2, why: 'board: update ROSTER-XAI: no such ticket on the board' }, { file: 'board/val-briefs-2026-11-23.json', status: 2, why: 'board: update VAL-ROSTER-XAI: no such ticket on the board' }, { file: 'board/reflect-2-offered-2026-11-23.json', status: 2, why: 'board: update VAL-ROSTER-XAI: no such ticket on the board' }, { file: 'board/reflect-3-decision-2026-11-23.json', status: 2, why: 'board: ticket SCH-DATE-REAL: depends on EYE-D-DATES, which is neither on the board nor earlier in the file' }, { file: 'board/reflect-3-offered-2026-11-23.json', status: 2, why: 'board: update SCH-DATE-REAL: no such ticket on the board' }, { file: 'board/replay-offered-2026-11-23.json', status: 2, why: 'board: update VAL-REFLECT-2: no such ticket on the board' }, { file: 'board/seats-2026-11-23.json', status: 2, why: 'board: update EXP-PYTHON-GRAMMAR: no such ticket on the board' }, { file: 'board/seats-rationale-2026-11-23.json', status: 2, why: 'board: update EYE-D-SEATS: no such ticket on the board' }, { file: 'board/dispatch-order-2026-11-23.json', status: 2, why: 'board: update VAL-ROSTER-XAI: no such ticket on the board' }, { file: 'board/val-roster-xai-round1-2026-11-24.json', status: 2, why: 'board: update VAL-ROSTER-XAI: no such ticket on the board' }, { file: 'board/quorum-decided-2026-11-24.json', status: 2, why: 'board: update RES-XAI-TERMS: no such ticket on the board' }, { file: 'board/quorum-q3-amendment-2026-11-24.json', status: 2, why: 'board: update EYE-D-QUORUM: decision clashes with recorded option "undefined" (AN AGENT GROUP IS ONLY AS GOOD AS ITS LEADERSHIP BY CONTINUING TOGETHER IN MY ABSENCE — own decisions as a quorum, not solo and not waiting on me., )' }, { file: 'board/xai-terms-2026-11-24.json', status: 2, why: 'board: update RES-XAI-TERMS: no such ticket on the board' }, { file: 'board/val-reflect2-round1-2026-11-24.json', status: 2, why: 'board: update VAL-REFLECT-2: no such ticket on the board' }, { file: 'board/eye-d-batch10-correction-2026-11-24.json', status: 2, why: 'board: update EYE-D-BATCH10: decision clashes with recorded option "undefined" (Owner Authorization: 10-Ticket Bounded Batch & Hard Stop\n​You are authorized to execute at most 10 existing tickets from the current 232-ticket board, then stop completely. All six conditions below are hard bounds:\n​1. Declare the 10 IDs before Ticket 1 starts: Post the ordered list of 10 ticket IDs up front (launch-critical fixes and FED-2-STUDY reconciliation first; native capability implementations remain Not star' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

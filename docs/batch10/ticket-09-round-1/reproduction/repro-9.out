@@ -1,0 +1,55 @@
+6c8722900f853ae95544a245b655c5967c46a9b9
+== 1 the ticket's own tests on the candidate
+exit 0
+✔ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date
+✔ the same option again, or the same decision with added fields such as a confirmation, passes
+✔ a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes
+✔ a ticket with no decision yet takes one with no refusal
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1826.762867
+== 2 mutation: the clash check removed (the ticket's measure: the first test turns red)
+ 1 file changed, 11 deletions(-)
+exit 1
+✖ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date
+✔ the same option again, or the same decision with added fields such as a confirmation, passes
+✔ a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes
+✔ a ticket with no decision yet takes one with no refusal
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1937.494269
+✖ failing tests:
+✖ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date
+== 3 the replay test on the candidate (about two minutes)
+exit 1
+✔ the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file
+✖ the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket
+✔ a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132420.604185
+✖ failing tests:
+✖ the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket
+  +     file: 'board/final-decisions-2026-11-23.json',
+  +     why: 'board: update EYE-D-COACH: decision clashes with recorded option "undefined" (, )'
+  +     file: 'board/roster-xai-draft-2026-11-23.json',
+  +     why: 'board: update ROSTER-XAI: no such ticket on the board'
+  +     file: 'board/val-briefs-2026-11-23.json',
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'
+  +     file: 'board/reflect-2-offered-2026-11-23.json',
+  +     why: 'board: update VAL-ROSTER-XAI: no such ticket on the board'

@@ -1,0 +1,30 @@
+✖ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date (315.44554ms)
+✔ the same option again, or the same decision with added fields such as a confirmation, passes (524.809149ms)
+✔ a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes (509.144206ms)
+✔ a ticket with no decision yet takes one with no refusal (467.236652ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1937.494269
+
+✖ failing tests:
+
+test at tests/board-decision-clash.test.mjs:23:1
+✖ an update setting decision.option B on a ticket whose decision records option C is refused, naming the recorded option, its owner_words and its date (315.44554ms)
+  AssertionError [ERR_ASSERTION]: must refuse clashing decision
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t9/tests/board-decision-clash.test.mjs:45:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

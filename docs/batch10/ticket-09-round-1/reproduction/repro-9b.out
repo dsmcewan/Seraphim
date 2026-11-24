@@ -1,0 +1,14 @@
+6c8722900f853ae95544a245b655c5967c46a9b9
+ 1 file changed, 11 deletions(-)
+exit 0
+✔ the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file
+✔ the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket
+✔ a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178890.730967
