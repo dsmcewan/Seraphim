@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-START-FILE done: AGENTS.md committed with the bytes The Eye approved (7ea3749e…63ff), and CLAUDE.md pointing to it",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-START-FILE",
+      "merge": {
+        "state": "done",
+        "block": null,
+        "open_question": null,
+        "decision": {
+          "content": "The start file is AGENTS.md, with exactly the bytes of docs/superpowers/specs/2026-11-23-start-file-now.md at 3239ac1 (rule 8 revised as option B), and CLAUDE.md is the single line @AGENTS.md. Both are committed with this record.",
+          "packet": "AGENTS.md",
+          "packet_sha256": "7ea3749e832c706ac7dfdc326c9809569cc98aa44215587641dbf0b8ede963ff",
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-24",
+          "owner_words": "APPROVED",
+          "put_as": "the planning session's message of 2026-11-24 00:31:54 UTC, which asked for approval of the revised start-file digest 7ea3749e…63ff; the owner replied at 00:32:16 UTC (confirmed in that session's transcript)",
+          "supersedes": "the approval of option A at 39314144307984728144c60b95567b6f2ff0970a651d3b58c71102277456036a (2026-11-23), before rule 8 was revised",
+          "recorded_by": "Claude",
+          "starts": [
+            "NAV-7"
+          ]
+        }
+      }
+    }
+  ]
+}
