@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "message": "SCH-FIX-V11 claimed as ticket 2 of 10 (EYE-D-BATCH10): dispatch recipe committed, cap 40 model calls, batch ledger 240 (47 counted)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "SCH-FIX-V11",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "slot": "2 of 10 (EYE-D-BATCH10)",
+            "claimed": "2026-11-24 about 21:05 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 47 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 420 s, no automatic retries",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/brief.md",
+                "sha256": "deef8d7b79ff4e8b1af58f628a775ec7900f8575c192d4ea43dc1f3cf3a18cd4"
+              },
+              "note.md": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/note.md",
+                "sha256": "47f678caaaef65342fe41028493783c9363f841262589d4106b56ba9e616e3fa"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/run-seat.sh",
+                "sha256": "bb1a2a58dc52d09f0dca1eaae68750d6bb0e14d114a21ea75b99168d3e82bc07"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/run-checks.sh",
+                "sha256": "0792ba743709fd6b218e439df85447b3d89f13f9663628c274217af9bd7bd090"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/SCH-FIX-V11-round-1/pack-receipts.sh",
+                "sha256": "04a04df7ed69a1f18da50394a9da62cbe051d53f6b35ff1b17b0ef2113b32911"
+              }
+            },
+            "prepared_by": "Codex (dispatcher) from the finished ticket 1 recipe (docs/dispatch/SHARED-CHECKER-FIX-round-3/); the board writer read the three scripts as a diff against it (only names, the ledger floor of 47, the ticket's test command and the absence of a fuzz job changed), checked the six embedded sources against git show f4f5c7b: (blob ids and bytes equal) and the ticket text against the board (equal), and added the text of the two decisions the ticket applies (EYE-D-M4-STRICT A, EYE-D-M3-PATHS A) to the brief from the board, verbatim",
+            "changes_from_ticket_1": "seat plan requires each new test to be confirmed red for a reason in the document or code under test before the fix (the weakness Codex found in ticket 1's Python-comparison test); no fuzz job (the measure does not name one); the README (27 KB) and the four in-scope schemas are inside the brief",
+            "status": "claimed, not yet dispatched"
+          }
+        }
+      }
+    }
+  ]
+}
