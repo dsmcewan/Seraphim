@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "message": "ALLOWLIST-FIX-V1 claimed as ticket 3 of 10 (EYE-D-BATCH10): dispatch recipe committed, cap 40 model calls, batch ledger 240 (73 counted)",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "ALLOWLIST-FIX-V1",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "slot": "3 of 10 (EYE-D-BATCH10)",
+            "claimed": "2026-11-24 about 21:30 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 73 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/ALLOWLIST-FIX-V1-round-1/brief.md",
+                "sha256": "4fb0062f9751816271f4dd73cf364242f6a18b2557fa46d48e8db7428c6da7cb"
+              },
+              "note.md": {
+                "path": "docs/dispatch/ALLOWLIST-FIX-V1-round-1/note.md",
+                "sha256": "bb0b6e8280618e050613233098e30db46f2a7948a8b96be0db9973ac1f35dde2"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/ALLOWLIST-FIX-V1-round-1/run-seat.sh",
+                "sha256": "d63c913b767bced5d07fe4683c2e15f6dbf08da7e333fafaae2232e401ac956a"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/ALLOWLIST-FIX-V1-round-1/run-checks.sh",
+                "sha256": "dd21c0d8abbe923afb30221eb1be0477ae9051e029567ed6f37a71f85dbd1cf1"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/ALLOWLIST-FIX-V1-round-1/pack-receipts.sh",
+                "sha256": "ae74c1163a7ab5f1e6905c642b2f0565311561aa3e9acfc540e1fdc2a6f3e94e"
+              }
+            },
+            "plan_edit": "the ticket's plan was edited before this claim (board/allowlist-fix-v1-plan-edit-2026-11-24.json): the fallback that would write outside the write cone is replaced by stop-and-report; two checks outside the cone run before and after; an unfinished ticket is reported as unfinished",
+            "prepared_by": "Codex (dispatcher), from the ticket 2 recipe and in a second pass after ticket 2's seat searched instead of writing; the board writer checked the three scripts as a diff against the template (names, a before-check of two files outside the cone with exit 7, an after-check job, a ledger floor of 73), the six embedded sources against git show f4f5c7b: (blob ids and bytes equal), and the ticket text against the board",
+            "changes_from_ticket_2": "the seat plan opens with a paragraph telling the seat the task is not a fact-check and forbidding searches (git log, git show, grep -r, find); the seat's time limit is 840 s so it cannot bind before the 40-call cap; the host runs two outside-cone checks before and after",
+            "status": "claimed, not yet dispatched"
+          }
+        }
+      }
+    }
+  ]
+}
