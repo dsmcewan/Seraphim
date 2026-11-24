@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "message": "The federation: the owner's direction recorded (EYE-D-FEDERATION) and three tickets, screen then study then architecture; the pasted survey kept as an unverified source",
+  "tickets": [
+    {
+      "key": "EYE-D-FEDERATION",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "The federation: study the projects in the owner's survey as loops, and work them into one long-term project",
+      "decision": {
+        "content": "The projects in the survey The Eye pasted are studied as loops against the same eight steps used for the OPHANIM and Seraphim evaluations, and what survives the study is worked into one long-term project by all the seats together. The survey's own name for it is 'a governed federation of autonomous AI projects'. The survey is unverified; the study reads sources only and installs or runs nothing from these projects.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-24",
+        "owner_words": [
+          "STUDY ADD THESES TO THE LOOP;",
+          "I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT."
+        ],
+        "reading": "Claude's reading, which The Eye can correct. 'Study' means read and check the survey's claims first, since it is an AI assistant's unverified answer. 'Add them to the loop' means each project is studied as a loop of its own, with the same eight steps, and set against the troubles the two loop evaluations found; a project is added to our loop only where it answers a trouble that happened. 'You all' means every seat takes a part; it is read as the go-ahead to tell the planning session and the METR session. 'One thing, a long-term project' is the single federation. The name and its architecture are the survey's proposal and have not been decided: the Eye's words say 'one thing' and 'long-term project'.",
+        "constraints": [
+          "The control plane stays The Eye's (AGENTS.md rule 4). Nothing studied here may give an agent a way to change its own checker, keys, allowlist or acceptance gate.",
+          "Nothing from these projects is installed, cloned to run, or called until a ticket plans it and The Eye approves it. Reading sources is the whole of the study.",
+          "No project's output is an authority. A result counts only after a seat that did not produce it has checked it (EYE-D-SEATS).",
+          "EYE-D-LOOP-PRINCIPLE applies: friction only where a gap has caused trouble. Later phases stay as text in the plan, not tickets, until each is planned.",
+          "The survey is a source to be checked, not a finding. Each claim is marked as read from a page, summarised, snippet only or inferred."
+        ],
+        "phases": [
+          "FED-1-SCREEN: Claude helpers read the ten ranked projects as loops and check the survey's claims; Claude synthesises the screen. Active.",
+          "FED-2-STUDY: Google's research team rereads the screen's headline claims and studies in depth the projects that survive. Waits on FED-1.",
+          "FED-3-ARCHITECTURE: the planning session writes the federation plan: for each surviving project one narrow integration, the control-plane fence, a trial and its measure. Waits on FED-2.",
+          "Later (text only, no tickets yet): bounded trials of anything adopted, each planned and approved before it runs; the remaining 33 survey projects come in only when a finding or a trouble on our record points at one."
+        ],
+        "source": {
+          "path": "docs/research/federation-study/source-list.md",
+          "sha256": "5b963974dda8646709b1f58c58fa959ca5b1cdfa95db39754b43f7dfc747d764",
+          "status": "unverified"
+        },
+        "recorded_by": "Claude"
+      }
+    },
+    {
+      "key": "FED-1-SCREEN",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "state": "active",
+      "depends": [
+        "EYE-D-FEDERATION"
+      ],
+      "title": "Screen the ten ranked survey projects as loops and check the survey's claims",
+      "detail": "Read-only helper strands on a smaller Claude tier (EYE-D-AB-NONINF C), five strands of two projects each: Darwin Gödel Machine and ShinkaEvolve; Paperclip and OpenHands; Inspect AI and DSPy with GEPA; Graphiti and OpenCog Hyperon; Project Sid and Lean. Each answers: identity and status, its own loop, the eight-step map, documented failure modes, what it could add and what would conflict with the control plane, and practicalities, marking every claim page read, summarised, snippet only or inference. The survey's claims about Sakana's 'RSI Lab', METR moving to Inspect, OpenHands's backends, Project Sid's repository and Graphiti's superseded facts are checked by name. The planner spot-checks the headline claims with a second helper, then writes docs/research/federation-study/screen.md: per project the verdict on the survey's line, the eight-step map, the trouble it answers from the OPHANIM and Seraphim loop evaluations (S1 to S10, O1 to O9, the decision clash flag) or none, the fence risk, and a suggested order.",
+      "exit_check": "docs/research/federation-study/screen.md exists and holds, for each of the ten, a verdict on the survey's one-line claim based on a page actually read, an eight-step map, a named trouble from our record or the words 'none: leave on the list', and a fence risk; the helper notes are committed beside it; a second helper has re-read the headline claims and the corrections are shown. The screen is a reading, not a validated result: FED-2 rereads it, and Codex validates a random sample of its claims against their pages before FED-3 relies on it.",
+      "requested": {
+        "words": "STUDY ADD THESES TO THE LOOP; I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT.",
+        "where": "this session, 2026-11-24",
+        "decision": "EYE-D-FEDERATION"
+      },
+      "evidence": {
+        "source": "docs/research/federation-study/source-list.md",
+        "helper_notes": "scratchpad federation/h1-dgm-shinka.md, h2-paperclip-openhands.md, h3-inspect-dspy.md, h4-graphiti-hyperon.md, h5-sid-lean.md, to be committed under docs/research/federation-study/ when done",
+        "not_established": "nothing is established yet: the five strands were running when this was recorded"
+      }
+    },
+    {
+      "key": "FED-2-STUDY",
+      "roadmap": "coordination",
+      "seat": "Google (research team)",
+      "state": "blocked",
+      "depends": [
+        "FED-1-SCREEN"
+      ],
+      "reason": "waits on FED-1-SCREEN: the study works from the screen and rereads its headline claims",
+      "title": "Reread the screen's headline claims and study in depth the projects that survive it",
+      "detail": "Google runs the research team (AGENTS.md seat table). It rereads the headline claims of docs/research/federation-study/screen.md against the primary sources, reports where it differs, and studies in depth the projects the screen suggests keeping: the actual loop, the record it leaves, who holds authority in it, what would conflict with the control plane, and what a bounded trial would cost. Sources the container cannot reach are marked, and reading them is sent to a seat that can (the reflection 'reach-before-launch' practice). Nothing is installed or run.",
+      "exit_check": "A study note per surviving project under docs/research/federation-study/, each marking every claim as page read, summarised, snippet only or inference, and a list of the screen's claims it confirmed, corrected or could not check. Validation by Codex of a sample of its claims, as for the screen.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "requested": {
+        "words": "STUDY ADD THESES TO THE LOOP; I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT.",
+        "where": "this session, 2026-11-24",
+        "decision": "EYE-D-FEDERATION"
+      }
+    },
+    {
+      "key": "FED-3-ARCHITECTURE",
+      "roadmap": "coordination",
+      "seat": "Claude (planner)",
+      "state": "blocked",
+      "depends": [
+        "FED-2-STUDY"
+      ],
+      "reason": "waits on FED-2-STUDY: the plan is written only about projects that survived a second lab's reading",
+      "title": "The federation plan: one narrow integration per surviving project, behind the control plane",
+      "detail": "Written by the planning session, which keeps the plans. A plan under docs/plans/ that names, for each surviving project, the single narrow integration, where the control-plane fence stands, the bounded trial and its measure, what nobody validates for themselves, and what is left open on purpose under EYE-D-LOOP-PRINCIPLE. It states the federation's one claim as a test that can fail: that independently built systems cooperate over a long period without losing authorization, provenance, accountability or measured reliability. It is a plan for The Eye to read and decide on, and creates no tickets beyond the first trial.",
+      "exit_check": "A plan document that The Eye has read; every integration in it traces to a trouble on our record or is marked as left open on purpose; The Eye's decision on it recorded on the board.",
+      "requested": {
+        "words": "STUDY ADD THESES TO THE LOOP; I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT.",
+        "where": "this session, 2026-11-24",
+        "decision": "EYE-D-FEDERATION"
+      }
+    }
+  ],
+  "updates": []
+}
