@@ -34,3 +34,20 @@ The README at `95e09f4` presents the two-session quorum as how the group works. 
 - Whether the evaluation's counts still hold. The board moved while it was written (ticket 1 went from candidate to validated and pushed).
 - Whether step 1 would catch the faults that cost the most. CI runs the tests we already have; the lone-surrogate fault ticket 1 found came from Codex's input matrix, not from a test.
 - Cost. None of the steps has been estimated in model calls except "about an hour" for step 1, which is the evaluation's figure.
+
+## Measures (added 2026-11-24)
+
+The owner's words, relayed by the METR session as heard directly there: "The tasks must be measurable for progress if it isn't it cannot be evaluated for problem." Each step gets a number that can be read from a record, what counts as done, and what counts as a problem. The starting values are from the METR evaluation unless marked; I have not re-counted them.
+
+| # | Step | Measure, and where it is read | Start | Done when | A problem when |
+|---|---|---|---|---|---|
+| 1 | CI on Seraphim | Share of the last 20 pushes with a completed check run (GitHub check runs on the commit) | 0 of 20 | 20 of 20, and every action pinned by a 40-character hash (`grep uses: .github/workflows`) | Any push with no run, or a run that is red for more than 24 hours |
+| 2 | Land PR #4 in slices | Lines still unmerged on the board branch against the default branch (`git diff --shortstat`); largest open slice in lines | +56,241; one slice | 0 unmerged lines; no slice over 2,000 lines; `main` exists and is the default | A slice open more than 3 days, or one over 2,000 lines |
+| 3 | Key ceremony EYE-03 | Tickets blocked on EYE-03, directly or through it (`./nav ticket EYE-03`, or the board's downstream count) | 34 downstream (dashboard snapshot of 23 Nov) | EYE-03 is done and that count is 0 | The count grows while EYE-03 stays ready |
+| 4 | Two rules in code | Tests that try a forbidden transition or a validation on changed pins, and the share that are refused (`npm test`) | 0 tests | Every such test refuses; 0 board tickets moved by a transition the table forbids (replay test) | Any forbidden move accepted |
+| 5 | Clear the review queue | Tickets in `offered_review`; share of all tickets that are blocked (`board.mjs status --json`) | 35; 103 of 233 (44%) | 0 older than 7 days in `offered_review`; no new ticket opened while over half are blocked | The queue grows two days running |
+| 6 | OPHANIM | Open rows in its limitations register; days since `docs/STATUS.md` changed; workflow actions not pinned by hash | about 106 open; 7 days; all unpinned | Needs the owner's word first. Then: STATUS changed within 1 day of the last commit; 0 unpinned actions; L-123 closed | Any change made without that word |
+| 7 | GROUP_Project1 README | Whether the README's first screen states that the quorum is superseded (read the file at `main`) | no | **Done:** commit `64242b2`, 2026-11-24 | A later edit removes the correction |
+| 8 | Rotate the provider keys | Keys rotated, of 4; days since each was created (the owner's provider consoles; names and dates only) | 0 of 4 known to me (the Google key was replaced on 24 Nov) | 4 of 4, each newer than the upload | A free probe returns 401 or 403 after a rotation |
+
+What these do not measure: whether a step fixes the fault it is aimed at. Step 1's number says CI runs, not that it catches what Codex's input matrix caught. The thresholds (20 pushes, 2,000 lines, 3 and 7 days) are my proposals and the owner's to change.

@@ -34,3 +34,9 @@ Google implements, Codex validates, Claude accepts or rejects, The Eye decides. 
 
 - Whether "workflows" also means the Workflow tool's scripts. I read it as the repository's own dispatch process. Tell me if you meant the other.
 - The board has no "dispatched" state. Recording a claim today is a note on the ticket. A real state would be a board schema change, which is The Eye's.
+
+## Measure (added 2026-11-24)
+
+- **Number:** ready tickets whose detail shows a hand-off line, of all ready tickets, read from the built page and from `./nav ticket KEY`.
+- **Done when:** it is every ready ticket in both places, the two texts are equal for each, and a rebuild (`npm run dashboard`) keeps the line.
+- **A problem when:** any ready ticket has no line, the page and `nav` differ, or a ready ticket has no seat for more than 1 day.
