@@ -1,0 +1,171 @@
+Host outputs printed by the host session for SCH-4-ENGAGEMENT-REF round 1, read from its tool results (not hash-checked). Commands omitted; only what each printed.
+
+=== run-seat.sh.done and .out (22:53:42)
+1
+Checking checkout and batch budget
+Node 22 v22.23.5 (/opt/node22/bin/node)
+Batch requests already counted: 104 / 240
+Checking free space in /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G  9.2G   60G  14% /
+Seat output directory /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/output
+Step 0: preparing repository history and tooling
+git rev-parse --is-shallow-repository exit 0: false
+Running git cat-file -e 5b1472344c25023af43b90783c1157168929c7fb^{commit}
+git cat-file exit 0
+Running git cat-file -e 739c10709434513bf5cca531fc91a529aa7e49ce^{commit}
+git cat-file exit 0
+Running git cat-file -e 0676e717a9adc0ead6244fc090a642cc7ff84f0b^{commit}
+git cat-file exit 0
+Node 24 v24.22.3 (/opt/node24/bin/node)
+Checking the agent and host Python environments
+Running python3 -m venv /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/scratch/agy-venv
+Tool exit 0, log /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/output/agy-venv.log
+Running /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/scratch/agy-venv/bin/python -m pip --retries 0 install google-antigravity==0.1.24
+Tool exit 0, log /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/output/agy-install.log
+Launching the seat once with a 40-call cap and a 840-second limit
+Seat exit status 0
+Collecting seat receipts
+Transport failure recorded
+result.json stop_reason: StopReason.UNSPECIFIED
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl lines 113 first used_before 0 last remaining_after 127
+/home/user/Seraphim/docs/batch10/gemini-usage.jsonl.outcomes.jsonl lines 114 first used_before (absent) last remaining_after (absent)
+Workspace status, diff stat and branch
+?? docs/batch10/gemini-usage.jsonl
+?? docs/batch10/gemini-usage.jsonl.outcomes.jsonl
+?? docs/dispatch/SCH-4-ENGAGEMENT-REF-round-1/
+ schemas/drafts/README.md                |   2 +-
+ schemas/drafts/audit_record.v1.json     |  12 ++++
+ schemas/drafts/gen-audit-record.mjs     |   4 +-
+ tests/fuzz/schema-fuzz.mjs              |   2 +-
+ tests/schemas-audit-record-gen.test.mjs |   8 ++-
+ tests/schemas-audit-record.test.mjs     | 114 ++++++++++++++++++++++++++++++--
+ 6 files changed, 131 insertions(+), 11 deletions(-)
+batch10/SCH-4-ENGAGEMENT-REF
+Changed paths outside the write cone
+Seat output directory contents (/tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/output)
+/tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/output:
+total 144
+drwxr-xr-x 2 root root  4096 Nov 24 22:53 .
+drwx------ 4 root root  4096 Nov 24 22:46 ..
+-rw-r--r-- 1 root root 11416 Nov 24 22:46 agy-install.log
+-rw-r--r-- 1 root root     0 Nov 24 22:46 agy-venv.log
+-rw-r--r-- 1 root root   349 Nov 24 22:46 check-environment.txt
+-rw-r--r-- 1 root root 12990 Nov 24 22:53 gateway-session.json
+-rw-r--r-- 1 root root   115 Nov 24 22:46 key-probe.json
+-rw-r--r-- 1 root root 40339 Nov 24 22:53 launcher.log
+-rw-r--r-- 1 root root  4864 Nov 24 22:53 new-outcomes.jsonl
+-rw-r--r-- 1 root root 28010 Nov 24 22:53 progress.jsonl
+-rw-r--r-- 1 root root  5910 Nov 24 22:53 response.md
+-rw-r--r-- 1 root root  7537 Nov 24 22:53 result.json
+run-seat.sh exit 1
+
+=== run-checks.sh.done and .out (22:57:44)
+0
+Loading the seat output directory and test environment
+Node 22 v22.23.5, Node 24 v24.22.3
+Starting ticket-tests.log
+Starting npm-test-node22.log
+Starting npm-test-node24.log
+Starting schema-fuzz-10000.log
+Waiting for all host check jobs
+ticket-tests.log exit 0
+# tests 15
+# pass 15
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 5412.413805
+npm-test-node22.log exit 0
+# tests 301
+# pass 301
+# fail 0
+# tests 337
+# pass 337
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 24068.707117
+npm-test-node24.log exit 0
+ℹ tests 301
+ℹ pass 301
+ℹ fail 0
+ℹ tests 337
+ℹ pass 337
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21945.058051
+schema-fuzz-10000.log exit 0
+schemas/drafts/audit_record.v1.json: 10000 cases, 1935 valid, 8065 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1223 valid, 8777 invalid, 0 disagreement(s)
+total disagreements: 0
+run-checks.sh exit 0
+
+=== pack-receipts.sh.done and .out (22:57:58)
+0
+Loading the seat output directory
+Scanning output files
+Recording the workspace diff and status
+Creating receipts.tgz
+Splitting the encoded archive into 15000-byte parts
+Receipt files in /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys
+f693c704caff556042c37e372a459a24cdc0edf9009b99324949ea943b491a9b  receipts.tgz
+97096 bytes receipts.tgz
+7958309503dbecfe72fc40983e0c0cbd961b32e47834276a885805b944c839c9  gemini-usage.jsonl
+107740 bytes gemini-usage.jsonl
+4b401981da67446faaac1aad17c4c7894fb9ebb721b7a5aa9f1174ceebc695c2  gemini-usage.jsonl.outcomes.jsonl
+62379 bytes gemini-usage.jsonl.outcomes.jsonl
+206ae1246ce93e6eab1b949b2c241c1746281aac842a308a58a5cc86e88074fa  git-diff.txt
+15317 bytes git-diff.txt
+19b66e1941863f3197d72838e50191d698c3d27f8c3a76ec68e85e9e46a40358  git-status.txt
+756 bytes git-status.txt
+cd09fabfd7ef3f3cb516374d4c4a62c0c4fdcf53c90612fea28876db184b9e01  receipts.b64.part-01
+15000 bytes receipts.b64.part-01
+f447c12093ba0b6996f9ac74f1f26addd860b9cb8201538ec2d22ac343996e82  receipts.b64.part-02
+15000 bytes receipts.b64.part-02
+4830355e51d9f3ad1f93fc7ba1cca052b0519626dca8f71758c9019c3046e793  receipts.b64.part-03
+15000 bytes receipts.b64.part-03
+3a56e5578f4fab444816c30f3dabe5d6c74cfdaec54b9fe2e9cd0bfeaa33d510  receipts.b64.part-04
+15000 bytes receipts.b64.part-04
+e8db295231adb00aa78c132056321d12d003d4ea935ed8dbeafee39c281570d6  receipts.b64.part-05
+15000 bytes receipts.b64.part-05
+ca7d747ac9fd17933b9d6dba9b20d12db02348ab9b7f724bde219d46cdec79a5  receipts.b64.part-06
+15000 bytes receipts.b64.part-06
+d9dbafbef84f1383bc0ebfbf51c8eb8bd8ff2f18d1c6a71ba80f3f2a99ed4944  receipts.b64.part-07
+15000 bytes receipts.b64.part-07
+7988e0f139f0be16be341dcc91c89ddd10d3954dc924ec9cd86bf275d27d8502  receipts.b64.part-08
+15000 bytes receipts.b64.part-08
+13396d346400f3b80479a5ddda7f4a0cbb0d4bd55e56a30dba0797e03631a1d5  receipts.b64.part-09
+11168 bytes receipts.b64.part-09
+receipts.b64.part-01: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-01
+receipts.b64.part-02: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-02
+receipts.b64.part-03: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-03
+receipts.b64.part-04: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-04
+receipts.b64.part-05: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-05
+receipts.b64.part-06: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-06
+receipts.b64.part-07: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-07
+receipts.b64.part-08: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-08
+receipts.b64.part-09: cat /tmp/seraphim-sch-4-engagement-ref.Hm4XqPys/receipts.b64.part-09
+pack-receipts.sh exit 0
+
+=== the host's check of the branch against the base (22:58:21)
+batch10/SCH-4-ENGAGEMENT-REF
+1
+c3da92353d71065e14c7fb2faddae4b0844e8231 f4f5c7bb4e687959a90413a90afb7795e360bb43 Add audit record engagement references
+schemas/drafts/README.md
+schemas/drafts/audit_record.v1.json
+schemas/drafts/gen-audit-record.mjs
+tests/fuzz/schema-fuzz.mjs
+tests/schemas-audit-record-gen.test.mjs
+tests/schemas-audit-record.test.mjs
+GATE_OK
+
+=== the push of batch10/SCH-4-ENGAGEMENT-REF (22:58:24)
+remote: 
+remote: Create a pull request for 'batch10/SCH-4-ENGAGEMENT-REF' on GitHub by visiting:        
+remote:      https://github.com/dsmcewan/Seraphim/pull/new/batch10/SCH-4-ENGAGEMENT-REF        
+remote: 
+To https://github.com/dsmcewan/Seraphim
+ * [new branch]      batch10/SCH-4-ENGAGEMENT-REF -> batch10/SCH-4-ENGAGEMENT-REF
+push exit 0

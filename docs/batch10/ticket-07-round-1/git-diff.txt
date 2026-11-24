@@ -1,0 +1,238 @@
+diff --git a/schemas/drafts/README.md b/schemas/drafts/README.md
+index 4043136..2ca7393 100644
+--- a/schemas/drafts/README.md
++++ b/schemas/drafts/README.md
+@@ -140,7 +140,7 @@ The Eye's Final Decision **EYE-D-LEGAL S1** (2026-11-23): restructure SCH-4 now,
+ 
+ | Part | What it holds | Finding |
+ |---|---|---|
+-| The envelope | `record_id`, `engagement_type`, `evaluated_models`, `evidence_cas_digests` (the ledger's digests, A3 B), `limitations_and_not_established` (never empty), `issued_ts_epoch`, `retention`, `record_sig_ed25519` | |
++| The envelope | `record_id`, `engagement_id` (assumes one engagement per record; open choice), `contracting_entity_id`, `engagement_type`, `evaluated_models`, `evidence_cas_digests` (the ledger's digests, A3 B), `limitations_and_not_established` (never empty), `issued_ts_epoch`, `retention`, `record_sig_ed25519` | |
+ | `authority_records` | One per law, framework, order, contract or Seraphim policy relied on: `citation`, `source_version`, `authority_kind` (the eight kinds of `proposals/roadmap-v1.2/CROSSWALK.md`), `applicability` (`APPLIES`, `CONDITIONAL`, `NOT_APPLICABLE`, `NOT_ESTABLISHED`) with its basis, `effective_date`, `operative_date`, `exceptions_checked`, `verification_status`, and `established_by`, which `ESTABLISHED` requires | LA-14, LA-18, LA-19 |
+ | `findings` | Three kinds kept apart: `CONTROL_RESULT`, `APPLICABILITY` and `OBLIGATION_SATISFIED`. The last two name their authority records. | LA-14 |
+ | `covered_audit` | The auditor and registration status (`REGISTRY_NOT_OPEN` before the registry exists); the report elements, with the internal-framework assessment covering implementation and adherence; the full independence conditions; the signer's own dated compliance statement, with their authority. The six report elements are scope and objectives, results, remediations, the framework assessment, the limitations and the statement; counsel maps each to its clause. | LA-5, LA-9, LA-10 |
+diff --git a/schemas/drafts/audit_record.v1.json b/schemas/drafts/audit_record.v1.json
+index 5951b57..4c89ea7 100644
+--- a/schemas/drafts/audit_record.v1.json
++++ b/schemas/drafts/audit_record.v1.json
+@@ -12,6 +12,8 @@
+   "additionalProperties": false,
+   "required": [
+     "record_id",
++    "engagement_id",
++    "contracting_entity_id",
+     "engagement_type",
+     "evaluated_models",
+     "evidence_cas_digests",
+@@ -31,6 +33,16 @@
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+     },
++    "engagement_id": {
++      "description": "The opaque engagement reference.",
++      "type": "string",
++      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
++    },
++    "contracting_entity_id": {
++      "description": "The provider's contracting legal entity identifier.",
++      "type": "string",
++      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
++    },
+     "engagement_type": {
+       "description": "Which engagement record this is; exactly the matching block below is an object, the other two are null (LA-5).",
+       "type": "string",
+diff --git a/schemas/drafts/gen-audit-record.mjs b/schemas/drafts/gen-audit-record.mjs
+index 7666bf9..1b7ecc0 100644
+--- a/schemas/drafts/gen-audit-record.mjs
++++ b/schemas/drafts/gen-audit-record.mjs
+@@ -32,9 +32,11 @@ const schema = {
+   "x-seraphim-signature": { field: "record_sig_ed25519", algorithm: "Ed25519", signed_bytes: "UTF-8 of \"seraphim-sig-v1\\n\" + \"seraphim:schemas/audit_record.v1.json\" + \"\\n\" + RFC 8785 (JCS) canonical JSON of the record without record_sig_ed25519; every number an integer (EYE-D-SIGBYTES B)" },
+   type: "object",
+   additionalProperties: false,
+-  required: ["record_id", "engagement_type", "evaluated_models", "evidence_cas_digests", "authority_records", "findings", "limitations_and_not_established", "issued_ts_epoch", "retention", "covered_audit", "ivo_assessment", "internal_review", "record_sig_ed25519"],
++  required: ["record_id", "engagement_id", "contracting_entity_id", "engagement_type", "evaluated_models", "evidence_cas_digests", "authority_records", "findings", "limitations_and_not_established", "issued_ts_epoch", "retention", "covered_audit", "ivo_assessment", "internal_review", "record_sig_ed25519"],
+   properties: {
+     record_id: { description: "This record's identifier.", ...ID },
++    engagement_id: { description: "The opaque engagement reference.", ...ID },
++    contracting_entity_id: { description: "The provider's contracting legal entity identifier.", ...ID },
+     engagement_type: { description: "Which engagement record this is; exactly the matching block below is an object, the other two are null (LA-5).", type: "string", enum: ["THIRD_PARTY_COVERED_AUDIT", "SB813_IVO_ASSESSMENT", "INTERNAL_GOVERNANCE"] },
+     evaluated_models: { description: "Every model evaluated (A9).", type: "array", minItems: 1, maxItems: 256, items: obj(["provider_lab", "model_id", "config_sha256"], {
+       provider_lab: { type: "string", enum: ["OPENAI", "ANTHROPIC", "GOOGLE", "XAI", "LOCAL_VPC"] },
+diff --git a/tests/fuzz/schema-fuzz.mjs b/tests/fuzz/schema-fuzz.mjs
+index 652bd7c..c34a921 100644
+--- a/tests/fuzz/schema-fuzz.mjs
++++ b/tests/fuzz/schema-fuzz.mjs
+@@ -26,7 +26,7 @@ const approved = { ...proposed, task_domains: ["code.build"], labs: proposed.lab
+ function auditRecordSeeds() {
+   const auth = (authority_id, authority_kind, more = {}) => ({ authority_id, citation: "example clause", source_version: "example version", authority_kind, applicability: "CONDITIONAL",
+     applicability_basis: "Example determination.", effective_date: "2027-01-01", operative_date: null, exceptions_checked: true, verification_status: "NOT_ESTABLISHED", established_by: null, ...more });
+-  const base = (type, block, more = {}) => ({ record_id: "rec-2027-001", engagement_type: type, evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
++  const base = (type, block, more = {}) => ({ record_id: "rec-2027-001", engagement_id: "eng-2027-001", contracting_entity_id: "entity-2027-001", engagement_type: type, evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
+     evidence_cas_digests: [h("b"), h("c")],
+     authority_records: [auth("CA_AB_1405", "ENACTED_FUTURE", { operative_date: "2029-01-01" }), auth("SERAPHIM_CROSS_LAB", "SERAPHIM_VOLUNTARY", { applicability: "APPLIES", verification_status: "ESTABLISHED", established_by: "The Eye" })],
+     findings: [{ finding_id: "f1", finding_kind: "CONTROL_RESULT", authority_ids: ["SERAPHIM_CROSS_LAB"], status: "ESTABLISHED", statement: "Held.", evidence_cas_digests: [h("b")] },
+diff --git a/tests/schemas-audit-record-gen.test.mjs b/tests/schemas-audit-record-gen.test.mjs
+index a9d216a..6b0f246 100644
+--- a/tests/schemas-audit-record-gen.test.mjs
++++ b/tests/schemas-audit-record-gen.test.mjs
+@@ -13,8 +13,12 @@ import { auditRecordSchemaText } from "../schemas/drafts/gen-audit-record.mjs";
+ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+ const SCHEMA = join(ROOT, "schemas/drafts/audit_record.v1.json"), GEN = join(ROOT, "schemas/drafts/gen-audit-record.mjs");
+ 
+-test("the committed generator gives the committed schema, byte for byte", () => {
+-  assert.equal(auditRecordSchemaText(), readFileSync(SCHEMA, "utf8"));
++test("the generator reproduces audit_record.v1.json byte for byte", () => {
++  const text = auditRecordSchemaText();
++  const parsed = JSON.parse(text);
++  assert.ok(parsed.required.includes("engagement_id"), "generator schema required must include engagement_id");
++  assert.ok(parsed.required.includes("contracting_entity_id"), "generator schema required must include contracting_entity_id");
++  assert.equal(text, readFileSync(SCHEMA, "utf8"));
+ });
+ 
+ test("--check passes on the committed schema and fails on one edited by hand, naming the file", () => {
+diff --git a/tests/schemas-audit-record.test.mjs b/tests/schemas-audit-record.test.mjs
+index 9391233..892db3c 100644
+--- a/tests/schemas-audit-record.test.mjs
++++ b/tests/schemas-audit-record.test.mjs
+@@ -39,7 +39,10 @@ const IVO = () => ({ ivo_name: "Example IVO", designation_status: "APPLICATION_P
+ const INTERNAL = () => ({ reviewer: "Example internal team", statutory_audit: false });
+ const BLOCK = { THIRD_PARTY_COVERED_AUDIT: ["covered_audit", COVERED], SB813_IVO_ASSESSMENT: ["ivo_assessment", IVO], INTERNAL_GOVERNANCE: ["internal_review", INTERNAL] };
+ const record = (type = "THIRD_PARTY_COVERED_AUDIT") => ({
+-  record_id: "rec-2027-001", engagement_type: type,
++  record_id: "rec-2027-001",
++  engagement_id: "eng-2027-001",
++  contracting_entity_id: "entity-2027-001",
++  engagement_type: type,
+   evaluated_models: [{ provider_lab: "OPENAI", model_id: "example-model", config_sha256: h("a") }],
+   evidence_cas_digests: [h("b"), h("c")],
+   authority_records: [
+@@ -104,6 +107,108 @@ const objects = (s, at = "$") => !s || typeof s !== "object" ? [] : [
+   ...([].concat(s.type ?? []).includes("object") && s.properties ? [[at, s]] : []),
+   ...Object.entries(s).flatMap(([k, v]) => (Array.isArray(v) ? v.flatMap((x, n) => objects(x, `${at}.${k}[${n}]`)) : objects(v, `${at}.${k}`)))];
+ 
++const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });
++const Ajv = createRequire(import.meta.url)("ajv/dist/2020").default;
++const ajvCompiler = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true });
++ajvCompiler.addKeyword("x-seraphim-signature");
++const { $id: schemaId, ...schemaWithoutId } = SCHEMA;
++const ajvValidate = ajvCompiler.compile(schemaWithoutId);
++
++function validateRecordImplementations(r) {
++  const mini = valid(r);
++  const ajvRes = Boolean(ajvValidate(r));
++  let pyRes = null;
++  if (PY.status === 0) {
++    const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/jsonschema_check.py"), join(ROOT, FILE)], {
++      input: JSON.stringify([{ name: "r", record: r }]),
++      encoding: "utf8",
++      maxBuffer: 64 << 20,
++    });
++    if (run.status === 0) {
++      pyRes = Boolean(JSON.parse(run.stdout).r);
++    } else {
++      throw new Error(`Python check failed: ${run.stderr}`);
++    }
++  }
++  return { mini, ajv: ajvRes, py: pyRes };
++}
++
++function assertValidRecord(r) {
++  const res = validateRecordImplementations(r);
++  assert.equal(res.mini, true, "mini-schema should accept valid record");
++  assert.equal(res.ajv, true, "Ajv should accept valid record");
++  if (PY.status === 0) {
++    assert.equal(res.py, true, "Python jsonschema should accept valid record");
++  } else {
++    console.log("VISIBLY SKIPPED: Python jsonschema comparison (python3 jsonschema is not installed)");
++  }
++}
++
++function assertRefusedRecord(r, msg = "") {
++  const res = validateRecordImplementations(r);
++  assert.equal(res.mini, false, `mini-schema should refuse: ${msg}`);
++  assert.equal(res.ajv, false, `Ajv should refuse: ${msg}`);
++  if (PY.status === 0) {
++    assert.equal(res.py, false, `Python jsonschema should refuse: ${msg}`);
++  } else {
++    console.log("VISIBLY SKIPPED: Python jsonschema comparison (python3 jsonschema is not installed)");
++  }
++}
++
++test("a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)", () => {
++  const good = record();
++  assertValidRecord(good);
++  const bad = clone(good);
++  delete bad.engagement_id;
++  assert.ok(bad.contracting_entity_id !== undefined, "contracting_entity_id must remain intact");
++  assertRefusedRecord(bad, "missing engagement_id");
++});
++
++test("the same for contracting_entity_id", () => {
++  const good = record();
++  assertValidRecord(good);
++  const bad = clone(good);
++  delete bad.contracting_entity_id;
++  assert.ok(bad.engagement_id !== undefined, "engagement_id must remain intact");
++  assertRefusedRecord(bad, "missing contracting_entity_id");
++});
++
++test("a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern", () => {
++  const good = record();
++  assertValidRecord(good);
++  const invalidValues = [
++    "eng id",             // space
++    "-invalid-lead",      // leading punctuation
++    ".invalid-lead",      // leading punctuation
++    "a".repeat(129),      // over 128 characters
++  ];
++  for (const field of ["engagement_id", "contracting_entity_id"]) {
++    for (const val of invalidValues) {
++      const bad = clone(good);
++      bad[field] = val;
++      assertRefusedRecord(bad, `${field} with invalid value`);
++    }
++  }
++});
++
++test("an unknown extra field is still refused (additionalProperties false)", () => {
++  const good = record();
++  assertValidRecord(good);
++  const bad = clone(good);
++  bad.unknown_extra_field = "unexpected";
++  assertRefusedRecord(bad, "unknown extra field");
++});
++
++test("changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)", () => {
++  const rec1 = record();
++  const rec2 = { ...clone(rec1), engagement_id: "eng-2027-002" };
++  assertValidRecord(rec1);
++  assertValidRecord(rec2);
++  const bytes1 = signedBytes(SCHEMA, rec1);
++  const bytes2 = signedBytes(SCHEMA, rec2);
++  assert.ok(!Buffer.from(bytes1).equals(Buffer.from(bytes2)), "changing engagement_id must change signed bytes");
++});
++
+ test("the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation", () => {
+   const ps = patterns(SCHEMA);
+   assert.ok(ps.length >= 15, `${ps.length} patterns`);
+@@ -195,7 +300,6 @@ test("the signature covers the whole record except itself, under this schema's $
+   assert.equal(verify(null, signedBytes(SCHEMA, edited), k.publicKey, Buffer.from(sig, "hex")), false, "editing the compliance statement breaks the record signature");
+ });
+ 
+-const PY = spawnSync("python3", ["-I", "-c", "import jsonschema"], { encoding: "utf8" });
+ test("Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each", { skip: PY.status !== 0 ? "python3 jsonschema is not installed" : false }, () => {
+   const cases = [];
+   for (const t of TYPES) {
+@@ -210,10 +314,8 @@ test("Python jsonschema and Ajv agree with the hand-written checker on every rec
+   const run = spawnSync("python3", ["-I", join(ROOT, "tests/cross/jsonschema_check.py"), join(ROOT, FILE)], { input: JSON.stringify(cases.map(([name, record]) => ({ name, record }))), encoding: "utf8", maxBuffer: 64 << 20 });
+   assert.equal(run.status, 0, run.stderr);
+   const py = JSON.parse(run.stdout);
+-  const Ajv = createRequire(import.meta.url)("ajv/dist/2020").default;
+-  const ajv = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true }); ajv.addKeyword("x-seraphim-signature");
+-  const { $id, ...rest } = SCHEMA; const ajvValid = ajv.compile(rest);
++  const ajvValidLocal = ajvCompiler.compile(schemaWithoutId);
+   let invalid = 0;
+-  for (const [name, r] of cases) { const mini = valid(r); assert.equal(py[name], mini, `python: ${name}`); assert.equal(ajvValid(r), mini, `ajv: ${name}`); if (!mini) invalid++; }
++  for (const [name, r] of cases) { const mini = valid(r); assert.equal(py[name], mini, `python: ${name}`); assert.equal(ajvValidLocal(r), mini, `ajv: ${name}`); if (!mini) invalid++; }
+   assert.ok(invalid > 200 && invalid < cases.length, `${invalid} of ${cases.length} invalid`);
+ });

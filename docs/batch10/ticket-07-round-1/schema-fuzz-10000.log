@@ -1,0 +1,8 @@
+schemas/drafts/agent_identity_chain.v1.json: 10000 cases, 1101 valid, 8899 invalid, 0 disagreement(s)
+schemas/drafts/model_route_policy.v1.json: 10000 cases, 1030 valid, 8970 invalid, 0 disagreement(s)
+schemas/drafts/mandate_envelope.v1.json: 10000 cases, 1904 valid, 8096 invalid, 0 disagreement(s)
+schemas/drafts/ledger_line.v1.json: 10000 cases, 1036 valid, 8964 invalid, 0 disagreement(s)
+schemas/drafts/ab1405_report.v1.json: 10000 cases, 2083 valid, 7917 invalid, 0 disagreement(s)
+schemas/drafts/audit_record.v1.json: 10000 cases, 1935 valid, 8065 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1223 valid, 8777 invalid, 0 disagreement(s)
+total disagreements: 0
