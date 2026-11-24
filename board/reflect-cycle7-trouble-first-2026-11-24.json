@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "message": "REFLECT-CYCLE-7: the trouble-first-screen experiment was run (by the METR session, no send); the result is copied to docs/research/federation-study/ and S4 and S8 are not put forward",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "REFLECT-CYCLE-7",
+      "merge": {
+        "evidence": {
+          "counts": {
+            "alternatives": {
+              "board": 5,
+              "metr": 3,
+              "planning": 3
+            },
+            "improvements": {
+              "board": 12,
+              "metr": 5,
+              "planning": 6
+            }
+          },
+          "experiments": [
+            "graph/import-prints-commit-list (board, approach, hours)",
+            "research/other-lab-rereads-fence-claims (board, research, hours)",
+            "research/trouble-first-screen (board, research, a day)",
+            "seats/codex-writes-host-runs-route (board, approach, hours)",
+            "seats/own-google-launcher (board, approach, a day)",
+            "graph/rule-violation-count (planning, approach, hours)",
+            "seats/seat-smoke-command (planning, approach, hours)",
+            "graph/message-labels (planning, approach, hours)",
+            "research/clean-rebuild-subset (metr, approach, hours)",
+            "research/harder-task-set (metr, research, a day)",
+            "research/inspect-port (metr, approach, a day)"
+          ],
+          "note": "clean-rebuild-subset re-runs three models and spends the owner's paid API calls, so it is not the group's to start.",
+          "reflections": {
+            "board": {
+              "file": "docs/reflections/2026-11-24-cycle-7-board.json",
+              "sha256": "a6bdc80298f86e9fbb5798b161fcdacf83ab65aeb0d1ab8abfc6b1541722fd87"
+            },
+            "metr": {
+              "file": "docs/reflections/2026-11-24-cycle-7-metr.json",
+              "sha256": "e0e48120859593f9b2300e3d06753457cd727210dcb5963afa9bbebcd154381b"
+            },
+            "planning": {
+              "file": "docs/reflections/2026-11-24-cycle-7-planning.json",
+              "sha256": "fff112b863e8ac56246b50c79798a304490d99e98e3a825e2e42638faee28a75"
+            }
+          },
+          "reviewed_by": null,
+          "source_commits": {
+            "metr": "6d65a47 on the METR branch (ccr-2d71b5c6-kl00ey)",
+            "planning": "0b3791a on the planning branch (ccr-731cf5c5-fu8h7g)"
+          },
+          "validator": "node reflect/reflect.mjs check, run on all three: valid true, errors none",
+          "picks_run": [
+            {
+              "experiment": "trouble-first-screen",
+              "run_by": "the METR session, at the board writer's suggestion, 2026-11-24",
+              "where": "research/trouble-first-screen.md at d76a81b on ccr-2d71b5c6-kl00ey, copied byte for byte to docs/research/federation-study/trouble-first-screen.md (sha256 18af0a852c4c4338ac68b4b50a007b3782996363c16a13b7400398399e032d71)",
+              "sends": "none",
+              "result": "for each of S1 to S10 and O1 to O9: the lighter local fix, whether it has been tried, whether an outside project is needed. All 19 have a lighter local fix; none needs a survey project. S2, S9 (in part), O1 and O2 share one root: the signing key (EYE-03) and the signed ledger. Untried and small: S3, S4, S8, O3, O4, O6, O8. The survey's top-ranked projects bear on none of the 19.",
+              "limits": "the METR session did not test whether each ready or blocked ticket would close its gap; the O rows rest on the OPHANIM evaluation, not its repository; no second seat has read it",
+              "board_writers_reading": "spot-checked S4, S8, S10 and the numbers against the board: S10's row says the base is derived from the board's first commit while BUG-REPLAY-BASE derives it from the merge base (a small difference); 'four briefs pin eight files that have changed' was true at the time and is now more (a check at 04:21 UTC found seven files in four briefs with drift, a different set). Not accepted as a reason to add friction: S4 and S8 have not caused the trouble the open list names as their revisit event. S8 would have caught S10's failure on a clean clone, which the host's own run did; that is the argument for CI and it is recorded on the open list for the owner."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
