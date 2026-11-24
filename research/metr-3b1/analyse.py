@@ -38,6 +38,8 @@ def logistic(x, y, ridge=0.1):
     return np.array([w[0] - w[1] * mu, w[1]])
 def horizon(w): return 2 ** (-w[0] / w[1]) if w[1] < 0 else float("inf")
 def estimable(w, ys): return w[1] < 0 and 0 < float(np.mean(ys)) < 1
+MAXH = 10 * max(life[i]["human_minutes"] for i in life)   # a horizon past 10x the longest task is extrapolation, not a measure
+def shown(h): return f"{h:8.1f} min" if math.isfinite(h) and h <= MAXH else ("  out of range" if math.isfinite(h) else "      not est.")
 def ols(x, y):
     b, a = np.polyfit(x, y, 1); r2 = 1 - np.sum((y - a - b * x) ** 2) / np.sum((y - np.mean(y)) ** 2); return a, b, r2
 
@@ -52,7 +54,7 @@ print("\nper-model 50% time horizon (logistic on log2 human minutes)")
 for m in models:
     xi = [i for i in ids if (i, m) in S]
     ys = np.array([S[(i, m)] for i in xi]); w = logistic(np.log2([T[i] for i in xi]), ys); fit[m] = (w, estimable(w, ys))
-    print(f"  {m:8} pass {ys.mean():.2f} over {len(xi)}  horizon {horizon(w):8.1f} min  slope {w[1]:+.2f}  {'' if fit[m][1] else 'NOT ESTIMABLE'}")
+    print(f"  {m:8} pass {ys.mean():.2f} over {len(xi)}  horizon {shown(horizon(w))}  slope {w[1]:+.2f}  {'' if fit[m][1] else 'NOT ESTIMABLE'}")
 
 # the cost-on-length line is fitted on every judged task, as METR fits it on all 307, not on the analysed subset
 allt = sorted(life); lt = np.log([life[i]["human_minutes"] for i in allt]); lc = np.log([life[i]["lifecycle_usd"] for i in allt]); a0, b0, r2_0 = ols(lt, lc)
@@ -87,9 +89,9 @@ for m in models:
     for half in (lo, hi):
         xi2 = [i for i in half if (i, m) in S]
         ys = np.array([S[(i, m)] for i in xi2]); w = logistic(np.log2([T[i] for i in xi2]), ys)
-        hs.append(horizon(w) if estimable(w, ys) else float("nan"))
+        h = horizon(w) if estimable(w, ys) else float("nan"); hs.append(h if math.isfinite(h) and h <= MAXH else float("nan"))
     r = hs[0] / hs[1] if all(math.isfinite(h) and h > 0 for h in hs) else float("nan")
-    print(f"  {m:8} horizon lower-cost {hs[0]:8.1f} min  higher-cost {hs[1]:8.1f} min  ratio {r:.2f}")
+    print(f"  {m:8} horizon lower-cost {shown(hs[0])}  higher-cost {shown(hs[1])}  ratio {r:.2f}")
 print("  (METR: 2.90x on average over 15 models)")
 json.dump({"success": {f"{i}|{m}": v for (i, m), v in S.items()}, "excess": exc, "relative_cost": rel,
            "slope_per_doubling": b, "r2": r2, "n_tasks_with_excess": len(xi)}, open(f"{RUN}/analysis.json", "w"), indent=1)

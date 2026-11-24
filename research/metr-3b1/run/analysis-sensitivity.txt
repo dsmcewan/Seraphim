@@ -16,15 +16,15 @@ f3d1b7fa   240   3301     1.00    0.00    1.00    0.00    0.00    0.00    1.00  
 e9b7ae27   480   6054     1.00    1.00    0.00    0.00    0.00    0.00    1.00    1.00    1.00
 
 per-model 50% time horizon (logistic on log2 human minutes)
-  gemini-3.6-flash pass 0.83 over 12  horizon      inf min  slope +0.42  NOT ESTIMABLE
-  gemini-3.8-flash pass 0.67 over 12  horizon      inf min  slope +0.75  NOT ESTIMABLE
-  gemini-4-carbon pass 0.83 over 12  horizon 2232759734198.3 min  slope -0.05  
+  gemini-3.6-flash pass 0.83 over 12  horizon       not est.  slope +0.42  NOT ESTIMABLE
+  gemini-3.8-flash pass 0.67 over 12  horizon       not est.  slope +0.75  NOT ESTIMABLE
+  gemini-4-carbon pass 0.83 over 12  horizon   out of range  slope -0.05  
   gemini-flash-lite-latest pass 0.17 over 12  horizon     20.9 min  slope -1.53  
   grok-4.20-0309-non-reasoning pass 0.08 over 12  horizon     12.2 min  slope -1.45  
   grok-4.3 pass 0.17 over 12  horizon     20.9 min  slope -1.53  
-  haiku    pass 0.92 over 12  horizon      inf min  slope +2.72  NOT ESTIMABLE
-  opus     pass 1.00 over 12  horizon      inf min  slope +0.00  NOT ESTIMABLE
-  sonnet   pass 0.92 over 12  horizon      inf min  slope +0.51  NOT ESTIMABLE
+  haiku    pass 0.92 over 12  horizon       not est.  slope +2.72  NOT ESTIMABLE
+  opus     pass 1.00 over 12  horizon       not est.  slope +0.00  NOT ESTIMABLE
+  sonnet   pass 0.92 over 12  horizon       not est.  slope +0.51  NOT ESTIMABLE
 
 cost on time (log-log, all 20 judged tasks): slope 0.501, R2 0.784
 
@@ -35,13 +35,13 @@ excess success vs log2(cost / cost predicted from length): n 9  slope +11.1 poin
   permutation p (two-sided, slope at least this far from 0): 0.680
 
 halves by relative cost: higher 6 tasks; cost relative to length x1.41 (raw cost x1.50, time x1.14) of lower
-  gemini-3.6-flash horizon lower-cost      nan min  higher-cost      nan min  ratio nan
-  gemini-3.8-flash horizon lower-cost      nan min  higher-cost      nan min  ratio nan
-  gemini-4-carbon horizon lower-cost      nan min  higher-cost    314.7 min  ratio nan
-  gemini-flash-lite-latest horizon lower-cost      nan min  higher-cost     40.7 min  ratio nan
-  grok-4.20-0309-non-reasoning horizon lower-cost      nan min  higher-cost     21.6 min  ratio nan
-  grok-4.3 horizon lower-cost      nan min  higher-cost     40.7 min  ratio nan
-  haiku    horizon lower-cost      nan min  higher-cost      nan min  ratio nan
-  opus     horizon lower-cost      nan min  higher-cost      nan min  ratio nan
-  sonnet   horizon lower-cost      nan min  higher-cost      nan min  ratio nan
+  gemini-3.6-flash horizon lower-cost       not est.  higher-cost       not est.  ratio nan
+  gemini-3.8-flash horizon lower-cost       not est.  higher-cost       not est.  ratio nan
+  gemini-4-carbon horizon lower-cost       not est.  higher-cost    314.7 min  ratio nan
+  gemini-flash-lite-latest horizon lower-cost       not est.  higher-cost     40.7 min  ratio nan
+  grok-4.20-0309-non-reasoning horizon lower-cost       not est.  higher-cost     21.6 min  ratio nan
+  grok-4.3 horizon lower-cost       not est.  higher-cost     40.7 min  ratio nan
+  haiku    horizon lower-cost       not est.  higher-cost       not est.  ratio nan
+  opus     horizon lower-cost       not est.  higher-cost       not est.  ratio nan
+  sonnet   horizon lower-cost       not est.  higher-cost       not est.  ratio nan
   (METR: 2.90x on average over 15 models)
