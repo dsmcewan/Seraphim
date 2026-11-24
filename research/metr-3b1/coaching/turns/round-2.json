@@ -1,0 +1,49 @@
+{
+ "round": 2,
+ "asked": "gemini-4-carbon",
+ "seconds": 16,
+ "ts_epoch": 1795490077,
+ "turn": {
+  "model": "gemini-4-carbon",
+  "packet": {
+   "schema": "seraphim.coach-packet/v1",
+   "assessment": "proceed",
+   "findings": [
+    {
+     "id": "lifecycle-subset-not-refit",
+     "severity": "advisory",
+     "claim": "When tasks are excluded in analyse.py (such as the 19-task offline run or the 12-task sensitivity check), lifecycle_usd in lifecycle.json still amortizes shared development cost over all 20 tasks (shared / 20), whereas METR's formula spreads shared cost over the family size in the dataset.",
+     "evidence": "research/metr-3b1/lifecycle.py:21 computes c100 = shared / len(J) + ... once for 20 tasks; research/metr-3b1/analyse.py:16-17 reads static lifecycle_usd without adjusting shared cost when XT excludes tasks.",
+     "correction": "Either note that family amortization remains fixed across the full 20-task family regardless of task exclusions, or recompute lifecycle_usd per subset."
+    },
+    {
+     "id": "cost-baseline-refit-on-subset",
+     "severity": "advisory",
+     "claim": "In the 12-task sensitivity analysis, analyse.py refits the log-log cost-on-time baseline on only the 12 kept tasks rather than keeping the baseline fitted to all 20 tasks, diverging from METR's method (which README section 1 notes fits the baseline to all 307 tasks rather than the subset with success data).",
+     "evidence": "research/metr-3b1/analyse.py:48 fits ols(lt, lc) over `ids` (already filtered by `XT` on line 16) instead of all tasks in `life`.",
+     "correction": "Fit `a0, b0` on all 20 tasks in `lifecycle.json` before filtering `ids` by `XT`, or note the difference."
+    },
+    {
+     "id": "file-regex-nested-tag-fragility",
+     "severity": "advisory",
+     "claim": "The non-greedy regex `FILE` in attempt.py truncates an answer file prematurely if the generated source code itself contains the literal string `</file>` (for example, in prompt-building or XML-parsing tasks in this repo).",
+     "evidence": "research/metr-3b1/attempt.py:92 `FILE = re.compile(r'<file path=\"([^\"]+)\">\\n?(.*?)\\n?</file>', re.S)`",
+     "correction": "Verify none of the 19 tasks require generating literal `</file>` strings in implementation files, or anchor closing tags to line boundaries / next `<file path=`."
+    },
+    {
+     "id": "logistic-exp-overflow-unguarded",
+     "severity": "advisory",
+     "claim": "In analyse.py, `np.exp(-X @ w)` in the Newton loop is unclipped; on small half-splits (e.g. 6 tasks in the sensitivity run) with complete or quasi-complete separation, large steps before ridge equilibrium could overflow float64.",
+     "evidence": "research/metr-3b1/analyse.py:30 `p = 1 / (1 + np.exp(-X @ w))`",
+     "correction": "Clip `-X @ w` (e.g. `np.clip(-X @ w, -500, 500)`) or use `scipy.special.expit`."
+    }
+   ],
+   "unverified": [
+    "Contents of run/analysis.txt, run/analysis-sensitivity.txt, run/analysis-with-codex.txt, run/lifecycle.json, run/tasks.json, and run/attempts/*.json (not included in packet) to verify exact match with README tables",
+    "METR raw JSON files in metr-data/ to verify remeasure.py runs cleanly against them",
+    "coaching/coach-log.jsonl and coaching/answers/ referenced in README section 6"
+   ]
+  }
+ },
+ "work_sha256": "5f71a19c4c1ac313e6b3072374ed7e070dc879086972d502bbf6ff029cd90e36"
+}
