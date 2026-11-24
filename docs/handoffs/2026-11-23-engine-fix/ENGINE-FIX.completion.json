@@ -1,0 +1,57 @@
+{
+  "commit_sha": "eca43094cc19b40a13f4fb8401cc505ae0a05981",
+  "tree_sha256": "57174611f8f1c294c8a3bd78d61d7d1d730ff4959ab9c992898c17f584ec7c5a",
+  "provider_lab": "ANTHROPIC",
+  "model_id": null,
+  "cas_digests": {
+    "pantheon/src/board/controller.mjs": "sha256:bd6fb5db0f4dbc12c9705cbfcb8bf7b71bff6ad9a5401a535129742e39b78cf9",
+    "pantheon/src/board/merge.mjs": "sha256:c21759365057b1be59c9ea4ab77d2f87dbdd62b33c0cb4635effecbeb8c6114f",
+    "pantheon/src/board/integrate.mjs": "sha256:a940551f3190926ca40a6ebaf3b40ed6b8ba88dbaab065c397db79672f3c71af",
+    "pantheon/src/board/refs.mjs": "sha256:b128ebbe7fedf52f59209778865eff3672fe7a724abb61eec80188d68c39552d",
+    "pantheon/tests/board-merge.test.mjs": "sha256:97a16eb018394124c30ef8d66fc28e4a27aa78a0a2597756f4663e13481a2dd0",
+    "tests/board-engine-fixes.test.mjs": "sha256:e7273fa6933aba2218f4439a1e4ba5a529df85ed06c7230e0f964e323871f12f",
+    "PROVENANCE.json": "sha256:0fd2e39c2f42e39cbab5c60480d510d7d0461d32bfe1b7306d03a5d10d5acf01"
+  },
+  "quarantined_items": [
+    {
+      "item": "model_id",
+      "status": "QUARANTINED",
+      "why": "withheld: the owner's standing rule puts no model identifier in files; provider_lab is stated"
+    },
+    {
+      "item": "the local builder's own reproductions (live-seams-repro.test.mjs) against this commit",
+      "status": "NOT_ESTABLISHED",
+      "why": "they are on the owner's machine and were not run; the reproductions here were written from the report's descriptions"
+    },
+    {
+      "item": "review of BUG-BOARD-SELF-ACCEPT, OFFER-DRIFT, LEASE-FENCE, OURS-POLICY, APPROVAL-LAUNDER, SLOT-CLOBBER",
+      "status": "NOT_ESTABLISHED",
+      "why": "offered for review; Anthropic does not review its own work"
+    },
+    {
+      "item": "VAL-ENGINE-FIX",
+      "status": "NOT_ESTABLISHED",
+      "why": "ready for Codex; not run"
+    },
+    {
+      "item": "accepted costs: a slot two active leases cover is held by both; a refreshed seat branch keeps its own ticket; supervisor critiques do not count; an unknown maker fails closed",
+      "status": "QUARANTINED",
+      "why": "rulings by the builder, for the validator to judge (VAL-ENGINE-FIX items 2, 4, 5, 6)"
+    },
+    {
+      "item": "pantheon/src/ledger/cycle-kinds.mjs:282, the same payload-spread pattern outside the board engine",
+      "status": "QUARANTINED",
+      "why": "latent: no consumer reads the field it could override; out of EYE-D-ENGINE-FIX's scope; left unchanged"
+    }
+  ],
+  "tickets": [
+    "EYE-D-ENGINE-FIX",
+    "BUG-BOARD-SELF-ACCEPT",
+    "BUG-BOARD-OFFER-DRIFT",
+    "BUG-BOARD-LEASE-FENCE",
+    "BUG-BOARD-OURS-POLICY",
+    "BUG-BOARD-APPROVAL-LAUNDER",
+    "BUG-BOARD-SLOT-CLOBBER",
+    "VAL-ENGINE-FIX"
+  ]
+}

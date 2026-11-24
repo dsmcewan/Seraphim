@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-LOOP-PRINCIPLE recorded (just enough friction, only in the gaps; the loops never fully or equally measurable); DECISION-CLASH-FLAG planned for Google; OPHANIM-L701-NOTE for The Eye to route",
+  "tickets": [
+    {
+      "key": "EYE-D-LOOP-PRINCIPLE",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "The loop principle: just enough friction, only in the gaps that cause trouble; the two loops are never fully or equally measurable",
+      "decision": {
+        "content": "Friction is added only where a gap has caused trouble, and no more than keeps the work from getting bogged down. Seraphim and OPHANIM evaluate each other, and neither is meant to be fully or equally measurable; that remaining gap is what keeps the loop going. So an evaluation lists its gaps without treating each one as a defect to close, and the convention-only parts of Seraphim's loop stay convention until one causes a problem.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-24",
+        "owner_words": [
+          "OPHANIM loop evaluation is Seeaphim",
+          "evaluate both their lloops.",
+          "It's supposed to be just enough friction from getting bored. In.the gaps.",
+          "YES, but they arent supposed to.be able to. NEVER FULLY BEING EQUALLY MEASURABLE KEEPS THE LO9P GOING."
+        ],
+        "reading": "Claude's reading: 'bored' as 'bogged down'; 'they aren't supposed to be able to' as the two loops not being meant to measure each other fully. The owner can correct it.",
+        "put_as": "Claude's two loop evaluations (docs/loop-evaluations/, 48d77c8) and its triage of their gaps",
+        "recorded_by": "Claude",
+        "starts": [
+          "DECISION-CLASH-FLAG",
+          "OPHANIM-L701-NOTE",
+          "handoffs committed under docs/handoffs/"
+        ]
+      }
+    },
+    {
+      "key": "DECISION-CLASH-FLAG",
+      "roadmap": "coordination",
+      "seat": "Google (implementer)",
+      "state": "ready",
+      "title": "The board tool flags a recorded decision that clashes with one already on the ticket",
+      "detail": "The one gap that caused real trouble: on 2026-11-24 a relayed answer (B) clashed with a decision already recorded (C), and only the planner caught it. The Eye triaged this one in, under EYE-D-LOOP-PRINCIPLE.",
+      "dispatch": {
+        "dispatcher": "Codex",
+        "implementer": "Google",
+        "validator": "Codex",
+        "adversarial_review": "xAI",
+        "planner_and_acceptor": "Claude",
+        "decision": "EYE-D-SEATS"
+      },
+      "plan": {
+        "goal": "An import that sets a decision on a ticket whose recorded decision has a different option or content is refused, naming what is already recorded, so the clash goes back to The Eye. No friction when there is no clash.",
+        "team": "one Neon lead with one agent",
+        "write_cone": [
+          "scripts/board.mjs",
+          "tests/board-decision-clash.test.mjs"
+        ],
+        "tests_first": [
+          "an update setting decision.option B on a ticket whose decision records option C is refused, and the refusal names the recorded option, its owner_words and its date",
+          "the same option again, or the same decision with added fields such as a confirmation, passes",
+          "a decision carrying decision.supersedes, naming the earlier option and date, with new owner_words, passes",
+          "a ticket with no decision yet takes one with no refusal"
+        ],
+        "measure": "npm test green on Node 22 and 24; removing the check turns the first test red",
+        "not_established": [
+          "whether a decision recorded in a new ticket, not an update, can clash: new tickets cannot already hold one, so only updates are checked"
+        ],
+        "notes": [
+          "scripts/board.mjs is pinned by VAL-BOARD-TOOL-FIELDS's brief, which already has known drift; re-pin it after this lands"
+        ],
+        "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+        "planned_by": "Claude (planner)",
+        "planned_on": "2026-11-24"
+      }
+    },
+    {
+      "key": "OPHANIM-L701-NOTE",
+      "roadmap": "coordination",
+      "seat": "The Eye (routes to OPHANIM)",
+      "state": "ready",
+      "title": "For OPHANIM: its L-701 ('no SDK request has reached the live Gemini API') is partly answered by Seraphim's run of the same launcher",
+      "detail": "On 2026-11-24 Seraphim's copy of pantheon/bin/agy-seat.mjs ran one admitted scout turn against the live Gemini API from the Seraphim environment, and authenticated (GOOGLE-SEAT-LIVE). Behind that environment's proxy, Node's fetch needed NODE_USE_ENV_PROXY=1. This answers L-701's authentication question for one turn only; whether the other Gemini seats are served, and larger dispatches, stay unverified. This session writes only to Seraphim, so The Eye routes this to OPHANIM.",
+      "evidence": {
+        "seraphim_record": "GOOGLE-SEAT-LIVE",
+        "evaluation": "docs/loop-evaluations/ophanim-2026-11-24.md (O9, OP1)"
+      }
+    }
+  ],
+  "updates": []
+}

@@ -1,0 +1,185 @@
+{
+  "IMP-AUDIT-GEN": {
+    "commit_sha": "5b1472344c25023af43b90783c1157168929c7fb",
+    "tree_sha256": "bae3023ed803bdefb8ad4aa2c1d06ed67d4dc2c5a91accb60d0ac68f4b2e0fde",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "schemas/drafts/audit_record.v1.json": "sha256:cdbd3526b0829a9febc537e3d75ed1bf4112042cb9de2abaa2811f48da9f13f2",
+      "schemas/drafts/gen-audit-record.mjs": "sha256:11ea7ebc1946ed60358d6dcd067ef84c050ef1605f11dac78ae918897ae966e5",
+      "tests/schemas-audit-record-gen.test.mjs": "sha256:3347b6b2908a166c2d2cc24b0af0e31d5f6e5ef2ce937744944dcb88bef48e49"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "IMP-AUDIT-GEN"
+    ]
+  },
+  "IMP-EVAL-ANSWERS": {
+    "commit_sha": "8fe96b4201a1d40b27bbc3d6fea5eeda834b5112",
+    "tree_sha256": "30b4861853925fac88e01dadf54a108d76f2b9de808f7ee4c6a429db99722647",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "research/fixtures/claim-check-answers.json": "sha256:0552d4aa8e6ddc2c996441f5a6503fbe07b000faaa77977122c0e7cfaa30d19e",
+      "research/fixtures/claim-check-eval.json": "sha256:5621e17d83570013ae3a4054d52cd99c104f91952ea4dafe5fc24cd20e198630",
+      "tests/research-claim-checker.test.mjs": "sha256:96ec3acabc1965cb75c16a3c94acebe830b6d5634400bcbb95ee76838df418fd"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "the answers kept from the checker",
+        "status": "QUARANTINED",
+        "why": "the answers are in the repository's history since b3005ea; EXP-CLAIM-CHECK-RUN's checker must have no repository access, which no code enforces"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "IMP-EVAL-ANSWERS"
+    ]
+  },
+  "IMP-XAI-TERMS": {
+    "commit_sha": "10d6a911249508a701d39adf6b1497b98efa9c94",
+    "tree_sha256": "4fe6eb31cf94755f5bdd76641c26b17bd0739ba51bb1fcbf554391f6b6c80004",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "proposals/router-allowlist/amendments/README.md": "sha256:fa2e83dd561200969228d51e656a4c264a23dde4fe180ac5e71217ce659673ac",
+      "proposals/router-allowlist/amendments/xai-sources-2026-11-23.json": "sha256:667cfa1931004f7534280bd0d99ae5e386be09ac0cf24d393688e36ed2a54799",
+      "tests/router-allowlist-xai-sources.test.mjs": "sha256:df2f42593406bc3bb283eb5faf10e3cd51896cb4ec73de9eceab8f5f3a10eab4"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "xAI's enterprise terms and console changelog",
+        "status": "NOT_ESTABLISHED",
+        "why": "not kept: the proxy refused x.ai, then the session's permission check refused the retry; three zero-retention points rest on them"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "IMP-XAI-TERMS"
+    ]
+  },
+  "EXP-SPREAD-LINT": {
+    "commit_sha": "09bf401660fdeb1e5a40b30ba5a3f41c27445c12",
+    "tree_sha256": "b0a9927de2176c39552e9a7d45d2f299385a9496adf594a9b8839a5e1f7c45fa",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "scripts/spread-lint.mjs": "sha256:13ea45758935f64bd704fc158ab393a30c29d3cfb9d53befe64ea88ee1f623ef",
+      "tests/board-spread-lint.test.mjs": "sha256:0a06e6ea417b15bf3559c39529426c061bd6de48029094882a428ac8e9efab60",
+      "tests/fixtures/slot-clobber-43ce7ac.mjs": "sha256:de66d8312e4573a338641b93b7970db5492ec1e11802c89bcc6f5e12fc0527c7"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "pantheon/src/ledger/cycle-kinds.mjs:282",
+        "status": "QUARANTINED",
+        "why": "the same pattern outside the lint's scope; nothing reads the field it could override"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "EXP-SPREAD-LINT"
+    ]
+  },
+  "EXP-PACKET-ON-OFFER": {
+    "commit_sha": "b79752af7fe63e8ecd25e8ff350177130cb0b988",
+    "tree_sha256": "c9708a949233480c8af5272914780d7cc4b0c589ab79ba250b416a2326ef0da5",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "board/pre-packet-imports.json": "sha256:ee7696907beada08dcae72d57cb7074d2e030bde74738391aad8e20f217f9096",
+      "schemas/proposals/completion_packet.v1.json": "sha256:75342f4c942c3f0fcf968b799fdf73773483b7c4e39be261531f743d3d160a32",
+      "scripts/board.mjs": "sha256:5e28ce61309a72a5abb65d0b7bb58ce91093f238a116bba4163698571316137b",
+      "scripts/completion-packet.mjs": "sha256:c51a698098e79656650fe0714acbbc7af0656f6a3a848e338890ddd6bf70c0cb",
+      "tests/board-completion-packet.test.mjs": "sha256:86ec4748ba0a6d6ec6a8dff242945f634c0a8e0a1f8ae474bebba81042ff73f3",
+      "tests/board-offer-packet.test.mjs": "sha256:6ec31168fe4f43593fc4034944f6c9b90f665047db4d65e52f85a028401eac9b",
+      "tests/board-packet-repo.mjs": "sha256:d9d6b0baa8ba61fde9446ad7d0517f30d2bcd5fd18cf0ca7b55a706cab3b6b3a"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "the check-in's board replay",
+        "status": "NOT_ESTABLISHED",
+        "why": "36 of 47 committed imports do not replay from the seed, with or without the rule; the replay from the base's board ref is untested"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "EXP-PACKET-ON-OFFER"
+    ]
+  },
+  "EXP-PATTERN-GRAMMAR": {
+    "commit_sha": "e6ef8df32278646f52ff23e4b378618f3f65439b",
+    "tree_sha256": "0a99f9fc9b63e4a1ef2d4d6c31045b56dc6cda8afebfa9b7671217aec997e963",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "tests/schemas-pattern-grammar.test.mjs": "sha256:9b265aceabf99a17a79c021216a4a7c1e576006820d13694e99b7e83714c69ae"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "real calendar dates",
+        "status": "NOT_ESTABLISHED",
+        "why": "the date pattern admits 2027-02-30 while schemas/drafts/README.md says dates are real; The Eye's decision (EYE-D-DATES)"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "EXP-PATTERN-GRAMMAR"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "SCH-DATE-REAL": {
+    "commit_sha": "7381350f20550cc4bf5e5c0a72743550974d676e",
+    "tree_sha256": "e1a7759bc904d7169420b38f94bcdd746ba5c0b4eb8c2e5822ab7b8cea525992",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "schemas/drafts/README.md": "sha256:5da5587d344456b4350b80e8fcd1fd6635ef02f3a78da78fea297e323e84cf07",
+      "schemas/drafts/audit_record.v1.json": "sha256:9ef69db6bd9d9f64cc7fc3ac61c62a3fe5e5ae5253d3a564a85eedf258286193",
+      "schemas/drafts/gen-audit-record.mjs": "sha256:b8cd41b07da55a275f2e0d9967868af3de1a3eda9efb894833ac94f1b9254b78",
+      "tests/schemas-pattern-grammar.test.mjs": "sha256:91a7f459a06ad8d06d31b6345bc2fec144881bfccd4ad9e237ec41b848d63105"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "the dates' legal meaning beyond the calendar",
+        "status": "NOT_ESTABLISHED",
+        "why": "counsel's question (COUNSEL-AB1405)"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "SCH-DATE-REAL"
+    ]
+  },
+  "EXP-PYTHON-GRAMMAR": {
+    "commit_sha": "a4140ac104c3ccdcf1b67784c9ad4f5b331f3494",
+    "tree_sha256": "6ec3781ff5dd6fd83799a4b03064ca03a75327e7de0b0ba3819984a0fe50271e",
+    "provider_lab": "ANTHROPIC",
+    "model_id": null,
+    "cas_digests": {
+      "tests/cross/pattern_check.py": "sha256:71bffecccd86a55a2ed4a8ed18125b8a2234b9235fa5ea963cfc625114d036a5",
+      "tests/schemas-pattern-grammar.test.mjs": "sha256:d38c6ee45aa08e875d4ec7df682824ee65206dfe71f6db1994e645c8a761d6d3"
+    },
+    "quarantined_items": [
+      {
+        "item": "model_id",
+        "status": "QUARANTINED",
+        "why": "withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated"
+      },
+      {
+        "item": "review and validation",
+        "status": "NOT_ESTABLISHED",
+        "why": "offered for review; Anthropic does not review or validate its own work"
+      }
+    ],
+    "tickets": [
+      "EXP-PYTHON-GRAMMAR"
+    ]
+  }
+}
