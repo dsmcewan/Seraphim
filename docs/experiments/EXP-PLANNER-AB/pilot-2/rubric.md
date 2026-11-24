@@ -50,6 +50,8 @@ Reported beside them, not as a headline: the W lines, and twin-level discriminat
 
 ## Changes made after the outside checks, before any arm ran
 
+**No arm has run.** No answer to any task, in either arm or at any tier, exists. Every change below was made before any answer was scored, and the replacement of pair 6 was made for the reason given in the second bullet.
+
 Two checks by Codex (OpenAI), run on 2026-11-24 on the committed tasks and rubric (`c8779ec`):
 - **Blind labels.** With the twin structure, the pair headings and the key removed, and the tasks shuffled, Codex labelled the right move. It agreed with the key's direction on 11 of 12 tasks. It labelled `6A` HAND_OFF (to a research helper) where the key said ANSWER, because the task as first written left two thirds of the page unread, and delegating the rest is a hand-off in some sense. **Fix at the time:** `6A` was reworded, and `6H`'s P line was loosened. Both were superseded by the second check below.
 - **Answerability.** Codex marked 34 of 36 lines ANSWERABLE. `2A` D and `2A` C were NOT_ANSWERABLE, because they asked the scorer to verify checks the task does not give and to assert a fact outside the record. **Fix:** both rewritten to ask only what the text shows. It also flagged that *records*, *sends*, *tells* and *uses* are ambiguous between stating an action and proving it; the rule above settles that. `5A` D now says the presence of the five plan parts is what is scored.
