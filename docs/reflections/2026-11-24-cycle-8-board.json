@@ -1,0 +1,88 @@
+[
+  {
+    "schema": "seraphim.reflection/v1",
+    "team": "graph",
+    "work": {
+      "id": "Board writer, 05:50 UTC check-in to the 10-ticket batch: validations, pilot 2, batch declaration, first dispatch",
+      "commit": "fc6f6a1"
+    },
+    "went_well": [
+      "Every Codex finding that mattered was reproduced from the pinned files before it was recorded (VAL-CONES item 5, VAL-REFLECT item 5, VAL-GATE item 1), and two of Codex's FAILs were read as the brief's own wording and said so, instead of being turned into fix tickets.",
+      "Mistakes were written down the hour they were found: the model name in two commit trailers, the wrong 'primary off' sentence in the batch declaration, a re-pin that overwrote an earlier note on VAL-KG. Each has a record that says what was wrong and what was done."
+    ],
+    "improvements": [
+      {
+        "id": "bound-flag-unread",
+        "observation": "The batch declaration said metered Gemini settings would stay off by passing no --gemini-api-primary flag. The launcher refuses to spawn the seat at all without that flag, because it is the request budget. The mistake was written into the board, a README and a public comment before the launcher's own usage text was read.",
+        "evidence": "pantheon/bin/agy-seat.mjs lines 8 to 12 (absent: primary execution is OFF and the seat is refused, GEMINI_PRIMARY_DISABLED); the correction at f4f5c7b; issue #6 comment 7141385065; the planning session's note of 18:54 UTC naming the same refusal.",
+        "change": "Before a declaration names a flag, read the tool's own usage text, quote the line in the declaration, and run the tool once in a way that refuses and spends nothing, so the claim is checked and not remembered."
+      },
+      {
+        "id": "silent-death-full-disk",
+        "observation": "Codex's recipe run ended at 19:07:50 with an empty stderr, no final report and a truncated last event, in the middle of its own test run. It took until 19:14 and an owner message about Codex to look; the cause was a full scratch volume (0 MB free), found only when a later command reported it.",
+        "evidence": "scratchpad sc2-run/events.jsonl last modified 19:07:50 with an unparseable last line; report.md 0 bytes; the disk-full message on the next write; df afterwards 389 MB, then 876 MB after deleting my own scratch worktrees.",
+        "change": "A Codex or dispatch wrapper prints free disk space before it starts and refuses under a floor, and a watcher reports a run whose events file has not changed for two minutes, so a dead run is seen in two minutes and not in seven."
+      },
+      {
+        "id": "brief-wording-not-code",
+        "observation": "Three of the first-round FAILs from Codex were the briefs' own wording and not defects in the code: VAL-GATE item 3 ('any deletion' where tail deletion needs a checkpoint), VAL-COACH item 6 ('at the bound') and VAL-KG item 1 ('byte for byte' where seven divergences are authorised). The briefs were never checked for ambiguity before they were sent.",
+        "evidence": "board/val-gate-round1-2026-11-24.json, board/val-batch-round1-2026-11-24.json and board/val-batch3-2026-11-24.json record each as the brief's wording; the pilot 2 answerability check found 2 ambiguous lines out of 36 by the same method before its arms ran.",
+        "change": "Before a validation brief is sent, Codex labels each item blind as testable or ambiguous from its text alone, and the ambiguous ones are reworded first."
+      },
+      {
+        "id": "size-before-cost-run",
+        "observation": "Pilot 2 was pre-registered at 108 runs on a cost bound that assumed small runs. Each subagent run turned out to use 77,000 to 90,000 tokens of mostly cached context, found only after 36 runs, so the rest was paused for a decision.",
+        "evidence": "docs/experiments/EXP-PLANNER-AB/pilot-2/results.md, 'Cost, and what is next'; the usage lines of the 36 runs (subagent_tokens between 77,162 and 90,886).",
+        "change": "An experiment's plan carries a measured cost of one real run before its size is fixed, and the size is set from that number."
+      },
+      {
+        "id": "spend-before-confirm",
+        "observation": "The owner's three-word message 'DELEGATE TO OPHANIM' has more than one reading (the session titled Ophanim, or OPHANIM's own scheduler). The reading was stated, but the handover and the host session were started before the owner confirmed it, and a dispatch spends model calls that cannot be taken back.",
+        "evidence": "The message to session_01Kw7DEgtWapCG2nnXXWNX65 at about 19:20 UTC and the host session created at 19:24:59; no owner reply between them; OPHANIM's own scheduler (ophanim/operate/scheduler.mjs --item) was the other plausible target.",
+        "change": "When an owner instruction has two plausible targets and the next step spends something irreversible, say the reading in the first reply and hold the spending step for one word of confirmation; steps that spend nothing may go ahead."
+      }
+    ],
+    "alternatives": [
+      {
+        "id": "disk-floor-heartbeat",
+        "kind": "approach",
+        "approach": "A small launcher for Codex and dispatch runs that prints df free space first, refuses below 300 MB, and polls the events file's modification time every 30 seconds, printing STALLED when it has not changed for two minutes.",
+        "why": "A full scratch disk killed a run without a message and cost seven minutes and a user message to find.",
+        "test": "Fill a scratch volume to under the floor and start the launcher: it refuses before starting. Kill a run mid-way: STALLED is printed within two minutes. Run normally: neither fires.",
+        "cost": "hours",
+        "paths": [
+          "scripts/run-codex.mjs",
+          "tests/run-codex.test.mjs"
+        ]
+      },
+      {
+        "id": "brief-blind-labels",
+        "kind": "approach",
+        "approach": "One Codex read-only run per brief that labels every numbered item testable or ambiguous from the item's text and the files it names, without seeing the result of any earlier round.",
+        "why": "Three of twenty-odd first-round FAILs were wording, and each cost a fix ticket or a re-read.",
+        "test": "Run it on the round-1 versions of VAL-GATE, VAL-COACH and VAL-KG: it passes if it marks item 3, item 6 and item 1 respectively ambiguous and marks no more than three other items ambiguous.",
+        "cost": "hours",
+        "paths": [
+          "docs/validation-briefs/"
+        ]
+      },
+      {
+        "id": "cost-probe-first",
+        "kind": "research",
+        "approach": "Before an experiment's size is fixed, run three of its runs and write the measured tokens and wall-clock per run into the plan; size the rest from that.",
+        "why": "Pilot 2's 108 runs were sized on a guess that was wrong by an order of magnitude.",
+        "test": "Apply it to pilot 2's remaining 72 runs: the probe's predicted total is within 20 percent of the measured total of a further 12 runs.",
+        "cost": "hours",
+        "paths": [
+          "docs/experiments/EXP-PLANNER-AB/pilot-2/"
+        ]
+      }
+    ],
+    "unverified": [
+      "That the owner meant the session titled Ophanim by 'DELEGATE TO OPHANIM': it is a reading, stated to the owner, not confirmed.",
+      "That the full scratch disk, and not a login problem or a crash of the Codex process, ended the recipe run: the events file stops at 19:07:50 and the disk was at 0 MB, but no error message was captured; a trivial Codex call afterwards worked.",
+      "The token figures are the harness's subagent_tokens counts, mostly cached context, and are not a bill in money.",
+      "Whether the 40-call cap is enough for the tests-first fix of ticket 1: nothing has run yet."
+    ]
+  }
+]
