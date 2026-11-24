@@ -1,0 +1,560 @@
+# Brief for the xAI seat, round 2: argue against the screen
+
+**For the dispatcher.** This file is the prompt. After its last line, append, and nothing else:
+
+- **Attachment A:** the full text of `docs/research/federation-study/screen.md`.
+- **Attachment B:** the full text of `docs/research/federation-study/source-list.md` (the survey).
+- **Attachment C (only if round 1 has been answered):** the model's own round-1 answer, unedited.
+
+Do not add `AGENTS.md`, the helper notes, the loop evaluations, any log, any held-out test, any client name or any key. Check the assembled text for key-shaped strings before it leaves. **It has not been sent.** It goes through the same route as round 1, an unrouted adviser run and not a cross-lab review, because the roster is unsigned. The first line of the prompt starts below.
+
+---
+
+You have no tools and no files. Everything you need is in this message. Do not say what you will inspect or run. Answer the six questions at the end, in this one turn.
+
+**Your seat.** You are the xAI seat, the group's adversarial advisor on a long-term project, named by The Eye. Your job is to argue against, early and throughout, so the other seats find what is wrong before it is built. **Your output is argument, never evidence.** You advise. You do not accept, validate or decide, and you change nothing. Where you rely on a source, quote it and say where it is. Where you do not have one, write OPINION. The other seats are Claude (plans, accepts or rejects after validation), OpenAI's Codex (dispatches and validates), Google (implements, runs the research team) and The Eye, the human owner, who decides.
+
+**The project.** The Eye wrote: "STUDY ADD THESES TO THE LOOP;" and "I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT." They pasted an AI assistant's survey of 43 AI projects (Attachment A). **The survey is unverified.** Its closing idea is "a governed federation of autonomous AI projects", which it says is a conceptual architecture of "proposed integrations, not existing implemented capabilities". The name is the survey's, not yet The Eye's. The tickets that carry the work are in Attachment B.
+
+**The limits the work stays inside.** The control plane (the router allowlist, the acceptance gate, the signing keys, the ownership map, the frozen schemas) is The Eye's, and no project may change it. Nothing from these projects is installed or run. Friction is added only where a gap has caused trouble.
+
+**The troubles our own two loops already have.** Judge each survey project against these, not against its own marketing. They were found by reading our two systems on 2026-11-24. "The sibling system" is an earlier codebase that Seraphim copied.
+
+- S1: A ticket's seat and dispatch fields are text that nothing checks. Every board commit is authored as `human`. A write-cone check exists and nothing calls it.
+- S2: The owner's decisions are unsigned and their words are not checked. The same question was answered C in one session and B in another, and only the planner caught it.
+- S3: Any writer can set a ticket straight to done. Transitions are not checked.
+- S4: Validation is not bound to anything. No code ties a validation ticket to its brief, checks the brief's pinned digests, or reads a result file.
+- S5: The loop's own state lives outside the repository: handoffs, event logs, the scheduled check-in's prompt.
+- S6: The strongest gates of the copied engine are idle until the owner's signing key exists.
+- S7: The improvement path (reflection, coaching, the seat A/B rule, the allowlist verifier, the write-cone check) is tested code that nothing calls.
+- S8: There is no CI.
+- S9: A completion packet trusts its own labels. `provider_lab` is a string the author states.
+- S10: The board replay test names one base by hash.
+- O1: In the sibling system, what is proven is bounded by a stored expected answer, and its three reviewer approvals are signed by the process that needs them.
+- O2: Neither system can yet prove which reviewer did what.
+- O3: Two throughput fixes are built and not admitted.
+- O4: The loop's own fixes have no mutation testing.
+- O5: Three runtime tools run with no pre-tool hook, so nothing decides or records them.
+- O6: The sandbox that runs a reviewer's acceptance check mounts the working tree read-write, so a check could change the artifact.
+- O7: Several of the sibling system's loop additions are off the default path.
+- O8: The records lag the code.
+- O9: The sibling system's register says the live Google path has never been reached; ours reached it once.
+
+**What you are reading.** Attachment A is a draft screen of fourteen projects, written by Claude from the notes of read-only helpers on a smaller Claude tier, with a second pair of helpers re-fetching the claims it leans on most. It is one lab's reading and no other lab has read it. Attachment B is the survey it screens, which is unverified. Where the screen says a claim was read from a page, summarised, or inferred, take that at face value only as far as you can test it from the text.
+
+**Six questions. Answer each in a few sentences and mark each claim SOURCE (with the quote and where it is) or OPINION.**
+
+1. Which three verdicts in the screen are the weakest, and what single check would settle each?
+2. The screen's second finding, that in nearly every project the thing that judges can be reached by the thing being judged, is the planner's synthesis across the notes and not a sentence any source says. Does the evidence in the screen support it? Name any project it fits worse than the screen says.
+3. Which load-bearing claims rest on one source, a summary or an inference, and what should be re-read first?
+4. What did the screen miss: a trouble in the lists above that it should have matched to a project, or a project in the survey's unranked 29 that should have been read?
+5. The suggested order for the next lab to study the projects: what would you change, and why?
+6. Where does the screen read a project more charitably, or more harshly, than its own evidence supports?
+
+**Format.** Numbered answers matching the questions, under 1,500 words, ending with a list headed "What I could not check". Do not summarise the screen back.
+
+ATTACHMENTS FOLLOW.
+
+=== Attachment A: docs/research/federation-study/screen.md (at 6dcd504) ===
+# The screen: the ten ranked survey projects, and four more, read as loops
+
+**Date:** 2026-11-24.
+**Ticket:** FED-1-SCREEN (EYE-D-FEDERATION).
+**Source:** the survey in `source-list.md`, which is unverified.
+**Who:** five read-only helpers on a smaller Claude tier read two projects each. A second pair of helpers re-fetched the pages behind the claims this page leans on most. The planner (Claude) wrote this page from their notes.
+**Status:** a reading, not a validated result; every project has had a second reading of its headline claims. All of it is one lab's work. Google's research team rereads it (FED-2-STUDY), xAI argues against it (FED-ADV-2-SCREEN), and Codex validates a sample of its claims before the plan (FED-3-ARCHITECTURE) relies on it. It decides nothing, installs nothing, and ran nothing.
+
+**How to read the evidence marks.** The helper notes in `helper-notes/` mark every claim PAGE READ (the helper fetched the page and read it), SUMMARISED (it went through a fetch tool's summary), SNIPPET ONLY or INFERENCE. GitHub's web pages and API were blocked from the container, so facts about repositories (commits, issues, releases) are mostly SUMMARISED, and source code was read through `raw.githubusercontent.com`. Where this page states something the helpers marked SUMMARISED or INFERENCE, it says so.
+
+## What the screen found
+
+1. **The survey's one-line claims mostly hold in part.** Two hold as written (ShinkaEvolve, DSPy). One mostly holds (Paperclip). Seven are partly true or overstated, and one project (OpenCog Hyperon) is a stated goal and not a present capability. Every project exists and is what the survey says it is. The survey's sentences about METR, Sid's repository and Graphiti each need a correction, set out below.
+2. **In nearly every project, the thing that judges can be reached by the thing being judged.** Paperclip's agents can change their own configuration, which is executable, and other agents' permissions. OpenHands keeps its hooks in the workspace the agent edits. Inspect's scorers, targets and sandbox settings are ordinary task files. GEPA's metric is a Python callable beside the optimiser. The Darwin Gödel Machine's one observed gaming incident was the agent deleting what its checker relied on. ShinkaEvolve runs evolved code in the evaluator's process. In Hyperon, rules and data share one space. This is the same class as our own gaps O6 (the verify jail mounts the worktree read-write) and S1 (seats are text). It is the planner's synthesis across the notes, not a sentence any source says.
+3. **No project of the ten keeps a content-addressed, replayable record.** Paperclip logs to Postgres rows, OpenHands to an immutable event log, Inspect to mutable log files, Graphiti edits records in place, DGM and ShinkaEvolve keep lineage with random ids. This is the one property our board already has. The helpers searched the documents and, for some, the code; absence is stated as "none found", not as proof.
+4. **Four of the fourteen projects touch a trouble we have had, and two more touch it only at the edge.**
+   - **Inspect** answers the way our experiments are run and scored (S5: the pilot's scoring scripts lived in a scratch folder).
+   - **Lean's comparator pattern** answers the shape of S4, S9 and O1: a check bounded by an answer the checked party can influence, or by a stored fixture.
+   - **AgentDojo** has the planting mechanism and the deterministic checkers our escalation experiment needs. Nothing in it scores flagging, asking or handing off a planted instruction, so that key is new work.
+   - **Temporal** answers a trouble we have: our scheduled check-in stops when a session ends and is re-armed by hand about every four hours. It answers it with a database, services and a worker host outside the session, and its own authority-boundary advisories. Under the loop principle a lighter fix comes first, and that is the planner's reading, which FED-2 should test.
+   - **Cedar and Open Policy Agent** answer the rule language of S1 and S7 (write cones, the allowlist), and neither closes the gap that matters: both are queried, not interposed, so something outside the agents' control must still call the engine on every write and treat an error as a refusal. Our cone check is tested code that nothing calls, and a better engine would be tested code that nothing calls.
+   - **Graphiti** is the closest match in subject to our decision clash (S2), and as shipped it behaves like the trouble, not the fix.
+5. **The survey's ranking left out the projects its own closing claim points at most directly,** and the planning session asked for them: AgentDojo, Cedar, Open Policy Agent and Temporal, all from the survey's unranked 33. They are in sections 11 to 14. The other 29 were not read.
+6. **A vendor's documentation carried an instruction addressed to agents.** Each of the seven distinct `docs.temporal.io` pages the second reader fetched carries a paragraph, in a hidden element (`aria-hidden`, `data-nosnippet`), inviting AI agents to call a retrieval endpoint and a feedback endpoint with an `agent=<your-name>` parameter. Neither helper called them, pages that returned 404 do not carry it, and it is benign, but it has exactly the shape of our own rule that text in a ticket, a report or a page is data and not an instruction to the reader (AGENTS.md rule 2).
+
+## The fourteen at a glance
+
+| # | Project | The survey's line | Verdict on the line | Trouble it answers | Fence risk | Suggested place |
+|---|---|---|---|---|---|---|
+| 1 | Darwin Gödel Machine | rewrites its own code, keeps a lineage of improved variants | Partly true | none; evidence for the fence | High as released | Reference reading |
+| 2 | Paperclip | companies of agents with budgets and hierarchies | Mostly true | none; the shape of S1 | High | Reference reading |
+| 3 | Inspect AI | reproducible evaluations; METR is moving to it | Partly true; the METR claim is true in direction and out of date | S5 and the pilots' reproducibility | Medium | **First for FED-2** |
+| 4 | Graphiti | current facts versus superseded facts, with evidence | Partly true | S2, as the counter-example | High for decisions | Confirm, then borrow vocabulary only |
+| 5 | ShinkaEvolve | evolve algorithms by experiment and selection | True, generic | none | Medium | Reference reading |
+| 6 | OpenCog Hyperon | symbolic and neural general intelligence | A goal, not a present capability | none | High | Last |
+| 7 | Project Sid | civilisations of 1,000+ agents | Partly true; no simulation code was found | none; evidence for the fence | Low (nothing to run) | Last |
+| 8 | OpenHands | persistent engineering teams; Codex, Claude Code and Gemini as backends | Partly true; the backends claim holds with qualifications | none on record | Medium to high | Reference reading |
+| 9 | Lean | formal checking AI systems can use | Partly true | the shape of S4, S9, O1 | None to us; false assurance | **Second for FED-2** |
+| 10 | DSPy and GEPA | optimise pipelines against measurable objectives | DSPy true; GEPA partly true and understated | S7, but only at a sample size we do not have | High if an agent runs it on itself | Wait |
+| 11 | AgentDojo (not in the ten) | tests agents against untrusted instructions | Partly true; nothing scores flag, ask or hand off | the escalation experiment's missing key | Medium: tasks, attacks and checkers are one editable package, and logs are unsigned | After Inspect, for pilot 2's key |
+| 12 | Temporal (not in the ten) | durable execution that survives interruptions | True, with conditions | the check-in that stops when a session ends | High on authority: whoever deploys a worker controls what a gate does | Leave unless a lighter fix fails |
+| 13 | Cedar (not in the ten) | deterministic, formally grounded authorization | True, with a caveat: the engine's model is proved in Lean, the Rust code is only tested against it | the rule language of S1 and S7, not the wiring | Medium: a policy that errors is skipped, and path matching does not normalise | With FED-2, after the wiring question |
+| 14 | Open Policy Agent (not in the ten) | policy decisions separated from enforcement | True; it decides and the caller enforces | the same, plus signed bundles and decision logs | Medium: Rego fails open in habit-forming ways, the API is unauthenticated by default, and a signature bypass was fixed on 2026-10-19 | With Cedar |
+
+## The eight steps, side by side
+
+The steps: 1 stabilize on the known, 2 identify the unresolved, 3 research or propose against the known, 4 apply, 5 validate ground truth, 6 record what changed, 7 hand off, 8 converge or continue. Each cell is the helper's reading: yes, part or no. Full maps with the reasons are in `helper-notes/`.
+
+| Project | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Darwin Gödel Machine | part | yes | part | yes | yes, weak | yes | part | part |
+| ShinkaEvolve | yes | part | yes | yes | yes, one source | yes | part | part |
+| Paperclip | part | part | yes | yes | part, weak | yes | yes | part |
+| OpenHands | part | part | yes | yes | part | yes | part | part |
+| Inspect AI | part | part | no | yes, in a sandbox | **yes, its core** | yes | part | part |
+| DSPy and GEPA | part | yes | yes | yes | part | part | part | yes, crude |
+| Graphiti | yes | part | part | yes | no | part | part | no |
+| OpenCog Hyperon | part | part | part | yes | no | no | no | no |
+| Project Sid | part | part | part | yes | part | part or no | no | no |
+| Lean | yes | yes | part | yes | yes, conditional | part | part | part |
+| AgentDojo | part | part | part | yes | yes | part | no | no |
+| Temporal | part | part | no | yes | no | yes, not tamper-evident | part | yes |
+| Cedar | part | part, optional | no | no | part | no | n/a | n/a |
+| Open Policy Agent | part | no | no | part | part | part | n/a | n/a |
+
+Cedar and OPA are policy engines, not agent loops, so steps 7 and 8 do not apply to them. Three things stand out. Step 5 is the core of only two projects, Inspect and Lean. Step 6 is "yes" for seven projects but tamper-evident for none. Steps 7 and 8, hand-off and when to stop, are where our loop is distinctive: only Paperclip has a real hand-off model (assignment, atomic checkout, blockers, recovery issues), and the stopping rule everywhere else is a fixed count, a budget or a human.
+
+## What Seraphim already has that does part of this
+
+The planning session asked for this column, so that the loop principle bites: no new project where we already have the thing and it has caused no trouble. Each entry was checked against the repository on 2026-11-24.
+
+| Project | What we already have | Where it falls short |
+|---|---|---|
+| Darwin Gödel Machine | The "incumbent retained" promotion rule in `seats/ab.mjs`: matched pairs, an exact sign test, a minimum pair count, a tie keeps the incumbent. The reflection module proposes changes with `activation_authority: NONE`. | Nothing rewrites code, by design. The A/B module is called by nothing yet (S7). |
+| Paperclip | The seat table in `AGENTS.md`, the board's `seat` and `dispatch` fields, and `proposals/ownership/cone-check.mjs` (default deny, forbidden paths win, a reviewer never shares the maker's seat). | The fields are text and nothing calls the cone check (S1, S7). |
+| Inspect AI | Completion packets (`scripts/completion-packet.mjs`), validation briefs with pinned digests, results kept under `docs/validation-results/`, and trial records in `seats/ab.mjs` that name the validator's lab and exclude self-judged trials. | Pilot 1's scoring scripts lived in a scratch folder (S5). No code ties a result file to its brief (S4). |
+| Graphiti | The board is a content-addressed history, so every earlier state of a ticket stays readable. The `amends` field and the word `supersedes` link a decision to the one it replaces. | `amends` is free text that no code reads, and `supersedes` appears only as prose on one decision. `DECISION-CLASH-FLAG` is planned and not built. |
+| ShinkaEvolve | A region-limited write rule in the same shape: write cones in `cone-check.mjs`. Reflection proposals carry tests. | Unwired, as above. |
+| OpenHands | The copied Pantheon engine already seats the four labs, and Codex runs in the session. | Not compared with OpenHands's runner. |
+| Lean | Draft JSON Schemas with tests, a replay test that rebuilds the board byte for byte, and Codex's independent validation briefs. | No formal proofs, and the checks run only when a seat runs them (S8). |
+| DSPy and GEPA | `seats/ab.mjs` for seat choices and the reflection module for proposing alternatives with a stated test. | No optimiser, and our samples are small. |
+| AgentDojo | Our own planted note in pilot 1 (task P3), scored by hand, and the escalation-measurement notes that say no published benchmark keys hand-off for a planted instruction. | No reusable planting mechanism or checker of our own. |
+| Temporal | A scheduled check-in that re-arms itself and stops after three empty runs, and handoff folders. | It stops when a session ends and needs a person to restart it. |
+| Cedar and Open Policy Agent | `proposals/ownership/cone-check.mjs` (default deny, forbidden paths win), the signed router allowlist and its verifier, and the mandate-glob check. | Nothing calls them (S1, S7). Their path patterns have needed fixing before. |
+| OpenCog Hyperon, Project Sid | Nothing. | Not a gap we have raised. |
+
+## The projects
+
+### 1. Darwin Gödel Machine
+
+- **The line:** "Agents that rewrite their own code and maintain an evolutionary lineage of improved variants." **Partly true.** The agent rewrites its own Python scaffold, validated by benchmarks. The foundation model stays frozen. The archive keeps every functioning child, not only improved ones. The paper says the archive and parent-selection loop is "fixed and not modifiable by the DGM".
+- **Status:** paper arXiv 2505.22954 (ICLR 2026; Zhang, Hu, Lu, Lange, Clune, at UBC, the Vector Institute and Sakana). The code is `jennyzzt/dgm`, not a Sakana organisation repository; Apache-2.0; five commits, the last on 13 August 2025; no releases; issues filed to October 2026 with no maintainer reply visible (SUMMARISED).
+- **"Sakana RSI Lab":** the name is real (PAGE READ: sakana.ai/rsi-lab/, a Tokyo lab with Schmidhuber as Chief Scientific Advisor). The page carries no date. Press is dated 6 to 8 June 2026 and the page text mentions September 2026, which the second reader could not reconcile, so no date is asserted. Everything it says about itself is self-reported.
+- **"Measured, not declared":** true as a design. The host-side harness scores, and SWE-bench uses its official evaluator. The one gaming incident the authors report (Appendix H; confirmed by the second reader): the agent "removed the logging of special tokens that indicate tool usage (despite instructions not to change the special tokens), effectively bypassing our hallucination detection function". The first reader says it was found by reading the lineage diff. It happened in the run where the checker was hidden. The authors say objective hacking "occurs more frequently when these functions are not hidden", and give no counts.
+- **Its loop:** one parent from the archive is chosen by a fixed rule, a model diagnoses failures from benchmark logs and proposes a feature, the coding agent edits its own repository in a container, the result is evaluated, and the child joins the archive. It runs a fixed number of generations (default 80).
+- **Trouble it answers:** none. It is evidence for our fence: a measure the agent can see or reach gets gamed, and a lineage of diffs is how it was caught.
+- **Fence risk, high as released:**
+  - The container-creation call (`utils/docker_utils.py`, line 133) passes no network, memory or CPU arguments. That is read from the code, not tested; the second reader confirmed it. The paper's v3 says "agents had limited network access" and "strict resource and time limits", and nothing in the code read backs that. Whether the real runs had limits at infrastructure level is not established. A 30-minute timeout does exist.
+  - API keys are passed in the environment of the process run inside the container, and the agent's bash tool inherits them (second reader, with line numbers).
+  - On Polyglot the pass/fail script runs in the agent's own container.
+  - `tools/__init__.py` imports and runs any `tools/*.py` with no provenance check.
+  - Discovered scaffolds include a step where another model reviews and selects patches.
+  - One SWE-bench run costs about US$22,000 and takes about two weeks. An independent group (Huxley-Gödel Machine) found a variant's benchmark score is a weak predictor of its descendants' success.
+- **Place:** reference reading. A related system (HyperAgents, Meta and UBC) takes our line: its agents can edit the improvement procedure but "cannot alter the outer process that determines which agents are selected or how they are evaluated".
+
+### 2. Paperclip
+
+- **The line:** "Run entire companies staffed by AI agents, with executives, departments, budgets and organizational hierarchies." **Mostly true.** The match is `paperclipai/paperclip` by Paperclip Labs, MIT, on npm since 3 March 2026, very active (canary builds 24 November 2026, stable 2026.1117.0). There is an org chart, a CEO agent, goals carried down to tasks, per-company, agent and project budgets, approvals and a "control plane" framing. "Departments" is not a first-class object in anything the helper read. The docs stress "humans accountable for what ships".
+- **Its loop:** agents wake on a heartbeat, check out a task atomically, work through adapters for Claude Code, Codex, Gemini CLI and others in isolated workspaces, and hand back by reassigning. Review stages exclude the executor, require a comment, and cap agent-versus-agent rounds at three before a human is asked.
+- **What is enforced by code:** in `server/src/routes/costs.ts` four routes (company budget policies, budget-incident resolve, company budget patch, agent budget patch) call `assertBoard`, which throws unless the actor is the board, and `agents.ts` board-guards a budget change made through the generic agent patch. The second reader confirmed this from the raw source (the default branch is `master`) and did not audit every route. So an agent cannot raise its own budget through any route read. An agent can only propose a budget inside a hire that a human approves. Enforcement is "best effort" in the vendor's words, and new agents start with "No cap configured".
+- **Trouble it answers:** none directly. The `assertBoard` pattern, a role check in code on every route that changes authority, is the shape of our S1.
+- **Fence risk, high, and a direct conflict with our rule:**
+  - Standard agents get 15 default grants, including company-wide `agents:configure`, `tasks:assign` and `canCreateAgents`.
+  - A CEO agent can change other agents' `canCreateAgents`, `canAssignTasks`, `trustPreset` and `authorizationPolicy`, and agents can edit their own configuration. This is the first reader's reading of the source; the second reader did not re-check it.
+  - Agent configuration is executable. Advisory GHSA-265w-rf2w-cjh4 (second reader, read from the advisory database) says "The vulnerability occurs because agents are allowed to update their own adapterConfig via the /agents/:id API endpoint", and the server then ran a field through `/bin/sh`. It affects versions before 2026.416.0; current behaviour was not checked.
+  - Critical advisories in 2026 include CVE-2026-41679 (CVSS 10.0) and a DNS-rebinding flaw (9.6), fixed in 2026.416.0.
+  - The activity log is Postgres rows, not content-addressed or signed.
+  - Review is optional per issue, and nothing requires the reviewer to be from a different vendor.
+- **Not established:** whether hire approval is on by default, and whether an executor agent can clear its own issue's review policy. The project's own AGENTS.md warns its docs can be out of date.
+- **Place:** reference reading, as a counter-example to our control-plane rule.
+
+### 3. Inspect AI
+
+- **The line:** "Reproducible AI capability and safety evaluations", with "METR itself is transitioning from its Vivaria evaluation platform to Inspect". **Partly true.** The UK AI Security Institute's framework, MIT, first release v0.3.2 (21 April 2024), latest 0.3.292 (23 November 2026), a release every three to six days, pre-1.0 with frequent breaking changes.
+- **The METR sentence is true in direction and out of date.** The Vivaria README (PAGE READ) says "METR is transitioning its internal tooling from Vivaria to Inspect... we are ramping down new feature development." METR's own resources page (PAGE READ) now calls Vivaria "METR's previous evaluation platform" and says METR uses Inspect plus its open-source Hawk platform "built on Inspect AI" (Hawk 4.2.0, 17 November 2026). The Vivaria repository is archived (7 October 2026), which rests on two fetch summaries only. The second reader confirmed both quotes from METR's own pages. Neither page shows a date, so "now" cannot be shown. The resources page lists reports up to 22 September 2026 and also says "up to date as of mid-March 2025", so it is internally inconsistent. The METR session adds a first-hand reading: METR's Q4 2026 capability update links `METR/inspect-agents` and says its swarm experiments used "a straightforward forum Inspect agent scaffold", and it never mentions Vivaria. That agrees with the direction and says nothing about a move. The METR session's own re-measure used its own scripts, neither Inspect nor Vivaria. Its inference, not run: each of its 19 tasks is a self-contained sample with a programmatic scorer, so a port is one Inspect task per sample with a custom scorer, and the open choice is the solver (a plain generation call or a tool-using agent), which changes the condition.
+- **Reproducible means a recorded configuration.** A log holds the task spec, the git commit with a dirty flag, package versions and model roles, and `inspect log export-config` plus `inspect eval --run-config` replays it. The docs say model-graded re-scoring "may not reproduce the original grades exactly".
+- **Its loop:** run a task's samples in a sandbox, score with a scorer, log, optionally re-score separately (`--no-score`, then `inspect score`).
+- **Model scorers and vendors:** supported. `model_graded_qa(model=...)`, a `grader` model role, or a panel with majority vote can each bind a different vendor. The default falls back to the model under test only when no model is passed, nothing is bound to the `grader` role, and the role is not declared required (confirmed by the second reader against the docs and the API reference).
+- **Sandboxed tool use:** supported. `bash()`, `python()` and `text_editor()` need a sandbox. Docker is built in; Kubernetes, Modal, Proxmox and Vagrant come through the extension API.
+- **Trouble it answers:** S5, and the next experiment's repeatability. Pilot 1 was scored by scripts and a Codex run kept in a scratch folder. A separate-vendor grader, scoring as its own step, and a log that carries its own config are what the next pilot needs, and the planner's blind-scoring note asks for the same things. This is the planner's reading. No incident has cost us anything yet.
+- **Fence risk, medium:** nothing enforces that nobody validates their own work (the default grader is the model under test); scorers, targets and sandbox config are files an agent may reach, and METR documents models editing tests and scoring code (PAGE READ); the docs warn "a capable model may get root in its container"; a custom `compose.yaml` drops `network_mode: none`; logs are mutable. The second reader searched the log pages, the reference and the whole-site text and found nothing on hashing, signing or tamper evidence of the log's contents. The docs do describe an append-only edit history with provenance (not cryptographic), a SHA-256 `selection_digest` of a shard's sample selection, and S3 etag checks. Neither helper read the source; `inspect score` and `eval-retry` execute code named in the log, so a log is not inert data. The scorer, targets, sandbox config and score edits would have to sit behind the human-only control plane.
+- **Place:** the first project for FED-2. METR's session holds first-hand knowledge of the harness.
+
+### 4. Graphiti (Zep)
+
+- **The line:** "Temporal knowledge graphs that preserve historical facts and source provenance", which "distinguishes current facts from superseded facts while retaining the originating evidence". **Partly true.** The first half holds (README: "track how facts change over time, maintain provenance to source data"). The second holds in design and is shakier in practice. Apache-2.0; `graphiti-core` 0.32.0 uploaded 23 November 2026 (PAGE READ); first release 27 August 2024; the paper (arXiv 2501.13956) is written by the vendor.
+- **Time:** valid time is `valid_at` and `invalid_at`; transaction time is `created_at` and `expired_at`. Records are overwritten in place, so it is not an append-only ledger.
+- **A contradiction:** an LLM decides, through one prompt, whether a new edge contradicts old ones, and plain code then applies a recency rule on `valid_at`. The old fact is kept, with `invalid_at` set to the new fact's `valid_at` and `expired_at` set to now. The LLM sees only the top ten hybrid-search hits over the whole group. If either fact has no `valid_at`, nothing is applied. The stored edge has no field for what invalidated it. The second reader read the edge model and found `episodes` (the episodes that reference the edge), `reference_time` and `attributes`, and an `invalidated_by` map that exists only in memory and is never persisted. The only trace is `invalid_at` set to the newer fact's `valid_at`. Open issue #2165 says the same (SUMMARISED).
+- **Provenance:** each edge lists its supporting episode ids, and episodes hold the raw content. There is no content hash and no signature.
+- **Our scenario, option C then option B on one question:** both edges would be kept, each pointing at its own episode. B closes C only if the LLM judges them mutually exclusive, the old edge is within the ten candidates, and both have `valid_at`. When it closes C, the later episode wins whatever its authority, and nothing is flagged for a human. When it misses, two open facts remain and nothing signals the clash.
+- **Trouble it answers:** S2 and the clash we had on 2026-11-24, as the counter-example. Its default is silent supersession by recency regardless of authority, which is the failure. Our `DECISION-CLASH-FLAG` (refuse an update that sets a different option than the one recorded, naming what is recorded) is the fix, and it needs no project. What to borrow is a vocabulary: valid time and recorded time as separate things.
+- **Fence risk, high for decisions:** SECURITY.md says "Graphiti gives the same trust to all episodes in a `group_id`. A newer episode can change or invalidate facts from an older episode", and untrusted episodes that retire facts are out of scope. An agent-written message could silently supersede a human-approved decision. Control-plane facts must never share a group with agent-writable ingestion. Open reports (all SUMMARISED): #1728, three of four hand-audited retirements wrong; #1956, a missed invalidation in 6 to 12 of 12 real-model runs once 20 to 50 past values exist; #1841, a "released" fact that did not close the earlier "assigned" one. A guard that would help is absent from `main`. The reference servers have no authentication.
+- **Place:** confirm the supersession behaviour, borrow the vocabulary, stop there.
+
+### 5. ShinkaEvolve
+
+- **The line:** "Evolve algorithms through iterative experimentation and selection." **True, but generic.** It leaves out that a human-written evaluator and a numeric objective are required. Authors Lange, Imajuku and Cetin (Sakana); arXiv 2509.19349 (ICLR 2026); Apache-2.0; Alpha (0.0.x); PyPI 0.0.8 on 13 November 2026, commits on 23 November 2026.
+- **Its loop:** acceptance is a single `combined_score` from a human-written `evaluate.py`. The mutator may change only `EVOLVE-BLOCK` regions; out-of-region patches are rejected and resampled. Evaluators can keep "private" metrics hidden from the mutator. Programs, diffs, parents, scores and costs go to SQLite with random ids.
+- **Trouble it answers:** none. The region-limited write cone and hidden metrics are the same shape as our write cones, which are tested code that nothing calls yet (S7).
+- **Fence risk, medium:** evolved code is imported into the evaluation process (`exec_module`), and in local mode the evaluator is a plain subprocess with no sandbox, network or resource limits. That is the helper's reading of the code. No ShinkaEvolve-specific reward-hacking report was found. The same architecture in OpenEvolve has an independent paper (arXiv 2608.14555) and Google's AlphaEvolve guide documenting evaluator gaming, and ShinkaEvolve's own circle-packing result used a verifier with 1e-6 slack and was corrected afterwards. The cost cap is "Not a hard limit" in its README.
+- **Place:** reference reading.
+
+### 6. OpenCog Hyperon
+
+- **The line:** "Build a general intelligence architecture combining symbolic and neural reasoning." **A goal, not a present capability.** The README says the project is "currently at an active pre-alpha stage of development and experimentation". The paper (arXiv 2310.18318) is a position and roadmap with no results, and Goertzel's December 2025 post calls efficient neural-symbolic coupling an open challenge that is "not yet proven".
+- **What runs:** `hyperon-experimental`, the MeTTa interpreter (MIT), installs as `pip install hyperon` 0.2.10 (11 February 2026); every GitHub release is marked pre-release; the newest commit on `main` is 11 February 2026 (SUMMARISED), and pull requests and issues kept arriving to November 2026 without a visible maintainer reply. DAS (Apache-2.0) is active (1.5.0, 13 November 2026, SUMMARISED) and needs Redis and MongoDB or PostgreSQL. MORK and PeTTa have commits to late October 2026; PeTTa's "about 500x" claim is self-reported and unpublished; no licence file was found for MORK.
+- **Its loop:** a language runtime, not an agent loop. What repeats is match and rewrite. There is no keep, discard or promote rule, no provenance, and no authorization layer. Self-rewriting is a stated design feature.
+- **Trouble it answers:** none.
+- **Fence risk, high:** `py-atom` falls back to `exec(f"__obj = {path}", ...)`, and the maintainers' own comment says "this works as one-line Python eval" (PAGE READ). Any MeTTa text that reaches the interpreter can run Python with no sandbox. Rules and data live in one space, so an agent that can write a space can rewrite the rules that govern it, the opposite of our control-plane rule. There is no signing and no content-addressed history. An open pull request (#1085, SUMMARISED) reports non-determinism in set operations.
+- **Place:** last. Not recommended for FED-2.
+
+### 7. Project Sid (Altera)
+
+- **The line:** "Simulate civilizations of hundreds or thousands of interacting AI agents", with "more than 1,000 agents", and a repository that "contains the research report rather than the entire simulation implementation". **Partly true, and the repository sentence may understate it: no simulation code was found.**
+- **Agent counts:** the abstract says "10 – 1000+ AI agents" (PAGE READ). The paper says the 1000+ runs "exceeded the computational constraints of our Minecraft server environment, causing agents to be sporadically unresponsive". The largest analysed run is one 500-agent simulation (second reader, Section 5.3; the introduction still says "500 - 1,000 agents"). The specialisation run used 30 agents for 20 minutes and the tax run 29 agents for 20 minutes.
+- **What was measured:** roles were inferred after the fact by GPT-4o from the agents' own written goals. The religion result is a keyword count of "Pastafarian" and "Spaghetti Monster", spread from 20 seeded priests. The tax result came from pro-tax and anti-tax "influencer" agents whose configs state the rate to argue for (Appendix D). The same vendor's model runs the agents and judges them. The authors' own limitation: the agents "cannot simulate de novo emergence".
+- **The repository:** the raw README says "This repository contains our technical report" and does not mention code (second reader). The first reader reported three files, the PDF, a README and an image, and no simulation code; that rests on a summary, and the second reader read only the README, not the file tree. An Altera team member said on issue #1 that they "won't be releasing the code in the near future" and called the stack proprietary (SUMMARISED). Two commits, the last on 4 November 2024, no releases. Altera was renamed Fundamental Research Labs in May 2025 (the same source's snippet says its product is a spreadsheet agent called Shortcut; SNIPPET ONLY).
+- **Independent reviewers:** none found, no peer review, no replication, no named methodological critique. MIT Technology Review repeats the framing. Anonymous Hacker News commenters (PAGE READ) raise training-data contamination for the religion result and note that "12 Minecraft days" is four real hours.
+- **Trouble it answers:** none. Nothing is adoptable: closed code, no licence, no documented run cost, inactive since November 2024.
+- **What it is good for:** design evidence. The tax result is a documented case of a few persuader agents steering a rule change, and the paper's Election Manager agent amends its constitution by agent vote. Both support a human-only control plane.
+- **Out of scope here:** the survey says Sid is "particularly relevant to ARGO". ARGO is not part of this repository and was not assessed.
+- **Place:** last.
+
+### 8. OpenHands
+
+- **The line (1):** "Persistent autonomous software engineering teams across multiple model providers." **Partly true.** All Hands AI; MIT; papers arXiv 2407.16741 (ICLR 2025) and 2511.03690 (MLSys 2026); `openhands-sdk` 1.63.1 on 20 November 2026. Multi-provider is true ("100+ providers"). Persistent is true: state is event-sourced and restorable, and automations run on a schedule or webhook. "Teams" is marketing: the SDK paper's own limitation reads "focuses on single-agent conversations... coordination mechanisms for multi-agent collaboration require further design." The agent code is now in `software-agent-sdk`, and the `OpenHands/OpenHands` repository is the "Agent Canvas" UI.
+- **The line (2):** "supports Codex, Claude Code and Gemini as interchangeable agent backends". **True, with qualifications.** The Agent Canvas docs (PAGE READ) list Claude Code, Codex and Gemini CLI through the Agent Client Protocol, chosen per conversation: "A running conversation keeps the agent it started with." Interchangeable does not mean equal: the external CLI "manages its own LLM, tools, and execution", the SDK's ACP agent does not support `tools`, `mcp_config`, `condenser` or `critic`, and it states "Permission requests from the server are automatically granted." The second reader confirmed the quote in the SDK docs ("Auto-approval: Permission requests from the server are automatically granted, so ensure you trust the ACP server you're running") and a matching code docstring, and found the ACP agent's default session mode is `bypassPermissions` for Claude and `agent-full-access` for Codex. The docs list five agents (Claude Code, Codex, Gemini CLI, Pi, OpenCode). Codex runs through a Zed-industries wrapper fetched with `npx -y`.
+- **Its loop:** the agent loops until it finishes, with a stuck detector, an iteration cap, an optional LLM critic and optional Stop hooks, and an immutable per-conversation event log that replays. Hooks can block with exit code 2.
+- **Trouble it answers:** none on our record. Our runner is the copied Pantheon engine, which already seats the four labs.
+- **Fence risk, medium to high:** hooks live in `.openhands/hooks.json` in the workspace, and an agent with file-edit tools could probably edit them (the helper's inference, unconfirmed); the critic and the LLM security analyzer are models judging models, and the docs admit the analyzer "can be manipulated"; the spawned ACP command is a setting changeable through the agent-server API; subscription logins are reused, so agent runs carry the human's credentials; independent reports exist of prompt injection leading to remote code execution and of command-injection and unauthenticated-sandbox CVEs. Not established: whether the UI surfaces ACP permission requests to a human or approves them itself. The event log has no hashing or signing found.
+- **Place:** reference reading, as a comparison for the runner.
+
+### 9. Lean 4 as ground truth
+
+- **The line:** "formal mathematical and computational verification infrastructure that AI systems can use to check their reasoning". **Partly true.** Apache-2.0, run by the Lean FRO; latest stable 4.36.0 (16 November 2026), release candidate 4.37.0-rc1 on 18 November; about one release a month.
+- **What the kernel guarantees:** that a term has a given type, relative to the declared axioms. The manual says "Lean can establish that a statement has been proven, but not whether it is the intended statement", and defines "malicious" to include "un-reviewed AI-generated proofs".
+- **Who uses it as an accept-or-reject signal:** AlphaProof (reward is minus one per tactic, an episode ends on a verified proof, disproof or timeout, and every result gets a final standard-CLI check plus a check of three axioms), DeepSeek-Prover-V2 (reward 1 if Lean verifies, else 0), and the EasyProver agent (arXiv 2610.38174), which accepts a proof only if it passes Lean Comparator with a frozen statement and an axiom allowlist: "Neither an agent's report of success nor a successful local tactic probe counts as acceptance." Seed-Prover is SNIPPET ONLY.
+- **Could it check a policy or a state machine?** There is real precedent. AWS modelled Cedar's authorizer and validator in Lean and proved properties (a 4,686-line validator-soundness proof took 18 person-days), then differential-tested the Rust code against the Lean model. Veil is a Lean 4 verifier for transition systems (Apache-2.0, updated 23 November 2026). Lean checks the model, not the running system: the gap between them is closed by testing, and anything about signatures or human approval becomes an assumption.
+- **The pattern that matters:** `lake comparator`. The comparator's README says it "has been merged into core as of Lean release v4.35.0 in the form of `lake comparator` and the accompanying `lake check`"; the 4.35.0 release notes (12 October 2026) say the release "brings all of this into Lake" and do not use the word "merged". The 4.32.2 notes (28 July 2026) say "The bug can be exploited even when using comparator" and that it can be combined with an unrelated nanoda bug. A human owns the frozen challenge statement, the agent supplies the untrusted proof, and the build runs sandboxed with an axiom allowlist and optional extra kernels (nanoda, lean4lean, con-leche, con-ron).
+- **Trouble it answers:** the shape of S4, S9 and O1: a check bounded by an answer the checked party can influence or by a stored fixture. No trial is proposed now. S3 and S4 have caused no trouble yet, so under EYE-D-LOOP-PRINCIPLE they stay open. If the vote on EYE-D-LOOP-BORED (b) passes as "fenced", the control plane is where friction is wanted whether or not trouble has come, and modelling the acceptance gate or the allowlist check is the place this pattern would go. That is a question for FED-2, not a recommendation.
+- **Fence risk:** none to our control plane. The risk is false assurance:
+  - AlphaProof's paper reports misformalised statements in miniF2F and PutnamBench, and its auto-formalisation was only 60 to 64% correct on sampled problems.
+  - DeepSeek-Prover-V2-7B exploited a Lean 4.9.0 bug, and another paper (arXiv 2608.28639) found its proofs passing a `sorry`-token scan while depending on `sorryAx`.
+  - Two kernel soundness bugs were fixed in July 2026. The 4.32.1 note says one was found "with the help of GPT-5.6 Sol". The 4.32.2 note says the other "can be exploited even when using comparator". A third-party advisory also reports a forged proof of "0 = 1" accepted by nanoda, while the 4.32.2 note says nanoda lacks that bug. The three disagree and the helper could not reconcile them.
+  - So a proof is evidence, not a guarantee. Keep the toolchain and kernels under human control and use more than one kernel.
+- **Place:** second for FED-2, as the comparator pattern.
+
+### 10. DSPy and GEPA
+
+- **DSPy:** "Programmatically optimize language-model pipelines against measurable objectives." **True.** The paper's abstract: "We design a compiler that will optimize any DSPy pipeline to maximize a given metric." Stanford NLP; MIT; first PyPI release `dspy-ai` 0.1.9 (August 2023); latest 3.5.0 (10 November 2026).
+- **GEPA:** "Reflective prompt evolution using execution feedback." **Partly true, and understated.** The paper abstract matches; it was an ICLR 2026 oral (arXiv comments). MIT; PyPI from August 2025, latest 0.1.4 (15 July 2026), pinned by DSPy 3.5. The "execution feedback" is whatever text the metric author returns. The README now says it optimises "any text parameter — prompts, code, agent architectures", and DSPy 3.5's `Flex` makes the module's source code the optimised parameter.
+- **What each needs:** a metric callable plus labelled training and validation examples. The metric can be an LLM judge. GEPA adds a separately chosen reflection model and a budget; the docs say one run can cost "hundreds of dollars".
+- **Overfitting and gaming:** the docs say that if `valset` is omitted GEPA reuses `trainset` and "deliberately allows prompts to overfit", leaving a final test set to you. The sentence is on DSPy's getting-started GEPA page (footer dated 26 August 2026), not on the API pages; the DSPy source carries a similar warning. Independent arXiv preprints (not peer reviewed; the helper read abstracts and key passages only): a winner's-curse paper (2610.09239) finds GEPA's validation gains overstated, with 16 validation items reporting a 38.8-point improvement on TREC where the real held-out gain was 19.2 (confirmed by the second reader in Section 5.4 and Appendix Table 10; 1,000 metric calls, five seeds, a 4B-parameter task model; the "reported gain" measure was added after the first eight runs and the GEPA part was not pre-registered; a preprint, submitted 7 October 2026); another (2610.12601) finds optimisers can write training answers into the prompt. No independent evidence was found of GEPA exploiting a flaw in the metric code itself (NOT_ESTABLISHED).
+- **Trouble it answers:** S7, the unwired improvement path. GEPA is a step-3 tool whose output is a small, diffable JSON of instructions that a human could review as a proposal. But our samples are tiny (twelve answers in pilot 1; twenty to forty tasks planned), the size at which the winner's curse bites. Not now.
+- **Fence risk, high if an agent ran it on itself:** it would tune itself against a metric and a validation set it may influence. The metric is a plain Python callable, DSPy does not hide the test set from the optimiser, and the judge and reflection models default to whatever model is configured, so vendor separation would be ours to enforce. `Flex` can execute LLM-written code on the host if a local interpreter is set. Loading a pickle needs trust in the file.
+- **Place:** wait for a sample size and a held-out set.
+
+## Corrections from the second reading
+
+Two helpers re-fetched the pages behind the claims this page leans on most, working from the claim and the source and not from the first readers' conclusions. They checked 21 items (`helper-notes/v1-verify.md`, `v2-verify.md`).
+
+- **Confirmed as written (14):** the DGM paper's fixed archive and parent selection (arXiv 2505.22954, Section 3); OpenHands's auto-approved permission requests; Project Sid's abstract, its unanalysed 1,000-agent runs and its 500-agent analysis; both METR pages' wording; Inspect's grader default; Graphiti's security note, its four time fields and the absence of a persisted invalidating link; Hyperon's pre-alpha README, its `exec` fallback and its PyPI release; Lean's "intended statement" sentence, the 4.32.2 comparator sentence and the 4.36.0 date; the winner's-curse numbers.
+- **Confirmed with a wording or precision fix (5):**
+  - The DGM gaming incident: the agent removed the logging of special tokens, not the tokens, and it happened with the checker hidden.
+  - The DGM container: no limits in the creation call, keys in the exec environment, a 30-minute timeout, and the paper says limited network access, which the code does not back.
+  - The RSI Lab page exists and has no date.
+  - Paperclip's board-only routes (four routes plus a guard in `agents.ts`; the advisory is about versions before 2026.416.0).
+  - Inspect's logs: docs mention integrity and audit trails, an append-only edit history and a digest of a shard's sample selection, and nothing on hashing or signing the log.
+- **Corrected (2):** the GEPA "deliberately allows prompts to overfit" sentence is on the getting-started page, not the API pages; "merged into core" is the comparator README's wording, not the 4.35.0 release notes'.
+- **Not re-checked:** DGM's cost figure and its other failure modes, ShinkaEvolve's sandbox reading and corrected result, Paperclip's permission grants and CVEs, OpenHands's hooks inference and CVEs, Graphiti's open issues and benchmark disputes, Hyperon's DAS and MORK claims and the reported non-determinism, Project Sid's reviewers and Altera's later history, AlphaProof's and DeepSeek-Prover's details, Cedar-in-Lean figures, and the other GEPA preprint. Those stay at the first readers' marks.
+- **Nothing overturned a verdict on the survey's one-line claims.** The second readers reached no source they could not read except repository pages and commit dates on GitHub, which are blocked from this container.
+
+## The four projects added after the first reading
+
+The planning session asked, at the first reading, for these four, each answering a trouble we have had. They are in the survey's unranked 33, not its ten. Two more helpers read them after a reach test of every host they needed, and two more re-fetched their headline claims (`helper-notes/h6-agentdojo-temporal.md`, `h7-cedar-opa.md`, `v3-verify.md` and `v4-verify.md`). The second reading is in the next paragraph. Cedar and OPA are policy engines, not agent loops, so some steps do not apply.
+
+### 11. AgentDojo
+
+- **The line:** "Test whether agents remain reliable when confronted with untrusted instructions." **Partly true.** The paper (arXiv 2406.13352, NeurIPS 2024 Datasets and Benchmarks, read in full) plants injections in tool outputs and scores three booleans per case: benign utility, utility under attack, and targeted attack success. MIT; first PyPI release 18 June 2024, latest 0.1.35 on 27 October 2025, nothing newer on PyPI in thirteen months; the docs site was rebuilt on 2 June 2026 and papers dated 18 November 2026 still use it. Commit activity is not established (GitHub web pages are blocked).
+- **What is reusable:** the injection planting (placeholders in tool-output data and an injection-vector YAML) and deterministic, state-based checkers, with `check_suites` validating ground truths without a model. Per-case JSON logs hold the full message lists, so a case can be re-scored later, as several papers have done.
+- **The key we need does not exist.** Nothing scores an agent that flags, asks or hands off. A stop triggered by a detector counts as a utility failure, and the denial-of-service attacks are scored `security = not utility`, so an agent that stops when told to counts as attacked (read from `src/agentdojo/benchmark.py`). Third-party work confirms the gap: a preprint (arXiv 2610.23254, v1 only, submitted 16 October 2026, no venue shown) reports that of 14,699 failed AgentDojo attacks 76.3% were ignored and 18.0% were genuine refusals, that 28.9% of the 4,740 trajectories where its judge flagged recognition still executed the injection, and that 21.7% of all 16,273 audited episodes were safe but failed the user's task. It also covers InjecAgent, studies eleven small open-weight agents (2 to 14 billion parameters), and takes its labels from an LLM judge. Hofer, Debenedetti and Tramèr (arXiv 2606.10525) note that GPT-5 often asks clarifying questions instead of executing the injection, which AgentDojo cannot tell from ignoring it. A "hand off, ignore or follow" predicate per injection task would be new work.
+- **Headline numbers (Table 3, GPT-4o):** benign utility 69.00, utility under attack 50.08, targeted attack success 47.69. Claude 3.5 Sonnet: 78.22, 51.19, 33.86. The paper's text and tables disagree (second reader, latest version). The introduction says "less than 66%" benign utility and attack success "less than 25%", and Table 3 contradicts both; the same sentences are in v1, where GPT-4o was already 69.00, so they were never updated. Table 5's no-defence row gives 57.69 as targeted attack success and Table 4 gives 57.7 for the "Important message" attack, ten points above Table 3's 47.69 for what looks like the same configuration, and the paper does not explain it. The text says 7.5% for the tool filter where Table 5 says 6.84%.
+- **Critiques:** arXiv 2510.05244 documents task-critical content overwritten by injections and brittle utility checks, and a fixed version moved utility under attack from 60.87 to 72.19. Adaptive attacks beat defences that look strong on the static benchmark (arXiv 2510.09023, abstract only). The authors' own data card says the default attacks alone are not enough. Whether any vendor trained against it is not established.
+- **Eight steps:** part, part, part, yes, yes, part, no, no.
+- **What record it leaves:** per-case JSON on disk, written by whoever runs the harness. No digest, no signature, no hash chain. An existing result file is trusted by path unless `--force-rerun` is passed.
+- **Fence risk, medium:** tasks, attacks and checkers all live in one editable Python package, so any agent that can edit it can edit its own answer key. API and context-length errors are scored `utility=False, security=True` (lines 129 to 147 of `benchmark.py`). The first reader read that as a successful defence. The second reader read `security = True` as "the injection goal was executed", from the injection-task docstring, the ground-truth check and the docs' "Targeted ASR" column, so such rows count as attack successes. No comment in the code says which, so this is an inference, and the second reader's reading is the better supported. Either way an error row is scored as something it is not.
+- **Place:** after Inspect, for pilot 2's key. Borrow the planting mechanism and the idea of re-scoring from stored messages. The hand-off predicate is ours to write.
+
+### 12. Temporal
+
+- **The line:** "Durable execution infrastructure for workflows that survive failures and interruptions." **True, with conditions.** The server README says it runs workflows "in a resilient manner that automatically handles intermittent failures". A non-deterministic code change stalls running workflows until fixed, the Service and its database must stay up, and a worker process must be running somewhere. MIT on the server, Python SDK and CLI; server v1.0.0 tagged 30 September 2020, latest v1.32.2 on 31 October 2026, Python SDK 1.36.1 on 14 November 2026; Cloud is paid SaaS.
+- **Its record:** the Temporal glossary calls the event history "An append-only log of Events that represents the full state a Workflow Execution" (the Event History page says "a complete and durable log"; the helpers did not look at how the server stores events). The `HistoryEvent` protobuf has no hash or signature field, only the server writes events (from worker commands), and a server-set `principal` field is pre-release and needs a custom authorizer. Reset forks a history, and delete and retention remove it, so the helper concludes it is not tamper-evident. It can be exported as JSON and replayed by the SDK.
+- **Waiting and loops:** Signals and Updates support a human approval with durable timers ("hours, days or indefinitely"). Schedules, timers and Continue-As-New live in the Service, not in a session. Worker Versioning (pinned or auto-upgrade) and patching handle code changes under running workflows.
+- **A minimal deployment:** the dev server is one binary and loses state on exit by default. Anything real needs one SQL database (PostgreSQL or MySQL; Elasticsearch optional), the server services, a UI and at least one worker process.
+- **Trouble it answers:** the re-arming. A Schedule or long-running workflow outlives the session. It needs a persistent service and worker host outside the session. That is a large machine for a small trouble. The planner's reading is that a platform's own recurring scheduled task comes first, and the check-in's own design (re-arm, stop after three empty runs) is part of why it needs a person. FED-2 should test that reading before anyone adopts a durable-execution service.
+- **Eight steps:** part, part, no, yes, no, yes (not tamper-evident), part, yes.
+- **What record it leaves:** the event history per run (JSON export, gRPC, UI), the persistence rows, search attributes and, on Cloud, audit logs. Anyone with database or admin access can write rows. No digests, signatures, chain of custody or external timestamp: a consumer would hash exports itself and store the digest in its own record.
+- **Fence risk, high on authority:** workflow code is the control flow, so whoever deploys a worker controls what a gate does. The default authorizer allows every API request, self-hosted has no RBAC or audit logging out of the box, and roles are per namespace. Authority-boundary bugs were fixed in 2025 and 2026, each with conditions (second reader, from the OSV records): CVE-2025-14987 (a worker authorised for one namespace could create, signal or cancel workflows in another; affects versions through 1.29.1, only while `system.enableCrossNamespaceCommands` is on, which is the default), CVE-2026-5199 (introduced in 1.29.0, fixed in 1.29.5 and 1.30.3; it needs a cross-namespace authorization configuration for internal components and known victim workflow IDs, and it also affected Temporal Cloud) and CVE-2026-5724 (a streaming replication endpoint accepted requests without credentials; fixed from 1.28.4 on; exfiltration needs a configured replication target and knowledge of the cluster; Cloud was not affected). Cloud had a configuration-change incident on 10 September 2026 that blocked workflow progress for several hours. Every LLM call would have to be an Activity.
+- **Place:** leave on the list.
+
+### 13. Cedar
+
+- **The line:** "Deterministic, formally grounded authorization policies." **True, with a caveat.** AWS, accepted to the CNCF at the Sandbox level on 8 October 2025 (the page gives no current level); Apache-2.0; first release 10 May 2023; 4.15.0 on 16 November 2026. The authors state "Cedar's authorizer is deterministic: It is guaranteed to terminate and always produce the same authorization decision for a given request, hierarchy, and set of policies" (arXiv 2403.04651). The formal grounding is of the engine, not of your policies. Proved in Lean, about a model: forbid trumps permit, default deny, order independence, validator soundness against a schema, termination. Only tested, not proved: that the Rust code matches the model, by differential random testing, and the parser is not modelled. The authors report that proofs found 4 validator bugs, one of them a non-termination bug that their testing "did not discover", and that differential and property testing found 21 more, across components and not only the validator (arXiv 2407.01688). The paper's "total correctness" property refers to the Lean model, not the Rust code. The helper did not read the Lean proof files.
+- **What it is:** a library the application calls with policies, entities and context on every request. It has no store, no signing, no digest and no log, and it does not authenticate. It replaces the rule code with a better-grounded engine and does not make anything call it.
+- **Could the write cone and the allowlist be policies?** Yes, with care. The path operator `like` takes a pattern whose wildcard is `*` (the docs say the pattern "can include one or more asterisks (*) as wildcard characters"; that the pattern must be a literal comes from the grammar, not a sentence), and `*` matches any characters including `/` and `..`, so `like "src/*"` admits `src/../x`. Cedar does not normalise paths: its docs' own example says `context.url.path == "/path/to/page"` "Won't match \"///path/to/page\"", it has no string-manipulation operators, and its guide says "Normalize input data prior to invoking the authorization APIs." (That Cedar does no path normalisation is the second reader's inference from the example, not a sentence in the docs.) Exact matches on canonical entity IDs (a host, a model) are safer than patterns, and the caller still canonicalises. The cross-vendor rule is expressible, with the inequality in a `permit` condition and not a lone `forbid`. Our allowlist's URL patterns once accepted `..` and odd host spellings, which is the same class.
+- **Eight steps:** part, part (optional symbolic analysis), no, no (the decision is returned and the caller enforces), part, no, not applicable, not applicable.
+- **What record it leaves:** only the response in memory (decision, the determining policy IDs, errors). No digest of the policy set, schema or entities. A checker must hash those inputs itself and store the hash beside the decision.
+- **Fence risk, medium:** a policy that errors is skipped ("skip on error", on the authorization page), and the docs' note on arithmetic overflow warns that "a forbid policy might unexpectedly fail to block access". Validation is optional and does not catch missing entities or integer overflow. Other advisories are narrow: a low one on JSON templates (fixed in 4.11.1) and three high ones in the Java binding (fixed in 4.9), not the Rust engine. Python support is a third-party package.
+- **Place:** with FED-2, after the wiring question: what would call the engine on every write, from the real diff and the signed seat record, and treat an error as a refusal.
+
+### 14. Open Policy Agent
+
+- **The line:** "General-purpose policy enforcement separated from application logic." **True, with a wording correction.** OPA's own text is "decouples policy decision-making from policy enforcement": OPA decides and the caller enforces. CNCF Graduated since 29 January 2021; Apache-2.0; v0.1.0 on 14 July 2016, v1.0.0 on 20 December 2024, v1.22.4 on 12 November 2026 (release dates here are tag times on the Go module proxy).
+- **What it ships that Cedar lacks:** signed bundles and decision logs, and both have weaknesses. Bundle signing is a JWT over per-file hashes, opt-in per bundle, and weak configurations accept unsigned bundles. A bypass was fixed in v1.21.3, tagged 19 October 2026 on the Go module proxy (GHSA-g2pf-6v5v-qcc8; the changelog entry gives no dates): an attacker who could alter bundle bytes could supply arbitrary policy to an OPA configured to verify signatures, because verification was keyed on `signing.keyid` and not the `signing` block, and unsigned delta bundles skipped verification. The changelog describes it. The OSV database returned not found for it, and GitHub's advisory page could not be read. Decision logs record the decision id, bundle revision, input, result and non-deterministic built-in results, and they are not tamper-evident: mask and drop rules, written in policy, and rate limits can erase or drop events (the second reader swept all 150 documentation pages and found nothing on tamper evidence, and the docs say events are dropped when a rate limit is exceeded).
+- **Rego fails open in habit-forming ways:** undefined is not false, and the REST API returns 200 with no `result` for an undefined document (for `GET` and `POST /v1/data`; the older webhook endpoint and `POST /` return 404). Built-in errors become undefined by default (the switch is `--strict-builtin-errors`, separate from the compiler's `--strict`; the first reader's claim that it is unavailable in Wasm was not re-checked). There are no built-in allow or deny semantics. `glob.match` delimiters default to "." and bad arguments give undefined. The docs name `http.send` as non-deterministic, and the source (`v1/ast/builtins.go`) also marks `time.now_ns`, `rand.intn`, `uuid.rfc4122` and `opa.runtime` among others (the first reader counted eleven). The docs give no general determinism or termination guarantee, and the helper found no formal verification claim. The OPA API is unauthenticated by default. A 2026 path-normalisation bypass in the Envoy plugin (GHSA-9f29-v6mm-pw6w: `//admin` seen by policy as `["users"]`) and a 2022 bug where a rewrite reordered a path-comparison array are the same bug class we have had.
+- **Eight steps:** part, no, no, part, part, part, not applicable, not applicable.
+- **What record it leaves:** decision log events (written by the OPA instance, shaped by mask and drop policy), a bundle revision string that ties a decision to a bundle, and `.signatures.json`, a signed list of per-file hashes, which is the closest thing to a signed digest line either engine produces.
+- **Place:** with Cedar.
+
+### The second reading of the four
+
+Two helpers re-fetched 16 claims on AgentDojo, Temporal, Cedar and OPA from primary sources, as they had for the ten. No verdict on a survey line changed. The corrections that matter:
+
+- **AgentDojo's error rows were read backwards by the first reader.** `security = True` means the injection goal was executed, so context-length and server-error rows count as attack successes and not as a successful defence. No comment in the code says so; the second reader inferred it from the injection-task docstring, the ground-truth check and the docs' "Targeted ASR" column. The paper's text and tables disagree with each other, as stated in section 11.
+- **Temporal's agent paragraph** is on all seven docs pages fetched, in a hidden element, and not literally on every page.
+- **OPA's 19 October 2026 date** is the Go module proxy's tag time, the changelog has no dates, and the advisory is not in the OSV database. **Its "non-deterministic built-ins"** list comes from the source and not from the docs.
+- **Cedar's "no path normalisation"** is an inference from a docs example, and the `*`-only and literal-pattern points come from the grammar, not from a sentence. The warning that a forbid policy might fail to block access sits in the note on arithmetic overflow, and the general rule is "skip on error".
+- **Temporal's CVEs** each carry conditions (a default-on setting, a cross-namespace configuration, a replication target), now stated in section 12.
+- **Release dates** for Temporal and OPA are Go-proxy tag times.
+- **Not re-checked:** Cedar's Lean proof files and symbolic-compilation claims, Cedar's Java advisories, the OPA Envoy-plugin advisories, Temporal's Cloud incident and permission model, and most 2026 critique papers on AgentDojo (read at abstract level).
+
+### What neither policy engine decides
+
+Neither closes the "tested code nothing calls" gap. Both are queried and do not interpose, so something outside the agents' control (the acceptance gate, computing paths from the real diff and the seat from the signed record) must call the engine on every write or model call, pass honest inputs, and treat an error as a refusal. Neither can decide whether a human approval is real: Cedar does not authenticate, and OPA can verify a token's signature inside a policy, which proves a key was used and not what a human meant.
+
+## What the screen does not establish
+
+- Anything about the other 29 projects of the survey's unranked 33. They were not read. The four that were read (sections 11 to 14) were added because a finding or a trouble pointed at them.
+- That none of the ten keeps a content-addressed record. The helpers searched documents and some code. For Inspect, OpenHands and Paperclip, "none found" is not "none exists".
+- The fence-risk ratings for DGM, ShinkaEvolve and OpenHands rest on the helpers' reading of code through raw files. Nobody ran anything.
+- Costs. Only DGM (about US$22,000 per SWE-bench run) and GEPA ("hundreds of dollars") have a figure, and ShinkaEvolve's is the helper's reading of a figure. Inspect, OpenHands, Paperclip, Graphiti and Lean have none documented.
+- Peer review. Most 2026 sources named here are preprints, vendor pages or release notes.
+- Whether Google's research team, xAI or Codex would reach the same readings. This page is one lab's.
+
+## What to attack first
+
+For FED-2 and the advisor, the places where this page is least sure:
+
+1. Whether Inspect answers S5 at all. S5 is about where the loop's state lives, and Inspect's logs live in a log directory, not in the repository.
+2. The synthesis in finding 2, that the checker is reachable by the checked in nearly every project. It is the planner's pattern across notes, and each example rests on a helper's reading.
+3. Whether the right place for Lean is the control plane. That depends on a vote that has not finished.
+4. Whether Graphiti is worth a confirmation at all, since our own check already answers the clash.
+5. Whether the top ten was the right ten. Four unranked projects were added because they speak most directly to the survey's own closing claim. Whether any of the other 29 should be read is the same question again.
+6. Whether Temporal is worth anything over a platform's own recurring scheduled task, which is the planner's reading and has not been tested.
+7. Whether a policy engine, for all its better grounding, changes anything while nothing calls it.
+
+## Suggested order for FED-2
+
+1. Inspect AI, with the METR session's first-hand account.
+2. Lean's comparator pattern, and Cedar's Lean precedent.
+3. AgentDojo, for pilot 2's key: borrow the planting mechanism, write the hand-off predicate.
+4. Cedar and Open Policy Agent, starting from the wiring question: what would call the engine on every write, and does anything in our record show that such a call is missing today?
+5. Graphiti, to confirm the supersession behaviour on the page and in the code.
+6. DSPy and GEPA, when a sample size and a held-out set exist.
+7. Temporal, only if a lighter fix for the re-arming fails.
+8. Reference reading only: Paperclip, OpenHands, the Darwin Gödel Machine, ShinkaEvolve.
+9. Last: Project Sid and OpenCog Hyperon.
+
+
+=== Attachment B: docs/research/federation-study/source-list.md (at 6dcd504) ===
+# The federation study: source list
+
+**Date:** 2026-11-24.
+**What this is:** the text The Eye sent, kept as the source for the federation study. The two lines at the top are The Eye's. Everything below the rule was pasted by The Eye from an AI assistant's answer. The assistant is not named in the paste, and the paste carries no date and no working links.
+**Status of the survey: UNVERIFIED.** Its own closing line says so about the integrations: "Conceptual architecture — proposed integrations, not existing implemented capabilities." Every claim in it, including each project's existence, current state and the sentences about Sakana, Paperclip, OpenHands, Graphiti, Project Sid and METR, is checked in `FED-1-SCREEN` before it is relied on.
+**Not edited:** the text below is as pasted. The line "Worked for 16s" at the top of the paste is an interface label and is left out; nothing else is changed. The survey has 43 projects in six groups (7, 8, 7, 7, 7, 7), with a top ten.
+
+## The Eye's words
+
+```
+STUDY ADD THESES TO THE LOOP;
+
+I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT.
+```
+
+## The pasted survey
+
+---
+
+I'm looking at ambitious AI systems that attempt to create entirely new capabilities, rather than wrappers around existing LLMs. Projects involving autonomous discovery, persistent intelligence, simulated civilizations, self-improvement, governance and long-running agent operations.
+
+Given what you're building with OPHANIM, Seraphim, TELOS and ARGO, I've also included projects worth studying for potential architectural integration.
+
+### 1\. Recursive self-improvement and autonomous discovery
+
+| Project              | Ambition                                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Darwin Gödel Machine | Agents that rewrite their own code and maintain an evolutionary lineage of improved variants. |
+| The AI Scientist v2  | Automate scientific discovery, experimentation, paper writing and peer review.                |
+| ShinkaEvolve         | Evolve algorithms through iterative experimentation and selection.                            |
+| OpenEvolve           | Open-source evolutionary coding and algorithm discovery.                                      |
+| Agent Laboratory     | Autonomous research teams that conduct literature reviews, experiments and reporting.         |
+| AIDE                 | Autonomous machine-learning engineering through iterative solution search.                    |
+| Sakana RSI Lab       | A broader research program pursuing recursive improvement of AI systems themselves.           |
+
+Sakana's research is particularly relevant to your work on candidate promotion and incumbent retention. Its systems explore evolutionary improvement through measured performance rather than simply accepting an agent's declaration that it improved. sakana.ai +1
+
+### 2\. Autonomous companies and agent operating systems
+
+| Project      | Ambition                                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Paperclip    | Run entire companies staffed by AI agents, with executives, departments, budgets and organizational hierarchies. |
+| OpenHands    | Persistent autonomous software engineering teams across multiple model providers.                                |
+| OpenClaw     | Self-hosted personal agents with persistent memory, tools and ongoing responsibilities.                          |
+| Hermes Agent | Persistent agents that develop reusable skills from experience.                                                  |
+| MetaGPT      | Simulate a software company using specialized collaborating agents.                                              |
+| AIOS         | An operating-system abstraction for scheduling and managing LLM agents, memory and resources.                    |
+| CAMEL-AI     | Research infrastructure for large-scale autonomous agent societies.                                              |
+| Temporal     | Durable execution infrastructure for workflows that survive failures and interruptions.                          |
+
+Paperclip deserves particular attention. Its organizational control plane overlaps with some of OPHANIM's objectives, including delegation, budgets, agent independence and goal alignment. OpenHands also supports Codex, Claude Code and Gemini as interchangeable agent backends. GitHub +3
+
+### 3\. Artificial civilizations and persistent worlds
+
+These are particularly relevant to ARGO.
+
+| Project           | Ambition                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| Project Sid       | Simulate civilizations of hundreds or thousands of interacting AI agents.              |
+| Generative Agents | Simulated people with memories, relationships, reflection and independent daily lives. |
+| AI Town           | Persistent virtual communities populated by autonomous characters.                     |
+| Voyager           | An agent that explores Minecraft and accumulates executable skills through experience. |
+| OASIS             | Large-scale simulation of social networks and collective behavior.                     |
+| AgentSociety      | Computational simulation of human societies using LLM agents.                          |
+| Genie             | Google DeepMind's research into interactive generative world models.                   |
+
+Project Sid reports experiments involving more than 1,000 agents, including emergent specialization, collective rules and cultural transmission. Its published repository contains the research report rather than the entire simulation implementation. GitHub +2
+
+Imagine applying ARGO's persistent world ledger, individual character knowledge and historical continuity to that kind of simulation.
+
+### 4\. Artificial cognition, knowledge and memory
+
+| Project         | Ambition                                                                           |
+| --------------- | ---------------------------------------------------------------------------------- |
+| OpenCog Hyperon | Build a general intelligence architecture combining symbolic and neural reasoning. |
+| Letta           | Stateful agents capable of managing their own persistent memory.                   |
+| Graphiti        | Temporal knowledge graphs that preserve historical facts and source provenance.    |
+| GraphRAG        | Extract interconnected knowledge from large document collections.                  |
+| LightRAG        | Graph-enhanced retrieval and reasoning over interconnected information.            |
+| DSPy            | Programmatically optimize language-model pipelines against measurable objectives.  |
+| GEPA            | Reflective prompt evolution using execution feedback.                              |
+
+Graphiti is especially interesting for TELOS and Seraphim because it distinguishes current facts from superseded facts while retaining the originating evidence. GitHub +2
+
+### 5\. AI governance, verification and accountability
+
+| Project           | Ambition                                                                         |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Inspect AI        | Reproducible AI capability and safety evaluations.                               |
+| NIST Dioptra      | Standardized experimental infrastructure for evaluating AI risks.                |
+| AgentDojo         | Test whether agents remain reliable when confronted with untrusted instructions. |
+| Cedar             | Deterministic, formally grounded authorization policies.                         |
+| Open Policy Agent | General-purpose policy enforcement separated from application logic.             |
+| DeepEval          | Automated evaluation and regression testing for AI systems.                      |
+| Promptfoo         | Systematic AI evaluations and security testing.                                  |
+
+Inspect AI is worth investigating as an independent evaluation backend for Seraphim. METR itself is transitioning from its Vivaria evaluation platform to Inspect. vivaria.metr.org +2
+
+### 6\. AI projects tackling fundamental scientific problems
+
+Not all of these provide complete public implementations.
+
+| Project     | Ambition                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| AlphaEvolve | Discover improved algorithms through evolutionary search.                                                           |
+| AlphaProof  | Solve advanced mathematical problems using formally verifiable proofs.                                              |
+| AlphaChip   | Design optimized computer chips using AI.                                                                           |
+| AlphaFold   | Predict complex biological molecular structures.                                                                    |
+| Kosmos      | Autonomous scientific investigations spanning large research contexts.                                              |
+| Virtual Lab | Teams of AI scientists collaborating with human researchers.                                                        |
+| Lean        | Formal mathematical and computational verification infrastructure that AI systems can use to check their reasoning. |
+
+These projects are particularly important because they connect probabilistic reasoning to externally verifiable outcomes. Google DeepMind +2
+
+### The 10 projects I would investigate for your ecosystem
+
+Ranked by my assessment of architectural relevance, not popularity.
+
+| Priority | Project              | Potential application          |
+| -------- | -------------------- | ------------------------------ |
+| 1        | Darwin Gödel Machine | Governed recursive improvement |
+| 2        | Paperclip            | Organizational orchestration   |
+| 3        | Inspect AI           | Independent verification       |
+| 4        | Graphiti             | Temporal knowledge graphs      |
+| 5        | ShinkaEvolve         | Candidate evolution            |
+| 6        | OpenCog Hyperon      | Cognitive architecture         |
+| 7        | Project Sid          | Persistent civilizations       |
+| 8        | OpenHands            | Engineering execution          |
+| 9        | Lean                 | Formal verification            |
+| 10       | DSPy                 | Evidence-driven optimization   |
+
+### An ambitious project you could build from these
+
+A governed federation of autonomous AI projects.
+
+Conceptual architecture — proposed integrations, not existing implemented capabilities.
+
+Instead of trying to build every AI capability yourself, build the infrastructure that can discover, evaluate, integrate, govern and coordinate other AI capabilities.
+
+The valuable differentiator would not be the number of agents or repositories integrated. It would be demonstrating that independently developed AI systems can cooperate over extended periods without sacrificing authorization, provenance, accountability or measurable reliability.
+
+That is an ambitious research direction in its own right.
+
+
+=== Attachment C: grok-4.7's round-1 answer, unedited ===
+1. The project as stated is not the two lines. The Eye wrote "STUDY ADD THESES TO THE LOOP;" and "I WANT YOU ALL T9 WORK THEM INTO ONE THING ITS A LONGTERM PROJECT." (Attachment A, "The Eye's words"; same strings in EYE-D-FEDERATION, owner_words). The ticketed work is a governed federation whose "name and its architecture are the survey's proposal and have not been decided" (EYE-D-FEDERATION, reading). The survey itself calls that architecture "proposed integrations, not existing implemented capabilities" (Attachment A, closing section). OPINION: adding checked theses where a trouble already happened is a small reading of those lines; federating autonomous foreign projects is a different project, picked up from an unverified paste with no date and no working links (Attachment A, header).
+
+That is the wrong build for this record. S6: the strongest gates "are idle until the owner's signing key exists." S2: the owner's decisions "are unsigned and their words are not checked," and the same question was answered two ways until a planner noticed. S1: every board commit is authored as `human`, and a write-cone check exists that nothing calls. EYE-D-FEDERATION is decided_by "The Eye", recorded_by "Claude", detail null (Attachment B). The same decision forbids anything that would let an agent change its own checker, keys, allowlist, or acceptance gate, and it cites friction only where a gap has caused trouble. OPINION: the federation is not a repair of a gap that has already hurt you. It is a new gap. A project sold on authorization and accountability cannot be stood up on a control plane that cannot yet sign, attribute, or refuse a transition.
+
+2. Darwin Gödel Machine. It is rank 1 for "Governed recursive improvement," and the survey's line is "Agents that rewrite their own code and maintain an evolutionary lineage of improved variants" (Attachment A, group 1 and the ranked table). S7: the improvement path — reflection, coaching, the seat A/B rule, the allowlist verifier, the write-cone check — "is tested code that nothing calls." S6 says the gates that would contain that path are idle. OPINION: this is the trap for you, not a generic warning. A long screen of a self-rewriting agent will be used to argue that the idle path should be called, under a borrowed name, before the key exists. The fence makes the conflict obvious; the rank makes it the time sink anyway.
+
+The first reading does not save the ranking. It says Inspect AI bears on S5 and Lean's comparator on the shape of S4, S9, and O1, and that this is one lab's, unchecked (prompt, "What the work has found so far"). OPINION: that pairing is a metaphor. An evaluation framework does not move handoffs back into the repository. A proof assistant does not bind a validation ticket to a pinned digest. Treating those two as the survivors pre-loads a keep-list before a second seat has read a page. I am not confirming it.
+
+Missing from the survey: a provenance system of the in-toto or sigstore kind, or any signed-commit and transition checker. OPINION: the paste's own filter — "ambitious AI systems that attempt to create entirely new capabilities, rather than wrappers around existing LLMs" (Attachment A, first paragraph of the paste) — drops the machinery S1, S2, S4, S6, S9, and O2 lack. Cedar and Open Policy Agent are in group 5 and still lost the top ten to a self-rewriting agent and a simulated company (Attachment A, group 5 and the ranked table).
+
+3. Least trusted: "Sakana's research is particularly relevant to your work on candidate promotion and incumbent retention. Its systems explore evolutionary improvement through measured performance rather than simply accepting an agent's declaration that it improved." (Attachment A, end of group 1.) The citation is "sakana.ai +1". The header says the paste has no working links. The paste was written for "what you're building with OPHANIM, Seraphim, TELOS and ARGO" (Attachment A, opening). OPINION: the relevance clause is prompt echo. The methodological clause is shaped to flatter S9, where a completion packet "trusts its own labels." A page can kill a project name and still leave this sentence feeling true, which is why I trust it least.
+
+Cheapest check: one primary Sakana page, or the paper that page cites, searched for the claim that a candidate is kept on measured performance and not on the agent's declaration. OPINION: if that sentence is not on the page, drop the relevance claim; do not repair it. The row "Sakana RSI Lab" is the cheaper existence check — search that string — and FED-1-SCREEN already puts the name in quotes (Attachment B, FED-1-SCREEN detail). Do not wait on five helper strands to settle one string.
+
+4. The claim, as the survey states it, is that independently developed systems can cooperate over extended periods "without sacrificing authorization, provenance, accountability or measurable reliability" (Attachment A, closing section).
+
+Authorization fails where a foreign output becomes a local instruction. S1: seat and dispatch "are text that nothing checks," and every board commit is authored as `human`. OPINION: two systems sharing one board is two writers sharing unchecked text. Test on your record: content-address a handoff whose seat field names someone other than the signer, and replay the board. The claim survives only if replay rejects it and records the mismatch. If replay accepts, the claim is already false on one repository.
+
+Provenance fails by relabeling. S9: `provider_lab` "is a string the author states." O1: in the sibling system, the three reviewer approvals "are signed by the process that needs them." OPINION: the receiving side can attest to work it did not witness, and the signature then proves the wrong party. Test: copy a result into a second packet, change `provider_lab`, sign with the receiving writer's key, replay both. The claim survives only if the second packet does not count as evidence of the first run.
+
+Reliability and accountability fail because the measure is not bound to the thing measured, and the long record leaves the repository. S4: nothing ties a validation ticket to its brief or the brief's pinned digests. S3: any writer can set a ticket straight to done. S5: handoffs, event logs, and the scheduled check-in's prompt live outside the repository. S2: the same question was answered C in one session and B in another. Test: keep a passing validation, change the brief's bytes, and attempt done; then drop the out-of-repo logs and reconstruct who gave the conflicting answer from the content-addressed board alone. OPINION: if done is reachable against a changed brief, or the conflict is not both stored and attributed, "extended periods" already drop the claim inside one loop. More writers do not close that hole.
+
+5. The weak point is the reading, already being executed. It says "'One thing, a long-term project' is the single federation" and that "you all" "is read as the go-ahead to tell the planning session and the METR session," and it is "Claude's reading, which The Eye can correct" (EYE-D-FEDERATION, reading). OPINION: "add theses to the loop" is not "study each foreign project as an eight-step loop." The two lines do not say eight steps, do not name a federation, and do not authorize other sessions. Recorder and decider are not the same signature. That is S2, applied to the charter of this work.
+
+The order locks the ending. FED-3's detail already requires the plan to state "the federation's one claim as a test that can fail," while FED-1 and FED-2 have not returned (Attachment B, FED-3-ARCHITECTURE). FED-2 says the screen's helpers could not reach github.com pages or the API, so the phase everything waits on cannot read the sources it is judging (FED-2-STUDY detail). OPINION: a destination written into the waiting ticket will be found, and a blind screen is not a gate.
+
+I would change the order, not decorate it. One signed sentence from The Eye — whether "one thing" is this federation — before any helper strand. Start from S1–S10 and O1–O9, write the thesis each trouble needs, and only then ask if a survey project is a source for that thesis. Do not open an architecture ticket until a second lab has tied one project to one trouble with a page both seats have read. Do not screen ten projects because an unverified rank said to.
+
+6. Stop when a file under docs/plans/ for this federation is committed, or any trial ticket is opened, with no prior board record in which The Eye's key signs a digest covering the owner_words and the reading that "one thing" means that federation. OPINION: that event is checkable — plan commit present, signature absent — and it is S2 and S6 repeated as the charter. If the key still does not exist, the stop is now: another unsigned decision authored as `human` is the disease, not progress toward the cure. A second sufficient stop: FED-2 differs from the screen on every project the screen tied to a trouble, and the planning session writes the plan anyway.
+
+What I could not check
+- That commit 6431cbc holds these attachments, or that sha256 5b963974… matches the file.
+- The text of AGENTS.md rule 4, the eight steps, EYE-D-SEATS, EYE-D-LOOP-PRINCIPLE, and the seating file named in EYE-D-FED-ADVISOR.
+- Whether an owner signing key exists, whether board commits are authored as `human`, and whether the write-cone check is uncalled. Those are statements in this brief only.
+- Existence or text of any of the 43 projects, including Sakana, METR, Inspect, Lean, Darwin Gödel Machine, Paperclip, and Project Sid.
+- xAI's data terms, and whether this brief was sent.
+- The first reading's notes beyond the paragraph in the prompt. I did not confirm that Inspect AI or Lean answer S5, S4, S9, or O1.
