@@ -1,0 +1,109 @@
+== 00 candidate as committed
+exit 0
+ℹ tests 15
+ℹ pass 15
+ℹ fail 0
+== 01 the candidate's tests on the BASE's schema and generator (the six new tests should be red)
+exit 1
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+✖ the same for contracting_entity_id
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+✖ an unknown extra field is still refused (additionalProperties false)
+✖ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+✖ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+✖ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+✖ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+✖ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+✖ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+✖ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+ℹ tests 15
+ℹ pass 3
+ℹ fail 12
+✖ failing tests:
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+✖ the same for contracting_entity_id
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+✖ an unknown extra field is still refused (additionalProperties false)
+✖ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+✖ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+✖ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+✖ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+✖ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+✖ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+✖ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+35:  required: ["record_id", "engagement_id", "contracting_entity_id", "engageme
+59:      if: { required: ["verification_status"], properties: { verification_sta
+69:      if: { required: ["finding_kind"], properties: { finding_kind: { enum: [
+128:    { if: { required: ["engagement_type"], properties: { engagement_type: { 
+136:    { if: { required: ["engagement_type"], properties: { engagement_type: { 
+138:    { if: { required: ["engagement_type"], properties: { engagement_type: { 
+== 02 mutation m1-engagement_id-not-required
+tests exit 1
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+ℹ tests 15
+ℹ pass 13
+ℹ fail 2
+✖ failing tests:
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+== 02 mutation m2-contracting_entity_id-not-required
+tests exit 1
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ the same for contracting_entity_id
+ℹ tests 15
+ℹ pass 13
+ℹ fail 2
+✖ failing tests:
+✖ the generator reproduces audit_record.v1.json byte for byte
+✖ the same for contracting_entity_id
+== 02 mutation m3-engagement_id-no-pattern
+tests exit 1
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+ℹ tests 15
+ℹ pass 14
+ℹ fail 1
+✖ failing tests:
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+== 02 mutation m4-contracting_entity_id-no-pattern
+tests exit 1
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+ℹ tests 15
+ℹ pass 14
+ℹ fail 1
+✖ failing tests:
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+== 03 edge values: the ID grammar on the three implementations
+exit 0
+   engagement_id          "a"                mini=true ajv=true py=true
+   engagement_id          "A9"               mini=true ajv=true py=true
+   engagement_id          "0"                mini=true ajv=true py=true
+   engagement_id          ".a"               mini=false ajv=false py=false
+   engagement_id          "-a"               mini=false ajv=false py=false
+   engagement_id          "_a"               mini=false ajv=false py=false
+   engagement_id          ":a"               mini=false ajv=false py=false
+   engagement_id          "a b"              mini=false ajv=false py=false
+   engagement_id          "a\n"              mini=false ajv=false py=false
+   engagement_id          "a\r"              mini=false ajv=false py=false
+   engagement_id          "\na"              mini=false ajv=false py=false
+   engagement_id          "a\t"              mini=false ajv=false py=false
+   engagement_id          "é"                mini=false ajv=false py=false
+   engagement_id          "aé"               mini=false ajv=false py=false
+   engagement_id          "a "               mini=false ajv=false py=false
+   engagement_id          "a b"              mini=false ajv=false py=false
+   engagement_id          "٣"                mini=false ajv=false py=false
+   engagement_id          "a٣"               mini=false ajv=false py=false
+   engagement_id          "ａ"                mini=false ajv=false py=false
+   engagement_id          "aaa…(128)"        mini=true ajv=true py=true
+   engagement_id          "aaa…(129)"        mini=false ajv=false py=false
+   engagement_id          "a.b:c_d-e"        mini=true ajv=true py=true
+   engagement_id          "a..b"             mini=true ajv=true py=true
+   engagement_id          "xxx…(128)"        mini=true ajv=true py=true
+   engagement_id          123                mini=false ajv=false py=false
+   engagement_id          null               mini=false ajv=false py=false
+   engagement_id          true               mini=false ajv=false py=false
+   engagement_id          ["a"]              mini=false ajv=false py=false
+   engagement_id          {"a":1}            mini=false ajv=false py=false
+disagreements between implementations: 0; both fields behave identically: true

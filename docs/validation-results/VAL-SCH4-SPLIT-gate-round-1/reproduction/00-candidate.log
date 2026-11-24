@@ -1,0 +1,23 @@
+✔ the generator reproduces audit_record.v1.json byte for byte (1.311634ms)
+✔ --check passes on the committed schema and fails on one edited by hand, naming the file (114.892151ms)
+✔ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (310.629603ms)
+✔ the same for contracting_entity_id (385.960803ms)
+✔ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (1448.823581ms)
+✔ an unknown extra field is still refused (additionalProperties false) (306.966436ms)
+✔ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs) (304.293207ms)
+✔ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation (4.970624ms)
+✔ exactly the engagement record that matches engagement_type, and nothing in the other two places (3.548598ms)
+✔ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them (7.01565ms)
+✔ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it (6.227182ms)
+✔ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue (7.646554ms)
+✔ retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here (0.478497ms)
+✔ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B) (3.246992ms)
+✔ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each (457.179745ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3613.120611

@@ -1,0 +1,282 @@
+✖ the generator reproduces audit_record.v1.json byte for byte (2.3096ms)
+✔ --check passes on the committed schema and fails on one edited by hand, naming the file (142.516408ms)
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (152.875414ms)
+✖ the same for contracting_entity_id (150.128183ms)
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (205.988878ms)
+✖ an unknown extra field is still refused (additionalProperties false) (221.548001ms)
+✖ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs) (223.374719ms)
+✖ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation (3.717883ms)
+✔ exactly the engagement record that matches engagement_type, and nothing in the other two places (5.941442ms)
+✖ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them (5.702437ms)
+✖ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it (4.152976ms)
+✖ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue (1.97433ms)
+✔ retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here (0.753184ms)
+✖ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B) (4.410145ms)
+✖ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each (389.562348ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 3
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1888.677039
+
+✖ failing tests:
+
+test at tests/schemas-audit-record-gen.test.mjs:16:1
+✖ the generator reproduces audit_record.v1.json byte for byte (2.3096ms)
+  AssertionError [ERR_ASSERTION]: generator schema required must include engagement_id
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record-gen.test.mjs:19:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:158:1
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (152.875414ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should accept valid record
+  
+  false !== true
+  
+      at assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:138:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:160:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:167:1
+✖ the same for contracting_entity_id (150.128183ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should accept valid record
+  
+  false !== true
+  
+      at assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:138:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:169:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:176:1
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (205.988878ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should accept valid record
+  
+  false !== true
+  
+      at assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:138:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:178:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:194:1
+✖ an unknown extra field is still refused (additionalProperties false) (221.548001ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should accept valid record
+  
+  false !== true
+  
+      at assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:138:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:196:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:202:1
+✖ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs) (223.374719ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should accept valid record
+  
+  false !== true
+  
+      at assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:138:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:205:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:212:1
+✖ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation (3.717883ms)
+  AssertionError [ERR_ASSERTION]: THIRD_PARTY_COVERED_AUDIT
+  + actual - expected
+  
+  + [
+  +   '$: unexpected field engagement_id',
+  +   '$: unexpected field contracting_entity_id'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:220:33)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '$: unexpected field engagement_id', '$: unexpected field contracting_entity_id' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:234:1
+✖ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them (5.702437ms)
+  AssertionError [ERR_ASSERTION]: the agency's standards and a professional-standards exception may be named
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:242:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:247:1
+✖ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it (4.152976ms)
+  AssertionError [ERR_ASSERTION]: an unknown date is null, not guessed
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:252:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:260:1
+✖ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue (1.97433ms)
+  AssertionError [ERR_ASSERTION]: enacted, applies, established, operative: met
+  + actual - expected
+  
+  + [
+  +   '$: unexpected field engagement_id',
+  +   '$: unexpected field contracting_entity_id'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:264:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '$: unexpected field engagement_id', '$: unexpected field contracting_entity_id' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:293:1
+✖ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B) (4.410145ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:297:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:303:1
+✖ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each (389.562348ms)
+  AssertionError [ERR_ASSERTION]: 410 of 410 invalid
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:320:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

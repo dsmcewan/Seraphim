@@ -1,0 +1,61 @@
+✖ the generator reproduces audit_record.v1.json byte for byte (1.991072ms)
+✔ --check passes on the committed schema and fails on one edited by hand, naming the file (163.200487ms)
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (335.406458ms)
+✔ the same for contracting_entity_id (376.184144ms)
+✔ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (1496.255838ms)
+✔ an unknown extra field is still refused (additionalProperties false) (312.390152ms)
+✔ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs) (316.37782ms)
+✔ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation (4.23927ms)
+✔ exactly the engagement record that matches engagement_type, and nothing in the other two places (3.644119ms)
+✔ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them (7.685465ms)
+✔ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it (5.888025ms)
+✔ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue (6.893369ms)
+✔ retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here (0.422576ms)
+✔ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B) (2.777232ms)
+✔ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each (504.81716ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3840.466826
+
+✖ failing tests:
+
+test at tests/schemas-audit-record-gen.test.mjs:16:1
+✖ the generator reproduces audit_record.v1.json byte for byte (1.991072ms)
+  AssertionError [ERR_ASSERTION]: generator schema required must include engagement_id
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record-gen.test.mjs:19:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/schemas-audit-record.test.mjs:158:1
+✖ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (335.406458ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should refuse: missing engagement_id
+  
+  true !== false
+  
+      at assertRefusedRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:149:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:164:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,314 @@
+c3da92353d71065e14c7fb2faddae4b0844e8231
+f4f5c7bb4e687959a90413a90afb7795e360bb43
+schemas/drafts/README.md
+schemas/drafts/audit_record.v1.json
+schemas/drafts/gen-audit-record.mjs
+tests/fuzz/schema-fuzz.mjs
+tests/schemas-audit-record-gen.test.mjs
+tests/schemas-audit-record.test.mjs
+ac3be17a15c7f4c02364a7f142e5c500c2cd58cbdb3f9fbeeb1031d5e4fd4ffe  schemas/drafts/audit_record.v1.json
+f68f54cd123635c1db33608fcc4743b7a1550db8fe69bf4411310811a04573d6  schemas/drafts/README.md
+81000277bde5546a651dfc475e24e71f39efafaaeb157f7c658f00e2936b45c5  schemas/drafts/signed-bytes.mjs
+16ed3fce3e380d22146a2e5c69a57e140a9a14acdc6569151c5b6b0d70829b31  schemas/drafts/gen-audit-record.mjs
+c7840e83f783849ebde9978e2513bf1f3a6cb5189c81dbe215877a3f1948a8b0  tests/schemas-audit-record.test.mjs
+7dfa6eda4fb63d35ab4eadc8d782a8d464c426206f39a908a99a5b872d6c254c  tests/lib/mini-schema.mjs
+80a30b70eff6140826be43e651a8f34971dc1d4d304ce62b24a89d9026f9b413  tests/cross/jsonschema_check.py
+0f073387fd91b72c7750d032970cb0caa19187fcf2b141891010aa6dd48371e3  tests/schemas-ajv.test.mjs
+87d413c7df534e147d8882b557a3bd1b6ebd915431824ca38548f1ce91dfe890  tests/schemas-audit-record-gen.test.mjs
+57b6aa10d45bf5279a86326b2014ca5ea25d29f3a0a202aa7b4fa4c26a67c5cc  tests/fuzz/schema-fuzz.mjs
+Supplied base files match the parent commit
+v22.23.4
+verifier future operative [] expected
+verifier proposed ["f2: CA_AB_1405 is PROPOSED_GUIDANCE, which grounds no legal obligation"] expected
+verifier voluntary ["f2: CA_AB_1405 is SERAPHIM_VOLUNTARY, which grounds no legal obligation"] expected
+verifier executive ["f2: CA_AB_1405 is EXECUTIVE_DIRECTION, which grounds no legal obligation"] expected
+verifier not applicable ["f2: CA_AB_1405 applicability is NOT_APPLICABLE"] expected
+verifier applicability unknown ["f2: CA_AB_1405 applicability is NOT_ESTABLISHED"] expected
+verifier reading unknown ["f2: CA_AB_1405 is NOT_ESTABLISHED"] expected
+verifier unchecked ["f2: CA_AB_1405's exceptions were not checked"] expected
+verifier future later ["f2: CA_AB_1405 is not operative by the record's issue"] expected
+verifier future unknown ["f2: CA_AB_1405 is not operative by the record's issue"] expected
+verifier operative later [] UNEXPECTED
+verifier operative unknown [] UNEXPECTED
+verifier conditional [] UNEXPECTED
+verifier references PASS
+retention PASS
+signature PASS
+reference verifier accepts an invalid record signature
+generator exact bytes PASS
+reference verifier accepts zero retention and evidence without ledger input
+reference verifier throws RangeError on schema-valid issue timestamp 8640000000001
+internal record with an established statutory obligation and explicit compliance claim accepted
+extra toString expected false mini true Ajv false Python false
+extra constructor expected false mini true Ajv false Python false
+extra __proto__ expected false mini true Ajv false Python false
+full-record cases 146 disagreements 3
+Date matrix JS count and valid 4620009 3652426
+Date matrix Python jsonschema 4.26.0 count and valid 4620009 3652426
+TAP version 13
+# Subtest: the generator reproduces audit_record.v1.json byte for byte
+ok 1 - the generator reproduces audit_record.v1.json byte for byte
+  ---
+  duration_ms: 1.784507
+  type: 'test'
+  ...
+# Subtest: --check passes on the committed schema and fails on one edited by hand, naming the file
+ok 2 - --check passes on the committed schema and fails on one edited by hand, naming the file
+  ---
+  duration_ms: 106.14408
+  type: 'test'
+  ...
+# Subtest: a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+ok 3 - a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+  ---
+  duration_ms: 304.647382
+  type: 'test'
+  ...
+# Subtest: the same for contracting_entity_id
+ok 4 - the same for contracting_entity_id
+  ---
+  duration_ms: 298.65281
+  type: 'test'
+  ...
+# Subtest: a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+ok 5 - a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+  ---
+  duration_ms: 1508.242377
+  type: 'test'
+  ...
+# Subtest: an unknown extra field is still refused (additionalProperties false)
+ok 6 - an unknown extra field is still refused (additionalProperties false)
+  ---
+  duration_ms: 329.651085
+  type: 'test'
+  ...
+# Subtest: changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+ok 7 - changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+  ---
+  duration_ms: 316.437999
+  type: 'test'
+  ...
+# Subtest: the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+ok 8 - the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+  ---
+  duration_ms: 5.217509
+  type: 'test'
+  ...
+# Subtest: exactly the engagement record that matches engagement_type, and nothing in the other two places
+ok 9 - exactly the engagement record that matches engagement_type, and nothing in the other two places
+  ---
+  duration_ms: 6.962232
+  type: 'test'
+  ...
+# Subtest: a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+ok 10 - a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+  ---
+  duration_ms: 9.978389
+  type: 'test'
+  ...
+# Subtest: authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+ok 11 - authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+  ---
+  duration_ms: 8.406898
+  type: 'test'
+  ...
+# Subtest: the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+ok 12 - the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+  ---
+  duration_ms: 7.483118
+  type: 'test'
+  ...
+# Subtest: retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here
+ok 13 - retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here
+  ---
+  duration_ms: 0.417293
+  type: 'test'
+  ...
+# Subtest: the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+ok 14 - the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+  ---
+  duration_ms: 4.160457
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+ok 15 - Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+  ---
+  duration_ms: 465.729522
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3659.971593
+TAP version 13
+# Subtest: the generator reproduces audit_record.v1.json byte for byte
+not ok 1 - the generator reproduces audit_record.v1.json byte for byte
+  ---
+  duration_ms: 2.736758
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record-gen.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'generator schema required must include engagement_id'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record-gen.test.mjs:19:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+not ok 2 - a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0)
+  ---
+  duration_ms: 180.791335
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mini-schema should accept valid record
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:138:10)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:160:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    node:internal/test_runner/test:981:31
+    node:internal/process/task_queues:149:7
+    AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+  ...
+# Subtest: the same for contracting_entity_id
+not ok 3 - the same for contracting_entity_id
+  ---
+  duration_ms: 156.838246
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:167:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mini-schema should accept valid record
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:138:10)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:169:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+not ok 4 - a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern
+  ---
+  duration_ms: 144.264332
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:176:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mini-schema should accept valid record
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:138:10)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:178:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an unknown extra field is still refused (additionalProperties false)
+not ok 5 - an unknown extra field is still refused (additionalProperties false)
+  ---
+  duration_ms: 142.567405
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:194:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mini-schema should accept valid record
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:138:10)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:196:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+not ok 6 - changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs)
+  ---
+  duration_ms: 177.085902
+  type: 'test'
+  location: '/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    mini-schema should accept valid record
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    assertValidRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:138:10)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8/.codex-validation/base-check/tests/schemas-audit-record.test.mjs:205:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1113.794874

@@ -1,0 +1,47 @@
+✔ the generator reproduces audit_record.v1.json byte for byte (1.2557ms)
+✔ --check passes on the committed schema and fails on one edited by hand, naming the file (110.581279ms)
+✔ a record missing engagement_id is refused by all three implementations (tests/lib/mini-schema.mjs, Ajv, Python jsonschema 4.26.0) (386.915645ms)
+✔ the same for contracting_entity_id (287.553866ms)
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (292.468719ms)
+✔ an unknown extra field is still refused (additionalProperties false) (300.993565ms)
+✔ changing engagement_id changes the record's signed bytes (schemas/drafts/signed-bytes.mjs) (345.404613ms)
+✔ the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation (6.619523ms)
+✔ exactly the engagement record that matches engagement_type, and nothing in the other two places (6.98995ms)
+✔ a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them (10.403391ms)
+✔ authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it (7.010605ms)
+✔ the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue (11.267022ms)
+✔ retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here (0.585393ms)
+✔ the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B) (4.47759ms)
+✔ Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each (466.033738ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2514.857149
+
+✖ failing tests:
+
+test at tests/schemas-audit-record.test.mjs:176:1
+✖ a value with a space, a leading punctuation mark, or over 128 characters is refused by the ID pattern (292.468719ms)
+  AssertionError [ERR_ASSERTION]: mini-schema should refuse: engagement_id with invalid value
+  
+  true !== false
+  
+      at assertRefusedRecord (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:149:10)
+      at TestContext.<anonymous> (file:///tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/wt-t8b/tests/schemas-audit-record.test.mjs:189:7)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

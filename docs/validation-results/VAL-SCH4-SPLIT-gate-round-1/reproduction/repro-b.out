@@ -1,0 +1,22 @@
+c3da92353d71065e14c7fb2faddae4b0844e8231
+node: v22.23.4 / v24.22.1
+schemas/drafts/audit_record.v1.json: 10000 cases, 1935 valid, 8065 invalid, 0 disagreement(s)
+proposals/router-allowlist/router_allowlist.v1.json: 10000 cases, 1223 valid, 8777 invalid, 0 disagreement(s)
+total disagreements: 0
+fuzz exit 0
+== 05-npm-test-node22
+# tests 301
+# pass 301
+# fail 0
+# tests 337
+# pass 337
+# fail 0
+exit 0
+== 06-npm-test-node24
+ℹ tests 301
+ℹ pass 301
+ℹ fail 0
+ℹ tests 337
+ℹ pass 337
+ℹ fail 0
+exit 0

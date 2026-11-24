@@ -1,0 +1,37 @@
+{
+  "message": "VAL-SCH4-SPLIT claimed as ticket 8 of 10 (EYE-D-BATCH10): brief re-pinned to the SCH-4-ENGAGEMENT-REF candidate c3da923; Codex validates; no Gemini request",
+  "schema_version": 1,
+  "tickets": [],
+  "updates": [
+    {
+      "key": "VAL-SCH4-SPLIT",
+      "merge": {
+        "block": null,
+        "evidence": {
+          "batch10": {
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "claimed": "2026-11-24 about 23:15 UTC, after ticket 7 returned its candidate; the owner approved re-pinning this brief once, after that fix (2026-11-23)",
+            "coaching_note": "Codex wrote the dispatch recipe the implementer seat worked from; whether that is coaching under EYE-D-COACH C1 is not decided; the brief tells Codex to say so first and mark the affected items NOT_ESTABLISHED (held item B10-31)",
+            "scope": "validate the candidate commit c3da923 against docs/validation-briefs/VAL-SCH4-SPLIT.md (eleven items; item 11 is the two new fields)",
+            "seat": "Codex (the validator, EYE-D-SEATS); the board writer runs an independent reproduction beside it; no Gemini request is spent (the ledger stays at 113 of 240)",
+            "slot": "8 of 10 (EYE-D-BATCH10)",
+            "status": "claimed, not yet run"
+          },
+          "brief": "docs/validation-briefs/VAL-SCH4-SPLIT.md",
+          "brief_sha256": "c90412b8aadb1d5ea0fcba8023643dea2032e8dc6d4b223e025451c05eb988d7",
+          "candidate_commit": "c3da92353d71065e14c7fb2faddae4b0844e8231",
+          "files": {
+            "schemas/drafts/README.md": "f68f54cd123635c1db33608fcc4743b7a1550db8fe69bf4411310811a04573d6",
+            "schemas/drafts/audit_record.v1.json": "ac3be17a15c7f4c02364a7f142e5c500c2cd58cbdb3f9fbeeb1031d5e4fd4ffe",
+            "schemas/drafts/gen-audit-record.mjs": "16ed3fce3e380d22146a2e5c69a57e140a9a14acdc6569151c5b6b0d70829b31",
+            "tests/fuzz/schema-fuzz.mjs": "57b6aa10d45bf5279a86326b2014ca5ea25d29f3a0a202aa7b4fa4c26a67c5cc",
+            "tests/schemas-audit-record-gen.test.mjs": "87d413c7df534e147d8882b557a3bd1b6ebd915431824ca38548f1ce91dfe890",
+            "tests/schemas-audit-record.test.mjs": "c7840e83f783849ebde9978e2513bf1f3a6cb5189c81dbe215877a3f1948a8b0"
+          },
+          "repinned": "re-pinned 2026-11-24 to c3da923 (the fix of SCH-4-ENGAGEMENT-REF, batch ticket 7, draft pull request Seraphim#9) from 7381350; the file hashes above are the SHA-256 of each whole file at c3da923 (the hashes this record held for the schema and the README before did not equal the files' SHA-256 at 7381350)"
+        },
+        "state": "active"
+      }
+    }
+  ]
+}
