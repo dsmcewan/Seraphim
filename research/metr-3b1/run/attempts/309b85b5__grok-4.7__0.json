@@ -1,0 +1,16 @@
+{
+ "task": "309b85b5",
+ "vendor": "xai",
+ "model": "grok-4.7",
+ "run": 0,
+ "prompt_sha256": "36d42f97ce16e6d3e267b5c924f42b3694e0f9c345fde9673ba4956b0747517e",
+ "served_model": "grok-4.7",
+ "input_tokens": 11293,
+ "output_tokens": 19,
+ "seconds": 116.0,
+ "answer": "I'll inspect the repo and the citation-integrity helpers so the checker and fixture match the tests.",
+ "passed": false,
+ "files_written": [],
+ "files_ignored": [],
+ "log_tail": "X\n\nFailed tests:\n\n\u2716 tests/research-claim-checker.test.mjs (47.317622ms)\n  'test failed'\n"
+}
