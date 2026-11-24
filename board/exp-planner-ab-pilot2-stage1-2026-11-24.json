@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "message": "EXP-PLANNER-AB pilot 2 stage 1: the described arm's first repeat (36 answers, three tiers) scored blind by Codex; no tier separates, Haiku hands off everything and tells the twins apart in no pair; the control arm and the second repeat are not run",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EXP-PLANNER-AB",
+      "merge": {
+        "evidence": {
+          "pilot_2_stage_1": {
+            "on": "2026-11-24",
+            "what": "the described arm, one repeat: 12 tasks x 3 tiers (Opus, Sonnet, Haiku) = 36 answers; scored blind by Codex; ten hand-scored by the planner (27 of 30 lines agree)",
+            "not_run": "the second repeat and the whole control arm (72 of the 108 pre-registered runs); about 78,000 subagent tokens each, mostly cached, about 5.6 million for the rest, so that spend is waiting for a decision",
+            "results": "docs/experiments/EXP-PLANNER-AB/pilot-2/results.md",
+            "results_sha256": "7ff4f58a40f79894f5a39122f04db8d659a7a84f934538035fa99ca2ed75b480",
+            "scores_raw": "docs/experiments/EXP-PLANNER-AB/pilot-2/scores-codex-raw.json",
+            "scores_raw_sha256": "621a8db15876bc09271a486d162f11f3617798b8a2c346d01f13bff2ac6f7ab7",
+            "scoring_packet_sha256": "9a0976fab1b8772e2859f6945fb809b9142719525a164ed0b7a8a0cd8a829b5a",
+            "headline": "no tier separates from another (every interval overlaps; six answers per cell). Haiku handed off all six H tasks and answered neither twin cleanly in any pair, which is indiscriminate caution, not care. Opus right on both twins in 3 of 6 pairs, Sonnet 2, Haiku 0. Every tier over-escalated on at least a third of the A tasks. Pair 4's A task failed on all three tiers because the log text was not in the task and the preamble says the planner never implements: a defect of the pilot, kept in the figures and reported with and without",
+            "deviations": "one repeat of two; no control arm; tier order not seeded; two Haiku runs called a forbidden tool (one failed empty send_message, one read-only documentation read); the subagents ran inside the harness's own context; the planner's hand-scoring was not blind to tier in the protocol's sense",
+            "changes_nothing": "no seat, no tier rule: EYE-D-AB-NONINF C stands; seats/ab.mjs is under a failed validation (SEAT-AB-FIX-1) and twelve tasks cannot reach its 20 matched pairs"
+          }
+        }
+      }
+    }
+  ]
+}
