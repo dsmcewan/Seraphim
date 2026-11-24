@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-ROLE-CARDS A decided (restore the two lines); EYE-D-AB-NONINF C confirmed over the B given elsewhere; PROVENANCE-ROLE-CARDS ready",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "EYE-D-ROLE-CARDS",
+      "merge": {
+        "state": "done",
+        "block": null,
+        "decision": {
+          "content": "Restore the two description lines, so all seven role cards are byte-identical to OPHANIM 4e5cdd2 and need no diverged entry in PROVENANCE.json.",
+          "option": "A",
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-24",
+          "owner_words": "A AND C",
+          "put_as": "Claude's check-in report of 2026-11-24 00:47 UTC, which asked (1) the EYE-D-AB-NONINF conflict between C (chosen 2026-11-23) and B (chosen in the planning session at 00:35 UTC, where only A and B were shown), and (2) EYE-D-ROLE-CARDS, A or B",
+          "reading": "Claude read 'A' as the answer to the role-card question, the only one asked with letters A and B",
+          "recorded_by": "Claude",
+          "starts": [
+            "PROVENANCE-ROLE-CARDS"
+          ]
+        }
+      }
+    },
+    {
+      "key": "PROVENANCE-ROLE-CARDS",
+      "merge": {
+        "state": "ready",
+        "block": null,
+        "plan": {
+          "goal": "Every copied role card is listed in PROVENANCE.json with its OPHANIM 4e5cdd2 source and SHA-256, as EYE-D-ROLE-CARDS decides.",
+          "measure": "npm test green; the provenance check passes",
+          "notes": [
+            "PROVENANCE.json is pinned by VAL-KG's brief, so that brief is re-pinned after this lands",
+            "card files change only under option A, by restoring the two lines from OPHANIM 4e5cdd2"
+          ],
+          "planned_by": "Claude (planner)",
+          "planned_on": "2026-11-24",
+          "send_back": "a completion packet built with node scripts/completion-packet.mjs build, then Codex validates",
+          "team": "one Neon lead with one agent",
+          "tests_first": [
+            "the provenance check fails while the seven files are unlisted, and passes once they are",
+            "under option A, each file's SHA-256 equals OPHANIM 4e5cdd2's; under option B, the two changed files appear in diverged with this ticket, and the other five match"
+          ],
+          "write_cone": [
+            "PROVENANCE.json",
+            "pantheon/.agents/agents/pantheon-fact-checker/agent.md",
+            "pantheon/.agents/agents/pantheon-implementer/agent.md",
+            "pantheon/.agents/agents/pantheon-planner/agent.md",
+            "pantheon/.agents/agents/pantheon-reviewer-agent/agent.md",
+            "pantheon/.agents/agents/pantheon-reviewer/agent.md",
+            "pantheon/.agents/agents/pantheon-scout/agent.md",
+            "pantheon/.agents/agents/pantheon-unit-worker/agent.md"
+          ],
+          "decided": "EYE-D-ROLE-CARDS A: restore the two lines from OPHANIM 4e5cdd2, then list all seven files in PROVENANCE.json with their sources and SHA-256, with no diverged entries"
+        }
+      }
+    },
+    {
+      "key": "EYE-D-AB-NONINF",
+      "merge": {
+        "decision": {
+          "condition": "until it shows it can escalate appropriately",
+          "content": "Option C: a smaller, cheaper model may take bounded helper work inside a seat (sweeps, drafts, checks), never the seat's own judgment, until it shows it escalates appropriately: that it recognizes work beyond its bounds and hands it back rather than answering it. Moving to B, a no-worse path for a seat's own work, waits on that showing.",
+          "decided_by": "The Eye",
+          "decided_ts": "2026-11-23",
+          "option": "C",
+          "owner_words": "C\nUntil it shows it cam esculate appropriately",
+          "put_as": "Claude's message proposing EXP-PLANNER-AB, which asked A, B or C and recommended C",
+          "recorded_by": "Claude",
+          "starts": [
+            "EXP-PLANNER-AB (as the escalation test)"
+          ],
+          "confirmed": {
+            "on": "2026-11-24",
+            "owner_words": "A AND C",
+            "put_as": "Claude's check-in report of 2026-11-24 00:47 UTC, which asked (1) the EYE-D-AB-NONINF conflict between C (chosen 2026-11-23) and B (chosen in the planning session at 00:35 UTC, where only A and B were shown), and (2) EYE-D-ROLE-CARDS, A or B",
+            "outcome": "C stands. The planning session's B (2026-11-24 00:35 UTC, put with only A and B shown) is not adopted. Its margin proposal (f8da308) stays a proposal, for The Eye to take up if a smaller model later shows it escalates appropriately.",
+            "recorded_by": "Claude"
+          }
+        }
+      }
+    }
+  ]
+}
