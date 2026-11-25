@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "message": "Batch 11 ticket 10 (RES-XAI-TERMS) left unclaimed: its two x.ai pages answer HTTP 403 from the board writer's container and the host environment (Cloudflare), the owner chose to leave it unclaimed; nothing dispatched, nothing spent",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "RES-XAI-TERMS",
+      "merge": {
+        "evidence": {
+          "batch11": {
+            "slot": "10 of 10 (EYE-D-BATCH11): UNCLAIMED",
+            "status": "unclaimed: the ticket's two pages cannot be read; nothing was dispatched and nothing was spent",
+            "probe": "2026-11-25 about 02:36 UTC, free check by curl: https://x.ai/legal/terms-of-service-enterprise and https://x.ai/api/changelog both returned HTTP 403 with 5,654 bytes, from the board writer's container and from the host environment (run by the Ophanim session); https://docs.x.ai/build/enterprise returned 200 (318,964 bytes). All three carried 'server: cloudflare' and no proxy-error header: the refusal looks like x.ai's own site protection, not the network proxy. A retry with a browser User-Agent was refused by the Ophanim session's permission check and not made.",
+            "owner_answer": "The owner chose option A, as relayed by the METR session: 'A' (leave ticket 10 unclaimed and say so in the summary). Option B (the owner saves the two pages and supplies them as files) and option C (run it anyway to record the 403s again) were not chosen.",
+            "reading": "The directive's rule for a ticket that cannot start: it stays unclaimed, is reported as unclaimed, and frees no slot."
+          }
+        }
+      }
+    }
+  ]
+}

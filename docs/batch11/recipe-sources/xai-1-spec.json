@@ -1,0 +1,56 @@
+{
+ "key": "XAI-1",
+ "ordinal": 8,
+ "round": 1,
+ "base": "68106067bd103ee20ca8783e3266d30ae217c354",
+ "batch": "batch11",
+ "floor": 0,
+ "role": "builder",
+ "cap": 40,
+ "seat_timeout": 1500,
+ "max_output_tokens": 200000,
+ "required_commits": [
+  "5b1472344c25023af43b90783c1157168929c7fb",
+  "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "0676e717a9adc0ead6244fc090a642cc7ff84f0b"
+ ],
+ "cone": [
+  "seats/xai/xai-seat.mjs",
+  "tests/xai-seat.test.mjs"
+ ],
+ "cone_reading": "The board gives this ticket's cone as `seats/xai/` and the glob `tests/xai-*.test.mjs`; the candidate gate takes a file or a directory ending in `/`, not a glob (B11-3). The board writer's reading: the launcher `seats/xai/xai-seat.mjs` named in the ticket's goal and one test file, `tests/xai-seat.test.mjs`; the other tickets of the xAI plan use other file names in the same directory (`adversarial-reviewer.md`, `review_result.v1.json`, `guard.mjs`).",
+ "ticket_tests": [
+  "env -u NODE_PATH node --test tests/xai-seat.test.mjs"
+ ],
+ "flag": "New files only: `seats/xai/xai-seat.mjs` and `tests/xai-seat.test.mjs`. No change to `pantheon/src/sdk/adapter.mjs` or any file listed in `PROVENANCE.json`, no change to `package.json` or `package-lock.json`, no new dependency, and no network connection to api.x.ai from any test. Nothing here activates anything: `activation_authority: NONE`.",
+ "seat_plan_file": "/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/b11/xai-1-plan-builder.md",
+ "omit_team": true,
+ "sources": [
+  "docs/plans/2026-11-24-xai-review-seat.md",
+  "pantheon/src/sdk/adapter.mjs",
+  "pantheon/bin/agy-seat.mjs"
+ ],
+ "extra_sections": [],
+ "usage_rel": "docs/batch11/gemini-usage.XAI-1.jsonl",
+ "usage_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "outcomes_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "ledger_rows_text": "0 rows and 0 lines: both files are empty, so each digest is the SHA-256 of the empty string",
+ "not_established_extra": [
+  [
+   "Authority",
+   "The ticket's text says nothing is built until The Eye answers EYE-D-XAI-SEAT. The board's record of that decision was made by a vote of three Claude sessions; the owner then accepted its five answers (\"accept the five EYE-D-XAI-SEAT answers\", relayed by the METR session, recorded as EYE-D-XAI-SEAT-ACCEPTED). The candidate is a draft: it activates nothing and calls no xAI endpoint."
+  ],
+  [
+   "A real xAI request",
+   "No real request to xAI is made by the ticket or its tests; whether the launcher works against the live API is not established."
+  ],
+  [
+   "The openai package",
+   "The `openai` package is not installed in the repository; the launcher imports it lazily at the edge and the tests use a fake. A run against the live API needs the package, which is a dependency decision for The Eye."
+  ],
+  [
+   "The builder role",
+   "Not established for this ticket: that 18 tool calls, 40 requests and 200,000 output tokens suit it."
+  ]
+ ]
+}
