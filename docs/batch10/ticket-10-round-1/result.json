@@ -1,0 +1,30 @@
+{
+ "ok": false,
+ "role": "fact-checker",
+ "model": "gemini-3.7-flash",
+ "runtime": {
+  "python": "3.13.18",
+  "executable": "/tmp/seraphim-bug-replay-base.QM1jnZDj/scratch/agy-venv/bin/python",
+  "sdk": {
+   "module": "google.antigravity",
+   "status": "installed",
+   "distribution": "google-antigravity",
+   "version": "0.1.24",
+   "path": "/tmp/seraphim-bug-replay-base.QM1jnZDj/scratch/agy-venv/lib/python3.13/site-packages/google/antigravity"
+  }
+ },
+ "error": "AntigravityExecutionError: Harness process exited with code -9.\nHarness stderr:\nERROR: logging before google.Init: I1124 23:56:04.531527       8 auth_store.go:199] Using file-based secret storage at /tmp/seraphim-bug-replay-base.QM1jnZDj/output/home/.config/antigravity/plugin-secrets.json\nERROR: logging before google.Init: I1124 23:56:04.531556       8 auth_store.go:199] Using file-based secret storage at /tmp/seraphim-bug-replay-base.QM1jnZDj/output/home/.config/antigravity/plugin-secrets.json\nERROR: logging before google.Init: E1125 00:01:04.761447      45 stream_handler.go:103] error encountered while processing planner output: Error 502, Message: upstream request failed, Status: 502 Bad Gateway, Details: []\nERROR: logging before google.Init: I1125 00:01:04.762383      45 planner_generator.go:359] Encountered retryable api error. retrying in 4s. Error (The model is currently unreachable.): Error 502, Message: upstream request failed, Status: 502 Bad Gateway, Details: []: Error 502, Message: upstream request failed, Status: 502 Bad Gateway, Details: []\nERROR: logging before google.Init: E1125 00:01:08.766086      45 errorreport.go:307] Error 502, Message: upstream request failed, Status: 502 Bad Gateway, Details: []: Error 502, Message: upstream request failed, Status: 502 Bad Gateway, Details: []",
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 6,
+  "admitted": 6,
+  "refused": [],
+  "failed_after_charge": [],
+  "outcomes": 6,
+  "root_session": "-1208573174869553001",
+  "closed": false
+ }
+}

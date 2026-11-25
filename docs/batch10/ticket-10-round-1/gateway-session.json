@@ -1,0 +1,315 @@
+{
+ "ok": false,
+ "exit": 3,
+ "stopped": false,
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 6,
+  "admitted": 6,
+  "refused": [],
+  "failed_after_charge": [],
+  "outcomes": 6,
+  "root_session": "-1208573174869553001",
+  "closed": true
+ },
+ "billing": {
+  "policy": {
+   "digest": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+   "metered_gemini_failover": {
+    "enabled": false,
+    "budget": null,
+    "source": "default: absent, off"
+   },
+   "gemini_api_primary": {
+    "enabled": true,
+    "budget": 240,
+    "source": "flag --gemini-api-primary 240"
+   }
+  },
+  "where": "/home/user/Seraphim/docs/batch10/gemini-usage.jsonl",
+  "rows": [
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#1",
+     "seq": 1,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 1,
+    "used_before": 120,
+    "remaining_after": 119,
+    "at": "2026-11-24T23:56:04.564Z"
+   },
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#2",
+     "seq": 2,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 2,
+    "used_before": 121,
+    "remaining_after": 118,
+    "at": "2026-11-25T00:01:08.781Z"
+   },
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#3",
+     "seq": 3,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 3,
+    "used_before": 122,
+    "remaining_after": 117,
+    "at": "2026-11-25T00:05:45.503Z"
+   },
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#4",
+     "seq": 4,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 4,
+    "used_before": 123,
+    "remaining_after": 116,
+    "at": "2026-11-25T00:05:49.562Z"
+   },
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#5",
+     "seq": 5,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 5,
+    "used_before": 124,
+    "remaining_after": 115,
+    "at": "2026-11-25T00:06:28.087Z"
+   },
+   {
+    "schema": "ophanim.gemini-billing/v1",
+    "kind": "primary",
+    "setting": "gemini_api_primary",
+    "vendor": "agy_google",
+    "model": "gemini-3.7-flash",
+    "purpose": "agy-seat standalone",
+    "role": "fact-checker",
+    "transport": "sdk",
+    "source": "flag --gemini-api-primary 240",
+    "budget": 240,
+    "policy": "sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f",
+    "identity": {
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "request_id": "seat-20804267-6b95-426e-9653-0fb29f88bf4a#6",
+     "seq": 6,
+     "method": "streamGenerateContent",
+     "sdk_session": "-1208573174869553001"
+    },
+    "lineage": {
+     "launcher": "bin/agy-seat.mjs",
+     "pid": 458,
+     "seat": {
+      "vendor": "agy_google",
+      "model": "gemini-3.7-flash",
+      "role": "fact-checker"
+     },
+     "gateway_session": "seat-20804267-6b95-426e-9653-0fb29f88bf4a",
+     "parent_session": "-1208573174869553001",
+     "conversation": "root",
+     "subagent_session": null,
+     "attributed_by": "sdk sessionId"
+    },
+    "request": 6,
+    "used_before": 125,
+    "remaining_after": 114,
+    "at": "2026-11-25T00:06:44.601Z"
+   }
+  ],
+  "refusals": []
+ },
+ "jail": {
+  "kind": "bwrap",
+  "hidden": [
+   {
+    "path": "/root",
+    "kind": "dir",
+    "why": "the controller's HOME, and every credential location under it (~/.config/gcloud: the ADC file and the gcloud config; ~/.gemini: the Antigravity CLI's state and login)"
+   }
+  ],
+  "visible": [
+   "/tmp/seraphim-bug-replay-base.QM1jnZDj/scratch/agy-venv"
+  ],
+  "writable": [
+   "/home/user/Seraphim",
+   "/tmp/seraphim-bug-replay-base.QM1jnZDj/output"
+  ],
+  "home": "/tmp/seraphim-bug-replay-base.QM1jnZDj/output/home",
+  "env": [
+   "HOME",
+   "HTTPS_PROXY",
+   "NO_PROXY",
+   "PANTHEON_AGY_GATEWAY_TOKEN",
+   "PANTHEON_AGY_GATEWAY_URL",
+   "PATH",
+   "SHELL",
+   "SSL_CERT_FILE",
+   "TERM",
+   "TMPDIR",
+   "https_proxy",
+   "no_proxy"
+  ],
+  "dropped": [
+   "NODE_EXTRA_CA_CERTS",
+   "TMPDIR",
+   "XDG_DATA_DIRS"
+  ],
+  "network": "shared (retained: sdk-jail-egress)",
+  "descriptors": {
+   "passed": [
+    0,
+    1,
+    2
+   ],
+   "closer": "src/agy/fd-exec.mjs: a single-threaded python3 closes every descriptor above 2 before bwrap"
+  }
+ },
+ "teardown": {
+  "home": "/tmp/seraphim-bug-replay-base.QM1jnZDj/output/home",
+  "removed": true
+ }
+}

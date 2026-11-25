@@ -1,0 +1,188 @@
+diff --git a/tests/board-replay.test.mjs b/tests/board-replay.test.mjs
+index 2958b32..b059611 100644
+--- a/tests/board-replay.test.mjs
++++ b/tests/board-replay.test.mjs
+@@ -5,31 +5,119 @@
+ // order on a copy of the store, and compares the result with the committed board, ticket by ticket.
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+-import { execFileSync } from "node:child_process";
+-import { mkdtempSync, rmSync } from "node:fs";
++import { execFileSync, spawnSync } from "node:child_process";
++import { mkdtempSync, rmSync, cpSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join, resolve, dirname } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { replayPlan, rebuild, compareBoards, boardItems } from "../scripts/board-replay.mjs";
+ 
+ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+-// The base this branch merged (ccr-731cf5c5-fu8h7g at 0676e71). Its board ref is where this branch's writes start.
+-const BASE = "0676e717a9adc0ead6244fc090a642cc7ff84f0b";
+-const hasBase = () => { try { execFileSync("git", ["-C", REPO, "cat-file", "-e", `${BASE}^{commit}`]); return true; } catch { return false; } };
++// Fallback base this branch merged (ccr-731cf5c5-fu8h7g at 0676e71).
++const FALLBACK_BASE = "0676e717a9adc0ead6244fc090a642cc7ff84f0b";
+ 
+-test("the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file", () => {
+-  assert.ok(hasBase(), `this test needs the repository's history back to ${BASE}`);
+-  const plan = replayPlan({ repo: REPO, from: BASE });
++export function getDefaultRemoteRef(repo = REPO) {
++  try {
++    const sym = execFileSync("git", ["-C", repo, "symbolic-ref", "refs/remotes/origin/HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
++    if (sym) return sym;
++  } catch {}
++  for (const ref of ["refs/remotes/origin/main", "origin/main", "refs/remotes/origin/master", "origin/master"]) {
++    try {
++      execFileSync("git", ["-C", repo, "rev-parse", "--verify", ref], { stdio: "ignore" });
++      return ref;
++    } catch {}
++  }
++  return null;
++}
++
++export function resolveBase(repo = REPO) {
++  const env = process.env.SERAPHIM_BOARD_REPLAY_BASE || process.env.BOARD_REPLAY_BASE;
++  if (env && env.trim()) return env.trim();
++
++  const remoteRef = getDefaultRemoteRef(repo);
++  if (remoteRef) {
++    try {
++      const mb = execFileSync("git", ["-C", repo, "merge-base", "HEAD", remoteRef], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
++      if (mb) return mb;
++    } catch {}
++  }
++  return FALLBACK_BASE;
++}
++
++export function hasBase(repo = REPO, base = resolveBase(repo)) {
++  if (!base) return false;
++  try {
++    execFileSync("git", ["-C", repo, "cat-file", "-e", `${base}^{commit}`], { stdio: "ignore" });
++    return true;
++  } catch {
++    return false;
++  }
++}
++
++export function missingBaseSentence(base = resolveBase(REPO)) {
++  return `Board replay base ${base} is missing; fetch it with 'git fetch origin ${base}' (or git fetch --unshallow) to run the replay measure.`;
++}
++
++test("base: clone made with --depth 1 reports the missing base in one sentence and does not fail the suite for an unrelated reason", () => {
++  const dir = mkdtempSync(join(tmpdir(), "board-replay-depth1-"));
++  try {
++    execFileSync("git", ["clone", "--depth", "1", REPO, dir], { stdio: "ignore" });
++    cpSync(resolve(dirname(fileURLToPath(import.meta.url)), "board-replay.test.mjs"), join(dir, "tests/board-replay.test.mjs"));
++    const env = { ...process.env };
++    delete env.NODE_TEST_CONTEXT;
++    const r = spawnSync(process.execPath, [join(dir, "tests/board-replay.test.mjs")], {
++      cwd: dir,
++      env,
++      encoding: "utf8",
++    });
++    const output = (r.stdout ?? "") + (r.stderr ?? "");
++    assert.match(output, /missing/i, "reports the missing base");
++    assert.match(output, /fetch/i, "names how to fetch it");
++    assert.equal(r.status, 0, "does not fail the suite for an unrelated reason");
++  } finally {
++    rmSync(dir, { recursive: true, force: true });
++  }
++});
++
++test("base: environment override names a commit that exists and the replay measure runs against it", () => {
++  const dummyCommit = execFileSync("git", ["-C", REPO, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
++  const prev = process.env.SERAPHIM_BOARD_REPLAY_BASE;
++  try {
++    process.env.SERAPHIM_BOARD_REPLAY_BASE = dummyCommit;
++    const resolved = resolveBase(REPO);
++    assert.equal(resolved, dummyCommit);
++  } finally {
++    if (prev !== undefined) process.env.SERAPHIM_BOARD_REPLAY_BASE = prev;
++    else delete process.env.SERAPHIM_BOARD_REPLAY_BASE;
++  }
++});
++
++test("the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file", (t) => {
++  const base = resolveBase(REPO);
++  if (!hasBase(REPO, base)) {
++    const msg = missingBaseSentence(base);
++    console.log(msg);
++    t.skip(msg);
++    return;
++  }
++  const plan = replayPlan({ repo: REPO, from: base });
+   assert.deepEqual(plan.problems, []);
+   assert.ok(plan.steps.length >= 23, `${plan.steps.length} writes`);
+   assert.ok(plan.steps.some(s => s.file === "board/bug-report-2026-11-23.json"), "the write whose file was committed on the base, not the branch, is in the plan");
+   assert.equal(new Set(plan.steps.map(s => s.file)).size, plan.steps.length, "no file is applied twice");
+ });
+ 
+-test("the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket", () => {
++test("the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket", (t) => {
++  const base = resolveBase(REPO);
++  if (!hasBase(REPO, base)) {
++    const msg = missingBaseSentence(base);
++    console.log(msg);
++    t.skip(msg);
++    return;
++  }
+   const dir = mkdtempSync(join(tmpdir(), "board-replay-"));
+   try {
+-    const plan = replayPlan({ repo: REPO, from: BASE });
++    const plan = replayPlan({ repo: REPO, from: base });
+     const r = rebuild({ repo: REPO, plan, dir });
+     assert.deepEqual(r.failures, [], "every file replays");
+     const committed = boardItems(join(REPO, "board/store")), rebuilt = boardItems(r.root);
+@@ -38,7 +126,14 @@ test("the measure: the board rebuilt from the base's ref and the plan equals the
+   } finally { rmSync(dir, { recursive: true, force: true }); }
+ });
+ 
+-test("a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan", () => {
++test("a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan", (t) => {
++  const base = resolveBase(REPO);
++  if (!hasBase(REPO, base)) {
++    const msg = missingBaseSentence(base);
++    console.log(msg);
++    t.skip(msg);
++    return;
++  }
+   const a = [{ key: "A", state: "ready", cid: "x" }, { key: "B", state: "done", cid: "y" }];
+   assert.deepEqual(compareBoards(a, [{ key: "A", state: "active", cid: "z" }, { key: "C", state: "done", cid: "w" }]), [
+     { key: "A", kind: "differs", fields: ["cid", "state"] }, { key: "B", kind: "missing" }, { key: "C", kind: "extra" }]);
+@@ -49,8 +144,36 @@ test("a difference is reported, naming the ticket and the field; a write with no
+     execFileSync("cp", ["-r", join(REPO, "board/store"), copy]);
+     execFileSync(process.execPath, [join(REPO, "scripts/board.mjs"), "update", "--key", "EYE-D-REPLAY", "--detail", "changed with the CLI"],
+       { env: { ...process.env, SERAPHIM_BOARD_ROOT: copy, SERAPHIM_NO_DASHBOARD: "1" }, stdio: "ignore" });
+-    const writes = replayPlan({ repo: REPO, from: BASE, store: copy });
++    const writes = replayPlan({ repo: REPO, from: base, store: copy });
+     assert.match(JSON.stringify(writes.problems), /no import file/);
+     assert.match(JSON.stringify(writes.problems), /update EYE-D-REPLAY/);
+   } finally { rmSync(dir, { recursive: true, force: true }); }
+ });
++
++test("deleting an import file from the branch makes the replay measure fail", (t) => {
++  const base = resolveBase(REPO);
++  if (!hasBase(REPO, base)) {
++    const msg = missingBaseSentence(base);
++    console.log(msg);
++    t.skip(msg);
++    return;
++  }
++  const dir = mkdtempSync(join(tmpdir(), "board-replay-del-"));
++  try {
++    const fakeRepo = join(dir, "repo");
++    cpSync(REPO, fakeRepo, {
++      recursive: true,
++      filter: (src) => !src.includes(".git") && !src.includes("node_modules"),
++    });
++    execFileSync("ln", ["-s", join(REPO, ".git"), join(fakeRepo, ".git")]);
++    const plan = replayPlan({ repo: REPO, from: base });
++    const target = plan.steps.find(s => s.file !== "board/bug-report-2026-11-23.json");
++    assert.ok(target, "found a branch import file");
++    rmSync(join(fakeRepo, target.file), { force: true });
++    const p = replayPlan({ repo: fakeRepo, from: base });
++    assert.ok(p.problems.length > 0, "problems reported when import file is deleted");
++    assert.ok(p.problems.some(pr => pr.code === "NO_FILE"), "problem code is NO_FILE");
++  } finally {
++    rmSync(dir, { recursive: true, force: true });
++  }
++});
