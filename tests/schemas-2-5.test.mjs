@@ -54,19 +54,30 @@ const mandate = () => ({ mandate_id: "m-0002", originator_principal_id: CONTROLL
 // The mandate m-0002 delegates from (EYE-D-SCH2 M4 B).
 const parentMandate = () => ({ ...mandate(), mandate_id: "m-0001", originator_principal_id: EYE, parent_mandate_id: null, allowed_write_globs: ["src/**"],
   forbidden_globs: ["controller/**"], reversibility_ceiling: "EXTERNAL_CALL", max_spend_micros: 10000000, attempt_token: "0".repeat(32), expires_ts_epoch: 1795380495 });
-// What a child must narrow, checked against its parent record (M4 B): a verifier check JSON Schema cannot state. A glob
+// What a child must narrow, checked against its parent record (M4 B, EYE-D-M4-STRICT): a verifier check JSON Schema cannot state.
+// A child mandate must be strictly narrower than its parent in at least one dimension (globs, forbidden paths, expiry,
+// reversibility ceiling, route policy, spend cap); narrows() refuses a child whose authority equals its parent's. A glob
 // covers another when they are equal, or when it is a directory prefix "d/**" and the other lies under "d/".
 const CEILINGS = ["READ_ONLY", "REVERSIBLE_WORKTREE", "EXTERNAL_CALL", "CONTROL_PLANE_PROPOSAL"];
 const covers = (p, g) => p === g || (p.endsWith("/**") && g.startsWith(p.slice(0, -2)));
-const narrows = (child, parent) => [
-  ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
-  ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
-  ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
-  ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
-  ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
-  ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
-  ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
-];
+const narrows = (child, parent) => {
+  const strictlyNarrower =
+    child.expires_ts_epoch < parent.expires_ts_epoch ||
+    CEILINGS.indexOf(child.reversibility_ceiling) < CEILINGS.indexOf(parent.reversibility_ceiling) ||
+    child.max_spend_micros < parent.max_spend_micros ||
+    parent.allowed_write_globs.some(p => !child.allowed_write_globs.some(c => covers(c, p))) ||
+    child.forbidden_globs.some(c => !parent.forbidden_globs.some(p => covers(p, c)));
+  return [
+    ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
+    ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
+    ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
+    ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
+    ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
+    ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
+    ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
+    ...(strictlyNarrower ? [] : ["mandate: child authority must be strictly narrower than parent (strict-subset rule)"]),
+  ];
+};
 
 // ---- SCH-3 LedgerEvidenceLine (item 4) ----
 const LEDGER = "ledger_line.v1.json";
@@ -422,4 +433,70 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
     const py = JSON.parse(run.stdout);
     for (const c of cases) assert.equal(py[c.name], check(s, c.record).length === 0, `${file} / ${c.name}: python=${py[c.name]}`);
   }
+});
+
+test("narrows(child, parent) on a child that copies its parent's authority with a new mandate id and token returns a violation naming the strict-subset rule", () => {
+  const child = { ...parentMandate(), mandate_id: "m-0002", parent_mandate_id: "m-0001", attempt_token: TOKEN };
+  const errs = narrows(child, parentMandate());
+  assert.ok(errs.some(e => e.includes("strict-subset")), "must return a violation naming the strict-subset rule");
+});
+
+test("a child narrower in exactly one dimension, any of the six, passes", () => {
+  const parent = { ...parentMandate(), allowed_write_globs: ["src/**", "docs/**"] };
+  const base = { ...parent, mandate_id: "m-0002", parent_mandate_id: "m-0001", attempt_token: TOKEN };
+  assert.ok(narrows(base, parent).some(e => e.includes("strict-subset")));
+
+  // Exactly one dimension narrower, any of the six:
+  // 1. allowed_write_globs subpath
+  assert.deepEqual(narrows({ ...base, allowed_write_globs: ["src/crypto/**", "docs/**"] }, parent), []);
+  // 2. allowed_write_globs fewer globs
+  assert.deepEqual(narrows({ ...base, allowed_write_globs: ["src/**"] }, parent), []);
+  // 3. forbidden_globs more paths forbidden
+  assert.deepEqual(narrows({ ...base, forbidden_globs: ["controller/**", "telos/**"] }, parent), []);
+  // 4. expires_ts_epoch earlier expiry
+  assert.deepEqual(narrows({ ...base, expires_ts_epoch: parent.expires_ts_epoch - 1 }, parent), []);
+  // 5. reversibility_ceiling lower ceiling
+  assert.deepEqual(narrows({ ...base, reversibility_ceiling: "REVERSIBLE_WORKTREE" }, parent), []);
+  // 6. max_spend_micros lower spend cap
+  assert.deepEqual(narrows({ ...base, max_spend_micros: parent.max_spend_micros - 1 }, parent), []);
+});
+
+test("a test reads every maxItems, uniqueItems and minLength the four in-scope schemas enforce and finds each stated in the README, so a cap added later without a README line fails", () => {
+  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
+  const inScope = ["agent_identity_chain.v1.json", "mandate_envelope.v1.json", "ledger_line.v1.json", "model_route_policy.v1.json"];
+  const findCaps = (s, path = "") => {
+    const res = [];
+    if (!s || typeof s !== "object") return res;
+    for (const kw of ["maxItems", "uniqueItems", "minLength"]) {
+      if (kw in s) res.push({ path, kw, val: s[kw] });
+    }
+    for (const [k, v] of Object.entries(s.properties ?? {})) {
+      res.push(...findCaps(v, k));
+    }
+    return res;
+  };
+  let count = 0;
+  for (const f of inScope) {
+    const s = load(f);
+    const caps = findCaps(s);
+    for (const { path, kw, val } of caps) {
+      count++;
+      assert.ok(readme.includes(path), `${f} property ${path} must be named in README.md`);
+      if (kw === "maxItems") {
+        assert.ok(readme.includes(String(val)), `${f} ${path} maxItems ${val} must be in README.md`);
+      } else if (kw === "uniqueItems") {
+        assert.ok(readme.includes("unique") || readme.includes("uniqueItems"), `${f} ${path} uniqueItems must be in README.md`);
+      } else if (kw === "minLength") {
+        assert.ok(readme.includes(String(val)), `${f} ${path} minLength ${val} must be in README.md`);
+      }
+    }
+  }
+  assert.ok(count > 0, "found enforced caps");
+});
+
+test('covers("src/**", "src/.private") is true, and the README states that ** includes hidden files and that patterns are not shell globs', () => {
+  assert.equal(covers("src/**", "src/.private"), true);
+  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
+  assert.ok(readme.includes("hidden files") && readme.includes("**"), "README states that ** includes hidden files");
+  assert.ok(readme.includes("not shell globs"), "README states that patterns are not shell globs");
 });
