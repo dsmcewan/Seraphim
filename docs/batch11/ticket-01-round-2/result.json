@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "role": "builder",
+ "model": "gemini-3.7-flash",
+ "runtime": {
+  "python": "3.13.18",
+  "executable": "/tmp/seraphim-sch-fix-v11.9UyWF4O9/scratch/agy-venv/bin/python",
+  "sdk": {
+   "module": "google.antigravity",
+   "status": "installed",
+   "distribution": "google-antigravity",
+   "version": "0.1.24",
+   "path": "/tmp/seraphim-sch-fix-v11.9UyWF4O9/scratch/agy-venv/lib/python3.13/site-packages/google/antigravity"
+  }
+ },
+ "text": "",
+ "structured_output": null,
+ "usage": {
+  "prompt_token_count": 212978,
+  "candidates_token_count": 2651,
+  "thoughts_token_count": 60190,
+  "cached_content_token_count": 122352,
+  "total_token_count": 275819
+ },
+ "stop_reason": "StopReason.MAX_OUTPUT_TOKENS_EXCEEDED",
+ "conversation_id": "a658229187d301feebdbc8a9671604ce",
+ "tool_calls": 3,
+ "subagent_calls": 0,
+ "thought_chars": 73222,
+ "duration_s": 412.25,
+ "stream_note": null,
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 3,
+  "admitted": 3,
+  "refused": [],
+  "failed_after_charge": [],
+  "outcomes": 3,
+  "root_session": "-1849456637306053689",
+  "closed": false
+ }
+}

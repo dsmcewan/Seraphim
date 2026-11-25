@@ -1,0 +1,143 @@
+diff --git a/docs/batch11/gemini-usage.jsonl b/docs/batch11/gemini-usage.jsonl
+index e69de29..02982a8 100644
+--- a/docs/batch11/gemini-usage.jsonl
++++ b/docs/batch11/gemini-usage.jsonl
+@@ -0,0 +1,3 @@
++{"schema":"ophanim.gemini-billing/v1","kind":"primary","setting":"gemini_api_primary","vendor":"agy_google","model":"gemini-3.7-flash","purpose":"agy-seat standalone","role":"builder","transport":"sdk","source":"flag --gemini-api-primary 240","budget":240,"policy":"sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f","identity":{"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","request_id":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec#1","seq":1,"method":"streamGenerateContent","sdk_session":"-1849456637306053689"},"lineage":{"launcher":"bin/agy-seat.mjs","pid":491,"seat":{"vendor":"agy_google","model":"gemini-3.7-flash","role":"builder"},"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","parent_session":"-1849456637306053689","conversation":"root","subagent_session":null,"attributed_by":"sdk sessionId"},"request":1,"used_before":0,"remaining_after":239,"at":"2026-11-25T01:22:46.086Z"}
++{"schema":"ophanim.gemini-billing/v1","kind":"primary","setting":"gemini_api_primary","vendor":"agy_google","model":"gemini-3.7-flash","purpose":"agy-seat standalone","role":"builder","transport":"sdk","source":"flag --gemini-api-primary 240","budget":240,"policy":"sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f","identity":{"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","request_id":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec#2","seq":2,"method":"streamGenerateContent","sdk_session":"-1849456637306053689"},"lineage":{"launcher":"bin/agy-seat.mjs","pid":491,"seat":{"vendor":"agy_google","model":"gemini-3.7-flash","role":"builder"},"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","parent_session":"-1849456637306053689","conversation":"root","subagent_session":null,"attributed_by":"sdk sessionId"},"request":2,"used_before":1,"remaining_after":238,"at":"2026-11-25T01:28:34.650Z"}
++{"schema":"ophanim.gemini-billing/v1","kind":"primary","setting":"gemini_api_primary","vendor":"agy_google","model":"gemini-3.7-flash","purpose":"agy-seat standalone","role":"builder","transport":"sdk","source":"flag --gemini-api-primary 240","budget":240,"policy":"sha256:e51563362aa6fc828690197334657a4b17291162173f8b7e3a2db661b1d3a77f","identity":{"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","request_id":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec#3","seq":3,"method":"streamGenerateContent","sdk_session":"-1849456637306053689"},"lineage":{"launcher":"bin/agy-seat.mjs","pid":491,"seat":{"vendor":"agy_google","model":"gemini-3.7-flash","role":"builder"},"gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","parent_session":"-1849456637306053689","conversation":"root","subagent_session":null,"attributed_by":"sdk sessionId"},"request":3,"used_before":2,"remaining_after":237,"at":"2026-11-25T01:28:39.490Z"}
+diff --git a/docs/batch11/gemini-usage.jsonl.outcomes.jsonl b/docs/batch11/gemini-usage.jsonl.outcomes.jsonl
+index e69de29..cfb98bb 100644
+--- a/docs/batch11/gemini-usage.jsonl.outcomes.jsonl
++++ b/docs/batch11/gemini-usage.jsonl.outcomes.jsonl
+@@ -0,0 +1,3 @@
++{"schema":"pantheon.gateway-outcome/v1","gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","seq":1,"at":"2026-11-25T01:22:46.083Z","class":"aux","type":null,"session":"-1849456637306053689","model":"gemini-3.7-flash","verb":"streamGenerateContent","forwarded":true,"status":200,"refusal":null,"provider_status":null,"served_model":"gemini-3.8-flash","usage":{"prompt_token_count":34135,"candidates_token_count":1622,"thoughts_token_count":50744,"total_token_count":86501},"ms":348502,"charged":true,"thought_summaries":"gateway","answered":true}
++{"schema":"pantheon.gateway-outcome/v1","gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","seq":2,"at":"2026-11-25T01:28:34.646Z","class":"aux","type":null,"session":"-1849456637306053689","model":"gemini-3.7-flash","verb":"streamGenerateContent","forwarded":true,"status":200,"refusal":null,"provider_status":null,"served_model":"gemini-3.8-flash","usage":{"prompt_token_count":88188,"cached_content_token_count":34172,"candidates_token_count":78,"thoughts_token_count":143,"total_token_count":88409},"ms":3868,"charged":true,"thought_summaries":"gateway","answered":true}
++{"schema":"pantheon.gateway-outcome/v1","gateway_session":"seat-c6d2c378-5451-4ec6-8fd2-9e5d541a85ec","seq":3,"at":"2026-11-25T01:28:39.485Z","class":"aux","type":null,"session":"-1849456637306053689","model":"gemini-3.7-flash","verb":"streamGenerateContent","forwarded":true,"status":200,"refusal":null,"provider_status":null,"served_model":"gemini-3.8-flash","usage":{"prompt_token_count":90655,"cached_content_token_count":88180,"candidates_token_count":951,"thoughts_token_count":9303,"total_token_count":100909},"ms":58651,"charged":true,"thought_summaries":"gateway","answered":true}
+diff --git a/tests/schemas-2-5.test.mjs b/tests/schemas-2-5.test.mjs
+index 98e4b63..3e74444 100644
+--- a/tests/schemas-2-5.test.mjs
++++ b/tests/schemas-2-5.test.mjs
+@@ -58,15 +58,24 @@ const parentMandate = () => ({ ...mandate(), mandate_id: "m-0001", originator_pr
+ // covers another when they are equal, or when it is a directory prefix "d/**" and the other lies under "d/".
+ const CEILINGS = ["READ_ONLY", "REVERSIBLE_WORKTREE", "EXTERNAL_CALL", "CONTROL_PLANE_PROPOSAL"];
+ const covers = (p, g) => p === g || (p.endsWith("/**") && g.startsWith(p.slice(0, -2)));
+-const narrows = (child, parent) => [
+-  ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
+-  ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
+-  ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
+-  ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
+-  ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
+-  ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
+-  ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
+-];
++const narrows = (child, parent) => {
++  const isStrictlyNarrower =
++    child.expires_ts_epoch < parent.expires_ts_epoch ||
++    CEILINGS.indexOf(child.reversibility_ceiling) < CEILINGS.indexOf(parent.reversibility_ceiling) ||
++    child.max_spend_micros < parent.max_spend_micros ||
++    !parent.allowed_write_globs.every(p => child.allowed_write_globs.some(c => covers(c, p))) ||
++    !child.forbidden_globs.every(c => parent.forbidden_globs.some(p => covers(p, c)));
++  return [
++    ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
++    ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
++    ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
++    ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
++    ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
++    ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
++    ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
++    ...(isStrictlyNarrower ? [] : ["authority: must be strictly narrower than parent (strict-subset rule, EYE-D-M4-STRICT)"]),
++  ];
++};
+ 
+ // ---- SCH-3 LedgerEvidenceLine (item 4) ----
+ const LEDGER = "ledger_line.v1.json";
+@@ -287,6 +296,88 @@ test("SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry,
+   for (const f of ["allowed_write_globs", "forbidden_globs", "expires_ts_epoch", "reversibility_ceiling", "route_policy_id", "max_spend_micros"]) assert.match(p[f].description, /M4 B/, f);
+ });
+ 
++test("SignedMandateEnvelope: narrows() enforces strict subset in at least one dimension (EYE-D-M4-STRICT)", () => {
++  // A child that copies its parent's authority with a new mandate id and token returns a violation naming the strict-subset rule
++  const equalChild = {
++    ...parentMandate(),
++    mandate_id: "m-0002",
++    attempt_token: TOKEN,
++    parent_mandate_id: parentMandate().mandate_id,
++  };
++  const equalErrs = narrows(equalChild, parentMandate());
++  assert.ok(
++    equalErrs.some(e => /strict-subset|strictly narrower/i.test(e)),
++    "equal authority child must return a violation naming the strict-subset rule"
++  );
++
++  // A child narrower in exactly one dimension, any of the six, passes
++  const baseChild = () => ({
++    ...parentMandate(),
++    mandate_id: "m-0002",
++    attempt_token: TOKEN,
++    parent_mandate_id: parentMandate().mandate_id,
++  });
++
++  // 1. allowed_write_globs narrower (fewer globs / subpath)
++  assert.deepEqual(narrows({ ...baseChild(), allowed_write_globs: ["src/crypto/**"] }, parentMandate()), []);
++  // 2. forbidden_globs narrower (forbids more)
++  assert.deepEqual(narrows({ ...baseChild(), forbidden_globs: ["controller/**", "telos/**"] }, parentMandate()), []);
++  // 3. expires_ts_epoch narrower (earlier)
++  assert.deepEqual(narrows({ ...baseChild(), expires_ts_epoch: parentMandate().expires_ts_epoch - 3600 }, parentMandate()), []);
++  // 4. reversibility_ceiling narrower (lower)
++  assert.deepEqual(narrows({ ...baseChild(), reversibility_ceiling: "REVERSIBLE_WORKTREE" }, parentMandate()), []);
++  // 5. max_spend_micros narrower (less)
++  assert.deepEqual(narrows({ ...baseChild(), max_spend_micros: parentMandate().max_spend_micros - 1000 }, parentMandate()), []);
++});
++
++test("README states every maxItems, uniqueItems and minLength the four in-scope schemas enforce", () => {
++  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
++  const inScopeFiles = [
++    "agent_identity_chain.v1.json",
++    "mandate_envelope.v1.json",
++    "ledger_line.v1.json",
++    "model_route_policy.v1.json",
++  ];
++  const findCaps = (schema, path = "") => {
++    if (!schema || typeof schema !== "object") return [];
++    const caps = [];
++    if (schema.maxItems !== undefined) caps.push({ path, keyword: "maxItems", value: schema.maxItems });
++    if (schema.uniqueItems !== undefined) caps.push({ path, keyword: "uniqueItems", value: schema.uniqueItems });
++    if (schema.minLength !== undefined) caps.push({ path, keyword: "minLength", value: schema.minLength });
++    for (const [k, v] of Object.entries(schema.properties ?? {})) {
++      caps.push(...findCaps(v, path ? `${path}.${k}` : k));
++    }
++    return caps;
++  };
++  const allCaps = inScopeFiles.flatMap(f => findCaps(load(f)).map(c => ({ file: f, ...c })));
++  assert.ok(allCaps.length > 0, "schemas must have caps");
++  for (const { file, path, keyword, value } of allCaps) {
++    if (keyword === "maxItems") {
++      assert.ok(
++        readme.includes(path) && (readme.includes(String(value)) || readme.includes(`maxItems ${value}`)),
++        `${file} property ${path} has maxItems ${value}, which must be stated in README`
++      );
++    } else if (keyword === "uniqueItems") {
++      assert.ok(
++        readme.includes(path) && (readme.includes("unique") || readme.includes("uniqueItems")),
++        `${file} property ${path} has uniqueItems, which must be stated in README`
++      );
++    } else if (keyword === "minLength") {
++      assert.ok(
++        readme.includes(path) && readme.includes(String(value)),
++        `${file} property ${path} has minLength ${value}, which must be stated in README`
++      );
++    }
++  }
++});
++
++test("covers: src/** includes hidden files, and README states ** includes hidden files and patterns are not shell globs (EYE-D-M3-PATHS)", () => {
++  assert.equal(covers("src/**", "src/.private"), true);
++  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
++  assert.ok(/includes hidden files/i.test(readme), "README must state that ** includes hidden files");
++  assert.ok(/not shell globs/i.test(readme), "README must state that patterns are not shell globs");
++});
++
+ test("LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule", () => {
+   assert.deepEqual(load(LEDGER).properties.event_kind.enum, EVENT_KINDS);
+   for (const k of EVENT_KINDS) if (k !== "EYE_DECISION") assert.deepEqual(verifyLine({ ...line(), event_kind: k }), [], k);

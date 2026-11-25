@@ -1,0 +1,57 @@
+{
+ "key": "ALLOWLIST-FIX-V1",
+ "round": 2,
+ "ordinal": 2,
+ "base": "68106067bd103ee20ca8783e3266d30ae217c354",
+ "batch": "batch11",
+ "floor": 0,
+ "required_commits": [
+  "5b1472344c25023af43b90783c1157168929c7fb",
+  "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "0676e717a9adc0ead6244fc090a642cc7ff84f0b"
+ ],
+ "cone": [
+  "proposals/router-allowlist/router_allowlist.v1.json",
+  "proposals/router-allowlist/allowlist.mjs",
+  "proposals/router-allowlist/README.md",
+  "tests/router-allowlist.test.mjs"
+ ],
+ "cone_reading": "",
+ "ticket_tests": [
+  "env -u NODE_PATH node --test tests/router-allowlist.test.mjs"
+ ],
+ "flag": "Flag VAL-ALLOWLIST for re-pinning after the fix commit. Its brief edits are outside the write cone.",
+ "seat_plan_file": "/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/b11/allowlist-fix-v1-plan-builder.md",
+ "sources": [
+  "proposals/router-allowlist/router_allowlist.v1.json",
+  "proposals/router-allowlist/allowlist.mjs",
+  "proposals/router-allowlist/README.md",
+  "tests/router-allowlist.test.mjs",
+  "proposals/acceptance-gate/gate.mjs",
+  "proposals/router-allowlist/amend.mjs"
+ ],
+ "extra_sections": [
+  {
+   "title": "The two decisions this ticket applies",
+   "body": "- **EYE-D-AL1** (option A, decided by The Eye on 2026-11-23): The router trusts only an unbroken chain of roster versions, each signed with The Eye's key, back to the first version The Eye signs. It refuses any version whose predecessor does not verify, and records each accepted head in the gate's hash-chained log, so a rollback or a rival history is visible.\n- **EYE-D-AL3** (option A, decided by The Eye on 2026-11-23): Each approved lab has its own destination host; the verifier refuses two approved labs on one host, so the quorum counts distinct providers. A shared platform can be added later only by a signed amendment."
+  }
+ ],
+ "not_established_extra": [
+  [
+   "Round 1",
+   "Round 1 ended with three requests none answered (502, 502, upstream failure), each cut near 300 s or failed upstream; the base now carries the gateway keepalive, which kept ticket 1's 348 s first request alive."
+  ],
+  [
+   "The builder role",
+   "The builder role has carried one real request (ticket 1 of this batch): its file tools wrote in the jail. Not established for this ticket: that the role card's rules agree with this brief; that 40 calls and 200,000 output tokens (thinking included) suit it. Ticket 1's seat stopped at the launcher's default budget of 60,000 output tokens after a first request that spent about 50,700 tokens thinking (348 s); this launch sets the budget to 200,000 and the seat limit to 1500 s."
+  ]
+ ],
+ "role": "builder",
+ "cap": 40,
+ "seat_timeout": 1500,
+ "max_output_tokens": 200000,
+ "usage_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "outcomes_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "ledger_rows_text": "0 rows and 0 lines: both files are empty, so each digest is the SHA-256 of the empty string",
+ "usage_rel": "docs/batch11/gemini-usage.ALLOWLIST-FIX-V1.jsonl"
+}

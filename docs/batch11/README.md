@@ -31,7 +31,7 @@ XAI-3 and RES-CA-CHAPTERED are not in the ten. The ten were proposed by the METR
 ## Base, ledger, host tools
 
 - **Base commit (frozen, every ticket):** `68106067bd103ee20ca8783e3266d30ae217c354` on `claude/kg-core-import`, the commit that records `EYE-D-BUILDER-ROLE` (suite on that tree: 304 of 304 and 337 of 337). It includes the gateway keepalive of `EYE-D-GATEWAY-KEEPALIVE` (merged from Seraphim PR 10) and the builder role of `EYE-D-BUILDER-ROLE` (merged from Seraphim PR 14, merge commit `989878d`). The batch decision commit `e1bc876` (the first recorded base) carries a trailer that names a model, against AGENTS.md rule 8 (B11-1).
-- **Ledger:** `docs/batch11/gemini-usage.jsonl` and `docs/batch11/gemini-usage.jsonl.outcomes.jsonl`, one for the whole batch, both empty at the start (SHA-256 of the empty string, `e3b0c442...b855`). The cap is `--gemini-api-primary 240` over that one file.
+- **Ledgers:** ticket 1 used `docs/batch11/gemini-usage.jsonl` (with `.outcomes.jsonl`; 3 requests). From ticket 2 each ticket has its own pair, `docs/batch11/gemini-usage.<KEY>.jsonl`, empty at its start (SHA-256 of the empty string, `e3b0c442...b855`), with `--gemini-api-primary 40`. The batch total is the sum of the files and may not exceed 240. A ticket is launched only if used plus 40 per ticket in flight plus 40 for the new one is at most 240.
 - **Host tools (`tools/`):** byte-for-byte copies of three scripts from the head of Seraphim PR 13 (`cf5a853b3ee60d6016f9dd3ab8197088225a5df6`), reviewed and not merged: `candidate-gate.mjs` `afb1a4ba...cc7`, `run-detached.sh` `744aac36...060`, `host-clean-exit.sh` `a6eb8019...14b`. PR 13's own tests pass 13 of 13 at that head.
 - **Recipes** are written by the board writer with `recipe-sources/mkrecipe.py` from the board and `git show <base>:<path>`, not by Codex (Codex validates; EYE-D-COACH C1). Each recipe's spec, seat plan and generated facts are in `recipe-sources/`.
 - **Host:** a session created by the Ophanim session on the environment that holds the Gemini key as a network secret; one host per ticket.
@@ -43,3 +43,7 @@ XAI-3 and RES-CA-CHAPTERED are not in the ten. The ten were proposed by the METR
 ## Roles
 
 By the owner's answer in the board writer's session ("Merge PR 14 now, builder from ticket 1", `EYE-D-BUILDER-ROLE`), the implementer tickets run under `--role builder` (the SDK's file tools). RES-XAI-TERMS, which needs web reads, runs under a role that has web tools, if its recipe is built at all: the builder has none.
+
+## Parallel dispatch (`EYE-D-BATCH11-PARALLEL`)
+
+The owner chose, through the METR session's relay, "Parallel, independent only": tickets of the ten that do not depend on another of the ten may run at the same time. The board writer sets at most 3 hosts at once. The board has one writer, so claims and settlements are written one at a time. `no watch, serve or unscoped tick` stays; ten tickets and stop.

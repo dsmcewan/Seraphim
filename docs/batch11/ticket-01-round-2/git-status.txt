@@ -1,0 +1,14 @@
+ M docs/batch11/gemini-usage.jsonl
+ M docs/batch11/gemini-usage.jsonl.outcomes.jsonl
+ M tests/schemas-2-5.test.mjs
+?? docs/dispatch/SCH-FIX-V11-round-2/.seat-out-dir
+?? docs/dispatch/SCH-FIX-V11-round-2/brief.md
+?? docs/dispatch/SCH-FIX-V11-round-2/note.md
+?? docs/dispatch/SCH-FIX-V11-round-2/pack-receipts.sh
+?? docs/dispatch/SCH-FIX-V11-round-2/pack-receipts.sh.out
+?? docs/dispatch/SCH-FIX-V11-round-2/run-checks.sh
+?? docs/dispatch/SCH-FIX-V11-round-2/run-checks.sh.done
+?? docs/dispatch/SCH-FIX-V11-round-2/run-checks.sh.out
+?? docs/dispatch/SCH-FIX-V11-round-2/run-seat.sh
+?? docs/dispatch/SCH-FIX-V11-round-2/run-seat.sh.done
+?? docs/dispatch/SCH-FIX-V11-round-2/run-seat.sh.out

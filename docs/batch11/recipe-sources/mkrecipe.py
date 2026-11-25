@@ -27,6 +27,10 @@ key, rnd, base, batch = spec["key"], spec["round"], spec["base"], spec["batch"]
 slug = key.lower()
 name = f"{key}-round-{rnd}"
 batchnum = re.sub(r"\D", "", batch)
+usage_rel = spec.get("usage_rel", f"docs/{batch}/gemini-usage.jsonl")
+cap = spec.get("cap", 240)
+seat_timeout = spec.get("seat_timeout", 840)
+max_out = spec.get("max_output_tokens")
 
 
 def git_show(rev_path):
@@ -124,6 +128,10 @@ def sub(text):
     text = text.replace("f4f5c7bb4e687959a90413a90afb7795e360bb43", base)
     text = text.replace("docs/batch10/", f"docs/{batch}/")
     text = text.replace("ledger_floor=120", f"ledger_floor={spec['floor']}")
+    text = text.replace(f"docs/{batch}/gemini-usage.jsonl", usage_rel)
+    text = text.replace("--gemini-api-primary 240", f"--gemini-api-primary {cap}")
+    text = text.replace("/ 240\\n", f"/ {cap}\\n").replace("(( 240 - used < 40 ))", f"(( {cap} - used < 40 ))")
+    text = text.replace("timeout --kill-after=2 840", f"timeout --kill-after=2 {seat_timeout}").replace("a 840-second limit", f"a {seat_timeout}-second limit")
     text = text.replace("seraphim-bug-replay-base", f"seraphim-{slug}")
     text = text.replace("EYE-D-BATCH10", f"EYE-D-BATCH{batchnum}")
     text = text.replace("--role fact-checker", f"--role {spec.get('role', 'fact-checker')}")
@@ -131,6 +139,9 @@ def sub(text):
 
 
 seat = sub(open(os.path.join(TEMPLATE_DIR, "run-seat.sh")).read())
+if max_out:
+    assert "--max-model-calls 40" in seat
+    seat = seat.replace("--max-model-calls 40", f"--max-model-calls 40 --max-output-tokens {max_out}")
 # distinct status for "too few requests remain": 7, so the seat's own exit 3 is not mistaken for it (B10-43)
 seat = seat.replace("  printf 'Fewer than 40 requests remain (nothing spent)\\n'\n  exit 3", "  printf 'Fewer than 40 requests remain (nothing spent)\\n'\n  exit 7")
 # required history commits
@@ -176,6 +187,25 @@ gate_status=0
 node scripts/candidate-gate.mjs --base "$base" {cone_args} --skip-suite > "$out/candidate-gate.json" 2> "$out/candidate-gate.err" || gate_status=$?
 printf 'Candidate gate exit %s\\n' "$gate_status"
 cat "$out/candidate-gate.json"
+# The two batch ledger files are tracked at the base and the seat's run appends to them, so the gate lists them as
+# uncommitted changes. They are expected to change: drop them from that reason (ticket 1's first host run, B11-6).
+if (( gate_status != 0 )); then
+  filtered=$(node -e '
+    const fs = require("node:fs");
+    const ledgers = new Set(process.argv.slice(2));
+    let v; try {{ v = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); }} catch {{ console.log("unreadable verdict"); process.exit(0); }}
+    const rest = [];
+    for (const r of v.reasons ?? []) {{
+      const m = /^uncommitted changes to tracked files: (.*)$/.exec(r);
+      if (!m) {{ rest.push(r); continue; }}
+      const other = m[1].split(", ").filter(p => !ledgers.has(p));
+      if (other.length) rest.push("uncommitted changes to tracked files: " + other.join(", "));
+    }}
+    console.log(rest.join("; "));
+  ' "$out/candidate-gate.json" "{usage_rel}" "{usage_rel}.outcomes.jsonl") || filtered="gate verdict could not be read"
+  printf 'Gate reasons after ignoring the two ledger files: %s\\n' "${{filtered:-none}}"
+  [[ -z "$filtered" ]] && gate_status=0
+fi
 if (( gate_status != 0 )); then
   printf 'The candidate gate refused: the suites were not run on this tree\\n'
   exit 4
@@ -240,7 +270,7 @@ From the repository root in a fresh checkout, set `recipe` to the board writer's
 set -o pipefail
 base={base}
 dispatch=docs/dispatch/{name}
-usage=docs/{batch}/gemini-usage.jsonl
+usage={usage_rel}
 outcomes="$usage.outcomes.jsonl"
 git checkout --detach "$base" &&
   git archive "${{recipe:?Set recipe to the recipe commit}}" -- "$dispatch" "$usage" "$outcomes" docs/{batch}/tools |
@@ -251,10 +281,10 @@ The pinned base predates the ledger files. The `ledger_floor` is {spec['floor']}
 
 | File | SHA-256 |
 |---|---|
-| `docs/{batch}/gemini-usage.jsonl` | `{spec.get('usage_sha', 'FILL')}` |
-| `docs/{batch}/gemini-usage.jsonl.outcomes.jsonl` | `{spec.get('outcomes_sha', 'FILL')}` |
+| `{usage_rel}` | `{spec.get('usage_sha', 'FILL')}` |
+| `{usage_rel}.outcomes.jsonl` | `{spec.get('outcomes_sha', 'FILL')}` |
 
-An admitted request counts even when it fails. The cap is 240 for the batch, with up to 40 model calls for this launch. Failover is off.
+An admitted request counts even when it fails. This ticket has its own ledger and a cap of {cap} requests (the batch's 240 are divided by the board writer across the tickets in flight); the seat may make up to 40 model calls and at most {max_out or 60000} output tokens (thinking included) in {seat_timeout} seconds. Failover is off.
 
 Host tools in `docs/{batch}/tools/` are copies, byte for byte, of three scripts from the head of Seraphim pull request 13 (`cf5a853`), which is reviewed and not merged. `candidate-gate.mjs` is put in `scripts/` by `run-checks.sh` for its own run and removed after. Their digests are in `docs/{batch}/README.md`.
 
@@ -273,7 +303,7 @@ Launch `run-seat.sh` with `env -u PANTHEON_AGY_PYTHON`, as above: the host's env
 
 Exit statuses of `run-seat.sh`: 2 a preflight refused (nothing spent); 3 the seat's own status; 4 required history missing; 5 less than 600 MB free; 7 fewer than 40 requests remain; 9 the free key probe was refused; 1 a transport failure was recorded. A nonzero seat status or a transport failure ends the seat attempt with receipts. Do not relaunch it. Exit statuses of `run-checks.sh`: 4 the candidate gate refused (no commit, a path outside the write cone, or an uncommitted change to a tracked file), in which case the suites are not run on the seat's tree and the gate's verdict is in `candidate-gate.json`; 5 a job was refused (disk floor); 1 a job failed or did not end. If preflight stops before writing the check environment, skip the check launch and preserve the preflight output. Packing can still run if `.seat-out-dir` exists. Check failures are evidence and do not prevent packing. Do not run `run-checks.sh` on a tree you did not get from `run-seat.sh` in this session.
 
-Each setup step run through the timeout wrapper gets 240 seconds. The seat gets 840 seconds and commits with explicit `-c` identity flags because the jail has no Git identity. The host checks run concurrently under `run-detached.sh` (600 seconds each, a cap of 300 processes, a disk floor of 1024 MB, a heartbeat file next to each log). The host Python venv, when needed, stays outside the archived output. Retrieve parts with the printed `cat` commands, concatenate in numeric order, and base64-decode to reproduce the archive SHA-256. The usage ledgers and Git evidence travel inside `receipts.tgz`. After receipt review, push only if the branch has exactly one commit over the base and the commit touches only the paths in the write cone.
+Each setup step run through the timeout wrapper gets 240 seconds. The seat gets {seat_timeout} seconds and commits with explicit `-c` identity flags because the jail has no Git identity. The host checks run concurrently under `run-detached.sh` (600 seconds each, a cap of 300 processes, a disk floor of 1024 MB, a heartbeat file next to each log). The host Python venv, when needed, stays outside the archived output. Retrieve parts with the printed `cat` commands, concatenate in numeric order, and base64-decode to reproduce the archive SHA-256. The usage ledgers and Git evidence travel inside `receipts.tgz`. After receipt review, push only if the branch has exactly one commit over the base and the commit touches only the paths in the write cone.
 
 ```bash
 branch={branch}
