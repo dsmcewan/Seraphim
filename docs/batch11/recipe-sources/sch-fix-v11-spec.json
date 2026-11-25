@@ -1,0 +1,51 @@
+{
+ "key": "SCH-FIX-V11",
+ "round": 2,
+ "ordinal": 1,
+ "base": "68106067bd103ee20ca8783e3266d30ae217c354",
+ "batch": "batch11",
+ "floor": 0,
+ "required_commits": [
+  "5b1472344c25023af43b90783c1157168929c7fb",
+  "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "0676e717a9adc0ead6244fc090a642cc7ff84f0b"
+ ],
+ "cone": [
+  "schemas/drafts/README.md",
+  "tests/schemas-2-5.test.mjs"
+ ],
+ "cone_reading": "",
+ "ticket_tests": [
+  "env -u NODE_PATH node --test tests/schemas-2-5.test.mjs"
+ ],
+ "flag": "Flag VAL-SCH-V11 for re-pinning after the fix commit. Its brief edits are outside the write cone.",
+ "seat_plan_file": "/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/b11/sch-fix-v11-plan-builder.md",
+ "sources": [
+  "schemas/drafts/README.md",
+  "tests/schemas-2-5.test.mjs"
+ ],
+ "extra_sections": [
+  {
+   "title": "The two decisions this ticket applies",
+   "body": "From the board, verbatim (The Eye, 2026-11-23, option A for each). Added by the board's writer; the ticket text above names them without quoting them.\n\n- **EYE-D-M4-STRICT** (option A, decided by The Eye on 2026-11-23): A child mandate must be strictly narrower than its parent in at least one of the six dimensions (globs, forbidden paths, expiry, reversibility ceiling, route policy, spend cap). narrows() refuses a child whose authority equals its parent's, as roadmap v1.1 section 4 says.\n- **EYE-D-M3-PATHS** (option A, decided by The Eye on 2026-11-23): Path patterns stay textual prefixes and are never shell globs; ** includes hidden files, and the README says so. The builds that enforce paths (W1-C3 leases, W1-L1 mandates) resolve every path to its real location and refuse any symbolic link that leaves the repository."
+  },
+  {
+   "title": "Caps and rules the four schemas enforce",
+   "body": "Generated from the four in-scope schemas at the base commit (`git show <base>:schemas/drafts/<file>`), so the seat need not read them. Each line is `file | path | keyword = value`; the schemas stay byte-identical.\n\n- agent_identity_chain.v1.json | properties/agent_uid | pattern = \"^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/base_weight_lineage | pattern = \"^[a-z0-9][a-z0-9._-]{0,63}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/model_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/model_config_sha256 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/sandbox_profile_sha256 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/ephemeral_pubkey_ed25519 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- agent_identity_chain.v1.json | properties/issued_ts_epoch | minimum = 0\n- agent_identity_chain.v1.json | properties/expires_ts_epoch | minimum = 1\n- agent_identity_chain.v1.json | properties/parent_key_epoch_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/mandate_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/originator_principal_id | pattern = \"^(?:eye:[0-9a-f]{64}|controller:[a-z0-9][a-z0-9._-]{0,63}|agent:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/parent_mandate_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/route_policy_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/allowed_write_globs | uniqueItems = true\n- mandate_envelope.v1.json | properties/allowed_write_globs | maxItems = 256\n- mandate_envelope.v1.json | properties/allowed_write_globs/items | pattern = \"^(?=[\\\\s\\\\S]{1,256}(?![\\\\s\\\\S]))(?!/)(?![\\\\s\\\\S]*(?:^|/)\\\\.\\\\.?(?:/|(?![\\\\s\\\\S])))[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?:/\\\\*\\\\*)?(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/forbidden_globs | uniqueItems = true\n- mandate_envelope.v1.json | properties/forbidden_globs | maxItems = 256\n- mandate_envelope.v1.json | properties/forbidden_globs/items | pattern = \"^(?=[\\\\s\\\\S]{1,256}(?![\\\\s\\\\S]))(?!/)(?![\\\\s\\\\S]*(?:^|/)\\\\.\\\\.?(?:/|(?![\\\\s\\\\S])))[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?:/\\\\*\\\\*)?(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/max_spend_micros | minimum = 0\n- mandate_envelope.v1.json | properties/max_spend_micros | maximum = 9007199254740991\n- mandate_envelope.v1.json | properties/attempt_token | pattern = \"^[0-9a-f]{32,64}(?![\\\\s\\\\S])\"\n- mandate_envelope.v1.json | properties/issued_ts_epoch | minimum = 0\n- mandate_envelope.v1.json | properties/expires_ts_epoch | minimum = 1\n- mandate_envelope.v1.json | properties/originator_sig_ed25519 | pattern = \"^[0-9a-f]{128}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/seq_no | minimum = 0\n- ledger_line.v1.json | properties/seq_no | maximum = 9007199254740991\n- ledger_line.v1.json | properties/prev_line_sha256 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/merkle_root_sha256 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/git_tree_sha256 | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/mandate_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/attempt_token | pattern = \"^[0-9a-f]{32,64}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/actor_uid | pattern = \"^(?:eye:[0-9a-f]{64}|controller:[a-z0-9][a-z0-9._-]{0,63}|agent:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/model_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/artifact_cas_digests | uniqueItems = true\n- ledger_line.v1.json | properties/artifact_cas_digests | maxItems = 4096\n- ledger_line.v1.json | properties/artifact_cas_digests/items | pattern = \"^[0-9a-f]{64}(?![\\\\s\\\\S])\"\n- ledger_line.v1.json | properties/ts_epoch | minimum = 0\n- ledger_line.v1.json | properties/controller_sig_ed25519 | pattern = \"^[0-9a-f]{128}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | properties/route_policy_id | pattern = \"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | properties/task_domain | maxLength = 128\n- model_route_policy.v1.json | properties/task_domain | pattern = \"^[a-z0-9]+(-[a-z0-9]+)*(\\\\.[a-z0-9]+(-[a-z0-9]+)*){1,3}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | properties/eligible_provider_labs | minItems = 1\n- model_route_policy.v1.json | properties/eligible_provider_labs | uniqueItems = true\n- model_route_policy.v1.json | properties/eligible_provider_labs | maxItems = 5\n- model_route_policy.v1.json | properties/eligible_vpc_lineages | uniqueItems = true\n- model_route_policy.v1.json | properties/eligible_vpc_lineages | maxItems = 16\n- model_route_policy.v1.json | properties/eligible_vpc_lineages/items | pattern = \"^[a-z0-9][a-z0-9._-]{0,63}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | properties/max_cost_per_step_micros | minimum = 0\n- model_route_policy.v1.json | properties/max_cost_per_step_micros | maximum = 9007199254740991\n- model_route_policy.v1.json | properties/fallback_order | minItems = 1\n- model_route_policy.v1.json | properties/fallback_order | uniqueItems = true\n- model_route_policy.v1.json | properties/fallback_order | maxItems = 5\n- model_route_policy.v1.json | properties/fallback_vpc_lineages | uniqueItems = true\n- model_route_policy.v1.json | properties/fallback_vpc_lineages | maxItems = 16\n- model_route_policy.v1.json | properties/fallback_vpc_lineages/items | pattern = \"^[a-z0-9][a-z0-9._-]{0,63}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | properties/circuit_breaker_fail_rate_ppm | minimum = 0\n- model_route_policy.v1.json | properties/circuit_breaker_fail_rate_ppm | maximum = 1000000\n- model_route_policy.v1.json | properties/eye_approval_sig_ed25519 | pattern = \"^[0-9a-f]{128}(?![\\\\s\\\\S])\"\n- model_route_policy.v1.json | allOf/0/then/properties/eligible_vpc_lineages | minItems = 2\n- model_route_policy.v1.json | allOf/1/then/properties/eligible_provider_labs | minItems = 2\n- model_route_policy.v1.json | allOf/2/then/properties/eligible_vpc_lineages | minItems = 1\n- model_route_policy.v1.json | allOf/3/if/properties/eligible_vpc_lineages | minItems = 1\n- model_route_policy.v1.json | allOf/4/then/properties/fallback_vpc_lineages | minItems = 1\n- model_route_policy.v1.json | allOf/5/if/properties/fallback_vpc_lineages | minItems = 1\n"
+  }
+ ],
+ "usage_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "outcomes_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "ledger_rows_text": "0 rows and 0 lines: both files are empty, so each digest is the SHA-256 of the empty string",
+ "not_established_extra": [
+  [
+   "Ticket text",
+   "The ticket's fixes come from the batch 10 validation report of VAL-SCH-V11 (items 6, 11, 12, 13, 17); the report is not in this brief. The seat works from the ticket text and the lists in this brief."
+  ],
+  [
+   "The builder role",
+   "This is the first real request under `--role builder` (EYE-D-BUILDER-ROLE). Not established: that the seat's jail lets the SDK's file tools write in the workspace; that the role card's rules (do not search, write first, commit once, do not push) agree with this brief; that 40 calls suit the role. The plan gives a python3 fallback if a file tool fails twice."
+  ]
+ ],
+ "role": "builder"
+}
