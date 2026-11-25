@@ -248,6 +248,12 @@ async function main() {
       if (next.state === "blocked" && !next.block?.reason) fail(`update ${u.key}: a blocked ticket needs block.reason`);
       if (next.state !== "blocked") delete next.block;
       if (u.merge.state === "offered_review") offerNeedsPacket(u.key, next);
+      if (typeof cur.decision?.option === "string" && typeof u.merge.decision?.option === "string" &&
+          cur.decision.option !== u.merge.decision.option && !u.merge.decision.supersedes) {
+        const date = cur.decision.decided_ts ?? cur.decision.date ?? "";
+        const words = cur.decision.owner_words ?? "";
+        fail(`update ${u.key}: decision clashes with recorded option ${cur.decision.option} (${date}): ${words}`);
+      }
       entries.push({ kind: "work_item", payload: next });
       updated.add(u.key);
     }
