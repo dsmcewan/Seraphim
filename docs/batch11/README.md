@@ -47,3 +47,7 @@ By the owner's answer in the board writer's session ("Merge PR 14 now, builder f
 ## Parallel dispatch (`EYE-D-BATCH11-PARALLEL`)
 
 The owner chose, through the METR session's relay, "Parallel, independent only": tickets of the ten that do not depend on another of the ten may run at the same time. The board writer sets at most 3 hosts at once. The board has one writer, so claims and settlements are written one at a time. `no watch, serve or unscoped tick` stays; ten tickets and stop.
+
+## Retry of ticket 1 (`EYE-D-BATCH11-RETRY1`)
+
+Ticket 1 returned no candidate because of a setting (B11-7). The owner chose, through the METR relay, to run it once more as an **eleventh run** ("B"); it replaces none of the ten. It has its own recipe (`docs/dispatch/SCH-FIX-V11-round-3/`) and ledger (`docs/batch11/gemini-usage.SCH-FIX-V11-r3.jsonl`), and counts as one ticket in flight under the 240 rule. No further retry.
