@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seraphim:seats/xai/review_result.v1.json",
+  "title": "xAI Review Result v1",
+  "description": "JSON Schema for adversarial review results produced by the xAI review seat under EYE-D-SEATS.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_commit",
+    "candidate_files",
+    "lab",
+    "model_asked",
+    "model_served",
+    "findings",
+    "could_not_check",
+    "budget_used",
+    "activation_authority"
+  ],
+  "properties": {
+    "candidate_commit": {
+      "description": "Candidate git commit digest (64 lower-case hex characters).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "candidate_files": {
+      "description": "Candidate files reviewed and their content digests.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "digest"
+        ],
+        "properties": {
+          "path": {
+            "description": "Repository-relative path of the candidate file.",
+            "type": "string",
+            "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?![\\s\\S])"
+          },
+          "digest": {
+            "description": "File content SHA-256 digest (64 lower-case hex characters).",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "lab": {
+      "description": "The lab that answered.",
+      "type": "string",
+      "enum": [
+        "xai"
+      ]
+    },
+    "model_asked": {
+      "description": "The model requested for the review.",
+      "type": "string",
+      "enum": [
+        "grok-4.6",
+        "grok-4.7",
+        "grok-4.20-0309-reasoning",
+        "grok-4.20-0309-non-reasoning",
+        "grok-4.20-multi-agent-0309",
+        "grok-4.3",
+        "grok-4.5"
+      ]
+    },
+    "model_served": {
+      "description": "The model that actually answered (must match model_asked).",
+      "type": "string",
+      "enum": [
+        "grok-4.6",
+        "grok-4.7",
+        "grok-4.20-0309-reasoning",
+        "grok-4.20-0309-non-reasoning",
+        "grok-4.20-multi-agent-0309",
+        "grok-4.3",
+        "grok-4.5"
+      ]
+    },
+    "findings": {
+      "description": "Fault findings identified by the reviewer.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "file",
+          "line",
+          "reproduction",
+          "flaw"
+        ],
+        "properties": {
+          "severity": {
+            "description": "Finding severity level.",
+            "type": "string",
+            "enum": [
+              "block",
+              "should",
+              "nit"
+            ]
+          },
+          "file": {
+            "description": "Repository-relative file path where the flaw rests.",
+            "type": "string",
+            "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?![\\s\\S])"
+          },
+          "line": {
+            "description": "1-based line number the finding rests on.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "reproduction": {
+            "description": "Concrete reproduction step or failing command another seat can run.",
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
+          },
+          "flaw": {
+            "description": "Description of the flaw or defect identified.",
+            "type": "string",
+            "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "could_not_check": {
+      "description": "Areas or claims the reviewer could not verify.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
+      }
+    },
+    "budget_used": {
+      "description": "Number of request budget units consumed during the review.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "activation_authority": {
+      "description": "Activation authority constant; reviews activate nothing.",
+      "type": "string",
+      "const": "NONE"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.6"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.6"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.7"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.7"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.20-0309-reasoning"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.20-0309-reasoning"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.20-0309-non-reasoning"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.20-0309-non-reasoning"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.20-multi-agent-0309"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.20-multi-agent-0309"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.3"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.3"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "model_asked": {
+            "const": "grok-4.5"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_served": {
+            "const": "grok-4.5"
+          }
+        }
+      }
+    }
+  ]
+}
