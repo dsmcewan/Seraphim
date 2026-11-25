@@ -1,0 +1,57 @@
+{
+  "message": "EYE-D-GATEWAY-KEEPALIVE: The Eye says apply the METR keepalive fix (draft pull request Seraphim#10, commit c75f6fe) to the gateway; ticket GATEWAY-KEEPALIVE records the change to a file copied from OPHANIM",
+  "schema_version": 1,
+  "tickets": [
+    {
+      "decision": {
+        "content": "pantheon/src/antigravity/gateway.mjs, a file copied from OPHANIM, is changed as in pull request Seraphim#10: for a streamed request that leaves it unset, the gateway adds generationConfig.thinkingConfig.includeThoughts: true; a value the runtime set is never changed; keepAlive: false switches it off; each outcome row records thought_summaries. The change is recorded in PROVENANCE.json under diverged with the ticket GATEWAY-KEEPALIVE. It is applied to the working branch; whether the seat's runtime accepts thought parts, and whether it keeps every long request under 300 s of silence, are not established and need one dispatch, which needs a new owner directive. A second lab has not validated it.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-25",
+        "option": "apply",
+        "owner_words": "Apply the METR keepalive fix",
+        "packet": null,
+        "put_as": "the owner's message to the planning session on 2026-11-25, after batch 10's summary (Seraphim issue #6) listed the fix as an open question; the fix is draft pull request Seraphim#10 (one commit, c75f6febac182e6251c6b86efa3df8bfdbc5d171, written by the METR session) and docs/batch10/research-timeouts.md method 1",
+        "recorded_by": "Claude",
+        "starts": [
+          "GATEWAY-KEEPALIVE"
+        ]
+      },
+      "key": "EYE-D-GATEWAY-KEEPALIVE",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "Apply the METR keepalive fix to the model gateway (a file copied from OPHANIM): ask for thought summaries on a streamed request so the proxy's 300 s idle cut cannot end a long thought"
+    },
+    {
+      "depends": [
+        "EYE-D-GATEWAY-KEEPALIVE"
+      ],
+      "detail": "Batch 10: three requests were cut at 300.2 to 300.5 s (tickets 3, 3 and 10) and duration is about 2.6 s plus 6.61 ms per generated token, so a request reaches 300 s at about 45,000 tokens (docs/batch10/research-timeouts.md). The METR session's fix asks the provider for thought summaries on a streamed request, so bytes flow while the model thinks. Written by the METR session (a Claude session); applied by the board writer under the owner's word; not validated by a second lab.",
+      "evidence": {
+        "authority": "EYE-D-GATEWAY-KEEPALIVE (the owner's word, 2026-11-25)",
+        "files": [
+          "pantheon/src/antigravity/gateway.mjs",
+          "tests/gateway-keepalive.test.mjs",
+          "PROVENANCE.json (diverged entry)",
+          "docs/receipts/GATEWAY-KEEPALIVE/"
+        ],
+        "measure": "npm test green on Node 22 and 24 (first stage 300, graph stage 337); the four gateway tests pass; the provenance test accepts the divergence; after one dispatch with a brief known to think long, no request is cut at 300 s",
+        "not_established": [
+          "that the seat's runtime accepts thought-summary parts in the stream",
+          "that summaries arrive often enough to keep every long request under 300 s of silence",
+          "the token cost of summaries the seat did not ask for",
+          "ticket 3's third request, which failed at 227 s",
+          "a review by a second lab",
+          "that a dispatch pinned at the batch's base commit (f4f5c7b) runs the patched gateway: it does not; a dispatch needs a base that includes this change"
+        ],
+        "pull_request": "Seraphim#10 (draft, one commit c75f6febac182e6251c6b86efa3df8bfdbc5d171 on fix/gateway-keepalive)"
+      },
+      "key": "GATEWAY-KEEPALIVE",
+      "roadmap": "coordination",
+      "seat": "Claude",
+      "state": "active",
+      "title": "The model gateway keeps a thinking stream alive past the proxy's 300 s cut (METR fix applied under EYE-D-GATEWAY-KEEPALIVE)"
+    }
+  ],
+  "updates": []
+}
