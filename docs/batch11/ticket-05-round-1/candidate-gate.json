@@ -1,0 +1,1 @@
+{"ok":true,"reasons":[],"base":"68106067bd103ee20ca8783e3266d30ae217c354","changed":["schemas/drafts/README.md","schemas/drafts/strict-json.mjs","tests/cross/strict_json_check.py","tests/schemas-strict-json.test.mjs"],"cone":["schemas/drafts/strict-json.mjs","tests/cross/strict_json_check.py","tests/schemas-strict-json.test.mjs","schemas/drafts/README.md"],"suite":null}

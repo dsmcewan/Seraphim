@@ -1,0 +1,581 @@
+diff --git a/schemas/drafts/README.md b/schemas/drafts/README.md
+index 4043136..2e10a14 100644
+--- a/schemas/drafts/README.md
++++ b/schemas/drafts/README.md
+@@ -66,7 +66,7 @@ L9 (no cost on the ledger line) is still open and is not part of these decisions
+ | D2 | How an Ed25519 public key is encoded | **Decided (EYE-D-SCH1 D2 A).** 64 lower-case hex characters. Signatures are 128 hex characters. |
+ | P1 | The lab enumeration | **Decided (EYE-D-SCH1 P1 A).** `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI`, `LOCAL_VPC`, exactly as v1.1 lists them. A new lab is a deliberate schema change plus a signed roster amendment. |
+ | S1 | What each signature covers (`originator_sig_ed25519`, `controller_sig_ed25519`, `compliance_statement_sig_ed25519`, `eye_approval_sig_ed25519`) | **Decided (EYE-D-SIGBYTES B).** Ed25519 over UTF-8 of `"seraphim-sig-v1\n"` + the schema's `$id` + `"\n"` + the RFC 8785 (JCS) form of the record without its own signature field. Only strings, safe integers, booleans, null, arrays and objects; a fraction is refused. The prefix stops one record type's signature from verifying as another's. SCH-1 has no signature field, so S1 does not apply to it. |
+-| S2 | A number written `1.0` on the wire | **Decided (EYE-D-SCH1 S2 A): a strict wire profile, applied before parsing.** Refuse any number with a fraction or exponent (`1.0`, `1e3`), `-0`, a duplicated object key, a lone surrogate and a byte-order mark, so every implementation reads and signs the same bytes. It is a reader, not a schema change: board ticket STRICT-JSON, for Codex to build and validate. `signed-bytes.mjs` works on parsed values and cannot see the token. Two rules, made explicit on 2026-11-23: **(1) duplicated keys** are refused by every reader that writes, signs, verifies a signature or recomputes a Merkle root, not only by writers, whichever value comes first. A lenient parser keeps the first or the last value, so two verifiers would hash different canonical bytes and disagree on a root. **(2) Text is kept exactly as written.** No reader, writer, canonicalizer or verifier applies Unicode normalization (NFC, NFD, NFKC or NFKD) or any other rewriting of strings, and invalid UTF-8 is refused, never replaced with U+FFFD (a lenient decoder turns different bytes into the same string). `café` written with one code point for é (NFC) and with e plus a combining accent (NFD) are different bytes, so different signatures and roots, by design: they commit to the bytes signed. Pinned for the reference code by `tests/merkle.test.mjs`. |
++| S2 | A number written `1.0` on the wire | **Decided (EYE-D-SCH1 S2 A): a strict wire profile, applied before parsing.** Refuse any number with a fraction or exponent (`1.0`, `1e3`), `-0`, an integer outside the safe-integer bound -(2^53 − 1) to 2^53 − 1 (-9007199254740991 to 9007199254740991), a duplicated object key, a lone surrogate and a byte-order mark, so every implementation reads and signs the same bytes. Reference reader: [`strict-json.mjs`](strict-json.mjs). Insignificant whitespace between tokens is allowed; RFC 8785 canonicalizes after reading. `signed-bytes.mjs` works on parsed values and cannot see the token. Two rules, made explicit on 2026-11-23: **(1) duplicated keys** are refused by every reader that writes, signs, verifies a signature or recomputes a Merkle root, not only by writers, whichever value comes first. A lenient parser keeps the first or the last value, so two verifiers would hash different canonical bytes and disagree on a root. **(2) Text is kept exactly as written.** No reader, writer, canonicalizer or verifier applies Unicode normalization (NFC, NFD, NFKC or NFKD) or any other rewriting of strings, and invalid UTF-8 is refused, never replaced with U+FFFD (a lenient decoder turns different bytes into the same string). `café` written with one code point for é (NFC) and with e plus a combining accent (NFD) are different bytes, so different signatures and roots, by design: they commit to the bytes signed. Pinned for the reference code by `tests/merkle.test.mjs`. |
+ 
+ ## agent_identity_chain.v1.json (SCH-1)
+ 
+@@ -181,6 +181,7 @@ Two further checks came from the builder team's reflection experiments (2026-11-
+ | `tests/schemas-2-5.test.mjs` | SCH-2 to SCH-5, including R2's four rules |
+ | `tests/merkle.test.mjs` | L2 A. `merkle.mjs` against Certificate Transparency's reference vectors (every prefix of 8 leaves), a second implementation in Python (`tests/cross/merkle_check.py`, 0 to 70 leaves), and the ledger rules: line 0 has the empty root, a re-signed line changes every later root, a later line never changes an earlier one. S2 A's no-normalization rule: the NFC and NFD forms of the same word give different canonical bytes and roots (breaking `canonical()` to normalize to either form turns it red). |
+ | `tests/schemas-audit-record.test.mjs` | SCH-REV-4. `audit_record.v1.json`: the conventions (anchored patterns, closed objects, the signature annotation); exactly one engagement block per type; every independence condition and the cross-lab rule for covered audits; authority records and dates; the reference verifier's obligation rule both ways; retention by class; the record signature; and Python jsonschema and Ajv agreeing with the hand-written checker on over 300 cases. Ten deliberate breaks of the schema each turned it red. |
++| `tests/schemas-strict-json.test.mjs` | S2 A. The strict wire-profile reader (`strict-json.mjs`) and its Python twin (`tests/cross/strict_json_check.py`): refuses fractions, exponents, -0, integers outside -(2^53−1) to 2^53−1, duplicate keys, lone surrogates, BOM, and invalid UTF-8; preserves NFC and NFD text unnormalized. |
+ | `tests/signed-bytes.test.mjs` | S1. Each signed draft names its field. The exact bytes are checked, and are independent of key order and of the signature. A fraction is refused. A signature binds one record type. A second construction in Python (`tests/cross/jcs_bytes.py`) gives the same bytes. |
+ 
+ The Node checker (`tests/lib/mini-schema.mjs`) now also implements `allOf` and `contains`, and accepts the `x-seraphim-signature` annotation without letting it change a verdict. Thirteen deliberate breaks of the new rules each turned the tests red. Each break was one of:
+diff --git a/schemas/drafts/strict-json.mjs b/schemas/drafts/strict-json.mjs
+new file mode 100644
+index 0000000..0b0cc01
+--- /dev/null
++++ b/schemas/drafts/strict-json.mjs
+@@ -0,0 +1,297 @@
++// Strict JSON wire-profile reader (EYE-D-SCH1 S2 A, decided 2026-11-23):
++//
++// Refuses before parsing:
++//   - Byte-order mark (BOM) at the start
++//   - Invalid UTF-8 (fatal decode, never replaced with U+FFFD)
++//   - Number with fraction (1.0) or exponent (1e3)
++//   - Negative zero (-0)
++//   - Duplicate keys in objects, comparing keys after unescaping
++//   - Lone surrogate escapes (e.g. \ud800)
++//   - Integer token outside -(2^53 - 1) to 2^53 - 1
++//
++// Text is kept exactly as written without Unicode normalization (NFC/NFD).
++// Refuses; never normalizes or repairs.
++
++export class StrictJsonError extends Error {
++  constructor(message, code = "ERR_STRICT_JSON") {
++    super(message);
++    this.name = "StrictJsonError";
++    this.code = code;
++  }
++}
++
++const MAX_SAFE_INTEGER = 9007199254740991n;
++const MIN_SAFE_INTEGER = -9007199254740991n;
++
++function validateAndScan(text) {
++  let i = 0;
++  const n = text.length;
++
++  function skipWhitespace() {
++    while (i < n) {
++      const c = text.charCodeAt(i);
++      if (c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d) {
++        i++;
++      } else {
++        break;
++      }
++    }
++  }
++
++  function parseString() {
++    if (text[i] !== '"') {
++      throw new StrictJsonError(`Expected '"' at index ${i}`, "ERR_SYNTAX");
++    }
++    i++; // consume opening quote
++    let unescaped = "";
++    while (i < n) {
++      const c = text[i];
++      if (c === '"') {
++        i++; // consume closing quote
++        return unescaped;
++      }
++      if (c.charCodeAt(0) < 0x20) {
++        throw new StrictJsonError(`Unescaped control character in string at index ${i}`, "ERR_SYNTAX");
++      }
++      if (c === "\\") {
++        i++;
++        if (i >= n) throw new StrictJsonError("Unterminated string escape", "ERR_SYNTAX");
++        const esc = text[i];
++        if (esc === '"' || esc === "\\" || esc === "/") {
++          unescaped += esc;
++          i++;
++        } else if (esc === "b") {
++          unescaped += "\b";
++          i++;
++        } else if (esc === "f") {
++          unescaped += "\f";
++          i++;
++        } else if (esc === "n") {
++          unescaped += "\n";
++          i++;
++        } else if (esc === "r") {
++          unescaped += "\r";
++          i++;
++        } else if (esc === "t") {
++          unescaped += "\t";
++          i++;
++        } else if (esc === "u") {
++          if (i + 4 >= n) throw new StrictJsonError("Invalid unicode escape", "ERR_SYNTAX");
++          const hex = text.slice(i + 1, i + 5);
++          if (!/^[0-9a-fA-F]{4}$/.test(hex)) {
++            throw new StrictJsonError(`Invalid unicode escape \\u${hex}`, "ERR_SYNTAX");
++          }
++          const code = parseInt(hex, 16);
++          if (code >= 0xd800 && code <= 0xdbff) {
++            // High surrogate: must be followed immediately by \uDC00..\uDFFF
++            if (i + 5 < n && text[i + 5] === "\\" && text[i + 6] === "u") {
++              const hex2 = text.slice(i + 7, i + 11);
++              if (/^[0-9a-fA-F]{4}$/.test(hex2)) {
++                const code2 = parseInt(hex2, 16);
++                if (code2 >= 0xdc00 && code2 <= 0xdfff) {
++                  const codepoint = ((code - 0xd800) << 10) + (code2 - 0xdc00) + 0x10000;
++                  unescaped += String.fromCodePoint(codepoint);
++                  i += 11;
++                  continue;
++                }
++              }
++            }
++            throw new StrictJsonError(`Lone high surrogate \\u${hex}`, "ERR_LONE_SURROGATE");
++          } else if (code >= 0xdc00 && code <= 0xdfff) {
++            throw new StrictJsonError(`Lone low surrogate \\u${hex}`, "ERR_LONE_SURROGATE");
++          } else {
++            unescaped += String.fromCharCode(code);
++            i += 5;
++          }
++        } else {
++          throw new StrictJsonError(`Invalid escape character \\${esc}`, "ERR_SYNTAX");
++        }
++      } else {
++        unescaped += c;
++        i++;
++      }
++    }
++    throw new StrictJsonError("Unterminated string", "ERR_SYNTAX");
++  }
++
++  function parseNumber() {
++    const start = i;
++    if (text[i] === "-") {
++      i++;
++    }
++    if (i >= n) throw new StrictJsonError("Unexpected end of number", "ERR_SYNTAX");
++
++    if (text[i] === "0") {
++      i++;
++      if (i < n && text[i] >= "0" && text[i] <= "9") {
++        throw new StrictJsonError("Leading zeros forbidden in JSON", "ERR_SYNTAX");
++      }
++    } else if (text[i] >= "1" && text[i] <= "9") {
++      while (i < n && text[i] >= "0" && text[i] <= "9") {
++        i++;
++      }
++    } else {
++      throw new StrictJsonError(`Expected digit at index ${i}`, "ERR_SYNTAX");
++    }
++
++    if (i < n && text[i] === ".") {
++      throw new StrictJsonError("Number with fraction is forbidden", "ERR_NUMBER_FRACTION");
++    }
++    if (i < n && (text[i] === "e" || text[i] === "E")) {
++      throw new StrictJsonError("Number with exponent is forbidden", "ERR_NUMBER_EXPONENT");
++    }
++
++    const token = text.slice(start, i);
++    if (token === "-0") {
++      throw new StrictJsonError("Negative zero is forbidden", "ERR_NUMBER_MINUS_ZERO");
++    }
++
++    let val;
++    try {
++      val = BigInt(token);
++    } catch {
++      throw new StrictJsonError(`Invalid integer token ${token}`, "ERR_SYNTAX");
++    }
++
++    if (val > MAX_SAFE_INTEGER || val < MIN_SAFE_INTEGER) {
++      throw new StrictJsonError(`Integer token ${token} outside safe range`, "ERR_NUMBER_OUT_OF_RANGE");
++    }
++  }
++
++  function parseObject() {
++    i++; // consume '{'
++    skipWhitespace();
++    if (i < n && text[i] === "}") {
++      i++; // consume '}'
++      return;
++    }
++    const seenKeys = new Set();
++    while (i < n) {
++      skipWhitespace();
++      if (text[i] !== '"') {
++        throw new StrictJsonError(`Expected string key in object at index ${i}`, "ERR_SYNTAX");
++      }
++      const key = parseString();
++      if (seenKeys.has(key)) {
++        throw new StrictJsonError(`Duplicate object key '${key}'`, "ERR_DUPLICATE_KEY");
++      }
++      seenKeys.add(key);
++
++      skipWhitespace();
++      if (i >= n || text[i] !== ":") {
++        throw new StrictJsonError(`Expected ':' after key at index ${i}`, "ERR_SYNTAX");
++      }
++      i++; // consume ':'
++
++      parseValue();
++
++      skipWhitespace();
++      if (i < n && text[i] === ",") {
++        i++; // consume ','
++        skipWhitespace();
++        continue;
++      }
++      if (i < n && text[i] === "}") {
++        i++; // consume '}'
++        return;
++      }
++      throw new StrictJsonError(`Expected ',' or '}' in object at index ${i}`, "ERR_SYNTAX");
++    }
++    throw new StrictJsonError("Unterminated object", "ERR_SYNTAX");
++  }
++
++  function parseArray() {
++    i++; // consume '['
++    skipWhitespace();
++    if (i < n && text[i] === "]") {
++      i++; // consume ']'
++      return;
++    }
++    while (i < n) {
++      parseValue();
++      skipWhitespace();
++      if (i < n && text[i] === ",") {
++        i++; // consume ','
++        skipWhitespace();
++        continue;
++      }
++      if (i < n && text[i] === "]") {
++        i++; // consume ']'
++        return;
++      }
++      throw new StrictJsonError(`Expected ',' or ']' in array at index ${i}`, "ERR_SYNTAX");
++    }
++    throw new StrictJsonError("Unterminated array", "ERR_SYNTAX");
++  }
++
++  function parseLiteral(expected) {
++    if (text.startsWith(expected, i)) {
++      i += expected.length;
++    } else {
++      throw new StrictJsonError(`Unexpected token at index ${i}`, "ERR_SYNTAX");
++    }
++  }
++
++  function parseValue() {
++    skipWhitespace();
++    if (i >= n) throw new StrictJsonError("Unexpected end of input", "ERR_SYNTAX");
++    const c = text[i];
++    if (c === '"') {
++      parseString();
++    } else if (c === "{") {
++      parseObject();
++    } else if (c === "[") {
++      parseArray();
++    } else if (c === "t") {
++      parseLiteral("true");
++    } else if (c === "f") {
++      parseLiteral("false");
++    } else if (c === "n") {
++      parseLiteral("null");
++    } else if (c === "-" || (c >= "0" && c <= "9")) {
++      parseNumber();
++    } else {
++      throw new StrictJsonError(`Unexpected character '${c}' at index ${i}`, "ERR_SYNTAX");
++    }
++  }
++
++  parseValue();
++  skipWhitespace();
++  if (i !== n) {
++    throw new StrictJsonError(`Unexpected trailing data at index ${i}`, "ERR_SYNTAX");
++  }
++}
++
++/**
++ * Strict wire-profile JSON reader (EYE-D-SCH1 S2 A).
++ * @param {Buffer | Uint8Array} bytes
++ * @returns {any} parsed value
++ */
++export function readStrict(bytes) {
++  if (!Buffer.isBuffer(bytes) && !(bytes instanceof Uint8Array)) {
++    throw new StrictJsonError("readStrict requires a Buffer or Uint8Array", "ERR_INVALID_INPUT");
++  }
++
++  // Refuse BOM at start
++  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
++    throw new StrictJsonError("Byte-order mark is forbidden", "ERR_BOM");
++  }
++
++  // Fatal UTF-8 decode
++  let text;
++  try {
++    const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
++    text = decoder.decode(bytes);
++  } catch (err) {
++    throw new StrictJsonError(`Invalid UTF-8: ${err.message}`, "ERR_INVALID_UTF8");
++  }
++
++  // Scan and validate profile before parsing
++  validateAndScan(text);
++
++  try {
++    return JSON.parse(text);
++  } catch (err) {
++    throw new StrictJsonError(`JSON.parse failed: ${err.message}`, "ERR_SYNTAX");
++  }
++}
+diff --git a/tests/cross/strict_json_check.py b/tests/cross/strict_json_check.py
+new file mode 100644
+index 0000000..ccd9ebf
+--- /dev/null
++++ b/tests/cross/strict_json_check.py
+@@ -0,0 +1,94 @@
++"""Cross-implementation check for strict wire-profile JSON (EYE-D-SCH1 S2 A).
++
++Reads a JSON list of cases from stdin (each case is the hex string of wire bytes).
++Prints a JSON list of {"ok": True} or {"ok": False} per case to stdout.
++"""
++import json
++import sys
++
++MAX_SAFE_INT = 9007199254740991
++MIN_SAFE_INT = -9007199254740991
++
++
++def parse_int_strict(s: str) -> int:
++    if s == "-0":
++        raise ValueError("-0 forbidden")
++    val = int(s)
++    if val > MAX_SAFE_INT or val < MIN_SAFE_INT:
++        raise ValueError("integer outside safe range")
++    return val
++
++
++def parse_float_strict(s: str):
++    raise ValueError(f"floats forbidden: {s}")
++
++
++def parse_constant_strict(s: str):
++    raise ValueError(f"constants forbidden: {s}")
++
++
++def object_pairs_hook(pairs):
++    seen = set()
++    d = {}
++    for k, v in pairs:
++        if any(0xD800 <= ord(c) <= 0xDFFF for c in k):
++            raise ValueError("lone surrogate in key")
++        if k in seen:
++            raise ValueError(f"duplicate key {k}")
++        seen.add(k)
++        d[k] = v
++    return d
++
++
++def check_surrogates(val):
++    if isinstance(val, str):
++        if any(0xD800 <= ord(c) <= 0xDFFF for c in val):
++            raise ValueError("lone surrogate in string value")
++    elif isinstance(val, list):
++        for item in val:
++            check_surrogates(item)
++    elif isinstance(val, dict):
++        for k, v in val.items():
++            if any(0xD800 <= ord(c) <= 0xDFFF for c in k):
++                raise ValueError("lone surrogate in key")
++            check_surrogates(v)
++
++
++def verify_wire_bytes(raw_bytes: bytes) -> bool:
++    # 1. Byte-order mark check
++    if raw_bytes.startswith(b"\xef\xbb\xbf"):
++        return False
++
++    # 2. Fatal UTF-8 decode
++    try:
++        text = raw_bytes.decode("utf-8")
++    except UnicodeDecodeError:
++        return False
++
++    # 3. Python json parse with strict hooks
++    try:
++        val = json.loads(
++            text,
++            object_pairs_hook=object_pairs_hook,
++            parse_int=parse_int_strict,
++            parse_float=parse_float_strict,
++            parse_constant=parse_constant_strict,
++        )
++        check_surrogates(val)
++        return True
++    except Exception:
++        return False
++
++
++def main():
++    cases = json.load(sys.stdin)
++    results = []
++    for hex_case in cases:
++        raw_bytes = bytes.fromhex(hex_case)
++        ok = verify_wire_bytes(raw_bytes)
++        results.append({"ok": ok})
++    json.dump(results, sys.stdout)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/schemas-strict-json.test.mjs b/tests/schemas-strict-json.test.mjs
+new file mode 100644
+index 0000000..77f5e2f
+--- /dev/null
++++ b/tests/schemas-strict-json.test.mjs
+@@ -0,0 +1,151 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { join, resolve, dirname } from "node:path";
++import { fileURLToPath } from "node:url";
++import { spawnSync } from "node:child_process";
++import { readStrict, StrictJsonError } from "../schemas/drafts/strict-json.mjs";
++import { canonical } from "../schemas/drafts/signed-bytes.mjs";
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++
++function runPy(buffers) {
++  const hexCases = buffers.map(b => (Buffer.isBuffer(b) ? b : Buffer.from(b)).toString("hex"));
++  const res = spawnSync("python3", ["-I", join(ROOT, "tests/cross/strict_json_check.py")], {
++    input: JSON.stringify(hexCases),
++    encoding: "utf8"
++  });
++  if (res.status !== 0) {
++    throw new Error(`Python twin exited with ${res.status}: ${res.stderr}`);
++  }
++  return JSON.parse(res.stdout);
++}
++
++function verifyStrict(buffer, expectOk) {
++  const buf = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer);
++  let nodeOk = false;
++  let nodeVal;
++  let nodeErr;
++  try {
++    nodeVal = readStrict(buf);
++    nodeOk = true;
++  } catch (err) {
++    nodeErr = err;
++    assert.ok(err instanceof Error, "thrown error is Error");
++    assert.ok(err instanceof StrictJsonError, "thrown error is StrictJsonError");
++    assert.ok(typeof err.code === "string" && err.code.length > 0, "error has refusal code");
++  }
++
++  const pyResults = runPy([buf]);
++  assert.equal(pyResults.length, 1);
++  const pyOk = pyResults[0].ok;
++
++  assert.equal(nodeOk, expectOk, `Node expected ok=${expectOk}, got ok=${nodeOk}`);
++  assert.equal(pyOk, expectOk, `Python expected ok=${expectOk}, got ok=${pyOk}`);
++  assert.equal(nodeOk, pyOk, `Node and Python must agree on ok for ${buf.toString("hex")}`);
++
++  return { val: nodeVal, err: nodeErr };
++}
++
++test("refuses a number with a fraction (1.0)", () => {
++  verifyStrict(Buffer.from('{"a": 1.0}'), false);
++  verifyStrict(Buffer.from('[0.5]'), false);
++  verifyStrict(Buffer.from('{"a": -0.0}'), false);
++});
++
++test("refuses a number with an exponent (1e3)", () => {
++  verifyStrict(Buffer.from('{"a": 1e3}'), false);
++  verifyStrict(Buffer.from('{"a": 1E3}'), false);
++  verifyStrict(Buffer.from('{"a": 1e+2}'), false);
++  verifyStrict(Buffer.from('{"a": 1e-2}'), false);
++});
++
++test("refuses -0", () => {
++  verifyStrict(Buffer.from('{"a": -0}'), false);
++  verifyStrict(Buffer.from('[-0]'), false);
++  verifyStrict(Buffer.from('-0'), false);
++});
++
++test("refuses a duplicated key with either value first, comparing keys after unescaping (\"a\" and \"\\u0061\" are the same key)", () => {
++  verifyStrict(Buffer.from('{"a": 1, "a": 2}'), false);
++  verifyStrict(Buffer.from('{"a": 2, "a": 1}'), false);
++  verifyStrict(Buffer.from('{"a": 1, "\\u0061": 2}'), false);
++  verifyStrict(Buffer.from('{"\\u0061": 1, "a": 2}'), false);
++  verifyStrict(Buffer.from('{"nested": {"x": 1, "x": 2}}'), false);
++});
++
++test("refuses a lone surrogate escape such as \\ud800", () => {
++  verifyStrict(Buffer.from('{"s": "\\ud800"}'), false);
++  verifyStrict(Buffer.from('{"s": "\\udc00"}'), false);
++  verifyStrict(Buffer.from('{"s": "\\ud83d"}'), false);
++  verifyStrict(Buffer.from('{"s": "\\ud83d\\u0020"}'), false);
++  // Valid paired surrogates should pass: U+1F600 = \uD83D\uDE00
++  verifyStrict(Buffer.from('{"s": "\\ud83d\\ude00"}'), true);
++});
++
++test("refuses a byte-order mark at the start, detected before any decoder could strip it", () => {
++  const bom = Buffer.from([0xef, 0xbb, 0xbf]);
++  const json = Buffer.from('{"a": 1}');
++  verifyStrict(Buffer.concat([bom, json]), false);
++});
++
++test("refuses invalid UTF-8 with a fatal decode, never replacing it with U+FFFD", () => {
++  // Invalid UTF-8 single byte
++  verifyStrict(Buffer.from([0x80]), false);
++  verifyStrict(Buffer.from([0xff]), false);
++  // Invalid continuation
++  verifyStrict(Buffer.from([0x7b, 0x22, 0x61, 0x22, 0x3a, 0x20, 0x22, 0xc3, 0x28, 0x22, 0x7d]), false);
++});
++
++test("refuses an integer token outside -(2^53-1) to 2^53-1, checked on the token before conversion", () => {
++  // 2^53 - 1 = 9007199254740991
++  verifyStrict(Buffer.from('{"n": 9007199254740991}'), true);
++  verifyStrict(Buffer.from('{"n": -9007199254740991}'), true);
++  // 9007199254740993 is refused
++  verifyStrict(Buffer.from('{"n": 9007199254740993}'), false);
++  verifyStrict(Buffer.from('{"n": 9007199254740992}'), false);
++  verifyStrict(Buffer.from('{"n": -9007199254740992}'), false);
++  verifyStrict(Buffer.from('{"n": -9007199254740993}'), false);
++  // Massive integer tokens
++  verifyStrict(Buffer.from('{"n": 9999999999999999999999999999999999999}'), false);
++});
++
++test("reads NFC and NFD forms of the same word as different strings and re-serializes each byte for byte, so their canonical bytes differ", () => {
++  // "café" in NFC is c a f \u00e9 (4 code units: 0x63, 0x61, 0x66, 0xc3, 0xa9)
++  // "café" in NFD is c a f e \u0301 (5 code units: 0x63, 0x61, 0x66, 0x65, 0xcc, 0x81)
++  const nfcBuf = Buffer.from('{"note": "caf\u00e9"}', "utf8");
++  const nfdBuf = Buffer.from('{"note": "cafe\u0301"}', "utf8");
++
++  const nfcRes = verifyStrict(nfcBuf, true);
++  const nfdRes = verifyStrict(nfdBuf, true);
++
++  assert.notEqual(nfcRes.val.note, nfdRes.val.note);
++  assert.equal(nfcRes.val.note.normalize("NFD"), nfdRes.val.note);
++
++  const canonNfc = canonical(nfcRes.val);
++  const canonNfd = canonical(nfdRes.val);
++  assert.notEqual(canonNfc, canonNfd);
++});
++
++test("the Node reader and the Python twin agree on every case", () => {
++  const testBatch = [
++    Buffer.from('{"hello": "world"}'),
++    Buffer.from('[1, 2, 3]'),
++    Buffer.from('true'),
++    Buffer.from('null'),
++    Buffer.from('{"a": 1.0}'),
++    Buffer.from('{"a": -0}'),
++    Buffer.from('{"a": 1, "a": 2}'),
++    Buffer.from('{"a": "\\ud800"}'),
++    Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from('1')]),
++    Buffer.from([0xff, 0xff])
++  ];
++  for (const b of testBatch) {
++    let nodeOk = false;
++    try {
++      readStrict(b);
++      nodeOk = true;
++    } catch {}
++    const pyRes = runPy([b]);
++    assert.equal(nodeOk, pyRes[0].ok);
++  }
++});

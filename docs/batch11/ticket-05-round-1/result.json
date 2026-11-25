@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "role": "builder",
+ "model": "gemini-3.7-flash",
+ "runtime": {
+  "python": "3.13.18",
+  "executable": "/tmp/seraphim-strict-json.5T7n65Bu/scratch/agy-venv/bin/python",
+  "sdk": {
+   "module": "google.antigravity",
+   "status": "installed",
+   "distribution": "google-antigravity",
+   "version": "0.1.24",
+   "path": "/tmp/seraphim-strict-json.5T7n65Bu/scratch/agy-venv/lib/python3.13/site-packages/google/antigravity"
+  }
+ },
+ "text": "### Result Note\n\n#### 1. What changed, file by file\n\n- [`tests/schemas-strict-json.test.mjs`](file:///home/user/Seraphim/tests/schemas-strict-json.test.mjs) (new):\n  Created test suite covering all strict wire profile refusals (fractions, exponents, `-0`, duplicate unescaped keys in either order, lone surrogate escapes, byte-order mark, invalid UTF-8, integer bounds) and NFC/NFD preservation, asserting agreement between [`readStrict`](file:///home/user/Seraphim/schemas/drafts/strict-json.mjs) and the Python twin [`tests/cross/strict_json_check.py`](file:///home/user/Seraphim/tests/cross/strict_json_check.py).\n- [`schemas/drafts/strict-json.mjs`](file:///home/user/Seraphim/schemas/drafts/strict-json.mjs) (new):\n  Implemented and exported `StrictJsonError` (with error `code`) and `readStrict(bytes)`. Scans and validates wire bytes before calling `JSON.parse` (detecting BOM, fatal UTF-8 decode, lone surrogate escapes, duplicate keys after unescaping, `-0`, fractions, exponents, and integers outside safe integer range `-(2^53 - 1)` to `2^53 - 1`). Does not normalize Unicode.\n- [`tests/cross/strict_json_check.py`](file:///home/user/Seraphim/tests/cross/strict_json_check.py) (new):\n  Implemented the cross-implementation Python twin for strict JSON parsing using `json.loads` with `object_pairs_hook`, `parse_int`, `parse_float`, and `parse_constant` hooks, plus BOM, fatal UTF-8 decoding, and surrogate checks. Reads a JSON array of hex-encoded byte strings from stdin and writes `[{\"ok\": true | false}, ...]` to stdout.\n- [`schemas/drafts/README.md`](file:///home/user/Seraphim/schemas/drafts/README.md):\n  Updated the S2 row to point to [`strict-json.mjs`](file:///home/user/Seraphim/schemas/drafts/strict-json.mjs), stated the safe-integer bounds `-(2^53 - 1)` to `2^53 - 1` (`-9007199254740991` to `9007199254740991`) and permitted insignificant whitespace; added row for [`tests/schemas-strict-json.test.mjs`](file:///home/user/Seraphim/tests/schemas-strict-json.test.mjs) in the tests table.\n\n---\n\n#### 2. Commands executed and exit codes\n\n1. `node --test tests/schemas-strict-json.test.mjs`\n   - Exit code: `1` (red as expected before reader implementation existed; module not found).\n2. `node --test tests/schemas-strict-json.test.mjs`\n   - Exit code: `0` (10/10 tests passed green).\n3. `node --test tests/schemas-strict-json.test.mjs tests/schemas-2-5.test.mjs tests/schemas.test.mjs tests/merkle.test.mjs`\n   - Exit code: `0` (all 51 tests passed green).\n4. `git checkout -b batch11/STRICT-JSON && git add -- schemas/drafts/strict-json.mjs tests/cross/strict_json_check.py tests/schemas-strict-json.test.mjs schemas/drafts/README.md && git -c user.name='Seraphim batch11 seat' -c user.email='seat@batch11.invalid' commit -m 'Add the strict wire-profile reader and its Python twin' && node --test tests/schemas-strict-json.test.mjs`\n   - Exit code: `0` (commit created cleanly, tests ran green on branch `batch11/STRICT-JSON`).\n5. `node scripts/completion-packet.mjs build --commit \"$(git rev-parse HEAD)\" --tickets STRICT-JSON --files schemas/drafts/strict-json.mjs,tests/cross/strict_json_check.py,tests/schemas-strict-json.test.mjs,schemas/drafts/README.md --lab GOOGLE`\n   - Exit code: `0` (generated completion packet).\n\n---\n\n#### 3. Requirements status\n\n- **Refuses a number with a fraction (`1.0`) or exponent (`1e3`), and `-0`**:\n  *MET* — Tested with `1.0`, `0.5`, `-0.0`, `1e3`, `1E3`, `1e+2`, `1e-2`, and `-0`; both Node and Python refuse them.\n- **Refuses a duplicated key with either value first, comparing keys after unescaping**:\n  *MET* — Tested with `{\"a\": 1, \"a\": 2}`, `{\"a\": 2, \"a\": 1}`, `{\"a\": 1, \"\\\\u0061\": 2}`, `{\"\\\\u0061\": 1, \"a\": 2}`, and nested duplicates; both implementations refuse them.\n- **Refuses a lone surrogate escape such as `\\ud800`**:\n  *MET* — Tested with `\\ud800`, `\\udc00`, `\\ud83d`, and `\\ud83d\\u0020` (refused); paired surrogates like `\\ud83d\\ude00` pass in both implementations.\n- **Refuses a byte-order mark at the start, detected before any decoder could strip it**:\n  *MET* — Detected on raw wire bytes before decoding; refused in both implementations.\n- **Refuses invalid UTF-8 with a fatal decode, never replacing it with U+FFFD**:\n  *MET* — Tested with invalid byte sequences `0x80`, `0xff`, and broken continuation bytes; fatal decoding enforced.\n- **Refuses an integer token outside `-(2^53-1)` to `2^53-1` checked on token before conversion**:\n  *MET* — `9007199254740991` and `-9007199254740991` accepted; `9007199254740992`, `9007199254740993`, `-9007199254740992`, and large integer tokens refused in both implementations.\n- **Reads NFC and NFD forms of the same word as different strings and re-serializes each byte for byte, so their canonical bytes differ**:\n  *MET* — NFC and NFD strings retain distinct code point sequences and produce differing canonical JSON representations.\n- **Node reader and Python twin agree on every case**:\n  *MET* — Verified on both individual and batch cases in [`tests/schemas-strict-json.test.mjs`](file:///home/user/Seraphim/tests/schemas-strict-json.test.mjs).\n- **README documentation**:\n  *MET* — Updated S2 row pointing to [`strict-json.mjs`](file:///home/user/Seraphim/schemas/drafts/strict-json.mjs) with safe-integer bounds and whitespace choice; added tests table row.\n\n---\n\n#### 4. NOT_ESTABLISHED\n\n- Readers on other platforms (such as Go or Rust) remain out of scope and NOT_ESTABLISHED.\n- Full suite verification beyond the requested four test files was not run in this seat and remains for host / independent validation.\n\n---\n\n#### 5. Completion Packet\n\n```json\n{\n  \"commit_sha\": \"4d5e1ef0fbabac43276381447ba45c8681347953\",\n  \"tree_sha256\": \"4a11db05d3ea7ed3905afd1bcb4ae65dc99eb128cc24a4b44119ebf27cc72591\",\n  \"provider_lab\": \"GOOGLE\",\n  \"model_id\": null,\n  \"cas_digests\": {\n    \"schemas/drafts/README.md\": \"sha256:b334fb7b4a361e70a4aae4ee37597a4b6053b690adadb57b275de8b86a22a808\",\n    \"schemas/drafts/strict-json.mjs\": \"sha256:24d64fabe3f3ddff615868b99cf17fd96f43e754bc31fba3538a63fdb0b2e87f\",\n    \"tests/cross/strict_json_check.py\": \"sha256:c205a66ab5c5292888876a28590fb6f995ca3731c30a2d0f8c17cc4759e99b31\",\n    \"tests/schemas-strict-json.test.mjs\": \"sha256:487e87803393362bd4c75f748678e1c04fe49181d414a1e2655c999452e503e5\"\n  },\n  \"quarantined_items\": [\n    {\n      \"item\": \"model_id\",\n      \"status\": \"QUARANTINED\",\n      \"why\": \"withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated\"\n    }\n  ],\n  \"tickets\": [\n    \"STRICT-JSON\"\n  ]\n}\n```",
+ "structured_output": null,
+ "usage": {
+  "prompt_token_count": 704284,
+  "candidates_token_count": 11074,
+  "thoughts_token_count": 35472,
+  "cached_content_token_count": 605282,
+  "total_token_count": 750830
+ },
+ "stop_reason": "StopReason.UNSPECIFIED",
+ "conversation_id": "ea8937c75d7dbee9cb2419077704f474",
+ "tool_calls": 13,
+ "subagent_calls": 0,
+ "thought_chars": 48289,
+ "duration_s": 378.61,
+ "stream_note": null,
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-1beb3d17-c14b-4390-b5e6-d60246763167",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 15,
+  "admitted": 15,
+  "refused": [],
+  "failed_after_charge": [
+   {
+    "code": "PANTHEON_UPSTREAM_FAILED",
+    "why": "streamGenerateContent for gemini-3.7-flash was admitted and charged, and then failed",
+    "at": "2026-11-25T02:18:22.802Z",
+    "request_id": "seat-1beb3d17-c14b-4390-b5e6-d60246763167#1"
+   }
+  ],
+  "outcomes": 15,
+  "root_session": "-71663682415179042",
+  "closed": false
+ }
+}
