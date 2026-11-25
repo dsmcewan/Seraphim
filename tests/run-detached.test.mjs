@@ -58,9 +58,25 @@ test("a watcher that is itself signalled still writes .done (143) and leaves no 
   start(out, {}, "sig", "60", "--", "bash", "-c", `exec -a ${mark} sleep 60`);
   let pid = ""; for (let i = 0; i < 50 && !pid; i++) { pid = spawnSync("pgrep", ["-f", mark], { encoding: "utf8" }).stdout.trim().split("\n")[0]; if (!pid) await new Promise(r => setTimeout(r, 100)); }
   assert.ok(pid, "the job started");
+  // signal only once the watcher is in its loop (a heartbeat exists): that is the running state this test is about
+  for (let i = 0; i < 100 && !existsSync(join(out, "sig.beat")); i++) await new Promise(r => setTimeout(r, 100));
+  assert.ok(existsSync(join(out, "sig.beat")), "the watcher is running");
   const sid = spawnSync("ps", ["-o", "sid=", "-p", pid], { encoding: "utf8" }).stdout.trim();
   assert.equal(spawnSync("kill", ["-TERM", sid]).status, 0, "the watcher leads the session, so its pid is the session id");
   assert.equal(await done(out, "sig"), "143 stopped: the watcher received TERM");
   assert.notEqual(spawnSync("pgrep", ["-f", mark]).status, 0, "no child is left");
   assert.match(readFileSync(SH, "utf8"), /out=\$\{RUN_OUT:-\$\{TMPDIR:-\/tmp\}\/seraphim-runs\}/);
+});
+
+test("a signal that reaches the watcher before its command has started still leaves a .done", { skip: SKIP }, async () => {
+  // the traps are set before the command starts; a watcher signalled at once must not die silently
+  const out = mkdtempSync(join(tmpdir(), "rd-")), mark = `rd-early-${process.pid}`;
+  start(out, {}, "early", "60", "--", "bash", "-c", `exec -a ${mark} sleep 60`);
+  let sid = ""; for (let i = 0; i < 200 && !sid; i++) { const pid = spawnSync("pgrep", ["-f", `run-detached .*${mark}`], { encoding: "utf8" }).stdout.trim().split("\n")[0]; if (pid) sid = spawnSync("ps", ["-o", "sid=", "-p", pid], { encoding: "utf8" }).stdout.trim(); }
+  assert.ok(sid, "the watcher was found");
+  spawnSync("kill", ["-TERM", sid]);
+  const code = await done(out, "early");
+  assert.ok(code === "143 stopped: the watcher received TERM" || code === "143", code);
+  await new Promise(r => setTimeout(r, 300));
+  assert.notEqual(spawnSync("pgrep", ["-fx", `${mark} 60`]).status, 0, "no child is left");
 });

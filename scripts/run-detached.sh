@@ -36,12 +36,15 @@ export RUN_NAME=$name RUN_SECS=$secs RUN_OUT_DIR=$out RUN_FLOOR=$floor RUN_MAXP=
 setsid nohup bash -c '
   out=$RUN_OUT_DIR; name=$RUN_NAME
   free_mb() { df -Pm "$1" 2>/dev/null | awk "NR==2 {print \$4}"; }
-  timeout --kill-after=10 "$RUN_SECS" "$@" >> "$out/$name.out" 2>&1 &
-  job=$!; sid=$(ps -o sid= -p $$ | tr -d " "); why=""
-  # THE WATCHER ITSELF BEING STOPPED STILL LEAVES A .done: on TERM, INT or HUP it kills the session and says so. A KILL
-  # cannot be caught: then there is no .done, and the heartbeat file going quiet is the sign.
+  # THE WATCHER ITSELF BEING STOPPED STILL LEAVES A .done: on TERM, INT or HUP it kills the session and says so. The
+  # traps are set BEFORE the command starts, so a signal that arrives early is not lost (the first version set them
+  # after, and a signal in that gap killed the watcher with no .done). A KILL cannot be caught: then there is no .done,
+  # and the heartbeat file going quiet is the sign. The watcher leads its session (setsid), so the session id is $$.
+  sid=$$; why=""
   stopped() { echo "run-detached: the watcher was signalled ($1)" >> "$out/$name.out"; for p in $(pgrep -s "$sid"); do [ "$p" != "$$" ] && kill -KILL "$p" 2>/dev/null; done; echo "143 stopped: the watcher received $1" > "$out/$name.done"; exit 143; }
   trap "stopped TERM" TERM; trap "stopped INT" INT; trap "stopped HUP" HUP
+  timeout --kill-after=10 "$RUN_SECS" "$@" >> "$out/$name.out" 2>&1 &
+  job=$!
   while kill -0 "$job" 2>/dev/null; do
     procs=$(pgrep -s "$sid" | wc -l); mb=$(free_mb "$out"); tmb=$(free_mb "${TMPDIR:-/tmp}")
     echo "$(date -u +%FT%TZ) procs=$procs free_mb=$mb tmp_free_mb=$tmb" >> "$out/$name.beat"
