@@ -227,7 +227,7 @@ test("the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for
 });
 
 test("a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused", () => {
-  const url = u => { const d = approved(); d.labs[0].endpoints[0].base_url = u; return { schema: check(SCHEMA, d).length === 0, verifier: verifyAllowlist(d).length === 0 }; };
+  const url = u => { const d = approved(); d.labs = [d.labs[0]]; d.labs[0].endpoints[0].base_url = u; return { schema: check(SCHEMA, d).length === 0, verifier: verifyAllowlist(d).length === 0 }; };
   for (const u of ["https://api.openai.com/v1", "https://api.openai.com/v1/", "https://api.openai.com", "https://api.openai.com:8443/v1", "https://aiplatform.googleapis.com/v1", "https://a.b/v1/.well-known"]) {
     assert.deepEqual(url(u), { schema: true, verifier: true }, u);
   }
@@ -239,4 +239,77 @@ test("a base_url must agree with the platform's URL parser: hosts that parse as 
   assert.equal(urlRefusal(42), null, "a wrong type is the schema's to report");
   // The parser never admits what the pattern refuses: the verifier needs both.
   for (const u of ["http://api.openai.com/v1", "https://user:pw@api.openai.com/v1", "https://api.openai.com/v1?x=1", "https://API.openai.com/v1", "https://api.openai.com/../v1", "https://a-.b/v1"]) assert.equal(url(u).verifier, false, u);
+});
+
+test("an approved lab's agreement_ref of only spaces is refused", () => {
+  const d = approved();
+  d.labs[0].zero_retention.agreement_ref = "   ";
+  assert.ok(verifyAllowlist(d).length > 0, "verifier catches whitespace agreement_ref");
+  assert.ok(check(SCHEMA, d).length > 0, "schema catches whitespace agreement_ref");
+});
+
+test("verifySignature refuses a signature that is not exactly 128 lower-case hex, including one with a trailing space", () => {
+  const k = keys(), d = signed(approved(), k);
+  assert.equal(verifySignature(d, k.hex), true);
+  const trailingSpace = { ...d, eye_sig_ed25519: d.eye_sig_ed25519 + " " };
+  assert.equal(verifySignature(trailingSpace, k.hex), false, "trailing space refused");
+  const leadingSpace = { ...d, eye_sig_ed25519: " " + d.eye_sig_ed25519 };
+  assert.equal(verifySignature(leadingSpace, k.hex), false, "leading space refused");
+  const upperHex = { ...d, eye_sig_ed25519: d.eye_sig_ed25519.toUpperCase() };
+  assert.equal(verifySignature(upperHex, k.hex), false, "upper-case hex refused");
+  const shortHex = { ...d, eye_sig_ed25519: d.eye_sig_ed25519.slice(0, 126) };
+  assert.equal(verifySignature(shortHex, k.hex), false, "short hex refused");
+});
+
+test("an endpoint on port 0 is refused, ports 1 to 65535 pass, and a host longer than 253 characters is refused", () => {
+  const port0 = approved();
+  port0.labs[0].endpoints[0].base_url = "https://api.openai.com:0/v1";
+  assert.ok(verifyAllowlist(port0).length > 0, "port 0 refused by verifier");
+  assert.notEqual(urlRefusal("https://api.openai.com:0/v1"), null, "port 0 refused by urlRefusal");
+
+  const port1 = approved();
+  port1.labs[0].endpoints[0].base_url = "https://api.openai.com:1/v1";
+  assert.deepEqual(verifyAllowlist(port1), [], "port 1 passes verifier");
+  assert.equal(urlRefusal("https://api.openai.com:1/v1"), null, "port 1 passes urlRefusal");
+
+  const port65535 = approved();
+  port65535.labs[0].endpoints[0].base_url = "https://api.openai.com:65535/v1";
+  assert.deepEqual(verifyAllowlist(port65535), [], "port 65535 passes verifier");
+  assert.equal(urlRefusal("https://api.openai.com:65535/v1"), null, "port 65535 passes urlRefusal");
+
+  const tooLongHost = "https://" + "a".repeat(60) + "." + "b".repeat(60) + "." + "c".repeat(60) + "." + "d".repeat(60) + "." + "e".repeat(20) + ".com/v1";
+  const longDoc = approved();
+  longDoc.labs[0].endpoints[0].base_url = tooLongHost;
+  assert.ok(verifyAllowlist(longDoc).length > 0, "host longer than 253 characters refused by verifier");
+  assert.notEqual(urlRefusal(tooLongHost), null, "host longer than 253 characters refused by urlRefusal");
+});
+
+test("AL1 A: verifyAmendment refuses a version whose predecessor does not carry a signature that verifies under The Eye's key, and a chain is accepted only if every link back to the first signed version verifies", () => {
+  const k = keys(), v1 = signed(approved(), k);
+  const v2 = { ...clone(v1), version: 2, supersedes_sha256: digest(v1), issued_ts_epoch: v1.issued_ts_epoch + 100, eye_sig_ed25519: null };
+  const v1Unsigned = { ...clone(v1), eye_sig_ed25519: null };
+  const v1BadSig = { ...clone(v1), eye_sig_ed25519: "0".repeat(128) };
+  assert.ok(verifyAmendment(v1Unsigned, v2, k.hex).length > 0, "unsigned predecessor refused");
+  assert.ok(verifyAmendment(v1BadSig, v2, k.hex).length > 0, "bad signature on predecessor refused");
+  assert.ok(verifyAmendment(v1, v2, keys().hex).length > 0, "predecessor under another key refused");
+
+  const v2Signed = signed(v2, k);
+  const v3 = signed({ ...clone(v2Signed), version: 3, supersedes_sha256: digest(v2Signed), issued_ts_epoch: v2Signed.issued_ts_epoch + 100 }, k);
+  assert.deepEqual(verifyAmendment([v1, v2Signed, v3], k.hex), [], "valid chain accepted");
+
+  const brokenV2 = { ...clone(v2Signed), eye_sig_ed25519: "f".repeat(128) };
+  const v3AfterBroken = signed({ ...clone(brokenV2), version: 3, supersedes_sha256: digest(brokenV2), issued_ts_epoch: brokenV2.issued_ts_epoch + 100 }, k);
+  assert.ok(verifyAmendment([v1, brokenV2, v3AfterBroken], k.hex).length > 0, "broken predecessor link in chain refused");
+});
+
+test("AL1 A: each accepted head is appended to the gate's hash-chained log; offering an older version, or a rival version with the same number, after a newer head was recorded is refused as a rollback", {
+  skip: "NOT_ESTABLISHED: gate.mjs only accepts git trees and acceptance decisions; using it for allowlist heads requires touching files outside the write cone",
+}, () => {
+});
+
+test("AL3 A: two approved labs whose endpoints share a destination host are refused, comparing the parsed, lower-cased host", () => {
+  const d = approved();
+  d.labs[1].endpoints[0].base_url = "https://api.openai.com/v2";
+  const errs = verifyAllowlist(d);
+  assert.ok(errs.some(e => e.includes("share") && e.includes("destination host")), "shared destination host refused");
 });

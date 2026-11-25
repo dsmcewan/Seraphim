@@ -52,26 +52,27 @@ Today `check` gives five blockers: one per lab, the empty domain list, and the q
 |---|---|
 | Only `https://` with a lower-case host. No user info, query, fragment, or `.` or `..` path segment. | Schema |
 | A frontier lab has endpoints and no checkpoints. `LOCAL_VPC` has checkpoints and no endpoints. | Schema |
-| `APPROVED` needs a zero-retention agreement reference. A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema |
+| `APPROVED` needs a zero-retention agreement reference (cannot be whitespace only). A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema & Verifier |
 | Zero retention is always required, and always attested by `THE_EYE`. | Schema |
 | The quorum is at least 2, and the challenger and lineage rules are fixed `true`. | Schema |
 | `task_domains` uses SCH-5's domain grammar (lower case, 2 to 4 dot-separated parts), with each domain listed once. | Schema |
-| Each `base_url` agrees with the platform's URL parser: it parses, its parsed form is its own text, and its host is a DNS name, not an IP address. The pattern alone admits `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. | Verifier |
+| Each `base_url` agrees with the platform's URL parser: it parses, its parsed form is its own text, its host is a DNS name (at most 253 characters), not an IP address, and port 0 is refused (ports 1 to 65535 pass). The pattern alone admits `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. | Verifier |
+| Each approved lab has its own distinct destination host (parsed, lower-cased); two approved labs sharing a destination host are refused (EYE-D-AL3 option A). | Verifier |
 | Each lab appears once. Endpoint ids, checkpoint ids and weight digests are each unique across the roster. | Verifier |
 | `supersedes_sha256` is `null` exactly on version 1. | Verifier |
 | A **signed** roster meets its quorum. Each approved frontier lab counts once, and each distinct lineage of an approved VPC checkpoint counts once. Pending and suspended labs don't count. | Verifier |
-| The signature is Ed25519 over the EYE-D-SIGBYTES B bytes (`seraphim-sig-v1`, then this schema's `$id`, then JCS without `eye_sig_ed25519`). | Verifier |
-| An amendment keeps the roster id, adds 1 to the version, is issued later, and sets `supersedes_sha256` to the previous signed version's full digest, signature included. | Verifier (`--previous`) |
+| The signature is Ed25519 over the EYE-D-SIGBYTES B bytes (`seraphim-sig-v1`, then this schema's `$id`, then JCS without `eye_sig_ed25519`), exactly 128 lower-case hex characters. | Verifier |
+| An amendment keeps the roster id, adds 1 to the version, is issued later, sets `supersedes_sha256` to the previous signed version's full digest, signature included, and verifies that the predecessor and chain verify under The Eye's key (EYE-D-AL1 option A). | Verifier (`--previous`) |
 
 **Tests:** 9 of 9 pass, including the Python jsonschema cross-check. Sixteen deliberate breaks of the verifier and schema each turned them red. Writing the tests found one real gap: the URL path pattern first admitted a `..` segment. It is fixed, and those cases are now tested.
 
-## Open choices for The Eye
+## Open choices and decisions for The Eye
 
-| # | Question | Draft choice |
+| # | Question | Decision / Draft choice |
 |---|---|---|
-| AL1 | How amendments chain | Versions count up from 1. Each version names the SHA-256 of the full signed version it replaces, so a re-signed or edited earlier version breaks the chain. |
+| AL1 | How amendments chain | **Decided (EYE-D-AL1 option A, 2026-11-23):** The router trusts only an unbroken chain of roster versions, each signed with The Eye's key, back to the first version The Eye signs. It refuses any version whose predecessor does not verify, and records each accepted head in the gate's hash-chained log, so a rollback or a rival history is visible. |
 | AL2 | Withdrawing a lab | `SUSPENDED` keeps the entry, and the router never dispatches to it. Removing the entry also works. Either way it takes a signed amendment. |
-| AL3 | What an endpoint is | A base URL that the credential-brokering proxy (W1-C1) forwards to. Seats never see it with a key. Regional endpoints are separate entries. |
+| AL3 | What an endpoint is | **Decided (EYE-D-AL3 option A, 2026-11-23):** Each approved lab has its own destination host; the verifier refuses two approved labs on one host, so the quorum counts distinct providers. A shared platform can be added later only by a signed amendment. |
 | AL4 | What `weights_sha256` hashes | Not defined: one file, or a manifest of shards. It has to be fixed before the first VPC checkpoint is pinned. |
 | AL5 | What establishes a lineage | Free text (`lineage_evidence`), declared by The Eye. Nothing checks it. |
 | AL6 | **Google's endpoint** | Proposed as Vertex AI (`aiplatform.googleapis.com`) rather than the Gemini API (`generativelanguage.googleapis.com`). **This is an assumption.** The endpoint must be the one the zero-retention agreement covers, and only The Eye knows which service the agreement is for. The same goes for OpenAI's and Anthropic's endpoints. |

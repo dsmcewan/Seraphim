@@ -219,7 +219,8 @@
                   "null"
                 ],
                 "minLength": 1,
-                "maxLength": 1024
+                "maxLength": 1024,
+                "pattern": "^[\\s\\S]*\\S[\\s\\S]*(?![\\s\\S])"
               },
               "attested_by": {
                 "description": "Always THE_EYE.",

@@ -47,6 +47,8 @@ export function urlRefusal(u) {
   const parsed = x.origin + (x.pathname === "/" && !u.endsWith("/") ? "" : x.pathname);
   if (parsed !== u) return `parses as ${parsed}, not as written`;
   if (/^[0-9]+$/.test(x.hostname.split(".").at(-1))) return "names an IP address, not a DNS name (AL9)";
+  if (x.port === "0") return "specifies port 0";
+  if (x.hostname.length > 253) return "names a host longer than 253 characters";
   return null;
 }
 
@@ -55,7 +57,30 @@ export function verifyAllowlist(doc) {
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return errors;
   const labs = Array.isArray(doc.labs) ? doc.labs.filter(l => l && typeof l === "object") : [];
   for (const d of dupes(labs.map(l => l.provider_lab))) errors.push(`$.labs: ${d} is listed more than once`);
+  for (const l of labs) {
+    if (l?.status === "APPROVED" && typeof l?.zero_retention?.agreement_ref === "string" && !/\S/.test(l.zero_retention.agreement_ref)) {
+      errors.push(`$.labs: approved lab ${l.provider_lab} agreement_ref cannot be only whitespace`);
+    }
+  }
   for (const l of labs) for (const e of Array.isArray(l.endpoints) ? l.endpoints : []) { const why = urlRefusal(e?.base_url); if (why) errors.push(`$.labs: base_url ${e.base_url} ${why}`); }
+  const hostToApprovedLab = new Map();
+  for (const l of labs) {
+    if (l?.status !== "APPROVED") continue;
+    const labHosts = new Set();
+    for (const e of Array.isArray(l.endpoints) ? l.endpoints : []) {
+      if (typeof e?.base_url !== "string") continue;
+      try {
+        const host = new URL(e.base_url).hostname.toLowerCase();
+        if (labHosts.has(host)) continue;
+        labHosts.add(host);
+        if (hostToApprovedLab.has(host)) {
+          errors.push(`$.labs: approved labs ${hostToApprovedLab.get(host)} and ${l.provider_lab} share destination host ${host} (AL3)`);
+        } else {
+          hostToApprovedLab.set(host, l.provider_lab);
+        }
+      } catch {}
+    }
+  }
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.endpoints) ? l.endpoints : []).map(e => e?.endpoint_id)))) errors.push(`$.labs: endpoint_id ${d} is used more than once`);
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.checkpoint_id)))) errors.push(`$.labs: checkpoint_id ${d} is used more than once`);
   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.weights_sha256)))) errors.push(`$.labs: weights_sha256 ${d} is pinned more than once`);
@@ -88,17 +113,47 @@ export function blockersToSign(doc) {
 
 const SPKI_ED25519 = Buffer.from("302a300506032b6570032100", "hex");
 export function verifySignature(doc, publicKeyHex) {
-  if (typeof doc?.eye_sig_ed25519 !== "string" || !/^[0-9a-f]{64}$/.test(publicKeyHex)) return false;
+  if (typeof doc?.eye_sig_ed25519 !== "string" || !/^[0-9a-f]{128}$/.test(doc.eye_sig_ed25519) || typeof publicKeyHex !== "string" || !/^[0-9a-f]{64}$/.test(publicKeyHex)) return false;
   const key = createPublicKey({ key: Buffer.concat([SPKI_ED25519, Buffer.from(publicKeyHex, "hex")]), format: "der", type: "spki" });
   return verify(null, signedBytes(SCHEMA, doc), key, Buffer.from(doc.eye_sig_ed25519, "hex"));
 }
 
-export function verifyAmendment(prev, next) {
+export function verifyAmendment(prevOrChain, nextOrKey, maybeKey) {
+  if (Array.isArray(prevOrChain)) {
+    const chain = prevOrChain;
+    const publicKeyHex = nextOrKey;
+    const errors = [];
+    if (!chain.length) {
+      errors.push("chain: empty chain");
+      return errors;
+    }
+    if (chain[0].version !== 1) {
+      errors.push("chain: first version must be version 1");
+    }
+    if (publicKeyHex && !verifySignature(chain[0], publicKeyHex)) {
+      errors.push("chain: version 1 signature does not verify under The Eye's key");
+    }
+    for (let i = 1; i < chain.length; i++) {
+      const prev = chain[i - 1];
+      const next = chain[i];
+      errors.push(...verifyAmendment(prev, next, publicKeyHex));
+      if (publicKeyHex && typeof next.eye_sig_ed25519 === "string" && !verifySignature(next, publicKeyHex)) {
+        errors.push(`chain: version ${next.version} signature does not verify under The Eye's key`);
+      }
+    }
+    return errors;
+  }
+  const prev = prevOrChain;
+  const next = nextOrKey;
+  const publicKeyHex = maybeKey;
   const errors = [];
   if (next.allowlist_id !== prev.allowlist_id) errors.push("amendment: allowlist_id changed");
   if (next.version !== prev.version + 1) errors.push(`amendment: version must be ${prev.version + 1}`);
   if (next.supersedes_sha256 !== digest(prev)) errors.push("amendment: supersedes_sha256 is not the digest of the version it replaces");
   if (Number.isInteger(next.issued_ts_epoch) && Number.isInteger(prev.issued_ts_epoch) && next.issued_ts_epoch <= prev.issued_ts_epoch) errors.push("amendment: issued_ts_epoch must be after the version it replaces");
+  if (publicKeyHex && !verifySignature(prev, publicKeyHex)) {
+    errors.push("amendment: predecessor does not carry a signature that verifies under The Eye's key");
+  }
   return errors;
 }
 
@@ -109,7 +164,7 @@ function main(argv) {
   const doc = JSON.parse(readFileSync(resolve(file), "utf8"));
   const errors = verifyAllowlist(doc);
   const pub = opt("--pubkey"), prevFile = opt("--previous");
-  if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc));
+  if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc, pub));
   const signed = typeof doc.eye_sig_ed25519 === "string";
   if (signed && !pub) errors.push("$: signed, but no --pubkey to verify it against");
   if (signed && pub && !verifySignature(doc, pub)) errors.push("$: eye_sig_ed25519 does not verify");
