@@ -11,7 +11,9 @@ import { spawnSync } from "node:child_process";
 const SH = join(dirname(fileURLToPath(import.meta.url)), "..", "scripts", "run-detached.sh");
 const have = c => spawnSync("sh", ["-c", `command -v ${c}`]).status === 0;
 const skip = ["setsid", "timeout", "pgrep", "df"].filter(c => !have(c)); const SKIP = skip.length ? `missing: ${skip.join(", ")}` : false;
-const start = (out, env, ...args) => spawnSync("bash", [SH, ...args], { encoding: "utf8", env: { ...process.env, RUN_OUT: out, RUN_BEAT_S: "1", ...env } });
+// The tests set their own low disk floor (1 MB), so they pass on a machine with little free space; only the test of
+// the floor itself raises it.
+const start = (out, env, ...args) => spawnSync("bash", [SH, ...args], { encoding: "utf8", env: { ...process.env, RUN_OUT: out, RUN_BEAT_S: "1", RUN_DISK_FLOOR_MB: "1", ...env } });
 async function done(out, name, ms = 30000) {
   const f = join(out, `${name}.done`), t0 = Date.now();
   while (!existsSync(f)) { if (Date.now() - t0 > ms) throw Error(`${name}: no .done after ${ms} ms`); await new Promise(r => setTimeout(r, 200)); }
