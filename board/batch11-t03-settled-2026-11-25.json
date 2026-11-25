@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "message": "Batch 11 ticket 3 settled: BUG-REPLAY-BASE round 2 returned a candidate (1fb3b00) whose own depth-1 clone test fails on a named branch; ticket tests 5 of 6, npm test first stage 306 of 307 on Node 22 and 24; draft pull request Seraphim#16; 8 requests; not accepted",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "BUG-REPLAY-BASE",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch10": {
+            "attempts": [
+              {
+                "gate": "not met: nothing to validate; not retried (EYE-D-BATCH10 allows no retry)",
+                "held_register": "B10-39 to B10-43 (docs/batch10/register.md)",
+                "host": "session_01Kw7DEezbdmEq1j7FrL27mc (one host, created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000)",
+                "host_checks": "none obtained: run-checks.sh was launched at the board writer's mistaken request on the seat's uncommitted tree and ended with .done 124 (every job killed by its 600 s timeout) because the seat's test recurses; the host reported about 1,025 board-replay processes and about 1,060 /tmp clones alive before it killed them all and deleted the clones; nothing repacked, the archive stands",
+                "ran": "2026-11-24 23:55 to 2026-11-25 00:09 UTC; run-seat.sh exit 3 (the seat's exit status passed through; 'Transport failure recorded'); run-checks.sh not run at first (the host stopped as instructed), then launched at the board writer's request in error and ended by its timeouts (.done 124); pack-receipts.sh exit 0; the seat was launched with PANTHEON_AGY_PYTHON unset",
+                "receipts": "docs/batch10/ticket-10-round-1/MANIFEST.md (archive 4c819080c8724208b90cc2c383260eb2f0416d87cb39f23c5db64734c0dba74d equal to the hash in the host's message; ledger 126 rows and 127 outcome lines, the earlier rows unchanged)",
+                "recipe_commit": "5f71c4fa77fb4febe870f8f7fbc181e12fcdcf6f",
+                "reproduction": "by the board writer (docs/batch10/ticket-10-round-1/REPRODUCTION.md): the seat's partial edit runs the test file inside a depth-1 clone whose copy of the file does the same, without end (12 nested directories and 13 processes in 5 minutes, disk 100%, stopped by hand); not a candidate",
+                "research": "docs/batch10/research-timeouts.md: request duration is 2.6 s plus 6.61 ms per generated token (R2 0.997, 120 answered requests), 300 s at about 45,000 tokens; three requests in the batch were cut at 300.2 to 300.5 s; brief size is not the cause; methods listed, none applied",
+                "result": "returned: no candidate; no branch, no commit, no pull request; the working tree held an uncommitted edit of tests/board-replay.test.mjs (135 insertions, 12 deletions)",
+                "round": 1,
+                "seat": "role fact-checker (the fallback); 6 model requests, 5 answered and 1 failed with a 502 after 300.2 s (all charged); 4 tool calls; the retry answered after 276.7 s with 38,328 thinking tokens; the harness process was killed (exit code -9) at 773.8 s while the full replay run was executing",
+                "spend": "6 model requests this dispatch; the batch ledger counts 126 of 240 (47 + 26 + 3 + 28 + 9 + 7 + 6)"
+              }
+            ],
+            "base_commit": "f4f5c7bb4e687959a90413a90afb7795e360bb43",
+            "block_note": "the board's block on this ticket (a route decision it waited on) is recorded, not lifted by the board: the owner's EYE-D-BATCH10 authorization dispatches it through the fact-checker fallback route, which this claim applies; the claim clears the block field and sets the state to active so the ticket's state matches that dispatch",
+            "caps": "--gemini-api-primary 240 over docs/batch10/gemini-usage.jsonl (the batch's one ledger, 120 counted before this dispatch), --max-model-calls 40 for this dispatch, metered_gemini_failover off, seat time limit 840 s, no automatic retries",
+            "changes_from_ticket_9": "a test-only ticket: the write cone is tests/board-replay.test.mjs alone; the brief's plan runs the replay file once at the end with WaitMsBeforeAsync 400000 (about two minutes on its own) and the quick tests by a name pattern; 18 KB brief (the smallest of the batch)",
+            "claimed": "2026-11-24 about 23:55 UTC, when the dispatch recipe was committed and handed to the session titled Ophanim to run",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/brief.md",
+                "sha256": "61789ae1bdc4463f414c764d29b47130ac5279cc94dad951b02968f55604472b"
+              },
+              "note.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/note.md",
+                "sha256": "2a2ab0ca8a2c1673b4b879e3ccb976c54c6423a70541be0e1bac5aaa69504525"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/pack-receipts.sh",
+                "sha256": "6e517ac4594c6135822c8b87bb46bc379c89b221739e15e06c07705d20ba7ac5"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/run-checks.sh",
+                "sha256": "a818bf987bb1a51fcc05fef625e591c31db11baf5f822df81c4f9fbb1ba3cac1"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-1/run-seat.sh",
+                "sha256": "77e9183224ebfb7cb27bc6f5b633c61d5b7555638fe6019320ae0494fe137f4f"
+              }
+            },
+            "former_block": {
+              "reason": "no Google implementer route exists yet (the launcher has no implementer role; EYE-D-QUORUM Q5 and the Eye's choice between A, B and C). The fix is small and waits for that route."
+            },
+            "prepared_by": "Codex (dispatcher), in the same run as the ticket 9 recipe, amended once (the free key probe and the short-reasoning sentence); the board writer checked the scripts parse (bash -n), the two embedded sources against git show f4f5c7b: by blob id and bytes (equal), that every one of 13 ticket strings (title, detail, exit check, the board block, every plan field) is in the brief verbatim from the board (the title section added by the board writer), the ledger floor (120) and both ledger digests, the free key probe (exit 9 before any spend), the wider key scan in pack-receipts.sh, and that no key pattern is in the files; the launch line in note.md uses env -u PANTHEON_AGY_PYTHON",
+            "risk": "the replay test is itself the long test (about two minutes); the seat could be cut by the 300-second silent-connection limit on its first request, as in ticket 3; not established what decides it",
+            "slot": "10 of 10 (EYE-D-BATCH10), the last declared ticket; tickets 4 and 5 are unclaimed and free no slot",
+            "status": "settled (10 of 10): returned, no candidate; the seat's first request was cut at the proxy's 300 s limit (502), its harness was killed at 773.8 s, it left an uncommitted partial edit that recurses without end; 6 requests; ledger 126 of 240; not retried"
+          },
+          "batch11": {
+            "base_commit": "68106067bd103ee20ca8783e3266d30ae217c354",
+            "caps": "--gemini-api-primary 40 over its own ledger docs/batch11/gemini-usage.BUG-REPLAY-BASE.jsonl (0 counted before this dispatch), --max-model-calls 40, --max-output-tokens 200000 (ticket 1 stopped at the default 60,000), seat time limit 1500 s, metered_gemini_failover off, no automatic retries; the base includes the gateway keepalive and the builder role; batch total before this wave: 3 of 240",
+            "claimed": "2026-11-25, when the dispatch recipe was committed and handed to the session titled Ophanim to run (in parallel with the other ticket of its wave, EYE-D-BATCH11-PARALLEL)",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-2/brief.md",
+                "sha256": "c0e853661994cbaf1c856fdfc9c76a62c05b62ca50aa5bff101df6643bcedca7"
+              },
+              "note.md": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-2/note.md",
+                "sha256": "75d510f64f85da234603c1a114fa91002e034dd929b046b8f42bb8938b8b221c"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts.sh",
+                "sha256": "7bbdf0da4001191561f729788b005ce1449299e25a7d364daf8292703f2758d0"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-2/run-checks.sh",
+                "sha256": "c24a80bf5374fa109792a71e5fa474b937804e2824aad9ebf66c2d30cb15b443"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/BUG-REPLAY-BASE-round-2/run-seat.sh",
+                "sha256": "1ae2a16e865315b47375c83abe365fbc8cc67481ea6415d6b79ace8dc5933281"
+              }
+            },
+            "host_tools": {
+              "sha256": {
+                "candidate-gate.mjs": "afb1a4ba58e0f048f123356d5459f464f6f75b7a9f6fa422a3f6e029feab0cc7",
+                "host-clean-exit.sh": "a6eb8019fa08084461165489a7774538125b9ddd93d161a2ecfdb99ba0b2b14b",
+                "run-detached.sh": "744aac36ab32b738c4c909d69ad747ef33360ca21b37fe7743c0b8d76b7e1060"
+              },
+              "source": "copies, byte for byte, of the three scripts at Seraphim pull request 13 commit cf5a853b3ee60d6016f9dd3ab8197088225a5df6 (not merged)"
+            },
+            "prepared_by": "the board writer (Claude), by script (docs/batch11/recipe-sources/mkrecipe.py with the spec and seat plan beside it), not by Codex (Codex validates the candidate; EYE-D-COACH C1). Same templates as ticket 1 with the changes found by ticket 1 (B11-6, B11-7): the gate ignores the ledger files, per-ticket ledger, output budget 200,000 tokens, seat limit 1500 s. Checked by the board writer: embedded sources equal git show of the base, the cone extraction returns the cone files, the key scan finds nothing, the three scripts parse. Round 1 (batch 10 ticket 10) returned no candidate; round 2's plan is the v3 plan of that ticket with the builder's file tools and an explicit ban on a test that runs its own file.",
+            "role": "builder (--role builder; EYE-D-BUILDER-ROLE)",
+            "slot": "3 of 10 (EYE-D-BATCH11)",
+            "status": "settled: returned a candidate that fails its own measure (a test depends on a detached HEAD), not accepted (draft pull request Seraphim#16)",
+            "attempts": [
+              {
+                "round": 2,
+                "recipe_commit": "1e36cd3da7f34b63db0f29118d40166348a074a7",
+                "role": "builder",
+                "host": "session_01Kw7DEgz5CVgTB5MkFYutUu (created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000), one of three parallel hosts",
+                "ran": "2026-11-25 01:43 to 02:01 UTC, three scripts detached (run-seat exit 0, run-checks exit 1, pack-receipts exit 2 by a recipe fault, packed by a labelled host-fixed copy exit 0)",
+                "seat": "8 model requests (all answered, status 200), 6 tool calls, 558 s, normal end; one commit 1fb3b00b7ced009420e2175e8be6abdba12611fe on batch11/BUG-REPLAY-BASE over base 68106067, one file (tests/board-replay.test.mjs, +101, -8), in the write cone; pushed by the host once",
+                "gate": "NOT MET. The candidate gate passed, but the host checks failed: ticket tests 6 (5 pass, 1 fail); npm test first stage 307 (306 pass, 1 fail) on Node 22.23.5 and 24.22.3 (the second stage did not run). The one failure, in all three, is the seat's own test 'base: a clone made with --depth 1 reports the missing base in one sentence ...': it expects no reachable base in a depth-1 clone and gets the clone's own HEAD. Board writer's reproduction: the two base: tests pass 2 of 2 with a detached HEAD and 1 of 2 on a named branch, so the test depends on HEAD being detached. NOT accepted, NOT validated",
+                "result": "returned: a candidate that fails its own measure (draft pull request Seraphim#16, not for merge)",
+                "spend": "8 model requests this dispatch; the batch ledgers count 25 of 240 (3 + 14 + 8)",
+                "receipts": "docs/batch11/ticket-03-round-2/MANIFEST.md (archive digest equal to the host's)",
+                "held_register": "B11-11, B11-14 (docs/batch11/register.md)",
+                "pull_request": "Seraphim#16 (draft)"
+              }
+            ]
+          },
+          "evaluation": "docs/loop-evaluations/seraphim-2026-11-24.md row S10 and line 75",
+          "host_report": "tests 296, pass 295, fail 1 at tests/board-replay.test.mjs:29, relayed by the host session; the host did not investigate"
+        }
+      }
+    }
+  ]
+}

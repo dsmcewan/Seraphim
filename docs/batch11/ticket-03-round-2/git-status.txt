@@ -1,0 +1,16 @@
+?? docs/batch11/gemini-usage.BUG-REPLAY-BASE.jsonl
+?? docs/batch11/gemini-usage.BUG-REPLAY-BASE.jsonl.outcomes.jsonl
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/.seat-out-dir
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/brief.md
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/note.md
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts-hostfix.sh
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts-hostfix.sh.out
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts.sh
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts.sh.done
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/pack-receipts.sh.out
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-checks.sh
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-checks.sh.done
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-checks.sh.out
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-seat.sh
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-seat.sh.done
+?? docs/dispatch/BUG-REPLAY-BASE-round-2/run-seat.sh.out

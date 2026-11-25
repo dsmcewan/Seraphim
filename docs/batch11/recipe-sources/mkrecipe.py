@@ -110,7 +110,7 @@ if p.get("not_established"):
     parts.append("## NOT_ESTABLISHED\n\n" + (p["not_established"] if isinstance(p["not_established"], str) else bullets(p["not_established"])) + "\n")
 if p.get("notes"):
     parts.append("## Dispatch notes\n\n" + (p["notes"] if isinstance(p["notes"], str) else bullets(p["notes"])) + "\n")
-if p.get("team"):
+if p.get("team") and not spec.get("omit_team"):
     parts.append("## Team\n\n" + p["team"] + "\n")
 for sec in spec.get("extra_sections", []):
     parts.append(f"## {sec['title']}\n\n{sec['body'].strip()}\n")

@@ -1,0 +1,56 @@
+{
+ "key": "STRICT-JSON",
+ "ordinal": 5,
+ "round": 1,
+ "base": "68106067bd103ee20ca8783e3266d30ae217c354",
+ "batch": "batch11",
+ "floor": 0,
+ "role": "builder",
+ "cap": 40,
+ "seat_timeout": 1500,
+ "max_output_tokens": 200000,
+ "required_commits": [
+  "5b1472344c25023af43b90783c1157168929c7fb",
+  "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "0676e717a9adc0ead6244fc090a642cc7ff84f0b"
+ ],
+ "cone": [
+  "schemas/drafts/strict-json.mjs",
+  "tests/cross/strict_json_check.py",
+  "tests/schemas-strict-json.test.mjs",
+  "schemas/drafts/README.md"
+ ],
+ "cone_reading": "",
+ "ticket_tests": [
+  "env -u NODE_PATH node --test tests/schemas-strict-json.test.mjs"
+ ],
+ "flag": "schemas/drafts/ is a pinned set of JSON schema files: add no file there other than strict-json.mjs, and leave every schema JSON file byte-identical. Flag VAL-SCH-V11 for re-pinning if its brief pins the README.",
+ "seat_plan_file": "/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/b11/strict-json-plan-builder.md",
+ "omit_team": true,
+ "sources": [
+  "schemas/drafts/merkle.mjs",
+  "schemas/drafts/signed-bytes.mjs",
+  "tests/merkle.test.mjs",
+  "tests/cross/merkle_check.py",
+  "schemas/drafts/README.md"
+ ],
+ "extra_sections": [],
+ "usage_rel": "docs/batch11/gemini-usage.STRICT-JSON.jsonl",
+ "usage_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "outcomes_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "ledger_rows_text": "0 rows and 0 lines: both files are empty, so each digest is the SHA-256 of the empty string",
+ "not_established_extra": [
+  [
+   "Python in the seat's jail",
+   "The Python twin runs as a child process of the Node test; that python3 is on the PATH inside the seat's jail is not established (tests/merkle.test.mjs does the same and passes on the hosts)."
+  ],
+  [
+   "The builder role",
+   "The builder role has carried several real requests in this batch (its file tools write in the jail). Not established for this ticket: that 18 tool calls, 40 requests and 200,000 output tokens suit a ticket that creates three files."
+  ],
+  [
+   "First round",
+   "This is the ticket's first dispatch."
+  ]
+ ]
+}
