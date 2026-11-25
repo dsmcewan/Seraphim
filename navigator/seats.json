@@ -1,0 +1,32 @@
+{
+  "eye": [
+    "The Eye"
+  ],
+  "claude": [
+    "Claude",
+    "Claude (planner)",
+    "Claude (proposal; The Eye's cone)",
+    "Claude (proposal; controller cone)",
+    "Claude (module; the checker seat is a lab other than the researching seat's)"
+  ],
+  "codex": [
+    "Codex",
+    "Codex (local)"
+  ],
+  "google": [
+    "Google (implementer)",
+    "Google (research team)",
+    "Google (research team, Carbon)",
+    "local builder (LEXI)"
+  ],
+  "xai": [
+    "Agy",
+    "xAI (adversarial review)"
+  ],
+  "other": [
+    "Controller",
+    "Controller + TELOS",
+    "TELOS maintainer",
+    "assigned elsewhere"
+  ]
+}
