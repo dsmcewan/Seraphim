@@ -1,0 +1,13 @@
+?? docs/batch11/gemini-usage.EYE-SIGN-BYTES.jsonl
+?? docs/batch11/gemini-usage.EYE-SIGN-BYTES.jsonl.outcomes.jsonl
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/.seat-out-dir
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/brief.md
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/note.md
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/pack-receipts.sh
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/pack-receipts.sh.out
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-checks.sh
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-checks.sh.done
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-checks.sh.out
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-seat.sh
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-seat.sh.done
+?? docs/dispatch/EYE-SIGN-BYTES-round-1/run-seat.sh.out

@@ -1,0 +1,3 @@
+68106067bd103ee20ca8783e3266d30ae217c354
+/root/.claude/rm-guard/829c5f06c7811f4b6bd476f60e7d13f4/refuse:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+/opt/node24/bin/node

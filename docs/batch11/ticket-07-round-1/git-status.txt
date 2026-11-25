@@ -1,0 +1,13 @@
+?? docs/batch11/gemini-usage.NAV-1.jsonl
+?? docs/batch11/gemini-usage.NAV-1.jsonl.outcomes.jsonl
+?? docs/dispatch/NAV-1-round-1/.seat-out-dir
+?? docs/dispatch/NAV-1-round-1/brief.md
+?? docs/dispatch/NAV-1-round-1/note.md
+?? docs/dispatch/NAV-1-round-1/pack-receipts.sh
+?? docs/dispatch/NAV-1-round-1/pack-receipts.sh.out
+?? docs/dispatch/NAV-1-round-1/run-checks.sh
+?? docs/dispatch/NAV-1-round-1/run-checks.sh.done
+?? docs/dispatch/NAV-1-round-1/run-checks.sh.out
+?? docs/dispatch/NAV-1-round-1/run-seat.sh
+?? docs/dispatch/NAV-1-round-1/run-seat.sh.done
+?? docs/dispatch/NAV-1-round-1/run-seat.sh.out

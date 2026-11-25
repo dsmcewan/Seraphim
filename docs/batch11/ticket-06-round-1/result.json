@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "role": "builder",
+ "model": "gemini-3.7-flash",
+ "runtime": {
+  "python": "3.13.18",
+  "executable": "/tmp/seraphim-eye-sign-bytes.NQ042JdU/scratch/agy-venv/bin/python",
+  "sdk": {
+   "module": "google.antigravity",
+   "status": "installed",
+   "distribution": "google-antigravity",
+   "version": "0.1.24",
+   "path": "/tmp/seraphim-eye-sign-bytes.NQ042JdU/scratch/agy-venv/lib/python3.13/site-packages/google/antigravity"
+  }
+ },
+ "text": "### Summary of Changes\n\n1. [tests/eye-sign-bytes.test.mjs](file:///home/user/Seraphim/tests/eye-sign-bytes.test.mjs)\n   - Created the test file containing the three acceptance tests:\n     - **Test (a)**: Verified that the bytes written by `allowlist.mjs bytes` and `gate.mjs bytes` (for both decision and checkpoint records) equal `signedBytes(schema, record)` exactly.\n     - **Test (b)**: Verified that an Ed25519 signature generated with `openssl pkeyutl -rawin -sign` over those bytes passes `allowlist.mjs check` and [`verifyDecision`](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs#L112-L127), while a signature generated over bytes lacking the domain line fails.\n     - **Test (c)**: Verified that schema-invalid records passed to `allowlist.mjs bytes` and `gate.mjs bytes` (both decision and checkpoint) are refused with nonzero exit codes and that no output file is created.\n\n2. [proposals/router-allowlist/allowlist.mjs](file:///home/user/Seraphim/proposals/router-allowlist/allowlist.mjs)\n   - Added `writeFileSync` import from `node:fs`.\n   - Added `bytes` CLI command handling in `main`: validates the allowlist against the schema using [`verifyAllowlist`](file:///home/user/Seraphim/proposals/router-allowlist/allowlist.mjs#L54-L71), and on success writes [`signedBytes(SCHEMA, doc)`](file:///home/user/Seraphim/schemas/drafts/signed-bytes.mjs#L18-L26) to the specified output file and exits 0; on validation failure, writes nothing, prints error details to stderr, and exits 1.\n\n3. [proposals/acceptance-gate/gate.mjs](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs)\n   - Added `writeFileSync` import from `node:fs`.\n   - Implemented [`validateDecisionRecord(decision)`](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs#L262-L277) and [`validateCheckpointRecord(cp)`](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs#L279-L290) to validate decision and checkpoint record shapes against their respective schemas prior to signing.\n   - Added `bytes` CLI command handling in `main`: supports `--decision FILE` and `--checkpoint FILE` (as well as positional arguments and schema detection), validates the record, writes [`signedBytes(rec)`](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs#L73-L77) or [`checkpointSignedBytes(rec)`](file:///home/user/Seraphim/proposals/acceptance-gate/gate.mjs#L150-L154) to the output file on success, and on validation failure catches `Refusal`, writes nothing, and exits 1.\n\n---\n\n### Commands Executed\n\n1. `node --test tests/eye-sign-bytes.test.mjs`\n   - Exit code: 1 (Failing as expected before implementation: `acceptance (a)` and `acceptance (b)` failed because `bytes` command did not exist).\n2. `node --test tests/eye-sign-bytes.test.mjs`\n   - Exit code: 0 (3/3 tests passed after implementing the `bytes` command in both files).\n3. `node --test tests/router-allowlist.test.mjs tests/acceptance-gate.test.mjs tests/eye-sign-bytes.test.mjs`\n   - Exit code: 0 (27/27 tests passed across all three suites).\n4. `git checkout -b batch11/EYE-SIGN-BYTES && git add -- proposals/router-allowlist/allowlist.mjs proposals/acceptance-gate/gate.mjs tests/eye-sign-bytes.test.mjs && git -c user.name='Seraphim batch11 seat' -c user.email='seat@batch11.invalid' commit -m 'Add a bytes command that writes the exact bytes The Eye signs' && node --test tests/eye-sign-bytes.test.mjs`\n   - Exit code: 0 (Committed commit `468b372968ba4456ffb249b8ae05b3be9871089e` on branch `batch11/EYE-SIGN-BYTES`; 3/3 tests passed).\n5. `node scripts/completion-packet.mjs build --commit \"$(git rev-parse HEAD)\" --tickets EYE-SIGN-BYTES --files proposals/router-allowlist/allowlist.mjs,proposals/acceptance-gate/gate.mjs,tests/eye-sign-bytes.test.mjs --lab GOOGLE`\n   - Exit code: 0.\n6. `git status --porcelain`\n   - Exit code: 0 (No modified tracked files; working tree clean).\n7. `git diff HEAD`\n   - Exit code: 0 (No diff against HEAD).\n8. `node -e 'import(\"./tests/eye-sign-bytes.test.mjs\").then(m => console.log(\"SIGNER:\", m.SIGNER_NAME))'`\n   - Exit code: 0 (Reported `SIGNER: openssl pkeyutl -rawin -sign`).\n\n---\n\n### Signer Used\n\nThe test verified that `openssl` is present on the `PATH` and executed:\n- **Signer**: `openssl pkeyutl -rawin -sign`\n\n---\n\n### Completion Packet\n\n```json\n{\n  \"commit_sha\": \"468b372968ba4456ffb249b8ae05b3be9871089e\",\n  \"tree_sha256\": \"dc963691160c3128c81a3f5a37844d31eada700255b0bd14306fdbad8cd056d7\",\n  \"provider_lab\": \"GOOGLE\",\n  \"model_id\": null,\n  \"cas_digests\": {\n    \"proposals/acceptance-gate/gate.mjs\": \"sha256:9192295cad24681080778cd0337b010e9f5f9f197662fa6f25c1dc7c41f1c356\",\n    \"proposals/router-allowlist/allowlist.mjs\": \"sha256:25d61315a3ef12a28b605ac4f5083bfa48e4ffdef561e079eda633c8d6188228\",\n    \"tests/eye-sign-bytes.test.mjs\": \"sha256:f6ab01447d4bd6671ba3c4fcb9545b54c83b36d352477fafde500d5c48664285\"\n  },\n  \"quarantined_items\": [\n    {\n      \"item\": \"model_id\",\n      \"status\": \"QUARANTINED\",\n      \"why\": \"withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated\"\n    }\n  ],\n  \"tickets\": [\n    \"EYE-SIGN-BYTES\"\n  ]\n}\n```\n\n---\n\n### Status of Ticket Requirements\n\n- **The bytes the command writes for a record equal signedBytes(schema, record) exactly**: **MET**\n  - Verified by `tests/eye-sign-bytes.test.mjs` test `acceptance (a)` for allowlist, gate decision, and gate checkpoint.\n- **A signature made over those bytes passes allowlist.mjs check and gate.mjs verifyDecision; signature over any other bytes fails**: **MET**\n  - Verified by `tests/eye-sign-bytes.test.mjs` test `acceptance (b)` using `openssl pkeyutl -rawin -sign`. Signature without the domain line fails allowlist check (status 1) and verifyDecision (throws `BAD_SIGNATURE`).\n- **The command refuses a record that does not match its schema, writing nothing**: **MET**\n  - Verified by `tests/eye-sign-bytes.test.mjs` test `acceptance (c)` for invalid allowlist, invalid gate decision, and invalid gate checkpoint. In all cases, command exited with status 1 and no destination file was created.\n- **Write cone respected**: **MET**\n  - Only `proposals/router-allowlist/allowlist.mjs`, `proposals/acceptance-gate/gate.mjs`, and `tests/eye-sign-bytes.test.mjs` were modified or added.\n\n---\n\n### NOT_ESTABLISHED & Upstream Re-pinning Flags\n\n- **NOT_ESTABLISHED**: Nothing about The Eye's ceremony device (the `bytes` command runs on the host/networked machine and only its output file travels to the ceremony machine).\n- **Flag for re-pinning**: The validation briefs pinning `proposals/router-allowlist/allowlist.mjs` (VAL-ALLOWLIST) and `proposals/acceptance-gate/gate.mjs` (VAL-GATE) need to be re-pinned to fix commit `468b372968ba4456ffb249b8ae05b3be9871089e`.",
+ "structured_output": null,
+ "usage": {
+  "prompt_token_count": 1405341,
+  "candidates_token_count": 11677,
+  "thoughts_token_count": 31104,
+  "cached_content_token_count": 1294062,
+  "total_token_count": 1448122
+ },
+ "stop_reason": "StopReason.UNSPECIFIED",
+ "conversation_id": "a91c05269a2219accdc8ba0038426b46",
+ "tool_calls": 18,
+ "subagent_calls": 0,
+ "thought_chars": 41166,
+ "duration_s": 327.05,
+ "stream_note": null,
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-110ae267-50a1-4e64-bf20-a23a96f256d7",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 19,
+  "admitted": 19,
+  "refused": [],
+  "failed_after_charge": [],
+  "outcomes": 19,
+  "root_session": "773658374478258010",
+  "closed": false
+ }
+}

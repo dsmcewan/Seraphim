@@ -1,0 +1,1 @@
+{"ok":true,"reasons":[],"base":"68106067bd103ee20ca8783e3266d30ae217c354","changed":["navigator/board.mjs","navigator/seats.json","navigator/seats.mjs","tests/nav-board.test.mjs"],"cone":["navigator/board.mjs","navigator/seats.json","navigator/seats.mjs","tests/nav-board.test.mjs"],"suite":null}

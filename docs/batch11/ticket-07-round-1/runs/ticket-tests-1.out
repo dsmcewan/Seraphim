@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: readBoard reads every ticket's whole payload
+ok 1 - readBoard reads every ticket's whole payload
+  ---
+  duration_ms: 148.961612
+  type: 'test'
+  ...
+# Subtest: downstream and upstream are transitive past the graph's 16-step ceiling
+ok 2 - downstream and upstream are transitive past the graph's 16-step ceiling
+  ---
+  duration_ms: 0.51041
+  type: 'test'
+  ...
+# Subtest: a missing board throws NO_BOARD
+ok 3 - a missing board throws NO_BOARD
+  ---
+  duration_ms: 0.684933
+  type: 'test'
+  ...
+# Subtest: seatOf maps every name in 6.5 and keeps an unknown name as its own group
+ok 4 - seatOf maps every name in 6.5 and keeps an unknown name as its own group
+  ---
+  duration_ms: 0.277788
+  type: 'test'
+  ...
+# Subtest: every seat name used on the live board is mapped or listed in the test's known-unmapped list
+ok 5 - every seat name used on the live board is mapped or listed in the test's known-unmapped list
+  ---
+  duration_ms: 19.793072
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.408813
