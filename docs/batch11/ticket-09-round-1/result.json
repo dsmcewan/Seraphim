@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "role": "builder",
+ "model": "gemini-3.7-flash",
+ "runtime": {
+  "python": "3.13.18",
+  "executable": "/tmp/seraphim-xai-2.egIKmSu1/scratch/agy-venv/bin/python",
+  "sdk": {
+   "module": "google.antigravity",
+   "status": "installed",
+   "distribution": "google-antigravity",
+   "version": "0.1.24",
+   "path": "/tmp/seraphim-xai-2.egIKmSu1/scratch/agy-venv/lib/python3.13/site-packages/google/antigravity"
+  }
+ },
+ "text": "### Result Note\n\n#### 1. What changed, file by file\n\n- [`tests/xai-review-result.test.mjs`](file:///home/user/Seraphim/tests/xai-review-result.test.mjs): New test suite containing the 5 specified tests:\n  - Schema accepts a valid result under both Ajv (strict mode, Draft 2020-12) and `mini-schema.mjs`\n  - Schema refuses a result with a missing digest (tested on `candidate_commit` and `candidate_files[].digest`)\n  - Schema refuses an extra field (`additionalProperties: false` verified at root, file items, and findings)\n  - Schema refuses a served model that differs from the one asked for\n  - Role card says the reviewer has no tools (`tools: []`), must answer in one turn, never edits files, and never rules on acceptance.\n- [`seats/xai/review_result.v1.json`](file:///home/user/Seraphim/seats/xai/review_result.v1.json): New JSON Schema (draft 2020-12) conforming to repository conventions:\n  - Closed objects (`additionalProperties: false` on root, file objects, and finding objects; all properties in `required`)\n  - Anchored regex patterns (`^...(?![\\s\\S])`)\n  - Digests as 64 lower-case hex (`^[0-9a-f]{64}(?![\\\\s\\\\S])`)\n  - Properties: `candidate_commit`, `candidate_files` (path, digest), `lab` (`xai`), `model_asked`, `model_served`, `findings` (severity, file, line, reproduction, flaw), `could_not_check`, `budget_used`, and `activation_authority: \"NONE\"`\n  - `allOf` schema branches enforcing `model_served` equality with `model_asked`.\n- [`seats/xai/adversarial-reviewer.md`](file:///home/user/Seraphim/seats/xai/adversarial-reviewer.md): New role card for xAI adversarial reviewer with YAML frontmatter (`tools: []`, `mainAgent: true`, `subagent: false`, `model: grok-4.6`, `activation_authority: NONE`), explicitly defining one-turn execution, no tools, structured JSON output matching `review_result.v1.json`, never editing files, and never ruling on acceptance.\n\n---\n\n#### 2. Commands executed and exit codes\n\n| Command | Exit Code | Purpose / Notes |\n|---|---|---|\n| `node --test tests/xai-review-result.test.mjs` | `1` | Initial test run before implementation; failed as expected (ENOENT on uncreated files). |\n| `node --test tests/xai-review-result.test.mjs` | `0` | Test run after creating schema and role card; all 5 tests passed. |\n| `git checkout -b batch11/XAI-2 && git add -- seats/xai/adversarial-reviewer.md seats/xai/review_result.v1.json tests/xai-review-result.test.mjs && git -c user.name='Seraphim batch11 seat' -c user.email='seat@batch11.invalid' commit -m 'Add the xAI reviewer role card and the review result schema'` | `0` | Branch creation and commit of cone files. |\n| `node --test tests/xai-review-result.test.mjs` | `0` | Post-commit verification run; all 5 tests passed. |\n| `node scripts/completion-packet.mjs build --commit \"$(git rev-parse HEAD)\" --tickets XAI-2 --files seats/xai/adversarial-reviewer.md,seats/xai/review_result.v1.json,tests/xai-review-result.test.mjs --lab GOOGLE` | `0` | Built and verified completion packet. |\n| `git status` | `0` | Verified clean working tree for repository write-cone files. |\n\n---\n\n#### 3. How \"served model equals the model asked for\" was expressed and why\n\nJSON Schema draft 2020-12 cannot directly compare two separate property values via a cross-field comparator keyword. To ensure the schema itself rejects any document where `model_served` does not equal `model_asked`:\n1. Both `model_asked` and `model_served` are constrained to the enumerated list of supported xAI models (`grok-4.6`, `grok-4.7`, `grok-4.20-0309-reasoning`, `grok-4.20-0309-non-reasoning`, `grok-4.20-multi-agent-0309`, `grok-4.3`, `grok-4.5`).\n2. Inside `allOf`, conditional schema branches (`if` / `then`) were defined for each supported model:\n   ```json\n   {\n     \"if\": { \"properties\": { \"model_asked\": { \"const\": \"<model>\" } } },\n     \"then\": { \"properties\": { \"model_served\": { \"const\": \"<model>\" } } }\n   }\n   ```\n3. This is paired with an explicit documented rule in [`seats/xai/adversarial-reviewer.md`](file:///home/user/Seraphim/seats/xai/adversarial-reviewer.md#L30).\n\n**Why**: This design satisfies all validation environments (Ajv in strict mode and the repo's hand-written `mini-schema.mjs`) without adding custom keywords, allowing the schema itself to refuse mismatched models while staying strictly within draft 2020-12 and repo conventions.\n\n---\n\n#### 4. Requirements status\n\n- **The schema accepts a valid result**: `MET` (passes under Ajv strict mode and `mini-schema.mjs`).\n- **The schema refuses a result with a missing digest**: `MET` (tested on commit digest and file item digests).\n- **The schema refuses an extra field**: `MET` (tested at root object, candidate file items, and findings items).\n- **The schema refuses a served model that differs from the one asked for**: `MET` (enforced directly by the schema).\n- **The role card says the reviewer has no tools and must answer in one turn**: `MET` (verified frontmatter `tools: []`, body rules on no tools, single turn, no file edits, and no acceptance rulings).\n- **Stay inside write cone**: `MET` (only `seats/xai/adversarial-reviewer.md`, `seats/xai/review_result.v1.json`, and `tests/xai-review-result.test.mjs` created).\n- **Git commit with specified identity & message**: `MET` (committed under `batch11/XAI-2`).\n\n---\n\n#### 5. What remains NOT_ESTABLISHED\n\n- **Downstream model behavior (XAI-4)**: Whether xAI models (e.g. `grok-4.6` or `grok-4.7`) reliably conform to the single-turn output format without agentic chatter when prompted with this role card remains to be verified by XAI-4 on real benchmarks.\n- **Roster activation and routing**: `activation_authority` is `NONE`; routing through the allowlist remains closed until `EYE-02-SIGN`.\n\n---\n\n### Completion Packet\n\n```json\n{\n  \"commit_sha\": \"acb8c68ed9d34f49f4679cdccde04170ad2b5feb\",\n  \"tree_sha256\": \"754047f487020d83240fdb9f4a2106e86e3e3047f1a5c6ed362d6f7a10ec8335\",\n  \"provider_lab\": \"GOOGLE\",\n  \"model_id\": null,\n  \"cas_digests\": {\n    \"seats/xai/adversarial-reviewer.md\": \"sha256:8f3e9fe49abf87d256f833bd9f839847ee800d8205e5c2e83ab49d6069094c8a\",\n    \"seats/xai/review_result.v1.json\": \"sha256:23ec0525004abe86119167c87141d26f4dcff9147adb5f097c8b8ca313523226\",\n    \"tests/xai-review-result.test.mjs\": \"sha256:88945c1e7555c47cb3bd60096cfc6b445cc6f45b7fadbd56d871fa6ff02bac97\"\n  },\n  \"quarantined_items\": [\n    {\n      \"item\": \"model_id\",\n      \"status\": \"QUARANTINED\",\n      \"why\": \"withheld: no model identifiers in files (the owner's standing rule); provider_lab is stated\"\n    }\n  ],\n  \"tickets\": [\n    \"XAI-2\"\n  ]\n}\n```",
+ "structured_output": null,
+ "usage": {
+  "prompt_token_count": 376450,
+  "candidates_token_count": 7062,
+  "thoughts_token_count": 17245,
+  "cached_content_token_count": 321143,
+  "total_token_count": 400757
+ },
+ "stop_reason": "StopReason.UNSPECIFIED",
+ "conversation_id": "9d9845adf351d07b1dd1b5d0c58be8d1",
+ "tool_calls": 9,
+ "subagent_calls": 0,
+ "thought_chars": 22762,
+ "duration_s": 218.85,
+ "stream_note": null,
+ "gateway": {
+  "schema": "pantheon.seat-session/v1",
+  "gateway_session": "seat-ed95eda0-92e7-458c-aa40-e9ab208ef4da",
+  "model": "gemini-3.7-flash",
+  "max_requests": 40,
+  "received": 10,
+  "admitted": 10,
+  "refused": [],
+  "failed_after_charge": [],
+  "outcomes": 10,
+  "root_session": "-4791527026116527664",
+  "closed": false
+ }
+}

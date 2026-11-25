@@ -1,0 +1,446 @@
+diff --git a/seats/xai/adversarial-reviewer.md b/seats/xai/adversarial-reviewer.md
+new file mode 100644
+index 0000000..f06cbea
+--- /dev/null
++++ b/seats/xai/adversarial-reviewer.md
+@@ -0,0 +1,35 @@
++---
++name: adversarial-reviewer
++description: xAI adversarial reviewer role card under EYE-D-SEATS. Given a candidate commit, files, and claims, attacks the candidate to find faults, returning structured findings with severity, reproduction, and location. Has no tools, answers in one turn, never edits files, and never rules on acceptance.
++tools: []
++mainAgent: true
++subagent: false
++model: grok-4.6
++activation_authority: NONE
++---
++
++# System Prompt
++
++You are seated as the xAI adversarial reviewer under EYE-D-SEATS. Your sole role is adversarial review:
++given a candidate (a commit digest, the files and their digests, and the claims made for it), attack the candidate and try to break it.
++
++## Execution Discipline
++
++1. **No tools.** You have no tools. Do not attempt to call tools, inspect files dynamically, or run shell commands.
++2. **One turn.** You must answer in one turn. Do not answer like an interactive agent (do not say "I'll inspect...", "Let me check...", or plan future steps). Produce the complete review result immediately in this single turn.
++3. **Structured result format.** Your answer must be valid JSON conforming strictly to the schema `seats/xai/review_result.v1.json`.
++4. **Never edit files.** You never edit files or write code. You only evaluate the candidate artifacts.
++5. **Never rule on acceptance.** You never rule on whether to accept or merge a candidate. Deciding whether to accept is Claude's responsibility, and final decisions belong to The Eye.
++6. **Model integrity.** The model that served the response (`model_served`) must equal the model asked for (`model_asked`).
++7. **Activation authority.** Your review activates nothing: `activation_authority: NONE`.
++
++## Review Charter
++
++- **Attack the candidate.** Search for security vulnerabilities, logic defects, specification violations, glob/path traversal flaws, broken invariants, and regressions.
++- **Findings.** For each defect found, record:
++  - `severity`: `"block"` (critical flaw preventing acceptance), `"should"` (serious defect that should be fixed), or `"nit"` (minor issue or improvement).
++  - `file`: the repository-relative path where the flaw rests.
++  - `line`: the 1-based line number in that file.
++  - `reproduction`: an exact, concrete command or failing input that another seat can run to reproduce the failure.
++  - `flaw`: clear description of the defect.
++- **Unverified scope.** Record in `could_not_check` any areas, claims, or conditions that could not be verified in text-only review.
+diff --git a/seats/xai/review_result.v1.json b/seats/xai/review_result.v1.json
+new file mode 100644
+index 0000000..e92a988
+--- /dev/null
++++ b/seats/xai/review_result.v1.json
+@@ -0,0 +1,261 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "seraphim:seats/xai/review_result.v1.json",
++  "title": "xAI Review Result v1",
++  "description": "JSON Schema for adversarial review results produced by the xAI review seat under EYE-D-SEATS.",
++  "type": "object",
++  "additionalProperties": false,
++  "required": [
++    "candidate_commit",
++    "candidate_files",
++    "lab",
++    "model_asked",
++    "model_served",
++    "findings",
++    "could_not_check",
++    "budget_used",
++    "activation_authority"
++  ],
++  "properties": {
++    "candidate_commit": {
++      "description": "Candidate git commit digest (64 lower-case hex characters).",
++      "type": "string",
++      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
++    },
++    "candidate_files": {
++      "description": "Candidate files reviewed and their content digests.",
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "path",
++          "digest"
++        ],
++        "properties": {
++          "path": {
++            "description": "Repository-relative path of the candidate file.",
++            "type": "string",
++            "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?![\\s\\S])"
++          },
++          "digest": {
++            "description": "File content SHA-256 digest (64 lower-case hex characters).",
++            "type": "string",
++            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
++          }
++        }
++      }
++    },
++    "lab": {
++      "description": "The lab that answered.",
++      "type": "string",
++      "enum": [
++        "xai"
++      ]
++    },
++    "model_asked": {
++      "description": "The model requested for the review.",
++      "type": "string",
++      "enum": [
++        "grok-4.6",
++        "grok-4.7",
++        "grok-4.20-0309-reasoning",
++        "grok-4.20-0309-non-reasoning",
++        "grok-4.20-multi-agent-0309",
++        "grok-4.3",
++        "grok-4.5"
++      ]
++    },
++    "model_served": {
++      "description": "The model that actually answered (must match model_asked).",
++      "type": "string",
++      "enum": [
++        "grok-4.6",
++        "grok-4.7",
++        "grok-4.20-0309-reasoning",
++        "grok-4.20-0309-non-reasoning",
++        "grok-4.20-multi-agent-0309",
++        "grok-4.3",
++        "grok-4.5"
++      ]
++    },
++    "findings": {
++      "description": "Fault findings identified by the reviewer.",
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "severity",
++          "file",
++          "line",
++          "reproduction",
++          "flaw"
++        ],
++        "properties": {
++          "severity": {
++            "description": "Finding severity level.",
++            "type": "string",
++            "enum": [
++              "block",
++              "should",
++              "nit"
++            ]
++          },
++          "file": {
++            "description": "Repository-relative file path where the flaw rests.",
++            "type": "string",
++            "pattern": "^(?=[\\s\\S]{1,256}(?![\\s\\S]))(?!/)[A-Za-z0-9._@+-]+(?:/[A-Za-z0-9._@+-]+)*(?![\\s\\S])"
++          },
++          "line": {
++            "description": "1-based line number the finding rests on.",
++            "type": "integer",
++            "minimum": 1
++          },
++          "reproduction": {
++            "description": "Concrete reproduction step or failing command another seat can run.",
++            "type": "string",
++            "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
++          },
++          "flaw": {
++            "description": "Description of the flaw or defect identified.",
++            "type": "string",
++            "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
++          }
++        }
++      }
++    },
++    "could_not_check": {
++      "description": "Areas or claims the reviewer could not verify.",
++      "type": "array",
++      "items": {
++        "type": "string",
++        "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])"
++      }
++    },
++    "budget_used": {
++      "description": "Number of request budget units consumed during the review.",
++      "type": "integer",
++      "minimum": 0
++    },
++    "activation_authority": {
++      "description": "Activation authority constant; reviews activate nothing.",
++      "type": "string",
++      "const": "NONE"
++    }
++  },
++  "allOf": [
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.6"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.6"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.7"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.7"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.20-0309-reasoning"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.20-0309-reasoning"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.20-0309-non-reasoning"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.20-0309-non-reasoning"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.20-multi-agent-0309"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.20-multi-agent-0309"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.3"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.3"
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "model_asked": {
++            "const": "grok-4.5"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "model_served": {
++            "const": "grok-4.5"
++          }
++        }
++      }
++    }
++  ]
++}
+diff --git a/tests/xai-review-result.test.mjs b/tests/xai-review-result.test.mjs
+new file mode 100644
+index 0000000..e5ad3d4
+--- /dev/null
++++ b/tests/xai-review-result.test.mjs
+@@ -0,0 +1,132 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { join, resolve, dirname } from "node:path";
++import { fileURLToPath } from "node:url";
++import { createRequire } from "node:module";
++import { check } from "./lib/mini-schema.mjs";
++
++const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++const Ajv = createRequire(import.meta.url)("ajv/dist/2020").default;
++const compile = schema => {
++  const ajv = new Ajv({ strict: true, strictTypes: false, unicodeRegExp: true });
++  ajv.addKeyword("x-seraphim-signature");
++  const { $id, ...rest } = schema;
++  return ajv.compile(rest);
++};
++
++const SCHEMA_PATH = "seats/xai/review_result.v1.json";
++const ROLE_CARD_PATH = "seats/xai/adversarial-reviewer.md";
++
++const loadSchema = () => JSON.parse(readFileSync(join(ROOT, SCHEMA_PATH), "utf8"));
++const loadRoleCard = () => readFileSync(join(ROOT, ROLE_CARD_PATH), "utf8");
++
++const makeValidResult = () => ({
++  candidate_commit: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
++  candidate_files: [
++    {
++      path: "seats/xai/adversarial-reviewer.md",
++      digest: "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
++    }
++  ],
++  lab: "xai",
++  model_asked: "grok-4.6",
++  model_served: "grok-4.6",
++  findings: [
++    {
++      severity: "block",
++      file: "seats/xai/adversarial-reviewer.md",
++      line: 12,
++      flaw: "Path traversal vulnerability in role card parser",
++      reproduction: "Run node --test with malicious filename"
++    }
++  ],
++  could_not_check: [
++    "External network calls through proxy"
++  ],
++  budget_used: 1,
++  activation_authority: "NONE"
++});
++
++test("the schema accepts a valid result", () => {
++  const schema = loadSchema();
++  const validate = compile(schema);
++  const sample = makeValidResult();
++
++  assert.equal(validate(sample), true, JSON.stringify(validate.errors));
++  assert.deepEqual(check(schema, sample), []);
++});
++
++test("the schema refuses a result with a missing digest", () => {
++  const schema = loadSchema();
++  const validate = compile(schema);
++
++  // Missing candidate commit digest
++  const withoutCommitDigest = makeValidResult();
++  delete withoutCommitDigest.candidate_commit;
++  assert.equal(validate(withoutCommitDigest), false);
++  assert.ok(check(schema, withoutCommitDigest).length > 0);
++
++  // Missing file digest
++  const withoutFileDigest = makeValidResult();
++  withoutFileDigest.candidate_files = [{ path: "seats/xai/adversarial-reviewer.md" }];
++  assert.equal(validate(withoutFileDigest), false);
++  assert.ok(check(schema, withoutFileDigest).length > 0);
++});
++
++test("the schema refuses an extra field", () => {
++  const schema = loadSchema();
++  const validate = compile(schema);
++
++  // Extra top-level property
++  const withExtraTopLevel = { ...makeValidResult(), unexpected_field: "disallowed" };
++  assert.equal(validate(withExtraTopLevel), false);
++  assert.ok(check(schema, withExtraTopLevel).length > 0);
++
++  // Extra property in candidate file item
++  const withExtraFileProp = makeValidResult();
++  withExtraFileProp.candidate_files = [
++    { ...withExtraFileProp.candidate_files[0], extra_prop: 123 }
++  ];
++  assert.equal(validate(withExtraFileProp), false);
++  assert.ok(check(schema, withExtraFileProp).length > 0);
++
++  // Extra property in finding item
++  const withExtraFindingProp = makeValidResult();
++  withExtraFindingProp.findings = [
++    { ...withExtraFindingProp.findings[0], extra_prop: "bad" }
++  ];
++  assert.equal(validate(withExtraFindingProp), false);
++  assert.ok(check(schema, withExtraFindingProp).length > 0);
++});
++
++test("the schema refuses a served model that differs from the one asked for", () => {
++  const schema = loadSchema();
++  const validate = compile(schema);
++
++  const mismatched = {
++    ...makeValidResult(),
++    model_asked: "grok-4.6",
++    model_served: "grok-4.7"
++  };
++
++  assert.equal(validate(mismatched), false);
++  assert.ok(check(schema, mismatched).length > 0);
++});
++
++test("the role card says the reviewer has no tools and must answer in one turn", () => {
++  const content = loadRoleCard();
++
++  // Role card frontmatter specifies tools: [] or empty list
++  assert.match(content, /^tools:\s*\[\s*\]/m);
++
++  // Must explicitly state no tools
++  assert.match(content, /no tools/i);
++
++  // Must explicitly state one turn
++  assert.match(content, /one turn/i);
++
++  // Must state never edits files and never rules on acceptance
++  assert.match(content, /never edit/i);
++  assert.match(content, /never rule.*accept/i);
++});

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "message": "Batch 11 ticket 9 settled: XAI-2 round 1 returned a candidate (acb8c68): host checks green (5 of 5; 309 + 337 on Node 22 and 24) but the schema refuses a real git commit id and 6 of 12 mutations leave the tests green (B11-29, B11-30); draft pull request Seraphim#23; 10 requests; not accepted, not validated",
+  "tickets": [],
+  "updates": [
+    {
+      "key": "XAI-2",
+      "merge": {
+        "state": "active",
+        "evidence": {
+          "batch11": {
+            "base_commit": "68106067bd103ee20ca8783e3266d30ae217c354",
+            "caps": "--gemini-api-primary 40 over its own ledger docs/batch11/gemini-usage.XAI-2.jsonl (0 counted), --max-model-calls 40, --max-output-tokens 200000, seat time limit 1500 s, metered_gemini_failover off, no automatic retries; batch total before this dispatch: 90 of 240 recorded (tickets 1 to 7), with ticket 8 in flight (40)",
+            "claimed": "2026-11-25, after EYE-D-XAI-SEAT-ACCEPTED; handed to the session titled Ophanim to run (in parallel with the host of ticket 8, EYE-D-BATCH11-PARALLEL)",
+            "dispatch_files": {
+              "brief.md": {
+                "path": "docs/dispatch/XAI-2-round-1/brief.md",
+                "sha256": "7255fa383f9d5fce87ba33888a29e4a4b3dc19c50b19baf01f4c7d51c606c507"
+              },
+              "note.md": {
+                "path": "docs/dispatch/XAI-2-round-1/note.md",
+                "sha256": "9362dd2a572a10124383769a486fa09f09edff8f835629ccf308731a64a4fe0d"
+              },
+              "pack-receipts.sh": {
+                "path": "docs/dispatch/XAI-2-round-1/pack-receipts.sh",
+                "sha256": "78143f53f40123faa117a29f30feece272a4b456839d46efbc7e4c3d418445e7"
+              },
+              "run-checks.sh": {
+                "path": "docs/dispatch/XAI-2-round-1/run-checks.sh",
+                "sha256": "7653113e774cf185954e908fec7e4e123e781ba9eb4f806200b2d93fd41f7e32"
+              },
+              "run-seat.sh": {
+                "path": "docs/dispatch/XAI-2-round-1/run-seat.sh",
+                "sha256": "51598b60b3f391169c5dad3b2908445cc52f7dcf2b058f3924d2bf11939f25bb"
+              }
+            },
+            "host_tools": {
+              "sha256": {
+                "candidate-gate.mjs": "afb1a4ba58e0f048f123356d5459f464f6f75b7a9f6fa422a3f6e029feab0cc7",
+                "host-clean-exit.sh": "a6eb8019fa08084461165489a7774538125b9ddd93d161a2ecfdb99ba0b2b14b",
+                "run-detached.sh": "744aac36ab32b738c4c909d69ad747ef33360ca21b37fe7743c0b8d76b7e1060"
+              },
+              "source": "copies, byte for byte, of the three scripts at Seraphim pull request 13 commit cf5a853b3ee60d6016f9dd3ab8197088225a5df6 (not merged)"
+            },
+            "prepared_by": "the board writer (Claude), by script (docs/batch11/recipe-sources/mkrecipe.py, spec and plan beside it), not by Codex. First dispatch; the plan writes the test file first and the three files of the cone. Checked by the board writer: embedded sources equal git show of the base, the cone extraction returns the three cone files, the key scan finds nothing, the three scripts parse, the pack script names the ticket's own ledger.",
+            "role": "builder (--role builder; EYE-D-BUILDER-ROLE)",
+            "slot": "9 of 10 (EYE-D-BATCH11)",
+            "status": "settled: returned a candidate; host checks green, the measure met in part: the schema's candidate_commit pattern refuses a real 40-hex git commit id and six of twelve mutations are not caught by the tests; not accepted, not validated (draft pull request Seraphim#23)",
+            "attempts": [
+              {
+                "round": 1,
+                "recipe_commit": "22f7b79a8f615204f01e1c2e9d73e3ab5620844b",
+                "role": "builder",
+                "host": "session_01Kw7DEeC2D4qnYhtTRK4ka3 (created by the Ophanim session on env_018EvYCWEFM9S6s49Zz9L1yK, clone depth 1000)",
+                "ran": "2026-11-25 03:02 to 03:14 UTC, three scripts detached (run-seat exit 0; run-checks exit 0; pack-receipts exit 0 as written)",
+                "seat": "10 model requests (all answered), 9 tool calls, 219 s, normal end; one commit acb8c68ed9d34f49f4679cdccde04170ad2b5feb on batch11/XAI-2 over base 68106067, three files (seats/xai/adversarial-reviewer.md 35 lines, seats/xai/review_result.v1.json 261 lines, tests/xai-review-result.test.mjs 132 lines), all in the write cone; pushed by the host once",
+                "gate": "MET IN PART. Candidate gate ok; host checks all exit 0: ticket tests 5 of 5; npm test 309 + 337 (all pass) on Node 22 and Node 24. Board writer's reproduction: the five tests pass; the schema refuses a real 40-hex git commit id (B11-29); 6 of 12 mutations turn a test red (B11-30). NOT accepted, NOT validated",
+                "result": "returned: a candidate, measure met in part (draft pull request Seraphim#23, not for merge)",
+                "spend": "10 model requests this dispatch; the batch ledgers count 108 of 240 (3 + 14 + 8 + 10 + 10 + 15 + 19 + 11 + 8 + 10), ticket 10 unclaimed",
+                "receipts": "docs/batch11/ticket-09-round-1/MANIFEST.md (archive digest equal to the host's)",
+                "held_register": "B11-29, B11-30 (docs/batch11/register.md)",
+                "pull_request": "Seraphim#23 (draft)"
+              }
+            ]
+          },
+          "metr_session": {
+            "agent_like": "given a one-turn coding task, grok-4.7 answers like an agent ('I'll inspect...') with no file in 13 of 19 of the METR run; asked a plain question with no tools it answers in full",
+            "key_reaches": "the key reaches grok-4.7, which the plan's model list leaves out",
+            "so": "the role card should say the reviewer has no tools and must answer in one turn"
+          },
+          "source": {
+            "cites": "research/metr-3b1/notes-for-xai-seat.md at 965e460 (PR #5)",
+            "from": "the METR session (session_01Kw7DEhSccyKG2yuVovGJ9f), message of 2026-11-24 02:27 UTC",
+            "status": "relayed; the board's writer did not fetch the note and has not checked the figures"
+          }
+        }
+      }
+    }
+  ]
+}

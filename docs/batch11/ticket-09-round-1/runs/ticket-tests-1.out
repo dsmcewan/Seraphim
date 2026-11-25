@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: the schema accepts a valid result
+ok 1 - the schema accepts a valid result
+  ---
+  duration_ms: 63.749338
+  type: 'test'
+  ...
+# Subtest: the schema refuses a result with a missing digest
+ok 2 - the schema refuses a result with a missing digest
+  ---
+  duration_ms: 44.280111
+  type: 'test'
+  ...
+# Subtest: the schema refuses an extra field
+ok 3 - the schema refuses an extra field
+  ---
+  duration_ms: 21.761122
+  type: 'test'
+  ...
+# Subtest: the schema refuses a served model that differs from the one asked for
+ok 4 - the schema refuses a served model that differs from the one asked for
+  ---
+  duration_ms: 18.052608
+  type: 'test'
+  ...
+# Subtest: the role card says the reviewer has no tools and must answer in one turn
+ok 5 - the role card says the reviewer has no tools and must answer in one turn
+  ---
+  duration_ms: 0.471399
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.788315
