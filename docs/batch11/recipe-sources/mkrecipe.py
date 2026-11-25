@@ -152,6 +152,8 @@ seat = seat.replace(loop_old, loop_new)
 open(os.path.join(out, "run-seat.sh"), "w").write(seat)
 
 pack = sub(open(os.path.join(TEMPLATE_DIR, "pack-receipts.sh")).read())
+# the template names the ledger copies "gemini-usage.jsonl" in four later lines; with a per-ticket ledger they carry its basename (B11-11)
+pack = pack.replace("gemini-usage.jsonl", os.path.basename(usage_rel).replace(".jsonl", "") + ".jsonl") if usage_rel != f"docs/{batch}/gemini-usage.jsonl" else pack
 open(os.path.join(out, "pack-receipts.sh"), "w").write(pack)
 
 # ---------------------------------------------------------------- run-checks.sh

@@ -1,0 +1,247 @@
+diff --git a/proposals/router-allowlist/README.md b/proposals/router-allowlist/README.md
+index 58d08d9..e0adc4d 100644
+--- a/proposals/router-allowlist/README.md
++++ b/proposals/router-allowlist/README.md
+@@ -52,26 +52,27 @@ Today `check` gives five blockers: one per lab, the empty domain list, and the q
+ |---|---|
+ | Only `https://` with a lower-case host. No user info, query, fragment, or `.` or `..` path segment. | Schema |
+ | A frontier lab has endpoints and no checkpoints. `LOCAL_VPC` has checkpoints and no endpoints. | Schema |
+-| `APPROVED` needs a zero-retention agreement reference. A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema |
++| `APPROVED` needs a zero-retention agreement reference (cannot be whitespace only). A frontier lab also needs at least one model id; `LOCAL_VPC` needs at least one checkpoint. | Schema & Verifier |
+ | Zero retention is always required, and always attested by `THE_EYE`. | Schema |
+ | The quorum is at least 2, and the challenger and lineage rules are fixed `true`. | Schema |
+ | `task_domains` uses SCH-5's domain grammar (lower case, 2 to 4 dot-separated parts), with each domain listed once. | Schema |
+-| Each `base_url` agrees with the platform's URL parser: it parses, its parsed form is its own text, and its host is a DNS name, not an IP address. The pattern alone admits `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. | Verifier |
++| Each `base_url` agrees with the platform's URL parser: it parses, its parsed form is its own text, its host is a DNS name (at most 253 characters), not an IP address, and port 0 is refused (ports 1 to 65535 pass). The pattern alone admits `0x7f.0.0.1` and `127.1` (both parse as `127.0.0.1`), `010.010.010.010` (parses as `8.8.8.8`) and ports that can't exist. | Verifier |
++| Each approved lab has its own distinct destination host (parsed, lower-cased); two approved labs sharing a destination host are refused (EYE-D-AL3 option A). | Verifier |
+ | Each lab appears once. Endpoint ids, checkpoint ids and weight digests are each unique across the roster. | Verifier |
+ | `supersedes_sha256` is `null` exactly on version 1. | Verifier |
+ | A **signed** roster meets its quorum. Each approved frontier lab counts once, and each distinct lineage of an approved VPC checkpoint counts once. Pending and suspended labs don't count. | Verifier |
+-| The signature is Ed25519 over the EYE-D-SIGBYTES B bytes (`seraphim-sig-v1`, then this schema's `$id`, then JCS without `eye_sig_ed25519`). | Verifier |
+-| An amendment keeps the roster id, adds 1 to the version, is issued later, and sets `supersedes_sha256` to the previous signed version's full digest, signature included. | Verifier (`--previous`) |
++| The signature is Ed25519 over the EYE-D-SIGBYTES B bytes (`seraphim-sig-v1`, then this schema's `$id`, then JCS without `eye_sig_ed25519`), exactly 128 lower-case hex characters. | Verifier |
++| An amendment keeps the roster id, adds 1 to the version, is issued later, sets `supersedes_sha256` to the previous signed version's full digest, signature included, and verifies that the predecessor and chain verify under The Eye's key (EYE-D-AL1 option A). | Verifier (`--previous`) |
+ 
+ **Tests:** 9 of 9 pass, including the Python jsonschema cross-check. Sixteen deliberate breaks of the verifier and schema each turned them red. Writing the tests found one real gap: the URL path pattern first admitted a `..` segment. It is fixed, and those cases are now tested.
+ 
+-## Open choices for The Eye
++## Open choices and decisions for The Eye
+ 
+-| # | Question | Draft choice |
++| # | Question | Decision / Draft choice |
+ |---|---|---|
+-| AL1 | How amendments chain | Versions count up from 1. Each version names the SHA-256 of the full signed version it replaces, so a re-signed or edited earlier version breaks the chain. |
++| AL1 | How amendments chain | **Decided (EYE-D-AL1 option A, 2026-11-23):** The router trusts only an unbroken chain of roster versions, each signed with The Eye's key, back to the first version The Eye signs. It refuses any version whose predecessor does not verify, and records each accepted head in the gate's hash-chained log, so a rollback or a rival history is visible. |
+ | AL2 | Withdrawing a lab | `SUSPENDED` keeps the entry, and the router never dispatches to it. Removing the entry also works. Either way it takes a signed amendment. |
+-| AL3 | What an endpoint is | A base URL that the credential-brokering proxy (W1-C1) forwards to. Seats never see it with a key. Regional endpoints are separate entries. |
++| AL3 | What an endpoint is | **Decided (EYE-D-AL3 option A, 2026-11-23):** Each approved lab has its own destination host; the verifier refuses two approved labs on one host, so the quorum counts distinct providers. A shared platform can be added later only by a signed amendment. |
+ | AL4 | What `weights_sha256` hashes | Not defined: one file, or a manifest of shards. It has to be fixed before the first VPC checkpoint is pinned. |
+ | AL5 | What establishes a lineage | Free text (`lineage_evidence`), declared by The Eye. Nothing checks it. |
+ | AL6 | **Google's endpoint** | Proposed as Vertex AI (`aiplatform.googleapis.com`) rather than the Gemini API (`generativelanguage.googleapis.com`). **This is an assumption.** The endpoint must be the one the zero-retention agreement covers, and only The Eye knows which service the agreement is for. The same goes for OpenAI's and Anthropic's endpoints. |
+diff --git a/proposals/router-allowlist/allowlist.mjs b/proposals/router-allowlist/allowlist.mjs
+index c44cb60..a60ea71 100644
+--- a/proposals/router-allowlist/allowlist.mjs
++++ b/proposals/router-allowlist/allowlist.mjs
+@@ -47,6 +47,8 @@ export function urlRefusal(u) {
+   const parsed = x.origin + (x.pathname === "/" && !u.endsWith("/") ? "" : x.pathname);
+   if (parsed !== u) return `parses as ${parsed}, not as written`;
+   if (/^[0-9]+$/.test(x.hostname.split(".").at(-1))) return "names an IP address, not a DNS name (AL9)";
++  if (x.port === "0") return "specifies port 0";
++  if (x.hostname.length > 253) return "names a host longer than 253 characters";
+   return null;
+ }
+ 
+@@ -55,7 +57,30 @@ export function verifyAllowlist(doc) {
+   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return errors;
+   const labs = Array.isArray(doc.labs) ? doc.labs.filter(l => l && typeof l === "object") : [];
+   for (const d of dupes(labs.map(l => l.provider_lab))) errors.push(`$.labs: ${d} is listed more than once`);
++  for (const l of labs) {
++    if (l?.status === "APPROVED" && typeof l?.zero_retention?.agreement_ref === "string" && !/\S/.test(l.zero_retention.agreement_ref)) {
++      errors.push(`$.labs: approved lab ${l.provider_lab} agreement_ref cannot be only whitespace`);
++    }
++  }
+   for (const l of labs) for (const e of Array.isArray(l.endpoints) ? l.endpoints : []) { const why = urlRefusal(e?.base_url); if (why) errors.push(`$.labs: base_url ${e.base_url} ${why}`); }
++  const hostToApprovedLab = new Map();
++  for (const l of labs) {
++    if (l?.status !== "APPROVED") continue;
++    const labHosts = new Set();
++    for (const e of Array.isArray(l.endpoints) ? l.endpoints : []) {
++      if (typeof e?.base_url !== "string") continue;
++      try {
++        const host = new URL(e.base_url).hostname.toLowerCase();
++        if (labHosts.has(host)) continue;
++        labHosts.add(host);
++        if (hostToApprovedLab.has(host)) {
++          errors.push(`$.labs: approved labs ${hostToApprovedLab.get(host)} and ${l.provider_lab} share destination host ${host} (AL3)`);
++        } else {
++          hostToApprovedLab.set(host, l.provider_lab);
++        }
++      } catch {}
++    }
++  }
+   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.endpoints) ? l.endpoints : []).map(e => e?.endpoint_id)))) errors.push(`$.labs: endpoint_id ${d} is used more than once`);
+   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.checkpoint_id)))) errors.push(`$.labs: checkpoint_id ${d} is used more than once`);
+   for (const d of dupes(labs.flatMap(l => (Array.isArray(l.vpc_checkpoints) ? l.vpc_checkpoints : []).map(c => c?.weights_sha256)))) errors.push(`$.labs: weights_sha256 ${d} is pinned more than once`);
+@@ -88,17 +113,47 @@ export function blockersToSign(doc) {
+ 
+ const SPKI_ED25519 = Buffer.from("302a300506032b6570032100", "hex");
+ export function verifySignature(doc, publicKeyHex) {
+-  if (typeof doc?.eye_sig_ed25519 !== "string" || !/^[0-9a-f]{64}$/.test(publicKeyHex)) return false;
++  if (typeof doc?.eye_sig_ed25519 !== "string" || !/^[0-9a-f]{128}$/.test(doc.eye_sig_ed25519) || typeof publicKeyHex !== "string" || !/^[0-9a-f]{64}$/.test(publicKeyHex)) return false;
+   const key = createPublicKey({ key: Buffer.concat([SPKI_ED25519, Buffer.from(publicKeyHex, "hex")]), format: "der", type: "spki" });
+   return verify(null, signedBytes(SCHEMA, doc), key, Buffer.from(doc.eye_sig_ed25519, "hex"));
+ }
+ 
+-export function verifyAmendment(prev, next) {
++export function verifyAmendment(prevOrChain, nextOrKey, maybeKey) {
++  if (Array.isArray(prevOrChain)) {
++    const chain = prevOrChain;
++    const publicKeyHex = nextOrKey;
++    const errors = [];
++    if (!chain.length) {
++      errors.push("chain: empty chain");
++      return errors;
++    }
++    if (chain[0].version !== 1) {
++      errors.push("chain: first version must be version 1");
++    }
++    if (publicKeyHex && !verifySignature(chain[0], publicKeyHex)) {
++      errors.push("chain: version 1 signature does not verify under The Eye's key");
++    }
++    for (let i = 1; i < chain.length; i++) {
++      const prev = chain[i - 1];
++      const next = chain[i];
++      errors.push(...verifyAmendment(prev, next, publicKeyHex));
++      if (publicKeyHex && typeof next.eye_sig_ed25519 === "string" && !verifySignature(next, publicKeyHex)) {
++        errors.push(`chain: version ${next.version} signature does not verify under The Eye's key`);
++      }
++    }
++    return errors;
++  }
++  const prev = prevOrChain;
++  const next = nextOrKey;
++  const publicKeyHex = maybeKey;
+   const errors = [];
+   if (next.allowlist_id !== prev.allowlist_id) errors.push("amendment: allowlist_id changed");
+   if (next.version !== prev.version + 1) errors.push(`amendment: version must be ${prev.version + 1}`);
+   if (next.supersedes_sha256 !== digest(prev)) errors.push("amendment: supersedes_sha256 is not the digest of the version it replaces");
+   if (Number.isInteger(next.issued_ts_epoch) && Number.isInteger(prev.issued_ts_epoch) && next.issued_ts_epoch <= prev.issued_ts_epoch) errors.push("amendment: issued_ts_epoch must be after the version it replaces");
++  if (publicKeyHex && !verifySignature(prev, publicKeyHex)) {
++    errors.push("amendment: predecessor does not carry a signature that verifies under The Eye's key");
++  }
+   return errors;
+ }
+ 
+@@ -109,7 +164,7 @@ function main(argv) {
+   const doc = JSON.parse(readFileSync(resolve(file), "utf8"));
+   const errors = verifyAllowlist(doc);
+   const pub = opt("--pubkey"), prevFile = opt("--previous");
+-  if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc));
++  if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc, pub));
+   const signed = typeof doc.eye_sig_ed25519 === "string";
+   if (signed && !pub) errors.push("$: signed, but no --pubkey to verify it against");
+   if (signed && pub && !verifySignature(doc, pub)) errors.push("$: eye_sig_ed25519 does not verify");
+diff --git a/proposals/router-allowlist/router_allowlist.v1.json b/proposals/router-allowlist/router_allowlist.v1.json
+index 918811c..ac3cb12 100644
+--- a/proposals/router-allowlist/router_allowlist.v1.json
++++ b/proposals/router-allowlist/router_allowlist.v1.json
+@@ -219,7 +219,8 @@
+                   "null"
+                 ],
+                 "minLength": 1,
+-                "maxLength": 1024
++                "maxLength": 1024,
++                "pattern": "^[\\s\\S]*\\S[\\s\\S]*(?![\\s\\S])"
+               },
+               "attested_by": {
+                 "description": "Always THE_EYE.",
+diff --git a/tests/router-allowlist.test.mjs b/tests/router-allowlist.test.mjs
+index e1ed757..e75d995 100644
+--- a/tests/router-allowlist.test.mjs
++++ b/tests/router-allowlist.test.mjs
+@@ -227,7 +227,7 @@ test("the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for
+ });
+ 
+ test("a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused", () => {
+-  const url = u => { const d = approved(); d.labs[0].endpoints[0].base_url = u; return { schema: check(SCHEMA, d).length === 0, verifier: verifyAllowlist(d).length === 0 }; };
++  const url = u => { const d = approved(); d.labs = [d.labs[0]]; d.labs[0].endpoints[0].base_url = u; return { schema: check(SCHEMA, d).length === 0, verifier: verifyAllowlist(d).length === 0 }; };
+   for (const u of ["https://api.openai.com/v1", "https://api.openai.com/v1/", "https://api.openai.com", "https://api.openai.com:8443/v1", "https://aiplatform.googleapis.com/v1", "https://a.b/v1/.well-known"]) {
+     assert.deepEqual(url(u), { schema: true, verifier: true }, u);
+   }
+@@ -240,3 +240,76 @@ test("a base_url must agree with the platform's URL parser: hosts that parse as
+   // The parser never admits what the pattern refuses: the verifier needs both.
+   for (const u of ["http://api.openai.com/v1", "https://user:pw@api.openai.com/v1", "https://api.openai.com/v1?x=1", "https://API.openai.com/v1", "https://api.openai.com/../v1", "https://a-.b/v1"]) assert.equal(url(u).verifier, false, u);
+ });
++
++test("an approved lab's agreement_ref of only spaces is refused", () => {
++  const d = approved();
++  d.labs[0].zero_retention.agreement_ref = "   ";
++  assert.ok(verifyAllowlist(d).length > 0, "verifier catches whitespace agreement_ref");
++  assert.ok(check(SCHEMA, d).length > 0, "schema catches whitespace agreement_ref");
++});
++
++test("verifySignature refuses a signature that is not exactly 128 lower-case hex, including one with a trailing space", () => {
++  const k = keys(), d = signed(approved(), k);
++  assert.equal(verifySignature(d, k.hex), true);
++  const trailingSpace = { ...d, eye_sig_ed25519: d.eye_sig_ed25519 + " " };
++  assert.equal(verifySignature(trailingSpace, k.hex), false, "trailing space refused");
++  const leadingSpace = { ...d, eye_sig_ed25519: " " + d.eye_sig_ed25519 };
++  assert.equal(verifySignature(leadingSpace, k.hex), false, "leading space refused");
++  const upperHex = { ...d, eye_sig_ed25519: d.eye_sig_ed25519.toUpperCase() };
++  assert.equal(verifySignature(upperHex, k.hex), false, "upper-case hex refused");
++  const shortHex = { ...d, eye_sig_ed25519: d.eye_sig_ed25519.slice(0, 126) };
++  assert.equal(verifySignature(shortHex, k.hex), false, "short hex refused");
++});
++
++test("an endpoint on port 0 is refused, ports 1 to 65535 pass, and a host longer than 253 characters is refused", () => {
++  const port0 = approved();
++  port0.labs[0].endpoints[0].base_url = "https://api.openai.com:0/v1";
++  assert.ok(verifyAllowlist(port0).length > 0, "port 0 refused by verifier");
++  assert.notEqual(urlRefusal("https://api.openai.com:0/v1"), null, "port 0 refused by urlRefusal");
++
++  const port1 = approved();
++  port1.labs[0].endpoints[0].base_url = "https://api.openai.com:1/v1";
++  assert.deepEqual(verifyAllowlist(port1), [], "port 1 passes verifier");
++  assert.equal(urlRefusal("https://api.openai.com:1/v1"), null, "port 1 passes urlRefusal");
++
++  const port65535 = approved();
++  port65535.labs[0].endpoints[0].base_url = "https://api.openai.com:65535/v1";
++  assert.deepEqual(verifyAllowlist(port65535), [], "port 65535 passes verifier");
++  assert.equal(urlRefusal("https://api.openai.com:65535/v1"), null, "port 65535 passes urlRefusal");
++
++  const tooLongHost = "https://" + "a".repeat(60) + "." + "b".repeat(60) + "." + "c".repeat(60) + "." + "d".repeat(60) + "." + "e".repeat(20) + ".com/v1";
++  const longDoc = approved();
++  longDoc.labs[0].endpoints[0].base_url = tooLongHost;
++  assert.ok(verifyAllowlist(longDoc).length > 0, "host longer than 253 characters refused by verifier");
++  assert.notEqual(urlRefusal(tooLongHost), null, "host longer than 253 characters refused by urlRefusal");
++});
++
++test("AL1 A: verifyAmendment refuses a version whose predecessor does not carry a signature that verifies under The Eye's key, and a chain is accepted only if every link back to the first signed version verifies", () => {
++  const k = keys(), v1 = signed(approved(), k);
++  const v2 = { ...clone(v1), version: 2, supersedes_sha256: digest(v1), issued_ts_epoch: v1.issued_ts_epoch + 100, eye_sig_ed25519: null };
++  const v1Unsigned = { ...clone(v1), eye_sig_ed25519: null };
++  const v1BadSig = { ...clone(v1), eye_sig_ed25519: "0".repeat(128) };
++  assert.ok(verifyAmendment(v1Unsigned, v2, k.hex).length > 0, "unsigned predecessor refused");
++  assert.ok(verifyAmendment(v1BadSig, v2, k.hex).length > 0, "bad signature on predecessor refused");
++  assert.ok(verifyAmendment(v1, v2, keys().hex).length > 0, "predecessor under another key refused");
++
++  const v2Signed = signed(v2, k);
++  const v3 = signed({ ...clone(v2Signed), version: 3, supersedes_sha256: digest(v2Signed), issued_ts_epoch: v2Signed.issued_ts_epoch + 100 }, k);
++  assert.deepEqual(verifyAmendment([v1, v2Signed, v3], k.hex), [], "valid chain accepted");
++
++  const brokenV2 = { ...clone(v2Signed), eye_sig_ed25519: "f".repeat(128) };
++  const v3AfterBroken = signed({ ...clone(brokenV2), version: 3, supersedes_sha256: digest(brokenV2), issued_ts_epoch: brokenV2.issued_ts_epoch + 100 }, k);
++  assert.ok(verifyAmendment([v1, brokenV2, v3AfterBroken], k.hex).length > 0, "broken predecessor link in chain refused");
++});
++
++test("AL1 A: each accepted head is appended to the gate's hash-chained log; offering an older version, or a rival version with the same number, after a newer head was recorded is refused as a rollback", {
++  skip: "NOT_ESTABLISHED: gate.mjs only accepts git trees and acceptance decisions; using it for allowlist heads requires touching files outside the write cone",
++}, () => {
++});
++
++test("AL3 A: two approved labs whose endpoints share a destination host are refused, comparing the parsed, lower-cased host", () => {
++  const d = approved();
++  d.labs[1].endpoints[0].base_url = "https://api.openai.com/v2";
++  const errs = verifyAllowlist(d);
++  assert.ok(errs.some(e => e.includes("share") && e.includes("destination host")), "shared destination host refused");
++});

@@ -1,0 +1,53 @@
+{
+ "key": "DECISION-CLASH-FLAG",
+ "ordinal": 4,
+ "round": 2,
+ "base": "68106067bd103ee20ca8783e3266d30ae217c354",
+ "batch": "batch11",
+ "floor": 0,
+ "role": "builder",
+ "cap": 40,
+ "seat_timeout": 1500,
+ "max_output_tokens": 200000,
+ "required_commits": [
+  "5b1472344c25023af43b90783c1157168929c7fb",
+  "739c10709434513bf5cca531fc91a529aa7e49ce",
+  "0676e717a9adc0ead6244fc090a642cc7ff84f0b"
+ ],
+ "cone": [
+  "scripts/board.mjs",
+  "tests/board-decision-clash.test.mjs"
+ ],
+ "cone_reading": "",
+ "ticket_tests": [
+  "env -u NODE_PATH node --test tests/board-decision-clash.test.mjs"
+ ],
+ "flag": "Flag VAL-BOARD-TOOL-FIELDS and VAL-REFLECT-2 for re-pinning after the fix commit. Their brief edits are outside the write cone.",
+ "seat_plan_file": "/tmp/claude-0/-home-user/8bfef60b-3756-55f3-89df-0ca9a5198fa7/scratchpad/b11/decision-clash-flag-plan-builder.md",
+ "sources": [
+  "scripts/board.mjs",
+  "tests/board-offer-packet.test.mjs",
+  "tests/board-packet-repo.mjs",
+  "scripts/completion-packet.mjs"
+ ],
+ "extra_sections": [
+  {
+   "title": "Shapes of the data the check reads",
+   "body": "Counted by the board writer on the board as it stands at the base commit (`node scripts/board.mjs status --json`, every ticket with a `decision` object). The check reads these objects, so its comparison must fit all three shapes.\n\n- **44 tickets carry a `decision` object.** 23 of them have `decision.option` as a **string**; 20 have **no top-level `option`**; 1 has `option` as an **object**.\n- **String option** (example `EYE-D-AB-NONINF`, the clash of 2026-11-24, recorded at ccc8004): `{\"condition\": \"until it shows it can escalate appropriately\", \"confirmed\": \"{\\\"on\\\": \\\"2026-11-24\\\", \\\"outcome\\\": \\\"C stands. The planning session's B (2026-11-24 00:35 UTC, put with only A and B shown) is not adopted. Its margin pro\u2026\", \"content\": \"\\\"Option C: a smaller, cheaper model may take bounded helper work inside a seat (sweeps, drafts, checks), never the seat's own judgment, until it shows\u2026\", \"decided_by\": \"The Eye\", \"decided_ts\": \"2026-11-23\", \"option\": \"C\", \"owner_words\": \"C\\nUntil it shows it cam esculate appropriately\", \"put_as\": \"Claude's message proposing EXP-PLANNER-AB, which asked A, B or C and recommended C\", \"recorded_by\": \"Claude\", \"starts\": [\"EXP-PLANNER-AB (as the escala`\n- **No top-level option** (example `EYE-D-COACH`, a map of sub-decisions C1 to C5 recorded under `decision`; others, such as `EYE-D-BATCH10`, simply have no option field): keys `['C1', 'C2', 'C3', 'C4', 'C5', 'implemented_in', 'options_offered', 'question']`\n- **Object option** (`EYE-D-LOOP-BORED`): `option` is `{\"a\": \"C\", \"b\": \"A\"}`\n- A check that reads `decision.option` without testing its type, or that treats a missing `option` as a different option, refuses the re-statement of 21 recorded decisions. Compare options only where **both** the recorded decision and the new one carry a string `option`; treat any other pair as no clash unless the ticket text says otherwise. Existing import files (every file under `board/`) must still import without refusal: `tests/board-replay.test.mjs` replays them all and fails if the new check refuses one."
+  }
+ ],
+ "usage_rel": "docs/batch11/gemini-usage.DECISION-CLASH-FLAG.jsonl",
+ "usage_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "outcomes_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "ledger_rows_text": "0 rows and 0 lines: both files are empty, so each digest is the SHA-256 of the empty string",
+ "not_established_extra": [
+  [
+   "Round 1",
+   "Round 1 (batch 10 ticket 9) returned a candidate that broke tests/board-replay.test.mjs (299 of 300): its check refused existing imports because 20 of the 41 recorded decisions have no top-level `option`. This brief carries the shapes of the board's decisions (B10-36 to B10-38) and the plan runs the replay test before the commit."
+  ],
+  [
+   "The builder role",
+   "The builder role has carried one real request (ticket 1 of this batch): its file tools wrote in the jail. Not established for this ticket: that the card's rules agree with this brief; that 40 calls and 200,000 output tokens suit it."
+  ]
+ ]
+}

@@ -1,0 +1,15 @@
+?? docs/batch11/gemini-usage.ALLOWLIST-FIX-V1.jsonl
+?? docs/batch11/gemini-usage.ALLOWLIST-FIX-V1.jsonl.outcomes.jsonl
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/.seat-out-dir
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/brief.md
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/note.md
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/pack-receipts-hostfix.sh.out
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/pack-receipts.sh
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/pack-receipts.sh.done
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/pack-receipts.sh.out
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-checks.sh
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-checks.sh.done
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-checks.sh.out
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-seat.sh
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-seat.sh.done
+?? docs/dispatch/ALLOWLIST-FIX-V1-round-2/run-seat.sh.out
