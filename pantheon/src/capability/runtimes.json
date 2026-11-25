@@ -25,11 +25,11 @@
     },
     "antigravity-sdk": {
       "title": "the python google-antigravity SDK seat (pantheon/scripts/agy-seat.py), its Gemini requests carried by the controller's model gateway",
-      "roles": ["reviewer", "scout", "fact-checker"],
+      "roles": ["reviewer", "scout", "fact-checker", "builder"],
       "effort": "not-carried",
       "delegation": {"native_subagents": true, "depth": 1, "subagents": ["pantheon-fact-checker"], "roles_with_subagents": ["reviewer"], "max_model_calls": 40, "why": "a reviewer seat may start ONE bounded fact-checker subagent (max_subagent_depth 1); the session is capped at 40 model calls"},
       "evidence": [
-        {"file": "pantheon/scripts/agy-seat.py", "quote": "ap.add_argument(\"--role\", required=True, choices=[\"reviewer\", \"scout\", \"fact-checker\"])"},
+        {"file": "pantheon/scripts/agy-seat.py", "quote": "ap.add_argument(\"--role\", required=True, choices=[\"reviewer\", \"scout\", \"fact-checker\", \"builder\"])"},
         {"file": "pantheon/scripts/agy-seat.py", "quote": "max_subagent_depth=1 if subagents else None, allowed_subagents=allowed),"},
         {"file": "pantheon/src/board/run-item.mjs", "quote": "const SDK_MAX_MODEL_CALLS = 40;"},
         {"file": "pantheon/src/board/run-item.mjs", "quote": "const transport = (role === \"planner\" || role === \"implementer\" || declared === \"agy-cli\") ? \"cli\" : (process.env.PANTHEON_AGY_TRANSPORT ?? \"cli\");"}
@@ -89,6 +89,8 @@
       "limitations": ["sdk-jail-egress"],
       "evidence": [{"file": "pantheon/src/board/run-item.mjs", "quote": "const [cmd, ...argv] = [...jail.prefix, python, ...args];"}, {"file": "pantheon/bin/agy-seat.mjs", "quote": "const [cmd, ...argv] = [...jail.prefix, python, SEAT, ...args];"}, {"file": "pantheon/scripts/agy-seat.py", "quote": "enabled = READ_ONLY + [types.BuiltinTools.RUN_COMMAND, types.BuiltinTools.FINISH]"},
         {"file": "pantheon/scripts/agy-seat.py", "quote": "policy.deny(types.BuiltinTools.RUN_COMMAND.value, when=_destructive, name=\"no-destructive-commands\")],"}]},
+    "agy-sdk/write": {"runtime": "antigravity-sdk", "environment": "sdk-jail", "executes": false, "policy": "the builder only: the SDK's create-file and edit-file built-in tools over the workspace, inside the seat's jail (its writes reach only the workspace and the out dir)",
+      "evidence": [{"file": "pantheon/scripts/agy-seat.py", "quote": "enabled += [types.BuiltinTools.CREATE_FILE, types.BuiltinTools.EDIT_FILE]"}]},
     "agy-sdk/web": {"runtime": "antigravity-sdk", "environment": "sdk-jail", "executes": false, "policy": "the scout only: web search and URL reads",
       "evidence": [{"file": "pantheon/scripts/agy-seat.py", "quote": "enabled += [types.BuiltinTools.SEARCH_WEB, types.BuiltinTools.READ_URL_CONTENT]"}]},
     "agy-sdk/start_subagent": {"runtime": "antigravity-sdk", "environment": "sdk-jail", "executes": false, "policy": "the reviewer only: the one fact-checker subagent",

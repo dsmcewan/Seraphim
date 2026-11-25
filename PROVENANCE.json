@@ -535,6 +535,21 @@
       "sha256": "sha256:16a1a669089f6a1ad95d534d045b381f9f32bf6be0e5ca16767fc92fa5a7bda3",
       "why": "A model that thinks for minutes sends no byte on a streamed request until it answers, and the cloud environment's network proxy cuts a connection silent for 300 s (batch 10 ticket 3: HTTP 502 at 300.5 s and 300.4 s, both charged; the METR study: 502 at 300.3 s). The gateway now adds generationConfig.thinkingConfig.includeThoughts: true to a streamed request that leaves it unset, so the provider streams thought summaries while it thinks. A value the runtime set is never changed, a request that is not a stream is forwarded untouched, keepAlive: false switches it off, and each outcome row records thought_summaries. Not from OPHANIM: written in Seraphim.",
       "ticket": "GATEWAY-KEEPALIVE"
+    },
+    "pantheon/scripts/agy-seat.py": {
+      "sha256": "sha256:574fb0218b1334ea214abb8ac17a93d2feb0c09b1dbd51937296db959c9a8add",
+      "why": "The standalone seat launcher offered three roles, all read-only plus a shell (reviewer, scout, fact-checker), so Seraphim's dispatches ran their builder under fact-checker and wrote files through the shell; batch 10 ticket 2's seat made 25 searches and wrote no file. A fourth role, builder, is added: the same seat with the SDK's CREATE_FILE and EDIT_FILE tools and its own card (pantheon/.agents/agents/pantheon-builder/agent.md). The other roles, the gateway capability check, the budget and the policies are unchanged. The owner approved it on 2026-11-25 (\"Approve the builder role\"). Not from OPHANIM: written in Seraphim.",
+      "ticket": "BUILDER-ROLE"
+    },
+    "pantheon/src/capability/runtimes.json": {
+      "sha256": "sha256:9b31fa8ce3074791c02f2c9225e61a9043ce83e9fbe506bfe2b94cacbc0d4e22",
+      "why": "The capability registry quotes agy-seat.py's --role line as evidence for the antigravity-sdk runtime and lists its roles and tools. With the builder role added to the launcher (BUILDER-ROLE), the registry is brought to match: builder joins the runtime's roles, the quoted evidence line is the new one, and a transport agy-sdk/write records the create-file and edit-file tools as the builder's only, with the launcher line that grants them as evidence. Without this the snapshot drops the SDK runtime (three graph tests fail). Not from OPHANIM.",
+      "ticket": "BUILDER-ROLE"
+    },
+    "pantheon/src/role/seating.mjs": {
+      "sha256": "sha256:fc9b89fa82f594ced15d03b303bf8371989fb10b409f65be6894c603c5667268",
+      "why": "AGY_SEAT's account of the SDK lane said the Agent has read-only tools plus a shell and quoted the launcher's three role choices. With the builder role (BUILDER-ROLE) both statements are completed: the comment names the fourth choice and says builder is a standalone-launcher role no run-item path seats, and the lane's why says the builder alone has the file tools. No rule, table or exported value other than that text changes. Not from OPHANIM.",
+      "ticket": "BUILDER-ROLE"
     }
   }
 }

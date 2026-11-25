@@ -438,14 +438,16 @@ export const AGY_SEAT = {
   // "sdk" for scout/reviewer, which genuinely support both lanes and default to sdk unless
   // PANTHEON_AGY_TRANSPORT=cli is set. NOT true for planner/implementer as of 2026-09-29: agyTurn
   // in run-item.mjs forces them onto "cli" unconditionally, because agy-seat.py's --role choices
-  // (["reviewer", "scout", "fact-checker"]) have no SDK-lane code path for either role at all.
+  // (["reviewer", "scout", "fact-checker", "builder"]) have no SDK-lane code path for either role at all.
+  // `builder` (Seraphim, divergence BUILDER-ROLE) is a standalone-launcher role with the SDK's file tools; it is not a
+  // Pantheon role and no run-item path seats it.
   default_lane: "sdk",
   lanes: {
     sdk: {
       script: "scripts/agy-seat.py",
       venv: ".venv-antigravity",
       credential: "GEMINI_API_KEY",
-      why: "The google-antigravity SDK Agent has read-only tools plus a shell, one bounded fact-checker subagent, a budget, and hooks that append every tool call and subagent start/finish to the run's progress.jsonl.",
+      why: "The google-antigravity SDK Agent has read-only tools plus a shell, one bounded fact-checker subagent, a budget, and hooks that append every tool call and subagent start/finish to the run's progress.jsonl. The standalone launcher's builder role alone also has the SDK's create-file and edit-file tools.",
     },
     cli: {
       cmd: "agy",

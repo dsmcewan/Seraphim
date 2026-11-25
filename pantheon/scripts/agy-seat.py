@@ -300,7 +300,7 @@ async def main() -> int:
 
   ap = argparse.ArgumentParser()
   ap.add_argument("--identity", action="store_true", help="print runtime identity and exit")
-  ap.add_argument("--role", required=True, choices=["reviewer", "scout", "fact-checker"])
+  ap.add_argument("--role", required=True, choices=["reviewer", "scout", "fact-checker", "builder"])
   ap.add_argument("--workspace", required=True)
   ap.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent))
   ap.add_argument("--model", default="gemini-3.7-flash")
@@ -361,6 +361,11 @@ async def main() -> int:
   enabled = READ_ONLY + [types.BuiltinTools.RUN_COMMAND, types.BuiltinTools.FINISH]
   if a.role == "scout":
     enabled += [types.BuiltinTools.SEARCH_WEB, types.BuiltinTools.READ_URL_CONTENT]
+  # THE BUILDER WRITES FILES WITH THE SDK'S OWN FILE TOOLS (Seraphim, divergence BUILDER-ROLE; the owner approved it on 2026-11-25):
+  # the other three roles are read-only plus a shell, and a seat asked to build under `fact-checker` searched instead of
+  # writing (batch 10 ticket 2: 25 searches, no file). Its card is .agents/agents/pantheon-builder/agent.md.
+  if a.role == "builder":
+    enabled += [types.BuiltinTools.CREATE_FILE, types.BuiltinTools.EDIT_FILE]
   if subagents:
     enabled.append(types.BuiltinTools.START_SUBAGENT)
 
