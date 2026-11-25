@@ -1,0 +1,16 @@
+?? docs/batch11/gemini-usage.SCH-FIX-V11-r3.jsonl
+?? docs/batch11/gemini-usage.SCH-FIX-V11-r3.jsonl.outcomes.jsonl
+?? docs/dispatch/SCH-FIX-V11-round-3/.seat-out-dir
+?? docs/dispatch/SCH-FIX-V11-round-3/brief.md
+?? docs/dispatch/SCH-FIX-V11-round-3/note.md
+?? docs/dispatch/SCH-FIX-V11-round-3/pack-receipts-hostfix.sh
+?? docs/dispatch/SCH-FIX-V11-round-3/pack-receipts-hostfix.sh.out
+?? docs/dispatch/SCH-FIX-V11-round-3/pack-receipts.sh
+?? docs/dispatch/SCH-FIX-V11-round-3/pack-receipts.sh.done
+?? docs/dispatch/SCH-FIX-V11-round-3/pack-receipts.sh.out
+?? docs/dispatch/SCH-FIX-V11-round-3/run-checks.sh
+?? docs/dispatch/SCH-FIX-V11-round-3/run-checks.sh.done
+?? docs/dispatch/SCH-FIX-V11-round-3/run-checks.sh.out
+?? docs/dispatch/SCH-FIX-V11-round-3/run-seat.sh
+?? docs/dispatch/SCH-FIX-V11-round-3/run-seat.sh.done
+?? docs/dispatch/SCH-FIX-V11-round-3/run-seat.sh.out

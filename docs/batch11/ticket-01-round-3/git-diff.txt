@@ -1,0 +1,183 @@
+diff --git a/schemas/drafts/README.md b/schemas/drafts/README.md
+index 4043136..81d3620 100644
+--- a/schemas/drafts/README.md
++++ b/schemas/drafts/README.md
+@@ -66,39 +66,40 @@ L9 (no cost on the ledger line) is still open and is not part of these decisions
+ | D2 | How an Ed25519 public key is encoded | **Decided (EYE-D-SCH1 D2 A).** 64 lower-case hex characters. Signatures are 128 hex characters. |
+ | P1 | The lab enumeration | **Decided (EYE-D-SCH1 P1 A).** `OPENAI`, `ANTHROPIC`, `GOOGLE`, `XAI`, `LOCAL_VPC`, exactly as v1.1 lists them. A new lab is a deliberate schema change plus a signed roster amendment. |
+ | S1 | What each signature covers (`originator_sig_ed25519`, `controller_sig_ed25519`, `compliance_statement_sig_ed25519`, `eye_approval_sig_ed25519`) | **Decided (EYE-D-SIGBYTES B).** Ed25519 over UTF-8 of `"seraphim-sig-v1\n"` + the schema's `$id` + `"\n"` + the RFC 8785 (JCS) form of the record without its own signature field. Only strings, safe integers, booleans, null, arrays and objects; a fraction is refused. The prefix stops one record type's signature from verifying as another's. SCH-1 has no signature field, so S1 does not apply to it. |
+-| S2 | A number written `1.0` on the wire | **Decided (EYE-D-SCH1 S2 A): a strict wire profile, applied before parsing.** Refuse any number with a fraction or exponent (`1.0`, `1e3`), `-0`, a duplicated object key, a lone surrogate and a byte-order mark, so every implementation reads and signs the same bytes. It is a reader, not a schema change: board ticket STRICT-JSON, for Codex to build and validate. `signed-bytes.mjs` works on parsed values and cannot see the token. Two rules, made explicit on 2026-11-23: **(1) duplicated keys** are refused by every reader that writes, signs, verifies a signature or recomputes a Merkle root, not only by writers, whichever value comes first. A lenient parser keeps the first or the last value, so two verifiers would hash different canonical bytes and disagree on a root. **(2) Text is kept exactly as written.** No reader, writer, canonicalizer or verifier applies Unicode normalization (NFC, NFD, NFKC or NFKD) or any other rewriting of strings, and invalid UTF-8 is refused, never replaced with U+FFFD (a lenient decoder turns different bytes into the same string). `café` written with one code point for é (NFC) and with e plus a combining accent (NFD) are different bytes, so different signatures and roots, by design: they commit to the bytes signed. Pinned for the reference code by `tests/merkle.test.mjs`. |
++| S2 | A number written `1.0` on the wire | **Decided (EYE-D-SCH1 S2 A): a strict wire profile, applied before parsing.** Refuse any number with a fraction or exponent (`1.0`, `1e3`), `-0`, any integer outside the safe-integer bound [0, 9007199254740991] on the wire token applied before parsing (so `9007199254740993` is refused rather than rounded by JavaScript), a duplicated object key, a lone surrogate and a byte-order mark, so every implementation reads and signs the same bytes. It is a reader, not a schema change: board ticket STRICT-JSON, for Codex to build and validate. `signed-bytes.mjs` works on parsed values and cannot see the token. Two rules, made explicit on 2026-11-23: **(1) duplicated keys** are refused by every reader that writes, signs, verifies a signature or recomputes a Merkle root, not only by writers, whichever value comes first. A lenient parser keeps the first or the last value, so two verifiers would hash different canonical bytes and disagree on a root. **(2) Text is kept exactly as written.** No reader, writer, canonicalizer or verifier applies Unicode normalization (NFC, NFD, NFKC or NFKD) or any other rewriting of strings, and invalid UTF-8 is refused, never replaced with U+FFFD (a lenient decoder turns different bytes into the same string). `café` written with one code point for é (NFC) and with e plus a combining accent (NFD) are different bytes, so different signatures and roots, by design: they commit to the bytes signed. Pinned for the reference code by `tests/merkle.test.mjs`. |
+ 
+ ## agent_identity_chain.v1.json (SCH-1)
+ 
+ | # | Open in the roadmap | Draft choice |
+ |---|---|---|
+-| D3 | The form of `model_id` | **Decided (EYE-D-SCH1 D3 A).** The provider's own model name: 1 to 128 characters from `A-Z a-z 0-9 . _ : @ / -`, starting with a letter or digit. The configuration is pinned separately, by `model_config_sha256`. The router refuses a `model_id` the signed allowlist does not list for that lab: the schema checks the form, the allowlist decides what is allowed. |
+-| D4 | Whether `parent_key_epoch_id` can be absent | **Decided (EYE-D-SCH1 D4 A).** Required. It is `null` only for an identity's first epoch. |
++| D3 | The form of `model_id` | **Decided (EYE-D-SCH1 D3 A).** The provider's own model name: 1 to 128 characters from `A-Z a-z 0-9 . _ : @ / -`, starting with a letter or digit (identifier first-character rules: `^[A-Za-z0-9]`). The configuration is pinned separately, by `model_config_sha256`. The router refuses a `model_id` the signed allowlist does not list for that lab: the schema checks the form, the allowlist decides what is allowed. |
++| D4 | Whether `parent_key_epoch_id` can be absent | **Decided (EYE-D-SCH1 D4 A).** Required. It is `null` only for an identity's first epoch; when set, it starts with a letter or digit (`^[A-Za-z0-9]`). |
+ | D5 | Expiry after issue | **Decided (EYE-D-SCH1 D5 A).** A verifier check. JSON Schema cannot compare two fields. |
+ | D6 | A maximum key lifetime | **Decided (EYE-D-SCH1 D6 B).** 24 hours: `expires_ts_epoch − issued_ts_epoch ≤ 86400`, a verifier check. The router may issue shorter keys. |
+-| D7 | `base_weight_lineage` (EYE-D-SCH5 A) | **Decided field; its form is a draft choice.** A lower-case id of 1 to 64 characters from `a-z 0-9 . _ -`, so case can't make two lineages distinct. It must be a string on `LOCAL_VPC`, and may be `null` on a frontier lab, whose lab already distinguishes it. Fine-tunes of one base model share a lineage. Who declares a checkpoint's lineage, and on what evidence, is listed with the VPC digests in `router/allowlist.json` (EYE-02). |
++| D7 | `base_weight_lineage` (EYE-D-SCH5 A) | **Decided field; its form is a draft choice.** A lower-case id of 1 to 64 characters from `a-z 0-9 . _ -`, starting with a letter or digit (`^[a-z0-9]`), so case can't make two lineages distinct. It must be a string on `LOCAL_VPC`, and may be `null` on a frontier lab, whose lab already distinguishes it. Fine-tunes of one base model share a lineage. Who declares a checkpoint's lineage, and on what evidence, is listed with the VPC digests in `router/allowlist.json` (EYE-02). |
++| D8 | `agent_uid` UUID format | **Enforced.** The UUID version and variant restrictions: versions 1 to 8 (`[1-8]`) and RFC 4122 variant (`[89ab]`), matching `^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}`. |
+ 
+ ## model_route_policy.v1.json (SCH-5)
+ 
+ | # | Open in the roadmap | Draft choice |
+ |---|---|---|
+-| R1 | The form of `task_domain` | **Decided (EYE-D-SCH5 R1 C).** Lower case, with 2 to 4 dot-separated parts of `a-z 0-9` and inner hyphens, at most 128 characters (e.g. `code.build`). The Eye keeps the list of domains in use in `router/allowlist.json` (`task_domains`), so a new domain is a signed amendment, not a schema change. |
+-| R2 | `vpc_local_only` against two distinct labs | **Decided (EYE-D-SCH5 A).** Inside `LOCAL_VPC`, a distinct base-weight lineage counts as distinct, enforced by four rules in `allOf`:<br>(1) with `vpc_local_only` true, `eligible_provider_labs` is exactly `["LOCAL_VPC"]` and there are at least 2 lineages;<br>(2) with it false, at least 2 labs;<br>(3) `LOCAL_VPC` eligible requires at least 1 lineage;<br>(4) a lineage requires `LOCAL_VPC`.<br>Lineages are unique, 0 to 16. |
++| R1 | The form of `task_domain` | **Decided (EYE-D-SCH5 R1 C).** Lower case, with 2 to 4 dot-separated parts of `a-z 0-9` and inner hyphens, at most 128 characters (e.g. `code.build`). The Eye keeps the list of domains in use in `router/allowlist.json` (`task_domains`), so a new domain is a signed amendment, not a schema change. Identifier first-character rules: `route_policy_id` starts with a letter or digit (`^[A-Za-z0-9]`). |
++| R2 | `vpc_local_only` against two distinct labs | **Decided (EYE-D-SCH5 A).** Inside `LOCAL_VPC`, a distinct base-weight lineage counts as distinct, enforced by four rules in `allOf`:<br>(1) with `vpc_local_only` true, `eligible_provider_labs` is exactly `["LOCAL_VPC"]` and there are at least 2 lineages;<br>(2) with it false, at least 2 labs;<br>(3) `LOCAL_VPC` eligible requires at least 1 lineage;<br>(4) a lineage requires `LOCAL_VPC`.<br>`eligible_provider_labs` has maxItems 5, uniqueItems (unique). `eligible_vpc_lineages` has maxItems 16, uniqueItems (unique). Lineages are unique, 0 to 16. |
+ | R3 | The cost unit | **Decided (EYE-D-SCH5 R3 A).** Millionths of a US dollar, an integer up to 2^53−1. The router converts at the labs' published price lists. |
+-| R4 | `fallback_order` | **Decided (EYE-D-SCH5 R4 C).** It is the order labs are tried for build dispatch: 1 to 5 unique labs, each eligible (a verifier check). An eligible lab not listed serves review and challenge only. A failover never moves a review onto the builder's lab; that is enforced at run time (Wave 1's SoD check), not here. |
++| R4 | `fallback_order` | **Decided (EYE-D-SCH5 R4 C).** It is the order labs are tried for build dispatch: 1 to 5 unique labs (`maxItems 5`, `uniqueItems`, unique), each eligible (a verifier check). An eligible lab not listed serves review and challenge only. A failover never moves a review onto the builder's lab; that is enforced at run time (Wave 1's SoD check), not here. |
+ | R5 | The failure rate | **Decided (EYE-D-SIGBYTES B): integers only.** `circuit_breaker_fail_rate_ppm`, an integer from 0 to 1,000,000. |
+ | R6 | `eye_approval_sig_ed25519` | **Decided (EYE-D-SCH5 R6 A).** The approval stays in the record, and is `null` while the policy is a draft. A router refuses an unapproved policy. A policy is withdrawn only by a signed policy that replaces it, recorded as an `EYE_DECISION` ledger line. |
+-| R7 | Fallback inside `LOCAL_VPC` | **Decided (EYE-D-SCH5 R7 A).** `fallback_vpc_lineages` orders lineages for build dispatch, each in `eligible_vpc_lineages` (a verifier check). It is non-empty exactly when `LOCAL_VPC` is in `fallback_order` (two more `allOf` rules). An eligible lineage not listed serves review and challenge only. |
++| R7 | Fallback inside `LOCAL_VPC` | **Decided (EYE-D-SCH5 R7 A).** `fallback_vpc_lineages` orders lineages for build dispatch, each in `eligible_vpc_lineages` (a verifier check; maxItems 16, uniqueItems, unique). It is non-empty exactly when `LOCAL_VPC` is in `fallback_order` (two more `allOf` rules). An eligible lineage not listed serves review and challenge only. |
+ 
+ ## mandate_envelope.v1.json (SCH-2)
+ 
+ | # | Open in the roadmap | Draft choice |
+ |---|---|---|
+-| M1 | The form of `originator_principal_id` | **Decided (EYE-D-SCH2 M1 B).** A typed id: `eye:<key_id>` (64 lower-case hex, the hash of The Eye's key, as the acceptance gate pins it), `controller:<id>` (a lower-case id of 1 to 64 characters from `a-z 0-9 . _ -`) or `agent:<agent_uid>`. The type says whose key checks `originator_sig_ed25519`. The ledger's `actor_uid` has the same form (L5). |
++| M1 | The form of `originator_principal_id` | **Decided (EYE-D-SCH2 M1 B).** A typed id: `eye:<key_id>` (64 lower-case hex, the hash of The Eye's key, as the acceptance gate pins it), `controller:<id>` (a lower-case id of 1 to 64 characters from `a-z 0-9 . _ -`) or `agent:<agent_uid>` (subject to UUID version and variant restrictions). The type says whose key checks `originator_sig_ed25519`. The ledger's `actor_uid` has the same form (L5). Identifier first-character rules: `mandate_id`, `parent_mandate_id`, `route_policy_id` start with `^[A-Za-z0-9]`. |
+ | M2 | `parent_mandate_id` | **Decided (EYE-D-SCH2 M2 A).** Required. It is `null` only for a root mandate. |
+-| M3 | Glob syntax | **Decided (EYE-D-SCH2 M3 B).** Exact repository-relative paths, or directory prefixes ending in `/**`, and no other wildcard: segments of `A-Z a-z 0-9 . _ @ + -`, no leading `/`, no `.` or `..` segment, at most 256 characters. Child-inside-parent is then a prefix test, the rule `cone-check.mjs` already applies to write cones, and no glob library needs pinning. `src/leases/*.ts` becomes `src/leases/**`. |
+-| M4 | Attenuation | **Decided (EYE-D-SCH2 M4 B).** A child narrows its parent: its globs lie inside the parent's, it keeps every path the parent forbids, it expires no later, its `reversibility_ceiling` is not above the parent's (in the enum's order), its `route_policy_id` is the parent's, and its spend cap is not above the parent's. A verifier check against the parent record; what remains of the parent's spend depends on the ledger, so the controller enforces that at run time. The tests pin the rules with a reference `narrows()`. |
+-| M5 | Spend | **Decided (with EYE-D-SCH5 R3 A).** An integer number of millionths of a US dollar, 0 to 2^53−1. |
++| M3 | Glob syntax | **Decided (EYE-D-SCH2 M3 B, EYE-D-M3-PATHS A).** Exact repository-relative paths, or directory prefixes ending in `/**`, and no other wildcard: segments of `A-Z a-z 0-9 . _ @ + -`, no leading `/`, no `.` or `..` segment, at most 256 characters. Path patterns stay textual prefixes and are not shell globs; `**` includes hidden files, and the README states this explicitly. The builds that enforce paths (W1-C3 leases, W1-L1 mandates) resolve every path to its real location and refuse any symbolic link that leaves the repository. Both SCH-2 glob arrays (`allowed_write_globs` and `forbidden_globs`) enforce `maxItems 256` and `uniqueItems = true` (unique items). Child-inside-parent is then a prefix test, the rule `cone-check.mjs` already applies to write cones, and no glob library needs pinning. `src/leases/*.ts` becomes `src/leases/**`. |
++| M4 | Attenuation | **Decided (EYE-D-SCH2 M4 B, EYE-D-M4-STRICT A).** A child strictly narrows its parent: a child mandate must be strictly narrower than its parent in at least one of the six dimensions (globs, forbidden paths, expiry, reversibility ceiling, route policy, spend cap), and `narrows()` refuses a child whose authority equals its parent's, as roadmap v1.1 section 4 says. Specifically: its `allowed_write_globs` lie inside the parent's, it keeps every path the parent forbids in `forbidden_globs`, its `expires_ts_epoch` is no later, its `reversibility_ceiling` is not above the parent's (in the enum's order), its `route_policy_id` is the parent's, and its `max_spend_micros` is not above the parent's. A verifier check against the parent record; what remains of the parent's spend depends on the ledger, so the controller enforces that at run time. The tests pin the rules with a reference `narrows()`. |
++| M5 | Spend | **Decided (with EYE-D-SCH5 R3 A).** An integer number of millionths of a US dollar, 0 to 2^53−1 (`maximum: 9007199254740991`). |
+ | M6 | `attempt_token` | **Decided (EYE-D-SCH2 M6 B).** 32 to 64 lower-case hex characters (128 to 256 random bits), used once; the controller checks reuse against the ledger. |
+ | M8 | Expiry after issue | **Decided (EYE-D-SCH2 M8 A).** A verifier check. |
+ | M9 | `route_policy_id` | **Decided (EYE-D-SCH2 M9 A).** Must name a policy The Eye approved (SCH-5). Resolving it is a verifier check. |
+@@ -111,8 +112,8 @@ L9 (no cost on the ledger line) is still open and is not part of these decisions
+ | L2 | How `merkle_root_sha256` is built | **Decided (EYE-D-SCH3 L2 A).** The RFC 6962 (Certificate Transparency) Merkle Tree Hash over the full canonical bytes, signature included, of lines 0 to `seq_no − 1`; line 0 carries the empty tree's root, SHA-256 of the empty string. A line commits to everything before it, never to itself, and an auditor gets inclusion and consistency proofs without the whole log. Reference implementation: [`merkle.mjs`](merkle.mjs). A verifier recomputes the root from the lines as read under the strict wire profile (S2 A): duplicated keys refused, text never normalized. |
+ | L3 | `git_tree_sha256` | **Decided (EYE-D-SCH3 L3 A).** 64 hex characters, so Git's SHA-256 object format. The acceptance-gate proposal derives exactly this. |
+ | L4 | Whether every event has a mandate and an attempt | **Decided (EYE-D-SCH3 L4 B).** Every event does, except an `EYE_DECISION`, where `mandate_id` and `attempt_token` are both `null`: The Eye acts on its own authority, not under a mandate. Two if/then rules in `allOf` say so, one per side; the tests hold their event-kind lists to cover every kind once. |
+-| L5 | The form of `actor_uid` | **Decided (EYE-D-SCH3 L5 B).** The mandate's typed id (M1): `eye:<key_id>`, `controller:<id>` or `agent:<agent_uid>`. A line's `attempt_token` is the mandate's token, so it takes M6's form too. |
+-| L6 | `artifact_cas_digests` | **Decided (EYE-D-SCH3 L6 A).** Bare lower-case SHA-256 hex, unique. The list may be empty. |
++| L5 | The form of `actor_uid` | **Decided (EYE-D-SCH3 L5 B).** The mandate's typed id (M1): `eye:<key_id>`, `controller:<id>` or `agent:<agent_uid>` (UUID version and variant restrictions apply). A line's `attempt_token` is the mandate's token, so it takes M6's form too. Identifier first-character rules: `mandate_id`, `model_id` start with `^[A-Za-z0-9]`. |
++| L6 | `artifact_cas_digests` | **Decided (EYE-D-SCH3 L6 A).** Bare lower-case SHA-256 hex, unique (`uniqueItems: true`). Array cap: `maxItems 4096`. The list may be empty. |
+ | L9 | Cost on the ledger | **Open, found 2026-11-23.** No ledger line carries a cost; spend appears only as a cap on the mandate and the route policy. So the roadmap's "cost per verified merge" and an A/B test's cost figures have no source of record. Adding a spend field to the line is a schema change for The Eye (EYE-D-SCH3). |
+ | L8 | `provider_lab` and `model_id` on an event with no model, such as `EYE_DECISION` | **Decided (EYE-D-SCH3 L8 A).** Both are `null` together, which the verifier checks. |
+ 
+diff --git a/tests/schemas-2-5.test.mjs b/tests/schemas-2-5.test.mjs
+index 98e4b63..34cbbab 100644
+--- a/tests/schemas-2-5.test.mjs
++++ b/tests/schemas-2-5.test.mjs
+@@ -54,19 +54,30 @@ const mandate = () => ({ mandate_id: "m-0002", originator_principal_id: CONTROLL
+ // The mandate m-0002 delegates from (EYE-D-SCH2 M4 B).
+ const parentMandate = () => ({ ...mandate(), mandate_id: "m-0001", originator_principal_id: EYE, parent_mandate_id: null, allowed_write_globs: ["src/**"],
+   forbidden_globs: ["controller/**"], reversibility_ceiling: "EXTERNAL_CALL", max_spend_micros: 10000000, attempt_token: "0".repeat(32), expires_ts_epoch: 1795380495 });
+-// What a child must narrow, checked against its parent record (M4 B): a verifier check JSON Schema cannot state. A glob
++// What a child must narrow, checked against its parent record (M4 B, EYE-D-M4-STRICT): a verifier check JSON Schema cannot state.
++// A child mandate must be strictly narrower than its parent in at least one dimension (globs, forbidden paths, expiry,
++// reversibility ceiling, route policy, spend cap); narrows() refuses a child whose authority equals its parent's. A glob
+ // covers another when they are equal, or when it is a directory prefix "d/**" and the other lies under "d/".
+ const CEILINGS = ["READ_ONLY", "REVERSIBLE_WORKTREE", "EXTERNAL_CALL", "CONTROL_PLANE_PROPOSAL"];
+ const covers = (p, g) => p === g || (p.endsWith("/**") && g.startsWith(p.slice(0, -2)));
+-const narrows = (child, parent) => [
+-  ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
+-  ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
+-  ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
+-  ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
+-  ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
+-  ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
+-  ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
+-];
++const narrows = (child, parent) => {
++  const strictlyNarrower =
++    child.expires_ts_epoch < parent.expires_ts_epoch ||
++    CEILINGS.indexOf(child.reversibility_ceiling) < CEILINGS.indexOf(parent.reversibility_ceiling) ||
++    child.max_spend_micros < parent.max_spend_micros ||
++    parent.allowed_write_globs.some(p => !child.allowed_write_globs.some(c => covers(c, p))) ||
++    child.forbidden_globs.some(c => !parent.forbidden_globs.some(p => covers(p, c)));
++  return [
++    ...(child.parent_mandate_id === parent.mandate_id ? [] : ["parent_mandate_id: must name the parent"]),
++    ...(child.route_policy_id === parent.route_policy_id ? [] : ["route_policy_id: must be the parent's"]),
++    ...(child.allowed_write_globs.every(g => parent.allowed_write_globs.some(p => covers(p, g))) ? [] : ["allowed_write_globs: must lie inside the parent's"]),
++    ...(parent.forbidden_globs.every(p => child.forbidden_globs.some(c => covers(c, p))) ? [] : ["forbidden_globs: must keep every parent's forbidden glob"]),
++    ...(child.expires_ts_epoch <= parent.expires_ts_epoch ? [] : ["expires_ts_epoch: must not outlive the parent"]),
++    ...(CEILINGS.indexOf(child.reversibility_ceiling) <= CEILINGS.indexOf(parent.reversibility_ceiling) ? [] : ["reversibility_ceiling: must not exceed the parent's"]),
++    ...(child.max_spend_micros <= parent.max_spend_micros ? [] : ["max_spend_micros: must not exceed the parent's"]),
++    ...(strictlyNarrower ? [] : ["mandate: child authority must be strictly narrower than parent (strict-subset rule)"]),
++  ];
++};
+ 
+ // ---- SCH-3 LedgerEvidenceLine (item 4) ----
+ const LEDGER = "ledger_line.v1.json";
+@@ -423,3 +434,69 @@ test("SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+     for (const c of cases) assert.equal(py[c.name], check(s, c.record).length === 0, `${file} / ${c.name}: python=${py[c.name]}`);
+   }
+ });
++
++test("narrows(child, parent) on a child that copies its parent's authority with a new mandate id and token returns a violation naming the strict-subset rule", () => {
++  const child = { ...parentMandate(), mandate_id: "m-0002", parent_mandate_id: "m-0001", attempt_token: TOKEN };
++  const errs = narrows(child, parentMandate());
++  assert.ok(errs.some(e => e.includes("strict-subset")), "must return a violation naming the strict-subset rule");
++});
++
++test("a child narrower in exactly one dimension, any of the six, passes", () => {
++  const parent = { ...parentMandate(), allowed_write_globs: ["src/**", "docs/**"] };
++  const base = { ...parent, mandate_id: "m-0002", parent_mandate_id: "m-0001", attempt_token: TOKEN };
++  assert.ok(narrows(base, parent).some(e => e.includes("strict-subset")));
++
++  // Exactly one dimension narrower, any of the six:
++  // 1. allowed_write_globs subpath
++  assert.deepEqual(narrows({ ...base, allowed_write_globs: ["src/crypto/**", "docs/**"] }, parent), []);
++  // 2. allowed_write_globs fewer globs
++  assert.deepEqual(narrows({ ...base, allowed_write_globs: ["src/**"] }, parent), []);
++  // 3. forbidden_globs more paths forbidden
++  assert.deepEqual(narrows({ ...base, forbidden_globs: ["controller/**", "telos/**"] }, parent), []);
++  // 4. expires_ts_epoch earlier expiry
++  assert.deepEqual(narrows({ ...base, expires_ts_epoch: parent.expires_ts_epoch - 1 }, parent), []);
++  // 5. reversibility_ceiling lower ceiling
++  assert.deepEqual(narrows({ ...base, reversibility_ceiling: "REVERSIBLE_WORKTREE" }, parent), []);
++  // 6. max_spend_micros lower spend cap
++  assert.deepEqual(narrows({ ...base, max_spend_micros: parent.max_spend_micros - 1 }, parent), []);
++});
++
++test("a test reads every maxItems, uniqueItems and minLength the four in-scope schemas enforce and finds each stated in the README, so a cap added later without a README line fails", () => {
++  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
++  const inScope = ["agent_identity_chain.v1.json", "mandate_envelope.v1.json", "ledger_line.v1.json", "model_route_policy.v1.json"];
++  const findCaps = (s, path = "") => {
++    const res = [];
++    if (!s || typeof s !== "object") return res;
++    for (const kw of ["maxItems", "uniqueItems", "minLength"]) {
++      if (kw in s) res.push({ path, kw, val: s[kw] });
++    }
++    for (const [k, v] of Object.entries(s.properties ?? {})) {
++      res.push(...findCaps(v, k));
++    }
++    return res;
++  };
++  let count = 0;
++  for (const f of inScope) {
++    const s = load(f);
++    const caps = findCaps(s);
++    for (const { path, kw, val } of caps) {
++      count++;
++      assert.ok(readme.includes(path), `${f} property ${path} must be named in README.md`);
++      if (kw === "maxItems") {
++        assert.ok(readme.includes(String(val)), `${f} ${path} maxItems ${val} must be in README.md`);
++      } else if (kw === "uniqueItems") {
++        assert.ok(readme.includes("unique") || readme.includes("uniqueItems"), `${f} ${path} uniqueItems must be in README.md`);
++      } else if (kw === "minLength") {
++        assert.ok(readme.includes(String(val)), `${f} ${path} minLength ${val} must be in README.md`);
++      }
++    }
++  }
++  assert.ok(count > 0, "found enforced caps");
++});
++
++test('covers("src/**", "src/.private") is true, and the README states that ** includes hidden files and that patterns are not shell globs', () => {
++  assert.equal(covers("src/**", "src/.private"), true);
++  const readme = readFileSync(join(DRAFTS, "README.md"), "utf8");
++  assert.ok(readme.includes("hidden files") && readme.includes("**"), "README states that ** includes hidden files");
++  assert.ok(readme.includes("not shell globs"), "README states that patterns are not shell globs");
++});

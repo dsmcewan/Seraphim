@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: the five v1.1 drafts, and SCH-4 restructured (SCH-REV-4), are present and anchored at both ends at every depth
+ok 1 - the five v1.1 drafts, and SCH-4 restructured (SCH-REV-4), are present and anchored at both ends at every depth
+  ---
+  duration_ms: 4.841257
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 2 - model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 1.010311
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: each missing field and an unknown field are refused
+ok 3 - model_route_policy.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 2.393666
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 4 - model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 8.210506
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 5 - mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.51559
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: each missing field and an unknown field are refused
+ok 6 - mandate_envelope.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 0.829419
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 7 - mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 4.491734
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 8 - ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.425486
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: each missing field and an unknown field are refused
+ok 9 - ledger_line.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.424986
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 10 - ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 7.196884
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 11 - ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.554094
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: each missing field and an unknown field are refused
+ok 12 - ab1405_report.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.00973
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 13 - ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 2.68579
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+ok 14 - DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+  ---
+  duration_ms: 5.091095
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+ok 15 - DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+  ---
+  duration_ms: 1.212217
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+ok 16 - DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+  ---
+  duration_ms: 1.36873
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: field rules, route policy id included
+ok 17 - SignedMandateEnvelope: field rules, route policy id included
+  ---
+  duration_ms: 1.15815
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+ok 18 - SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+  ---
+  duration_ms: 3.777197
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+ok 19 - SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+  ---
+  duration_ms: 92.465681
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+ok 20 - SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+  ---
+  duration_ms: 0.867129
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+ok 21 - LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+  ---
+  duration_ms: 1.46172
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+ok 22 - LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+  ---
+  duration_ms: 0.533437
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+ok 23 - LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+  ---
+  duration_ms: 0.697615
+  type: 'test'
+  ...
+# Subtest: AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+ok 24 - AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+  ---
+  duration_ms: 1.433171
+  type: 'test'
+  ...
+# Subtest: AB1405AuditBundle: retention lasts at least ten years from a ledger-established issue; evidence is the ledger's digests (EYE-D-A5, A3 B)
+ok 25 - AB1405AuditBundle: retention lasts at least ten years from a ledger-established issue; evidence is the ledger's digests (EYE-D-A5, A3 B)
+  ---
+  duration_ms: 0.83094
+  type: 'test'
+  ...
+# Subtest: SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+ok 26 - SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+  ---
+  duration_ms: 484.914939
+  type: 'test'
+  ...
+# Subtest: narrows(child, parent) on a child that copies its parent's authority with a new mandate id and token returns a violation naming the strict-subset rule
+ok 27 - narrows(child, parent) on a child that copies its parent's authority with a new mandate id and token returns a violation naming the strict-subset rule
+  ---
+  duration_ms: 0.201982
+  type: 'test'
+  ...
+# Subtest: a child narrower in exactly one dimension, any of the six, passes
+ok 28 - a child narrower in exactly one dimension, any of the six, passes
+  ---
+  duration_ms: 0.186594
+  type: 'test'
+  ...
+# Subtest: a test reads every maxItems, uniqueItems and minLength the four in-scope schemas enforce and finds each stated in the README, so a cap added later without a README line fails
+ok 29 - a test reads every maxItems, uniqueItems and minLength the four in-scope schemas enforce and finds each stated in the README, so a cap added later without a README line fails
+  ---
+  duration_ms: 0.658412
+  type: 'test'
+  ...
+# Subtest: covers("src/**", "src/.private") is true, and the README states that ** includes hidden files and that patterns are not shell globs
+ok 30 - covers("src/**", "src/.private") is true, and the README states that ** includes hidden files and that patterns are not shell globs
+  ---
+  duration_ms: 0.127031
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 802.0435
