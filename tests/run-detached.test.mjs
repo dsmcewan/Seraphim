@@ -52,3 +52,15 @@ test("it refuses to start below the disk floor, and refuses bad usage, without c
   assert.equal(start(out, {}, "a/b", "5", "--", "true").status, 2);
   assert.equal(start(out, {}, "x", "5", "true").status, 2);
 });
+
+test("a watcher that is itself signalled still writes .done (143) and leaves no child; the default output directory is outside the repository", { skip: SKIP }, async () => {
+  const out = mkdtempSync(join(tmpdir(), "rd-")), mark = `rd-term-${process.pid}`;
+  start(out, {}, "sig", "60", "--", "bash", "-c", `exec -a ${mark} sleep 60`);
+  let pid = ""; for (let i = 0; i < 50 && !pid; i++) { pid = spawnSync("pgrep", ["-f", mark], { encoding: "utf8" }).stdout.trim().split("\n")[0]; if (!pid) await new Promise(r => setTimeout(r, 100)); }
+  assert.ok(pid, "the job started");
+  const sid = spawnSync("ps", ["-o", "sid=", "-p", pid], { encoding: "utf8" }).stdout.trim();
+  assert.equal(spawnSync("kill", ["-TERM", sid]).status, 0, "the watcher leads the session, so its pid is the session id");
+  assert.equal(await done(out, "sig"), "143 stopped: the watcher received TERM");
+  assert.notEqual(spawnSync("pgrep", ["-f", mark]).status, 0, "no child is left");
+  assert.match(readFileSync(SH, "utf8"), /out=\$\{RUN_OUT:-\$\{TMPDIR:-\/tmp\}\/seraphim-runs\}/);
+});

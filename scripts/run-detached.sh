@@ -10,12 +10,14 @@
 # cap or the disk floor; and always leaves NAME.done holding the exit code and, if it was stopped, why.
 #
 # Usage: scripts/run-detached.sh NAME SECONDS -- COMMAND [ARG...]
-#   RUN_OUT (default ./.runs)   where NAME.out, NAME.beat and NAME.done are written
+#   RUN_OUT (default ${TMPDIR:-/tmp}/seraphim-runs, outside any repository)   where NAME.out, NAME.beat and NAME.done are written
 #   RUN_DISK_FLOOR_MB (2048)    refuse to start, and stop a run, below this much free space on RUN_OUT and TMPDIR
 #   RUN_MAX_PROCS (200)         stop a run whose session holds more live processes than this
 #   RUN_BEAT_S (5)              seconds between heartbeats
 # Returns at once, printing the three paths. Wait with:  until [ -f "$RUN_OUT/NAME.done" ]; do sleep 2; done
 # Exit codes in NAME.done: the command's own; 124 time limit; 137 stopped by the guard (the reason follows on the line).
+# 143 the watcher itself was signalled (TERM, INT, HUP). If the watcher is killed outright (KILL) no .done is written:
+# a heartbeat file that has stopped growing with no .done means that.
 # Must never: run in the caller's foreground, leave a child behind after .done is written, or write outside RUN_OUT.
 set -u
 name=${1:-}; secs=${2:-}; sep=${3:-}
@@ -23,7 +25,7 @@ if [[ -z $name || ! $secs =~ ^[0-9]+$ || $sep != -- || $# -lt 4 || $name == */* 
   echo "usage: run-detached.sh NAME SECONDS -- COMMAND [ARG...]" >&2; exit 2
 fi
 shift 3
-out=${RUN_OUT:-$PWD/.runs}; floor=${RUN_DISK_FLOOR_MB:-2048}; maxp=${RUN_MAX_PROCS:-200}; beat=${RUN_BEAT_S:-5}
+out=${RUN_OUT:-${TMPDIR:-/tmp}/seraphim-runs}; floor=${RUN_DISK_FLOOR_MB:-2048}; maxp=${RUN_MAX_PROCS:-200}; beat=${RUN_BEAT_S:-5}
 mkdir -p "$out" || exit 2
 free_mb() { df -Pm "$1" 2>/dev/null | awk 'NR==2 {print $4}'; }
 low_disk() { local d m; for d in "$out" "${TMPDIR:-/tmp}"; do m=$(free_mb "$d"); if [[ -n $m && $m -lt $floor ]]; then echo "$d has ${m} MB free, under the floor of ${floor} MB"; return 0; fi; done; return 1; }
@@ -36,6 +38,10 @@ setsid nohup bash -c '
   free_mb() { df -Pm "$1" 2>/dev/null | awk "NR==2 {print \$4}"; }
   timeout --kill-after=10 "$RUN_SECS" "$@" >> "$out/$name.out" 2>&1 &
   job=$!; sid=$(ps -o sid= -p $$ | tr -d " "); why=""
+  # THE WATCHER ITSELF BEING STOPPED STILL LEAVES A .done: on TERM, INT or HUP it kills the session and says so. A KILL
+  # cannot be caught: then there is no .done, and the heartbeat file going quiet is the sign.
+  stopped() { echo "run-detached: the watcher was signalled ($1)" >> "$out/$name.out"; for p in $(pgrep -s "$sid"); do [ "$p" != "$$" ] && kill -KILL "$p" 2>/dev/null; done; echo "143 stopped: the watcher received $1" > "$out/$name.done"; exit 143; }
+  trap "stopped TERM" TERM; trap "stopped INT" INT; trap "stopped HUP" HUP
   while kill -0 "$job" 2>/dev/null; do
     procs=$(pgrep -s "$sid" | wc -l); mb=$(free_mb "$out"); tmb=$(free_mb "${TMPDIR:-/tmp}")
     echo "$(date -u +%FT%TZ) procs=$procs free_mb=$mb tmp_free_mb=$tmb" >> "$out/$name.beat"
