@@ -9,7 +9,7 @@
 // digest(doc)                SHA-256 of the full canonical bytes, signature included: what an amendment chains to.
 //
 // CLI: node proposals/router-allowlist/allowlist.mjs check FILE [--pubkey HEX] [--previous FILE]
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -103,19 +103,51 @@ export function verifyAmendment(prev, next) {
 }
 
 function main(argv) {
-  const [cmd, file, ...rest] = argv;
+  const [cmd, ...rest] = argv;
   const opt = k => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : undefined; };
-  if (cmd !== "check" || !file) { console.error("usage: allowlist.mjs check FILE [--pubkey HEX] [--previous FILE]"); return 2; }
-  const doc = JSON.parse(readFileSync(resolve(file), "utf8"));
-  const errors = verifyAllowlist(doc);
-  const pub = opt("--pubkey"), prevFile = opt("--previous");
-  if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc));
-  const signed = typeof doc.eye_sig_ed25519 === "string";
-  if (signed && !pub) errors.push("$: signed, but no --pubkey to verify it against");
-  if (signed && pub && !verifySignature(doc, pub)) errors.push("$: eye_sig_ed25519 does not verify");
-  const out = { valid: errors.length === 0, signed, sha256: digest(doc), approved_units: approvedUnits(doc), errors, blockers_to_sign: blockersToSign(doc) };
-  console.log(JSON.stringify(out, null, 2));
-  return errors.length ? 1 : 0;
+  if (cmd === "check") {
+    const file = rest.find(x => !x.startsWith("--"));
+    if (!file) { console.error("usage: allowlist.mjs check FILE [--pubkey HEX] [--previous FILE]"); return 2; }
+    const doc = JSON.parse(readFileSync(resolve(file), "utf8"));
+    const errors = verifyAllowlist(doc);
+    const pub = opt("--pubkey"), prevFile = opt("--previous");
+    if (prevFile) errors.push(...verifyAmendment(JSON.parse(readFileSync(resolve(prevFile), "utf8")), doc));
+    const signed = typeof doc.eye_sig_ed25519 === "string";
+    if (signed && !pub) errors.push("$: signed, but no --pubkey to verify it against");
+    if (signed && pub && !verifySignature(doc, pub)) errors.push("$: eye_sig_ed25519 does not verify");
+    const out = { valid: errors.length === 0, signed, sha256: digest(doc), approved_units: approvedUnits(doc), errors, blockers_to_sign: blockersToSign(doc) };
+    console.log(JSON.stringify(out, null, 2));
+    return errors.length ? 1 : 0;
+  }
+  if (cmd === "bytes") {
+    const nonFlags = rest.filter(x => !x.startsWith("--"));
+    const file = opt("--in") ?? nonFlags[0];
+    const outFile = opt("--out") ?? nonFlags[1];
+    if (!file || !outFile) { console.error("usage: allowlist.mjs bytes FILE OUTFILE [--in FILE] [--out OUTFILE]"); return 2; }
+    let doc;
+    try {
+      doc = JSON.parse(readFileSync(resolve(file), "utf8"));
+    } catch (e) {
+      console.error(`cannot read ${file}: ${e.message}`);
+      return 1;
+    }
+    const errors = verifyAllowlist(doc);
+    if (errors.length) {
+      console.error(JSON.stringify({ valid: false, errors }, null, 2));
+      return 1;
+    }
+    let bytes;
+    try {
+      bytes = signedBytes(SCHEMA, doc);
+    } catch (e) {
+      console.error(e.message);
+      return 1;
+    }
+    writeFileSync(resolve(outFile), bytes);
+    return 0;
+  }
+  console.error("usage: allowlist.mjs check FILE [--pubkey HEX] [--previous FILE]");
+  return 2;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

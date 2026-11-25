@@ -14,7 +14,7 @@
 // omitted, as Git omits them. Any other file type is refused.
 import { createHash, createPublicKey, verify as edVerify } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync, readlinkSync, openSync, writeSync, fsyncSync, closeSync,
-  existsSync, ftruncateSync, unlinkSync, statSync } from "node:fs";
+  existsSync, ftruncateSync, unlinkSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -259,6 +259,33 @@ export function accept({ candidateDir, decisionPath, keyPath, pinnedKeyId, logPa
   });
 }
 
+export function validateDecisionRecord(decision) {
+  if (!decision || typeof decision !== "object" || Array.isArray(decision)) refuse("DECISION_MALFORMED", "a decision is a JSON object");
+  const keys = Object.keys(decision).filter(k => k !== "sig_ed25519").sort();
+  const expectedKeys = DECISION_KEYS.filter(k => k !== "sig_ed25519").sort();
+  if (keys.join(",") !== expectedKeys.join(",")) refuse("DECISION_MALFORMED", `a decision has exactly the fields ${DECISION_KEYS.join(", ")}; got ${Object.keys(decision).sort().join(", ")}`);
+  const d = decision;
+  if (d.schema !== DECISION_SCHEMA) refuse("DECISION_MALFORMED", `schema must be ${DECISION_SCHEMA}`);
+  if (typeof d.subject !== "string" || !SUBJECT.test(d.subject)) refuse("DECISION_MALFORMED", "subject must be an id");
+  if (typeof d.tree_sha256 !== "string" || !HEX64.test(d.tree_sha256)) refuse("DECISION_MALFORMED", "tree_sha256 must be 64 lower-case hex characters");
+  if (d.decision !== "ACCEPT" && d.decision !== "REFUSE") refuse("DECISION_MALFORMED", "decision must be ACCEPT or REFUSE");
+  if (!Number.isSafeInteger(d.decided_ts_epoch) || d.decided_ts_epoch < 0) refuse("DECISION_MALFORMED", "decided_ts_epoch must be a non-negative integer");
+  if (typeof d.key_id !== "string" || !HEX64.test(d.key_id)) refuse("DECISION_MALFORMED", "key_id must be 64 lower-case hex characters");
+  if (d.sig_ed25519 !== undefined && d.sig_ed25519 !== null && (typeof d.sig_ed25519 !== "string" || !HEX128.test(d.sig_ed25519))) refuse("DECISION_MALFORMED", "sig_ed25519 must be 128 lower-case hex characters");
+  return d;
+}
+
+export function validateCheckpointRecord(cp) {
+  if (!cp || typeof cp !== "object" || Array.isArray(cp)) refuse("CHECKPOINT_MALFORMED", "a checkpoint is a JSON object");
+  const keys = Object.keys(cp).filter(k => k !== "sig_ed25519").sort();
+  const expectedKeys = CHECKPOINT_KEYS.filter(k => k !== "sig_ed25519").sort();
+  if (keys.join(",") !== expectedKeys.join(",")) refuse("CHECKPOINT_MALFORMED", `a checkpoint has exactly the fields ${CHECKPOINT_KEYS.join(", ")}; got ${Object.keys(cp).sort().join(", ")}`);
+  if (cp.schema !== CHECKPOINT_SCHEMA) refuse("CHECKPOINT_MALFORMED", `schema must be ${CHECKPOINT_SCHEMA}`);
+  if (!Number.isSafeInteger(cp.lines) || cp.lines < 1 || !HEX64.test(cp.head_sha256 ?? "") || !Number.isSafeInteger(cp.issued_ts_epoch) || cp.issued_ts_epoch < 0 || typeof cp.key_id !== "string" || !HEX64.test(cp.key_id)) refuse("CHECKPOINT_MALFORMED", "lines, head_sha256, issued_ts_epoch or key_id is malformed");
+  if (cp.sig_ed25519 !== undefined && cp.sig_ed25519 !== null && (typeof cp.sig_ed25519 !== "string" || !/^[0-9a-f]{128}$/.test(cp.sig_ed25519))) refuse("CHECKPOINT_MALFORMED", "sig_ed25519 is malformed");
+  return cp;
+}
+
 // ---------------------------------------------------------------- CLI
 
 function main(argv) {
@@ -283,6 +310,47 @@ function main(argv) {
     }
     if (cmd === "checkpoint") { out(checkpointOf(verifyLog(a.log, loadTrustedKey(a.key, a.pin)), { key_id: a.pin })); return 0; }
     if (cmd === "recover") { out(recover(a.log)); return 0; }
+    if (cmd === "bytes") {
+      let inFile = a.decision ?? a.checkpoint;
+      let outFile = a.out;
+      let kind = a.decision ? "decision" : (a.checkpoint ? "checkpoint" : null);
+      if (a._?.length) {
+        if (a._[0] === "decision" || a._[0] === "checkpoint") {
+          kind ??= a._[0];
+          inFile ??= a._[1];
+          outFile ??= a.out ?? a._[2];
+        } else {
+          inFile ??= a._[0];
+          outFile ??= a.out ?? a._[1];
+        }
+      }
+      if (!inFile || !outFile) {
+        process.stderr.write("usage: gate.mjs bytes (--decision FILE | --checkpoint FILE) --out OUTFILE\n");
+        return 2;
+      }
+      let raw;
+      try { raw = readFileSync(resolve(inFile), "utf8"); } catch (e) { refuse("NO_FILE", `cannot read ${inFile}: ${e.message}`); }
+      let rec;
+      try { rec = JSON.parse(raw); } catch (e) {
+        if (kind === "checkpoint") refuse("CHECKPOINT_MALFORMED", `the checkpoint is not JSON: ${e.message}`);
+        refuse("DECISION_MALFORMED", `the decision is not JSON: ${e.message}`);
+      }
+      if (!kind) {
+        if (rec?.schema === CHECKPOINT_SCHEMA) kind = "checkpoint";
+        else kind = "decision";
+      }
+      let bytes;
+      if (kind === "checkpoint") {
+        validateCheckpointRecord(rec);
+        bytes = checkpointSignedBytes(rec);
+      } else {
+        validateDecisionRecord(rec);
+        bytes = signedBytes(rec);
+      }
+      writeFileSync(resolve(outFile), bytes);
+      out({ ok: true, bytes: bytes.length, out: outFile });
+      return 0;
+    }
   } catch (e) {
     if (e instanceof Refusal) { out({ ok: false, code: e.code, why: e.why }); return 1; }
     throw e;
@@ -292,6 +360,7 @@ function main(argv) {
        gate.mjs replay --log LOG --key KEYFILE --pin KEY_ID [--archive DIR] [--checkpoint FILE]   (DIR/<tree_sha256>/ per accepted tree)
        gate.mjs checkpoint --log LOG --key KEYFILE --pin KEY_ID   (prints the unsigned checkpoint for The Eye to sign)
        gate.mjs recover --log LOG
+       gate.mjs bytes (--decision FILE | --checkpoint FILE) --out OUTFILE
 exit 0: done / accepted; exit 1: refused (typed code on stdout); exit 2: usage\n`);
   return 2;
 }
