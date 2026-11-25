@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "message": "EYE-D-BUILDER-ROLE: the owner says merge pull request 14 and use the builder role from ticket 1 of batch 11; ticket BUILDER-ROLE records the change to three files copied from OPHANIM",
+  "tickets": [
+    {
+      "key": "EYE-D-BUILDER-ROLE",
+      "roadmap": "eye-decisions",
+      "seat": "The Eye",
+      "state": "done",
+      "title": "Merge Seraphim pull request 14 (a builder role for the seat launcher, with the SDK's file tools) and use it from ticket 1 of batch 11",
+      "detail": "Recorded by the board writer. The decision changes three files copied from OPHANIM (pantheon/scripts/agy-seat.py, pantheon/src/capability/runtimes.json, pantheon/src/role/seating.mjs), which AGENTS.md rule 6 allows only under a decision of The Eye, recorded in PROVENANCE.json under diverged with its ticket (BUILDER-ROLE). The owner's words reached the board writer in two ways, kept apart here. HEARD DIRECTLY IN THE BOARD WRITER'S SESSION: the owner chose the option 'Merge PR 14 now, builder from ticket 1' in a question the board writer put in its own session on 2026-11-25. RELAYED BY THE METR SESSION, which says it heard them directly in its own session: 'Approve the builder role' (about 00:41 UTC), and 'Use the builder role in batch 11' (about 01:05 UTC), under the owner's ruling, also relayed, 'Relay counts as my word'. METR's reading, kept apart: the builder role is for the implementer tickets, and RES-XAI-TERMS, a research ticket that needs web reads, stays on scout or fact-checker because the builder has no web tools. The board writer's reading: the same, because builder is only the seat with file tools and the research ticket needs reads of web pages.",
+      "decision": {
+        "content": "Seraphim pull request 14 (feat/builder-role, commit ad091a1) is merged into claude/kg-core-import: agy-seat.py accepts --role builder and gives that role, and no other, the SDK's CREATE_FILE and EDIT_FILE tools; its card is pantheon/.agents/agents/pantheon-builder/agent.md; the capability registry and the seating text are brought to match. The builder role is used for the implementer tickets of batch 11 from ticket 1. The change is applied; that the seat's jail lets the file tools write, that the card agrees with a dispatch brief, and that 40 calls suit the role are not established and need the dispatches.",
+        "decided_by": "The Eye",
+        "decided_ts": "2026-11-25",
+        "option": "merge now; builder from ticket 1",
+        "owner_words": [
+          "Merge PR 14 now, builder from ticket 1",
+          "Approve the builder role (relayed by the METR session)",
+          "Use the builder role in batch 11 (relayed by the METR session)"
+        ],
+        "packet": null,
+        "put_as": "the board writer's question in its own session on 2026-11-25, after the METR session relayed the second and third sentences; the options were: merge now with builder from ticket 1, ticket 1 as fact-checker with builder from ticket 2, or no merge in this batch",
+        "recorded_by": "Claude",
+        "starts": [
+          "BUILDER-ROLE"
+        ],
+        "limits": [
+          "Unsigned, like every decision on this board, until EYE-03.",
+          "The role has carried no real request: not established that the seat's jail lets the SDK's file tools write in the workspace, or that the card's rules agree with a brief's.",
+          "A second lab has not reviewed the change."
+        ]
+      }
+    },
+    {
+      "key": "BUILDER-ROLE",
+      "roadmap": "coordination",
+      "seat": "Claude",
+      "state": "active",
+      "depends": [
+        "EYE-D-BUILDER-ROLE"
+      ],
+      "title": "A builder role for the seat launcher: the SDK's file tools and a card for it (METR change merged under EYE-D-BUILDER-ROLE)",
+      "detail": "Batch 10: seats launched under fact-checker, which is read-only plus a shell, searched instead of writing (ticket 2: 25 searches, no file). The METR session's change adds a fourth role, builder, to pantheon/scripts/agy-seat.py with the SDK's CREATE_FILE and EDIT_FILE tools and a card, and brings the capability registry and the seating text to match. Written by the METR session (a Claude session); merged by the board writer under the owner's word; not reviewed by a second lab.",
+      "evidence": {
+        "authority": "EYE-D-BUILDER-ROLE (the owner's word, 2026-11-25)",
+        "files": [
+          "pantheon/scripts/agy-seat.py",
+          "pantheon/src/capability/runtimes.json",
+          "pantheon/src/role/seating.mjs",
+          "pantheon/.agents/agents/pantheon-builder/agent.md",
+          "tests/builder-role.test.mjs",
+          "PROVENANCE.json (three diverged entries)",
+          "docs/receipts/BUILDER-ROLE/"
+        ],
+        "measure": "npm test green on Node 22 and 24 on the merged tree; the four builder tests pass; the provenance test accepts the three divergences; a dispatch under --role builder writes the files the brief names with the SDK's file tools",
+        "not_established": [
+          "that the seat's jail lets CREATE_FILE and EDIT_FILE write in the workspace",
+          "that the card's rules (do not search, write first, commit once, do not push) agree with a dispatch brief's own instructions",
+          "that 40 model calls suit the role",
+          "a review by a second lab"
+        ],
+        "pull_request": "Seraphim#14 (draft, one commit ad091a1 on feat/builder-role), merged into claude/kg-core-import by merge commit 989878d"
+      }
+    }
+  ],
+  "updates": []
+}

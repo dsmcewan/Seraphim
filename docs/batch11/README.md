@@ -15,7 +15,7 @@
 
 | # | Ticket | Seat | Why it is here |
 |---|---|---|---|
-| 1 | SCH-FIX-V11 | Google (implementer) | batch 10 ticket 2 ran; run again with the keepalive fix in the gateway |
+| 1 | SCH-FIX-V11 | Google (implementer, builder role) | batch 10 ticket 2 ran; run again with the keepalive fix and the builder role |
 | 2 | ALLOWLIST-FIX-V1 | Google (implementer) | batch 10 ticket 3 ran; run again |
 | 3 | BUG-REPLAY-BASE | Google (implementer) | batch 10 ticket 10 returned no candidate |
 | 4 | DECISION-CLASH-FLAG | Google (implementer) | batch 10 ticket 9's candidate broke the replay test |
@@ -28,10 +28,18 @@
 
 XAI-3 and RES-CA-CHAPTERED are not in the ten. The ten were proposed by the METR session (a relay); they are here because the board writer checked them against the board.
 
-## To be recorded before ticket 1 is claimed
+## Base, ledger, host tools
 
-Base commit, host session, recipe verification (sources, ticket text, receipts), and the new ledger's first digest.
+- **Base commit (frozen, every ticket):** the commit that records `EYE-D-BUILDER-ROLE` on `claude/kg-core-import`; its hash is written here with the first claim. It includes the gateway keepalive of `EYE-D-GATEWAY-KEEPALIVE` (merged from Seraphim PR 10) and the builder role of `EYE-D-BUILDER-ROLE` (merged from Seraphim PR 14, merge commit `989878d`). The batch decision commit `e1bc876` (the first recorded base) carries a trailer that names a model, against AGENTS.md rule 8 (B11-1).
+- **Ledger:** `docs/batch11/gemini-usage.jsonl` and `docs/batch11/gemini-usage.jsonl.outcomes.jsonl`, one for the whole batch, both empty at the start (SHA-256 of the empty string, `e3b0c442...b855`). The cap is `--gemini-api-primary 240` over that one file.
+- **Host tools (`tools/`):** byte-for-byte copies of three scripts from the head of Seraphim PR 13 (`cf5a853b3ee60d6016f9dd3ab8197088225a5df6`), reviewed and not merged: `candidate-gate.mjs` `afb1a4ba...cc7`, `run-detached.sh` `744aac36...060`, `host-clean-exit.sh` `a6eb8019...14b`. PR 13's own tests pass 13 of 13 at that head.
+- **Recipes** are written by the board writer with `recipe-sources/mkrecipe.py` from the board and `git show <base>:<path>`, not by Codex (Codex validates; EYE-D-COACH C1). Each recipe's spec, seat plan and generated facts are in `recipe-sources/`.
+- **Host:** a session created by the Ophanim session on the environment that holds the Gemini key as a network secret; one host per ticket.
 
 ## Files
 
 `register.md` (held items `B11-n`), `LOG.md` (what happened to each ticket, in order, with receipts).
+
+## Roles
+
+By the owner's answer in the board writer's session ("Merge PR 14 now, builder from ticket 1", `EYE-D-BUILDER-ROLE`), the implementer tickets run under `--role builder` (the SDK's file tools). RES-XAI-TERMS, which needs web reads, runs under a role that has web tools, if its recipe is built at all: the builder has none.
