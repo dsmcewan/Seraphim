@@ -1,0 +1,3933 @@
+
+> test
+> node --test pantheon/tests/board-*.test.mjs tests/*.test.mjs && node scripts/test-graph.mjs
+
+TAP version 13
+# Subtest: a forged spend row is reported, never counted, and cannot exhaust the budget
+ok 1 - a forged spend row is reported, never counted, and cannot exhaust the budget
+  ---
+  duration_ms: 23.780572
+  type: 'test'
+  ...
+# Subtest: real spend still exhausts the budget and blocks spending triggers
+ok 2 - real spend still exhausts the budget and blocks spending triggers
+  ---
+  duration_ms: 12.53038
+  type: 'test'
+  ...
+# Subtest: key order does not change the bytes
+ok 3 - key order does not change the bytes
+  ---
+  duration_ms: 0.844592
+  type: 'test'
+  ...
+# Subtest: the three ways a casual canonicalizer creates collisions are all refused
+ok 4 - the three ways a casual canonicalizer creates collisions are all refused
+  ---
+  duration_ms: 0.424372
+  type: 'test'
+  ...
+# Subtest: the codec is bound into the digest, so relabelling a node is not free
+ok 5 - the codec is bound into the digest, so relabelling a node is not free
+  ---
+  duration_ms: 0.627757
+  type: 'test'
+  ...
+# Subtest: put is idempotent: two seats writing the same patch produce one object
+ok 6 - put is idempotent: two seats writing the same patch produce one object
+  ---
+  duration_ms: 5.169663
+  type: 'test'
+  ...
+# Subtest: a node may not cite a cid that is not in the store, so a cycle cannot form
+ok 7 - a node may not cite a cid that is not in the store, so a cycle cannot form
+  ---
+  duration_ms: 1.86162
+  type: 'test'
+  ...
+# Subtest: an object edited in place no longer serves under its own name
+ok 8 - an object edited in place no longer serves under its own name
+  ---
+  duration_ms: 6.995868
+  type: 'test'
+  ...
+# Subtest: linksOf finds cids wherever the schema puts them, not only in a links field
+ok 9 - linksOf finds cids wherever the schema puts them, not only in a links field
+  ---
+  duration_ms: 0.22278
+  type: 'test'
+  ...
+# Subtest: reachable is bounded, because an unbounded walk is how a projection becomes the whole history
+ok 10 - reachable is bounded, because an unbounded walk is how a projection becomes the whole history
+  ---
+  duration_ms: 8.913524
+  type: 'test'
+  ...
+# Subtest: the trigger table is well formed
+ok 11 - the trigger table is well formed
+  ---
+  duration_ms: 1.000546
+  type: 'test'
+  ...
+# Subtest: the status ladder walks intake -> planning -> executing, each rung saying why
+ok 12 - the status ladder walks intake -> planning -> executing, each rung saying why
+  ---
+  duration_ms: 26.598811
+  type: 'test'
+  ...
+# Subtest: an item whose dependency is unfinished is not ready, and a board with none is stuck
+ok 13 - an item whose dependency is unfinished is not ready, and a board with none is stuck
+  ---
+  duration_ms: 21.047539
+  type: 'test'
+  ...
+# Subtest: discuss is never a peer of work
+ok 14 - discuss is never a peer of work
+  ---
+  duration_ms: 22.151371
+  type: 'test'
+  ...
+# Subtest: a free seat is not a reason to discuss: during planning there is nothing to discuss either
+ok 15 - a free seat is not a reason to discuss: during planning there is nothing to discuss either
+  ---
+  duration_ms: 6.489849
+  type: 'test'
+  ...
+# Subtest: discuss becomes eligible only when the board is stuck AND something is open
+ok 16 - discuss becomes eligible only when the board is stuck AND something is open
+  ---
+  duration_ms: 18.201547
+  type: 'test'
+  ...
+# Subtest: integrate does not fire on an approval alone: the acceptance command must have been run
+ok 17 - integrate does not fire on an approval alone: the acceptance command must have been run
+  ---
+  duration_ms: 57.261376
+  type: 'test'
+  ...
+# Subtest: a pass recorded against another revision is not a pass on this one
+ok 18 - a pass recorded against another revision is not a pass on this one
+  ---
+  duration_ms: 41.658356
+  type: 'test'
+  ...
+# Subtest: integrate fires when the approval AND the green run both bind to the current bytes
+ok 19 - integrate fires when the approval AND the green run both bind to the current bytes
+  ---
+  duration_ms: 69.040473
+  type: 'test'
+  ...
+# Subtest: a red run is not a pass, and the exit code is reported
+ok 20 - a red run is not a pass, and the exit code is reported
+  ---
+  duration_ms: 24.889835
+  type: 'test'
+  ...
+# Subtest: a second revision on the branch makes the offer stale until it is reviewed again
+ok 21 - a second revision on the branch makes the offer stale until it is reviewed again
+  ---
+  duration_ms: 41.329481
+  type: 'test'
+  ...
+# Subtest: the critique trigger compares cids, not revision numbers
+ok 22 - the critique trigger compares cids, not revision numbers
+  ---
+  duration_ms: 13.189281
+  type: 'test'
+  ...
+# Subtest: a budget cap that drops coverage says so; it never reads as an empty queue
+ok 23 - a budget cap that drops coverage says so; it never reads as an empty queue
+  ---
+  duration_ms: 5.313185
+  type: 'test'
+  ...
+# Subtest: max drops eligible work loudly rather than silently
+ok 24 - max drops eligible work loudly rather than silently
+  ---
+  duration_ms: 9.058524
+  type: 'test'
+  ...
+# Subtest: two scheduled invocations never claim the same resource
+ok 25 - two scheduled invocations never claim the same resource
+  ---
+  duration_ms: 5.56563
+  type: 'test'
+  ...
+# Subtest: the schedule states its own basis, so pool spreading is never read as a capability claim
+ok 26 - the schedule states its own basis, so pool spreading is never read as a capability claim
+  ---
+  duration_ms: 10.743702
+  type: 'test'
+  ...
+# Subtest: the board says intake is not its to schedule, rather than reporting an empty queue
+ok 27 - the board says intake is not its to schedule, rather than reporting an empty queue
+  ---
+  duration_ms: 0.933048
+  type: 'test'
+  ...
+# Subtest: synthesize needs forks that carry a CLAIM, not merely isolated refs
+ok 28 - synthesize needs forks that carry a CLAIM, not merely isolated refs
+  ---
+  duration_ms: 37.793149
+  type: 'test'
+  ...
+# Subtest: the hypothesis flag is on the fork OBJECT, never inferred from the commit message
+ok 29 - the hypothesis flag is on the fork OBJECT, never inferred from the commit message
+  ---
+  duration_ms: 28.14474
+  type: 'test'
+  ...
+# Subtest: a schema violation from a seat is a typed refusal, not a crash
+ok 30 - a schema violation from a seat is a typed refusal, not a crash
+  ---
+  duration_ms: 32.070763
+  type: 'test'
+  ...
+# Subtest: a seat writing a directly-leased slot without the lease is refused: fencing is not opt-in
+ok 31 - a seat writing a directly-leased slot without the lease is refused: fencing is not opt-in
+  ---
+  duration_ms: 20.615762
+  type: 'test'
+  ...
+# Subtest: a seat writing an artifact slot covered by a leased item without the lease is refused; the holder with it is not
+ok 32 - a seat writing an artifact slot covered by a leased item without the lease is refused; the holder with it is not
+  ---
+  duration_ms: 11.471444
+  type: 'test'
+  ...
+# Subtest: SHIP_ONLY is enforced at the ref: a raw swap of a bound-review slot onto a board ref is refused
+ok 33 - SHIP_ONLY is enforced at the ref: a raw swap of a bound-review slot onto a board ref is refused
+  ---
+  duration_ms: 9.893249
+  type: 'test'
+  ...
+# Subtest: the ship-only set is judged against the DEFAULT policy table, never a caller's
+ok 34 - the ship-only set is judged against the DEFAULT policy table, never a caller's
+  ---
+  duration_ms: 0.637569
+  type: 'test'
+  ...
+# Subtest: refs.swap measures the changed slots itself; a caller's changedSlots:[] lands nothing it should not
+ok 35 - refs.swap measures the changed slots itself; a caller's changedSlots:[] lands nothing it should not
+  ---
+  duration_ms: 13.768383
+  type: 'test'
+  ...
+# Subtest: an entry with no payload, or a null entry, is a typed refusal and not a TypeError
+ok 36 - an entry with no payload, or a null entry, is a typed refusal and not a TypeError
+  ---
+  duration_ms: 7.474516
+  type: 'test'
+  ...
+# Subtest: a board ref cannot be created by branching from a seat's wip
+ok 37 - a board ref cannot be created by branching from a seat's wip
+  ---
+  duration_ms: 14.818266
+  type: 'test'
+  ...
+# Subtest: a fence cannot run while the lease lock is held: the two operations share one domain
+ok 38 - a fence cannot run while the lease lock is held: the two operations share one domain
+  ---
+  duration_ms: 210.242775
+  type: 'test'
+  ...
+# Subtest: refs.swap takes the runtime's lease lock for its decision and write
+ok 39 - refs.swap takes the runtime's lease lock for its decision and write
+  ---
+  duration_ms: 45.253418
+  type: 'test'
+  ...
+# Subtest: a lease fenced between verify and write cannot land: the stale gen is refused inside the lock
+ok 40 - a lease fenced between verify and write cannot land: the stale gen is refused inside the lock
+  ---
+  duration_ms: 11.323574
+  type: 'test'
+  ...
+# Subtest: a merge's spend row is a known $0 with no publication and no provider call
+ok 41 - a merge's spend row is a known $0 with no publication and no provider call
+  ---
+  duration_ms: 18.140206
+  type: 'test'
+  ...
+# Subtest: policy is declared per slot class, and an unclassified slot gets the strictest resolver
+ok 42 - policy is declared per slot class, and an unclassified slot gets the strictest resolver
+  ---
+  duration_ms: 0.718908
+  type: 'test'
+  ...
+# Subtest: an artifact slot does not move without a critique bound to ITS bytes
+ok 43 - an artifact slot does not move without a critique bound to ITS bytes
+  ---
+  duration_ms: 16.722357
+  type: 'test'
+  ...
+# Subtest: an approving critique of exactly those bytes lets the slot move
+ok 44 - an approving critique of exactly those bytes lets the slot move
+  ---
+  duration_ms: 29.508156
+  type: 'test'
+  ...
+# Subtest: an approval of an earlier revision does not carry forward to the next one
+ok 45 - an approval of an earlier revision does not carry forward to the next one
+  ---
+  duration_ms: 28.730816
+  type: 'test'
+  ...
+# Subtest: a fast-forward does not bypass bound-review
+ok 46 - a fast-forward does not bypass bound-review
+  ---
+  duration_ms: 15.931039
+  type: 'test'
+  ...
+# Subtest: a blocking finding blocks even alongside an approval from another vendor
+ok 47 - a blocking finding blocks even alongside an approval from another vendor
+  ---
+  duration_ms: 26.412837
+  type: 'test'
+  ...
+# Subtest: a decision slot in conflict is recorded as a split, never awarded to a vendor
+ok 48 - a decision slot in conflict is recorded as a split, never awarded to a vendor
+  ---
+  duration_ms: 17.167629
+  type: 'test'
+  ...
+# Subtest: union is structural: a merge commit keeps both parents, so evidence from both sides survives
+ok 49 - union is structural: a merge commit keeps both parents, so evidence from both sides survives
+  ---
+  duration_ms: 32.889657
+  type: 'test'
+  ...
+# Subtest: mergeBase finds the nearest common ancestor, and unrelated histories have none
+ok 50 - mergeBase finds the nearest common ancestor, and unrelated histories have none
+  ---
+  duration_ms: 21.544215
+  type: 'test'
+  ...
+# Subtest: a carry merge cannot ship code: shipping is a separate, scheduled act
+ok 51 - a carry merge cannot ship code: shipping is a separate, scheduled act
+  ---
+  duration_ms: 91.625181
+  type: 'test'
+  ...
+# Subtest: accumulative records are admitted or withheld by kind, never invisible
+ok 52 - accumulative records are admitted or withheld by kind, never invisible
+  ---
+  duration_ms: 47.909924
+  type: 'test'
+  ...
+# Subtest: slotted entries never appear in records, and an empty chain yields an empty array
+ok 53 - slotted entries never appear in records, and an empty chain yields an empty array
+  ---
+  duration_ms: 18.440426
+  type: 'test'
+  ...
+# Subtest: a seat cannot move the shipping ref at all
+ok 54 - a seat cannot move the shipping ref at all
+  ---
+  duration_ms: 0.881404
+  type: 'test'
+  ...
+# Subtest: a seat may only move its OWN wip and its own vendor's isolated fork
+ok 55 - a seat may only move its OWN wip and its own vendor's isolated fork
+  ---
+  duration_ms: 0.189059
+  type: 'test'
+  ...
+# Subtest: an isolated fork cannot change an artifact slot, whoever moves it
+ok 56 - an isolated fork cannot change an artifact slot, whoever moves it
+  ---
+  duration_ms: 0.197263
+  type: 'test'
+  ...
+# Subtest: a ref name outside the known classes is refused rather than created
+ok 57 - a ref name outside the known classes is refused rather than created
+  ---
+  duration_ms: 0.301855
+  type: 'test'
+  ...
+# Subtest: a lost CAS is a typed refusal, never a silent overwrite and never a blind retry
+ok 58 - a lost CAS is a typed refusal, never a silent overwrite and never a blind retry
+  ---
+  duration_ms: 20.196112
+  type: 'test'
+  ...
+# Subtest: a snapshot ref is written once; a snapshot that can move is not a snapshot
+ok 59 - a snapshot ref is written once; a snapshot that can move is not a snapshot
+  ---
+  duration_ms: 8.178618
+  type: 'test'
+  ...
+# Subtest: a fenced holder is refused even when its expected cid still matches
+ok 60 - a fenced holder is refused even when its expected cid still matches
+  ---
+  duration_ms: 13.426569
+  type: 'test'
+  ...
+# Subtest: a renewal keeps the generation; bumping it would fence the holder's own in-flight write
+ok 61 - a renewal keeps the generation; bumping it would fence the holder's own in-flight write
+  ---
+  duration_ms: 3.116939
+  type: 'test'
+  ...
+# Subtest: a live lease is not taken by a competitor, and an expired one is fenced on acquire
+ok 62 - a live lease is not taken by a competitor, and an expired one is fenced on acquire
+  ---
+  duration_ms: 9.830244
+  type: 'test'
+  ...
+# Subtest: a holder cannot release a generation it does not hold
+ok 63 - a holder cannot release a generation it does not hold
+  ---
+  duration_ms: 4.964211
+  type: 'test'
+  ...
+# Subtest: a takeover must say why; an unexplained one is indistinguishable from a bug
+ok 64 - a takeover must say why; an unexplained one is indistinguishable from a bug
+  ---
+  duration_ms: 1.244982
+  type: 'test'
+  ...
+# Subtest: four seats publishing concurrently to their OWN refs all succeed: no contention, no CAS
+ok 65 - four seats publishing concurrently to their OWN refs all succeed: no contention, no CAS
+  ---
+  duration_ms: 552.972956
+  type: 'test'
+  ...
+# Subtest: mutation check: remove the parent comparison and the previous winner drops out of the head
+ok 66 - mutation check: remove the parent comparison and the previous winner drops out of the head
+  ---
+  duration_ms: 24.990201
+  type: 'test'
+  ...
+# Subtest: the reflog records which names moved, and is never the audit trail itself
+ok 67 - the reflog records which names moved, and is never the audit trail itself
+  ---
+  duration_ms: 12.361748
+  type: 'test'
+  ...
+# Subtest: every kind declares its level, its writers, and whether it is slotted
+ok 68 - every kind declares its level, its writers, and whether it is slotted
+  ---
+  duration_ms: 0.651407
+  type: 'test'
+  ...
+# Subtest: no mode can write a decision, and no seat is in decision.writers
+ok 69 - no mode can write a decision, and no seat is in decision.writers
+  ---
+  duration_ms: 0.334445
+  type: 'test'
+  ...
+# Subtest: a controller may write a decision, but never with a vendor as judge
+ok 70 - a controller may write a decision, but never with a vendor as judge
+  ---
+  duration_ms: 0.428419
+  type: 'test'
+  ...
+# Subtest: a discuss seat cannot write an artifact and a work seat cannot write a critique
+ok 71 - a discuss seat cannot write an artifact and a work seat cannot write a critique
+  ---
+  duration_ms: 0.103653
+  type: 'test'
+  ...
+# Subtest: an entry claiming a level its kind does not live on is refused
+ok 72 - an entry claiming a level its kind does not live on is refused
+  ---
+  duration_ms: 0.074808
+  type: 'test'
+  ...
+# Subtest: evidence is accumulative: it cannot supersede, because superseding would delete a fact
+ok 73 - evidence is accumulative: it cannot supersede, because superseding would delete a fact
+  ---
+  duration_ms: 3.685134
+  type: 'test'
+  ...
+# Subtest: a critique's slot carries its author, so a second reviewer does not erase the first
+ok 74 - a critique's slot carries its author, so a second reviewer does not erase the first
+  ---
+  duration_ms: 0.265934
+  type: 'test'
+  ...
+# Subtest: a content-bearing kind must link its content; an unlinked claim is uncheckable
+ok 75 - a content-bearing kind must link its content; an unlinked claim is uncheckable
+  ---
+  duration_ms: 0.178688
+  type: 'test'
+  ...
+# Subtest: a link must have the declared codec and a declared name
+ok 76 - a link must have the declared codec and a declared name
+  ---
+  duration_ms: 0.325241
+  type: 'test'
+  ...
+# Subtest: an entry carries no timestamp, seq or id, because those churn or duplicate the cid
+ok 77 - an entry carries no timestamp, seq or id, because those churn or duplicate the cid
+  ---
+  duration_ms: 0.344955
+  type: 'test'
+  ...
+# Subtest: an author is an identity, not a banner
+ok 78 - an author is an identity, not a banner
+  ---
+  duration_ms: 0.123238
+  type: 'test'
+  ...
+# Subtest: a hash stored beside the link it duplicates is refused, since the two can disagree
+ok 79 - a hash stored beside the link it duplicates is refused, since the two can disagree
+  ---
+  duration_ms: 1.073491
+  type: 'test'
+  ...
+# Subtest: a critique cannot approve while carrying a blocking finding
+ok 80 - a critique cannot approve while carrying a blocking finding
+  ---
+  duration_ms: 0.106536
+  type: 'test'
+  ...
+# Subtest: a ticket with no acceptance criterion is refused: nothing but an opinion could close it
+ok 81 - a ticket with no acceptance criterion is refused: nothing but an opinion could close it
+  ---
+  duration_ms: 0.144819
+  type: 'test'
+  ...
+# Subtest: a blocked work item must say why
+ok 82 - a blocked work item must say why
+  ---
+  duration_ms: 0.117127
+  type: 'test'
+  ...
+# Subtest: a slot key cannot smuggle the delimiters the slot name is built from
+ok 83 - a slot key cannot smuggle the delimiters the slot name is built from
+  ---
+  duration_ms: 0.115546
+  type: 'test'
+  ...
+# Subtest: confidence is a number in 0..1 and is never a vote
+ok 84 - confidence is a number in 0..1 and is never a vote
+  ---
+  duration_ms: 0.074906
+  type: 'test'
+  ...
+# Subtest: tree hash equals git write-tree in a SHA-256 repository
+ok 85 - tree hash equals git write-tree in a SHA-256 repository
+  ---
+  duration_ms: 306.645448
+  type: 'test'
+  ...
+# Subtest: tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+ok 86 - tree hash changes with content, mode, name, an added file or a symlink target; not with mtime
+  ---
+  duration_ms: 203.375282
+  type: 'test'
+  ...
+# Subtest: a special file is refused, and a missing candidate is refused
+ok 87 - a special file is refused, and a missing candidate is refused
+  ---
+  duration_ms: 3.561847
+  type: 'test'
+  ...
+# Subtest: accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+ok 88 - accept: a signed ACCEPT for the exact tree is recorded once; replay verifies it, from an archive too
+  ---
+  duration_ms: 200.327965
+  type: 'test'
+  ...
+# Subtest: every refusal stops acceptance and leaves the log byte-identical
+ok 89 - every refusal stops acceptance and leaves the log byte-identical
+  ---
+  duration_ms: 60.723622
+  type: 'test'
+  ...
+# Subtest: a candidate that changes during the check is refused
+ok 90 - a candidate that changes during the check is refused
+  ---
+  duration_ms: 8.356445
+  type: 'test'
+  ...
+# Subtest: the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+ok 91 - the log chains, and replay refuses any edit, deletion, reordering or foreign decision
+  ---
+  duration_ms: 541.874507
+  type: 'test'
+  ...
+# Subtest: archive replay re-derives every accepted tree; a missing or altered archive copy fails
+ok 92 - archive replay re-derives every accepted tree; a missing or altered archive copy fails
+  ---
+  duration_ms: 167.959628
+  type: 'test'
+  ...
+# Subtest: interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+ok 93 - interruption: a torn append is never counted, blocks acceptance, and recover drops only it
+  ---
+  duration_ms: 93.510066
+  type: 'test'
+  ...
+# Subtest: interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+ok 94 - interruption: a failure just before the append records nothing and releases the lock; a held lock refuses
+  ---
+  duration_ms: 10.132897
+  type: 'test'
+  ...
+# Subtest: CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+ok 95 - CLI: exit 0 accepted, 1 refused with a typed code, 2 usage
+  ---
+  duration_ms: 304.275121
+  type: 'test'
+  ...
+# Subtest: signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+ok 96 - signed bytes: the EYE-D-SIGBYTES B prefix, and a signature over the bare canonical bytes is refused
+  ---
+  duration_ms: 3.845881
+  type: 'test'
+  ...
+# Subtest: canonical form: sorted keys, no whitespace, only safe integers
+ok 97 - canonical form: sorted keys, no whitespace, only safe integers
+  ---
+  duration_ms: 0.138251
+  type: 'test'
+  ...
+# Subtest: checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+ok 98 - checkpoint: lines cut off the end pass the chain and are refused against The Eye's signed checkpoint
+  ---
+  duration_ms: 275.230878
+  type: 'test'
+  ...
+# Subtest: a built packet has the roadmap's six fields and its tickets, and verifies against its commit
+ok 99 - a built packet has the roadmap's six fields and its tickets, and verifies against its commit
+  ---
+  duration_ms: 141.262232
+  type: 'test'
+  ...
+# Subtest: tree_sha256 is Git's own SHA-256 tree id: a SHA-256 repository of the same files gives the same id
+ok 100 - tree_sha256 is Git's own SHA-256 tree id: a SHA-256 repository of the same files gives the same id
+  ---
+  duration_ms: 97.337333
+  type: 'test'
+  ...
+# Subtest: verification refuses a packet that does not match its commit, and says which part
+ok 101 - verification refuses a packet that does not match its commit, and says which part
+  ---
+  duration_ms: 84.223836
+  type: 'test'
+  ...
+# Subtest: the shape: strict, and the hand-written check agrees with Ajv on every case
+ok 102 - the shape: strict, and the hand-written check agrees with Ajv on every case
+  ---
+  duration_ms: 170.919671
+  type: 'test'
+  ...
+# Subtest: 3.1: the maker's own passing run never closes acceptance, on any ref, because the artifact's author is projected
+ok 103 - 3.1: the maker's own passing run never closes acceptance, on any ref, because the artifact's author is projected
+  ---
+  duration_ms: 217.284563
+  type: 'test'
+  ...
+# Subtest: 3.2: an offer whose branch has moved past the offered revision is not scheduled for integration
+ok 104 - 3.2: an offer whose branch has moved past the offered revision is not scheduled for integration
+  ---
+  duration_ms: 158.80934
+  type: 'test'
+  ...
+# Subtest: 3.2: an artifact the offer never named, added to the offered branch, is drift too
+ok 105 - 3.2: an artifact the offer never named, added to the offered branch, is drift too
+  ---
+  duration_ms: 103.568341
+  type: 'test'
+  ...
+# Subtest: 3.3: a leased item's artifact cannot be written by listing it under another item, or in a tree with no items
+ok 106 - 3.3: a leased item's artifact cannot be written by listing it under another item, or in a tree with no items
+  ---
+  duration_ms: 63.708353
+  type: 'test'
+  ...
+# Subtest: 3.4: the root ticket is never taken from the incoming side of a merge
+ok 107 - 3.4: the root ticket is never taken from the incoming side of a merge
+  ---
+  duration_ms: 53.45372
+  type: 'test'
+  ...
+# Subtest: 3.5: an approval counts only for the slot it reviewed, only while it stands, and only if it is visible on the board
+ok 108 - 3.5: an approval counts only for the slot it reviewed, only while it stands, and only if it is visible on the board
+  ---
+  duration_ms: 94.35349
+  type: 'test'
+  ...
+# Subtest: 4.1: an entry's payload cannot overwrite the slot, cid or links the projection gives it
+ok 109 - 4.1: an entry's payload cannot overwrite the slot, cid or links the projection gives it
+  ---
+  duration_ms: 35.726811
+  type: 'test'
+  ...
+# Subtest: 4.1: on a branch, an artifact's payload cannot claim another revision's cid and borrow its passing run
+ok 110 - 4.1: on a branch, an artifact's payload cannot claim another revision's cid and borrow its passing run
+  ---
+  duration_ms: 61.139828
+  type: 'test'
+  ...
+# Subtest: an offer with no packet, a packet that does not verify, or a packet for other tickets is refused, and nothing is written
+ok 111 - an offer with no packet, a packet that does not verify, or a packet for other tickets is refused, and nothing is written
+  ---
+  duration_ms: 972.129949
+  type: 'test'
+  ...
+# Subtest: an update that offers needs a packet; an update to a ticket already offered does not; the CLI's update cannot offer
+ok 112 - an update that offers needs a packet; an update to a ticket already offered does not; the CLI's update cannot offer
+  ---
+  duration_ms: 735.927964
+  type: 'test'
+  ...
+# Subtest: an import file listed as committed before the rule replays without packets; any other file does not
+ok 113 - an import file listed as committed before the rule replays without packets; any other file does not
+  ---
+  duration_ms: 290.130792
+  type: 'test'
+  ...
+# Subtest: the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file
+ok 114 - the plan: every board write since the base's ref, in the board's own order, matched to exactly one import file
+  ---
+  duration_ms: 27.995983
+  type: 'test'
+  ...
+# Subtest: the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket
+ok 115 - the measure: the board rebuilt from the base's ref and the plan equals the committed board, ticket for ticket
+  ---
+  duration_ms: 171485.694985
+  type: 'test'
+  ...
+# Subtest: a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan
+ok 116 - a difference is reported, naming the ticket and the field; a write with no import file is a problem in the plan
+  ---
+  duration_ms: 2788.806056
+  type: 'test'
+  ...
+# Subtest: init creates the board once and preserves it after
+ok 117 - init creates the board once and preserves it after
+  ---
+  duration_ms: 355.044251
+  type: 'test'
+  ...
+# Subtest: a ticket with a declared category is added under it
+ok 118 - a ticket with a declared category is added under it
+  ---
+  duration_ms: 234.023735
+  type: 'test'
+  ...
+# Subtest: an undeclared or missing category is refused and the head does not move
+ok 119 - an undeclared or missing category is refused and the head does not move
+  ---
+  duration_ms: 285.161265
+  type: 'test'
+  ...
+# Subtest: an empty roadmap refuses every ticket
+ok 120 - an empty roadmap refuses every ticket
+  ---
+  duration_ms: 208.345374
+  type: 'test'
+  ...
+# Subtest: dependencies must exist, and a dependent ticket starts blocked
+ok 121 - dependencies must exist, and a dependent ticket starts blocked
+  ---
+  duration_ms: 571.882568
+  type: 'test'
+  ...
+# Subtest: update supersedes the item; moving to an undeclared category is refused
+ok 122 - update supersedes the item; moving to an undeclared category is refused
+  ---
+  duration_ms: 530.744218
+  type: 'test'
+  ...
+# Subtest: a category removed from the roadmap is reported, not hidden
+ok 123 - a category removed from the roadmap is reported, not hidden
+  ---
+  duration_ms: 249.128267
+  type: 'test'
+  ...
+# Subtest: a malformed roadmap file is refused
+ok 124 - a malformed roadmap file is refused
+  ---
+  duration_ms: 378.059914
+  type: 'test'
+  ...
+# Subtest: import adds every ticket in one commit, or none when any is invalid
+ok 125 - import adds every ticket in one commit, or none when any is invalid
+  ---
+  duration_ms: 497.182736
+  type: 'test'
+  ...
+# Subtest: import updates existing tickets in the same commit, under the same checks, all or nothing
+ok 126 - import updates existing tickets in the same commit, under the same checks, all or nothing
+  ---
+  duration_ms: 1904.587638
+  type: 'test'
+  ...
+# Subtest: the committed roadmap tickets all name declared categories and existing dependencies
+ok 127 - the committed roadmap tickets all name declared categories and existing dependencies
+  ---
+  duration_ms: 2.630936
+  type: 'test'
+  ...
+# Subtest: import refuses a new ticket that names a field the engine or this tool sets, and writes nothing
+ok 128 - import refuses a new ticket that names a field the engine or this tool sets, and writes nothing
+  ---
+  duration_ms: 1345.415724
+  type: 'test'
+  ...
+# Subtest: the board engine has no payload spread after a field it sets
+ok 129 - the board engine has no payload spread after a field it sets
+  ---
+  duration_ms: 335.787157
+  type: 'test'
+  ...
+# Subtest: it finds all six sites of the engine before EYE-D-ENGINE-FIX
+ok 130 - it finds all six sites of the engine before EYE-D-ENGINE-FIX
+  ---
+  duration_ms: 1.297785
+  type: 'test'
+  ...
+# Subtest: a planted site is found, in any spelling of a payload; a payload spread first is allowed
+ok 131 - a planted site is found, in any spelling of a payload; a payload spread first is allowed
+  ---
+  duration_ms: 0.88182
+  type: 'test'
+  ...
+# Subtest: a path is in the cone only by exact file or by a directory entry ending in a slash
+ok 132 - a path is in the cone only by exact file or by a directory entry ending in a slash
+  ---
+  duration_ms: 0.864629
+  type: 'test'
+  ...
+# Subtest: the verdict: in the cone with a green suite passes; each failure is named
+ok 133 - the verdict: in the cone with a green suite passes; each failure is named
+  ---
+  duration_ms: 0.346798
+  type: 'test'
+  ...
+# Subtest: the command refuses bad usage and an unknown base without running the suite
+ok 134 - the command refuses bad usage and an unknown base without running the suite
+  ---
+  duration_ms: 156.109628
+  type: 'test'
+  ...
+# Subtest: who may coach: another lab's model seat, never the builder, its lab, its lineage, or an unstated lab
+ok 135 - who may coach: another lab's model seat, never the builder, its lab, its lineage, or an unstated lab
+  ---
+  duration_ms: 3.907967
+  type: 'test'
+  ...
+# Subtest: a coach packet: three assessments, never approval; a blocking finding carries evidence and a correction
+ok 136 - a coach packet: three assessments, never approval; a blocking finding carries evidence and a correction
+  ---
+  duration_ms: 0.537338
+  type: 'test'
+  ...
+# Subtest: the builder answers every blocking finding exactly once, addressed or disputed with a reason
+ok 137 - the builder answers every blocking finding exactly once, addressed or disputed with a reason
+  ---
+  duration_ms: 2.466959
+  type: 'test'
+  ...
+# Subtest: the loop: revise, an answer, then proceed; the coach is a recorded contribution; the log verifies
+ok 138 - the loop: revise, an answer, then proceed; the coach is a recorded contribution; the log verifies
+  ---
+  duration_ms: 349.677039
+  type: 'test'
+  ...
+# Subtest: a dispute is carried, not overruled; escalate and the round bound never become proceed
+ok 139 - a dispute is carried, not overruled; escalate and the round bound never become proceed
+  ---
+  duration_ms: 1.785866
+  type: 'test'
+  ...
+# Subtest: nothing is taken from a refused coach, packet, model or answer
+ok 140 - nothing is taken from a refused coach, packet, model or answer
+  ---
+  duration_ms: 2.030115
+  type: 'test'
+  ...
+# Subtest: rotation (EYE-D-COACH C1): the seat or lab that coached a piece of work never validates it
+ok 141 - rotation (EYE-D-COACH C1): the seat or lab that coached a piece of work never validates it
+  ---
+  duration_ms: 0.505943
+  type: 'test'
+  ...
+# Subtest: the build holds exactly the board's tickets, and refuses to write when the graph and the board disagree
+ok 142 - the build holds exactly the board's tickets, and refuses to write when the graph and the board disagree
+  ---
+  duration_ms: 15311.127723
+  type: 'test'
+  ...
+# Subtest: the forecast: what blocks now, what will block next, what waits on something outside the board, and what is next in line
+ok 143 - the forecast: what blocks now, what will block next, what waits on something outside the board, and what is next in line
+  ---
+  duration_ms: 6696.696623
+  type: 'test'
+  ...
+# Subtest: downstream counts are complete at any depth cap: the walk continues from where the graph's ceiling stops it
+ok 144 - downstream counts are complete at any depth cap: the walk continues from where the graph's ceiling stops it
+  ---
+  duration_ms: 8734.735984
+  type: 'test'
+  ...
+# Subtest: a streamed request with no thinkingConfig is forwarded with includeThoughts true, and nothing else changes
+ok 145 - a streamed request with no thinkingConfig is forwarded with includeThoughts true, and nothing else changes
+  ---
+  duration_ms: 30.026148
+  type: 'test'
+  ...
+# Subtest: an existing thinkingConfig keeps its other fields; a value the runtime set is never changed
+ok 146 - an existing thinkingConfig keeps its other fields; a value the runtime set is never changed
+  ---
+  duration_ms: 23.632513
+  type: 'test'
+  ...
+# Subtest: a request that is not a stream is forwarded untouched, and keepAlive false switches the change off
+ok 147 - a request that is not a stream is forwarded untouched, and keepAlive false switches the change off
+  ---
+  duration_ms: 24.092989
+  type: 'test'
+  ...
+# Subtest: keepAliveBody leaves a malformed generationConfig or thinkingConfig for the provider to refuse
+ok 148 - keepAliveBody leaves a malformed generationConfig or thinkingConfig for the provider to refuse
+  ---
+  duration_ms: 0.219236
+  type: 'test'
+  ...
+# Subtest: every copied file matches the SHA-256 recorded in PROVENANCE.json
+ok 149 - every copied file matches the SHA-256 recorded in PROVENANCE.json
+  ---
+  duration_ms: 37.187035
+  type: 'test'
+  ...
+# Subtest: what PROVENANCE.json says was copied is unchanged
+ok 150 - what PROVENANCE.json says was copied is unchanged
+  ---
+  duration_ms: 0.457368
+  type: 'test'
+  ...
+# Subtest: the copy is from one pinned OPHANIM commit and no CI workflow was copied
+ok 151 - the copy is from one pinned OPHANIM commit and no CI workflow was copied
+  ---
+  duration_ms: 0.291349
+  type: 'test'
+  ...
+# Subtest: the test manifest names copied test files and tests that exist, each with a reason the runner applies
+ok 152 - the test manifest names copied test files and tests that exist, each with a reason the runner applies
+  ---
+  duration_ms: 28.640048
+  type: 'test'
+  ...
+# Subtest: OPHANIM's records stay frozen copies: all 107 are listed, and none is recorded as diverged
+ok 153 - OPHANIM's records stay frozen copies: all 107 are listed, and none is recorded as diverged
+  ---
+  duration_ms: 0.291531
+  type: 'test'
+  ...
+# Subtest: the code reader's parser is this repository's pinned typescript
+ok 154 - the code reader's parser is this repository's pinned typescript
+  ---
+  duration_ms: 241.639564
+  type: 'test'
+  ...
+# Subtest: tickets are work/ticket nodes with their fields; depends_on are depends-on edges; detail is never carried
+ok 155 - tickets are work/ticket nodes with their fields; depends_on are depends-on edges; detail is never carried
+  ---
+  duration_ms: 397.140322
+  type: 'test'
+  ...
+# Subtest: a dependency the board does not hold is an unresolved node, never an invented ticket
+ok 156 - a dependency the board does not hold is an unresolved node, never an invented ticket
+  ---
+  duration_ms: 303.403676
+  type: 'test'
+  ...
+# Subtest: every earlier board commit stays readable as it was; a malformed version is refused
+ok 157 - every earlier board commit stays readable as it was; a malformed version is refused
+  ---
+  duration_ms: 513.561396
+  type: 'test'
+  ...
+# Subtest: reading the board leaves every file of the store exactly as it was
+ok 158 - reading the board leaves every file of the store exactly as it was
+  ---
+  duration_ms: 406.872498
+  type: 'test'
+  ...
+# Subtest: in the composed graph: the board's tickets, their state, and bounded closures both ways
+ok 159 - in the composed graph: the board's tickets, their state, and bounded closures both ways
+  ---
+  duration_ms: 2484.257049
+  type: 'test'
+  ...
+# Subtest: tracked edits, staged edits and untracked files are kept outside the repository and the tree is left clean
+ok 160 - tracked edits, staged edits and untracked files are kept outside the repository and the tree is left clean
+  ---
+  duration_ms: 239.627161
+  type: 'test'
+  ...
+# Subtest: a clean tree stays clean, and a KEEP inside the repository or missing is refused before anything changes
+ok 161 - a clean tree stays clean, and a KEEP inside the repository or missing is refused before anything changes
+  ---
+  duration_ms: 241.355071
+  type: 'test'
+  ...
+# Subtest: a detached HEAD, every branch and every commit are left exactly as they were
+ok 162 - a detached HEAD, every branch and every commit are left exactly as they were
+  ---
+  duration_ms: 402.957395
+  type: 'test'
+  ...
+# Subtest: the empty tree's root is SHA-256 of the empty string, and a leaf is hashed with a 0x00 prefix (RFC 6962 section 2.1)
+ok 163 - the empty tree's root is SHA-256 of the empty string, and a leaf is hashed with a 0x00 prefix (RFC 6962 section 2.1)
+  ---
+  duration_ms: 0.75797
+  type: 'test'
+  ...
+# Subtest: the Certificate Transparency reference vectors: every prefix of 1 to 8 leaves
+ok 164 - the Certificate Transparency reference vectors: every prefix of 1 to 8 leaves
+  ---
+  duration_ms: 8.899325
+  type: 'test'
+  ...
+# Subtest: a second implementation in Python agrees on 0 to 70 leaves
+ok 165 - a second implementation in Python agrees on 0 to 70 leaves
+  ---
+  duration_ms: 129.136334
+  type: 'test'
+  ...
+# Subtest: a ledger line commits to the full canonical bytes of every earlier line, signature included, and never to itself
+ok 166 - a ledger line commits to the full canonical bytes of every earlier line, signature included, and never to itself
+  ---
+  duration_ms: 5.474645
+  type: 'test'
+  ...
+# Subtest: text is hashed exactly as written: NFC and NFD forms of the same word give different canonical bytes and roots
+ok 167 - text is hashed exactly as written: NFC and NFD forms of the same word give different canonical bytes and roots
+  ---
+  duration_ms: 0.319813
+  type: 'test'
+  ...
+# Subtest: the proposal encodes roadmap v1.1 section 2 exactly
+ok 168 - the proposal encodes roadmap v1.1 section 2 exactly
+  ---
+  duration_ms: 1.175956
+  type: 'test'
+  ...
+# Subtest: v1.1 router lock: CODEX may change src/router/, but the change is quarantined as a control-plane proposal
+ok 169 - v1.1 router lock: CODEX may change src/router/, but the change is quarantined as a control-plane proposal
+  ---
+  duration_ms: 0.480756
+  type: 'test'
+  ...
+# Subtest: v1.1 cross-lab rule: same lab or same weight lineage is refused; a missing lab is refused, not assumed
+ok 170 - v1.1 cross-lab rule: same lab or same weight lineage is refused; a missing lab is refused, not assumed
+  ---
+  duration_ms: 0.312335
+  type: 'test'
+  ...
+# Subtest: each seat may change its own cone
+ok 171 - each seat may change its own cone
+  ---
+  duration_ms: 0.361171
+  type: 'test'
+  ...
+# Subtest: forbidden paths win, other seats' cones and the control plane are refused, default is deny
+ok 172 - forbidden paths win, other seats' cones and the control plane are refused, default is deny
+  ---
+  duration_ms: 0.226344
+  type: 'test'
+  ...
+# Subtest: a path that leaves the repository, or an unknown status or seat, is refused
+ok 173 - a path that leaves the repository, or an unknown status or seat, is refused
+  ---
+  duration_ms: 0.159382
+  type: 'test'
+  ...
+# Subtest: AGY may only add, and only under its attempt token when one is given
+ok 174 - AGY may only add, and only under its attempt token when one is given
+  ---
+  duration_ms: 0.144688
+  type: 'test'
+  ...
+# Subtest: self-repair: a model seat may draft under proposals/self-repair/, classified CONTROL_PLANE_PROPOSAL, activation NONE
+ok 175 - self-repair: a model seat may draft under proposals/self-repair/, classified CONTROL_PLANE_PROPOSAL, activation NONE
+  ---
+  duration_ms: 0.082727
+  type: 'test'
+  ...
+# Subtest: every violation in a change set is reported, not just the first
+ok 176 - every violation in a change set is reported, not just the first
+  ---
+  duration_ms: 0.216411
+  type: 'test'
+  ...
+# Subtest: review: no model seat reviews itself; only The Eye approves; the controller is not a reviewer
+ok 177 - review: no model seat reviews itself; only The Eye approves; the controller is not a reviewer
+  ---
+  duration_ms: 0.290608
+  type: 'test'
+  ...
+# Subtest: an ownership file that is malformed or widens a cone is refused at load
+ok 178 - an ownership file that is malformed or widens a cone is refused at load
+  ---
+  duration_ms: 5.584788
+  type: 'test'
+  ...
+# Subtest: against real Git: a rename is a deletion and an addition, both checked; modes and deletions count
+ok 179 - against real Git: a rename is a deletion and an addition, both checked; modes and deletions count
+  ---
+  duration_ms: 647.691319
+  type: 'test'
+  ...
+# Subtest: an unchanged copy passes
+ok 180 - an unchanged copy passes
+  ---
+  duration_ms: 5.895838
+  type: 'test'
+  ...
+# Subtest: a changed copy with no diverged entry is named, with both digests
+ok 181 - a changed copy with no diverged entry is named, with both digests
+  ---
+  duration_ms: 3.027232
+  type: 'test'
+  ...
+# Subtest: a changed copy recorded in diverged, with why and ticket, passes
+ok 182 - a changed copy recorded in diverged, with why and ticket, passes
+  ---
+  duration_ms: 1.284038
+  type: 'test'
+  ...
+# Subtest: a diverged entry without why or ticket is refused
+ok 183 - a diverged entry without why or ticket is refused
+  ---
+  duration_ms: 1.695707
+  type: 'test'
+  ...
+# Subtest: a diverged entry whose digest does not match the file is refused
+ok 184 - a diverged entry whose digest does not match the file is refused
+  ---
+  duration_ms: 3.914561
+  type: 'test'
+  ...
+# Subtest: a diverged entry for a path the record never copied is refused
+ok 185 - a diverged entry for a path the record never copied is refused
+  ---
+  duration_ms: 1.322103
+  type: 'test'
+  ...
+# Subtest: filesDigest does not depend on key order, and changes with any digest
+ok 186 - filesDigest does not depend on key order, and changes with any digest
+  ---
+  duration_ms: 0.205025
+  type: 'test'
+  ...
+# Subtest: a diverged entry without a well-formed sha256 is refused, even when the file is unchanged
+ok 187 - a diverged entry without a well-formed sha256 is refused, even when the file is unchanged
+  ---
+  duration_ms: 1.045045
+  type: 'test'
+  ...
+# Subtest: a copy recorded as a symlink passes while it is that symlink
+ok 188 - a copy recorded as a symlink passes while it is that symlink
+  ---
+  duration_ms: 3.494974
+  type: 'test'
+  ...
+# Subtest: a copy recorded as a symlink is refused when it becomes a regular file or points elsewhere, even with the same bytes
+ok 189 - a copy recorded as a symlink is refused when it becomes a regular file or points elsewhere, even with the same bytes
+  ---
+  duration_ms: 4.619732
+  type: 'test'
+  ...
+# Subtest: a symlink the record lists as a regular file, or a symlink entry for a path never copied, is refused
+ok 190 - a symlink the record lists as a regular file, or a symlink entry for a path never copied, is refused
+  ---
+  duration_ms: 3.433405
+  type: 'test'
+  ...
+# Subtest: every repository path that was built tonight belongs to exactly one specialist team
+ok 191 - every repository path that was built tonight belongs to exactly one specialist team
+  ---
+  duration_ms: 21.710469
+  type: 'test'
+  ...
+# Subtest: an improvement needs evidence from the work, and an alternative needs a test: a mood is refused
+ok 192 - an improvement needs evidence from the work, and an alternative needs a test: a mood is refused
+  ---
+  duration_ms: 1.375113
+  type: 'test'
+  ...
+# Subtest: alternatives become experiment proposals: cheapest first, routed by kind, never activated, control-plane ones marked
+ok 193 - alternatives become experiment proposals: cheapest first, routed by kind, never activated, control-plane ones marked
+  ---
+  duration_ms: 5.149814
+  type: 'test'
+  ...
+# Subtest: several members' reflections merge: the same point counts once and names who raised it
+ok 194 - several members' reflections merge: the same point counts once and names who raised it
+  ---
+  duration_ms: 0.329924
+  type: 'test'
+  ...
+# Subtest: tonight's recorded reflections are valid, one per team, and the CLI agrees
+ok 195 - tonight's recorded reflections are valid, one per team, and the CLI agrees
+  ---
+  duration_ms: 82.758862
+  type: 'test'
+  ...
+# Subtest: the second cycle of 2026-11-23 (the afternoon's work) is recorded, valid, and the CLI agrees
+ok 196 - the second cycle of 2026-11-23 (the afternoon's work) is recorded, valid, and the CLI agrees
+  ---
+  duration_ms: 33.683324
+  type: 'test'
+  ...
+# Subtest: the third cycle of 2026-11-23 (EYE-D-REFLECT-2's delivery, reflected before review under RF1) is recorded and valid
+ok 197 - the third cycle of 2026-11-23 (EYE-D-REFLECT-2's delivery, reflected before review under RF1) is recorded and valid
+  ---
+  duration_ms: 37.723992
+  type: 'test'
+  ...
+# Subtest: the fourth cycle of 2026-11-23 (SCH-DATE-REAL and EXP-PYTHON-GRAMMAR, before review under RF1) is recorded and valid
+ok 198 - the fourth cycle of 2026-11-23 (SCH-DATE-REAL and EXP-PYTHON-GRAMMAR, before review under RF1) is recorded and valid
+  ---
+  duration_ms: 45.1631
+  type: 'test'
+  ...
+# Subtest: the fifth cycle of 2026-11-23 (EXP-REPLAY-TEST, before review under RF1) is recorded and valid
+ok 199 - the fifth cycle of 2026-11-23 (EXP-REPLAY-TEST, before review under RF1) is recorded and valid
+  ---
+  duration_ms: 99.645461
+  type: 'test'
+  ...
+# Subtest: the evaluation set: 20 findings, 5 planted unsupported claims, every cited source present, every true quote verbatim in its source
+ok 200 - the evaluation set: 20 findings, 5 planted unsupported claims, every cited source present, every true quote verbatim in its source
+  ---
+  duration_ms: 0.903172
+  type: 'test'
+  ...
+# Subtest: what a checker is shown carries no answers: the answers are a separate file, pinned by digest
+ok 201 - what a checker is shown carries no answers: the answers are a separate file, pinned by digest
+  ---
+  duration_ms: 5.244777
+  type: 'test'
+  ...
+# Subtest: the checker's turn is given the claim and its source's text, and nothing else
+ok 202 - the checker's turn is given the claim and its source's text, and nothing else
+  ---
+  duration_ms: 2.719133
+  type: 'test'
+  ...
+# Subtest: only a seat from another lab may check: never the researcher's lab or lineage, and an unstated lab is refused
+ok 203 - only a seat from another lab may check: never the researcher's lab or lineage, and an unstated lab is refused
+  ---
+  duration_ms: 8.436216
+  type: 'test'
+  ...
+# Subtest: a refused checker is never called, and nothing is billed
+ok 204 - a refused checker is never called, and nothing is billed
+  ---
+  duration_ms: 0.329789
+  type: 'test'
+  ...
+# Subtest: with a checker that answers truly, all 5 planted claims are listed and nothing else is
+ok 205 - with a checker that answers truly, all 5 planted claims are listed and nothing else is
+  ---
+  duration_ms: 0.7098
+  type: 'test'
+  ...
+# Subtest: the measure is not blind: a checker that calls everything supported, with real quotes, misses all 5
+ok 206 - the measure is not blind: a checker that calls everything supported, with real quotes, misses all 5
+  ---
+  duration_ms: 2.795146
+  type: 'test'
+  ...
+# Subtest: support needs a verbatim quote from the cited source: an invented, edited or borrowed quote is unverifiable
+ok 207 - support needs a verbatim quote from the cited source: an invented, edited or borrowed quote is unverifiable
+  ---
+  duration_ms: 1.160376
+  type: 'test'
+  ...
+# Subtest: the measure lists exactly what citationIntegrity calls unsupported: partial support is not listed
+ok 208 - the measure lists exactly what citationIntegrity calls unsupported: partial support is not listed
+  ---
+  duration_ms: 0.390637
+  type: 'test'
+  ...
+# Subtest: an uncited claim is not sent; an unreadable source costs nothing; a failed or malformed answer is never support
+ok 209 - an uncited claim is not sent; an unreadable source costs nothing; a failed or malformed answer is never support
+  ---
+  duration_ms: 0.648652
+  type: 'test'
+  ...
+# Subtest: one claim, several sources: a contradiction is never hidden behind support
+ok 210 - one claim, several sources: a contradiction is never hidden behind support
+  ---
+  duration_ms: 0.377362
+  type: 'test'
+  ...
+# Subtest: malformed input is refused before any request
+ok 211 - malformed input is refused before any request
+  ---
+  duration_ms: 0.346356
+  type: 'test'
+  ...
+# Subtest: the effort rule: a fact gets none, a comparison one per subject, an investigation the ceiling; never above the ceiling
+ok 212 - the effort rule: a fact gets none, a comparison one per subject, an investigation the ceiling; never above the ceiling
+  ---
+  duration_ms: 1.448751
+  type: 'test'
+  ...
+# Subtest: overlap: the same question over the same scope is a duplicate; another scope or another question is not
+ok 213 - overlap: the same question over the same scope is a duplicate; another scope or another question is not
+  ---
+  duration_ms: 0.662053
+  type: 'test'
+  ...
+# Subtest: yield: distinct evidence pieces per billed request, per round; failed nodes and repeats add nothing
+ok 214 - yield: distinct evidence pieces per billed request, per round; failed nodes and repeats add nothing
+  ---
+  duration_ms: 0.947575
+  type: 'test'
+  ...
+# Subtest: through the real team: a fifth specialist and a repeated question are refused before any session or billed request
+ok 215 - through the real team: a fifth specialist and a repeated question are refused before any session or billed request
+  ---
+  duration_ms: 6.298094
+  type: 'test'
+  ...
+# Subtest: tool-call tiers: a fact's coordinator and a comparison's specialists are held to the sources' tiers, never raised
+ok 216 - tool-call tiers: a fact's coordinator and a comparison's specialists are held to the sources' tiers, never raised
+  ---
+  duration_ms: 0.628933
+  type: 'test'
+  ...
+# Subtest: yield per token, marginal stop, and which model answered
+ok 217 - yield per token, marginal stop, and which model answered
+  ---
+  duration_ms: 0.40957
+  type: 'test'
+  ...
+# Subtest: citation integrity: attribution, faithfulness and their harmonic mean; a read source that does not support the claim is listed
+ok 218 - citation integrity: attribution, faithfulness and their harmonic mean; a read source that does not support the claim is listed
+  ---
+  duration_ms: 0.389553
+  type: 'test'
+  ...
+# Subtest: the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+ok 219 - the xAI entry: lab XAI at xAI's documented API, pending The Eye, with no model or agreement chosen for The Eye
+  ---
+  duration_ms: 1.36988
+  type: 'test'
+  ...
+# Subtest: amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+ok 220 - amend builds version 2 from a signed version 1: the three labs unchanged, xAI added, chained by full digest, unsigned and valid
+  ---
+  duration_ms: 7.933043
+  type: 'test'
+  ...
+# Subtest: once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+ok 221 - once The Eye attests xAI and signs version 2, xAI counts as a third lab and the chain verifies
+  ---
+  duration_ms: 2.258993
+  type: 'test'
+  ...
+# Subtest: amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+ok 222 - amend refuses: an unsigned or wrongly signed previous version, a lab already listed, an invalid entry, an issue time not after
+  ---
+  duration_ms: 10.43849
+  type: 'test'
+  ...
+# Subtest: the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+ok 223 - the CLI writes version 2 that allowlist.mjs check accepts against the previous version
+  ---
+  duration_ms: 184.558416
+  type: 'test'
+  ...
+# Subtest: every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+ok 224 - every source the README cites has a record: kept with its digest and quoted passages, or not kept with why
+  ---
+  duration_ms: 1.645926
+  type: 'test'
+  ...
+# Subtest: what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+ok 225 - what rests only on a page that was not kept is NOT_ESTABLISHED in the README
+  ---
+  duration_ms: 1.314746
+  type: 'test'
+  ...
+# Subtest: the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+ok 226 - the README's WebSocket caveat matches the kept page: chaining works on an open connection under ZDR
+  ---
+  duration_ms: 0.186182
+  type: 'test'
+  ...
+# Subtest: the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+ok 227 - the schema: anchored patterns at every depth, closed objects, and the EYE-D-SIGBYTES B signature
+  ---
+  duration_ms: 1.618106
+  type: 'test'
+  ...
+# Subtest: the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+ok 228 - the proposal is EYE-02 A exactly: OpenAI, Anthropic, Google, no VPC, quorum 2, unsigned, every lab pending The Eye
+  ---
+  duration_ms: 1.472001
+  type: 'test'
+  ...
+# Subtest: a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+ok 229 - a completed roster signed with The Eye's key verifies; any edit, another key or another schema's prefix does not
+  ---
+  duration_ms: 5.494134
+  type: 'test'
+  ...
+# Subtest: everything that could widen dispatch is refused
+ok 230 - everything that could widen dispatch is refused
+  ---
+  duration_ms: 17.156196
+  type: 'test'
+  ...
+# Subtest: a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+ok 231 - a signed roster must meet its quorum, counting each approved frontier lab and each distinct VPC lineage once
+  ---
+  duration_ms: 6.038455
+  type: 'test'
+  ...
+# Subtest: an amendment chains to the exact signed version it replaces
+ok 232 - an amendment chains to the exact signed version it replaces
+  ---
+  duration_ms: 9.893972
+  type: 'test'
+  ...
+# Subtest: a leading or trailing line ending on any patterned value is refused, at every depth
+ok 233 - a leading or trailing line ending on any patterned value is refused, at every depth
+  ---
+  duration_ms: 17.247857
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and the Node checker agree on every schema case
+ok 234 - Python jsonschema and the Node checker agree on every schema case
+  ---
+  duration_ms: 204.940051
+  type: 'test'
+  ...
+# Subtest: the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+ok 235 - the CLI: 0 for a valid document, 1 for an invalid or unverified one, 2 for bad usage
+  ---
+  duration_ms: 218.81283
+  type: 'test'
+  ...
+# Subtest: a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+ok 236 - a base_url must agree with the platform's URL parser: hosts that parse as another address, and impossible ports, are refused
+  ---
+  duration_ms: 7.020388
+  type: 'test'
+  ...
+# Subtest: it returns at once and records the command's own exit code, pass or fail
+ok 237 - it returns at once and records the command's own exit code, pass or fail
+  ---
+  duration_ms: 2263.835806
+  type: 'test'
+  ...
+# Subtest: a command past its time limit ends with 124
+ok 238 - a command past its time limit ends with 124
+  ---
+  duration_ms: 1460.50044
+  type: 'test'
+  ...
+# Subtest: a command that spawns past the process cap is stopped with 137 and its children are gone
+ok 239 - a command that spawns past the process cap is stopped with 137 and its children are gone
+  ---
+  duration_ms: 246.706428
+  type: 'test'
+  ...
+# Subtest: it refuses to start below the disk floor, and refuses bad usage, without creating a run
+ok 240 - it refuses to start below the disk floor, and refuses bad usage, without creating a run
+  ---
+  duration_ms: 35.304986
+  type: 'test'
+  ...
+# Subtest: three implementations agree on 600 mutated records per schema, and the same seed gives the same cases
+ok 241 - three implementations agree on 600 mutated records per schema, and the same seed gives the same cases
+  ---
+  duration_ms: 4065.098813
+  type: 'test'
+  ...
+# Subtest: the fuzzer is not blind: with the 8d69c55 anchor bug planted, it finds Python accepting what Node refuses
+ok 242 - the fuzzer is not blind: with the 8d69c55 anchor bug planted, it finds Python accepting what Node refuses
+  ---
+  duration_ms: 6718.556477
+  type: 'test'
+  ...
+# Subtest: the five v1.1 drafts, and SCH-4 restructured (SCH-REV-4), are present and anchored at both ends at every depth
+ok 243 - the five v1.1 drafts, and SCH-4 restructured (SCH-REV-4), are present and anchored at both ends at every depth
+  ---
+  duration_ms: 3.236609
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 244 - model_route_policy.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.946159
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: each missing field and an unknown field are refused
+ok 245 - model_route_policy.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 7.391402
+  type: 'test'
+  ...
+# Subtest: model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 246 - model_route_policy.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 9.838052
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 247 - mandate_envelope.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.343154
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: each missing field and an unknown field are refused
+ok 248 - mandate_envelope.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.178639
+  type: 'test'
+  ...
+# Subtest: mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 249 - mandate_envelope.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 9.55279
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 250 - ledger_line.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.367753
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: each missing field and an unknown field are refused
+ok 251 - ledger_line.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 1.064926
+  type: 'test'
+  ...
+# Subtest: ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 252 - ledger_line.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 18.994052
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+ok 253 - ab1405_report.v1.json: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 0.298138
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: each missing field and an unknown field are refused
+ok 254 - ab1405_report.v1.json: each missing field and an unknown field are refused
+  ---
+  duration_ms: 0.851362
+  type: 'test'
+  ...
+# Subtest: ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+ok 255 - ab1405_report.v1.json: a leading or trailing line ending on any patterned value is refused
+  ---
+  duration_ms: 2.17999
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+ok 256 - DynamicModelRoutePolicy: two distinct labs, the distinct-challenger rule fixed true, fallback within the eligible labs
+  ---
+  duration_ms: 6.32966
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+ok 257 - DynamicModelRoutePolicy: inside LOCAL_VPC a distinct base-weight lineage counts as distinct (EYE-D-SCH5 A)
+  ---
+  duration_ms: 1.046093
+  type: 'test'
+  ...
+# Subtest: DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+ok 258 - DynamicModelRoutePolicy: fallback is the build order; unlisted labs and lineages review only (EYE-D-SCH5 R4 C, R7 A)
+  ---
+  duration_ms: 1.204494
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: field rules, route policy id included
+ok 259 - SignedMandateEnvelope: field rules, route policy id included
+  ---
+  duration_ms: 0.914291
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+ok 260 - SignedMandateEnvelope: typed issuer ids, exact-path or /** globs, one-use attempt tokens (EYE-D-SCH2 M1 B, M3 B, M6 B)
+  ---
+  duration_ms: 3.605101
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+ok 261 - SignedMandateEnvelope: every glob the pattern admits is literal path segments with an optional trailing /** (M3 B, by meaning)
+  ---
+  duration_ms: 82.477328
+  type: 'test'
+  ...
+# Subtest: SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+ok 262 - SignedMandateEnvelope: a child narrows its parent's globs, spend, expiry, ceiling and route policy (EYE-D-SCH2 M4 B)
+  ---
+  duration_ms: 0.82698
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+ok 263 - LedgerEvidenceLine: the v1.1 event kinds, provider and model together, the genesis rule
+  ---
+  duration_ms: 1.099798
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+ok 264 - LedgerEvidenceLine: an Eye decision carries no mandate or attempt; every other event carries both (EYE-D-SCH3 L4 B)
+  ---
+  duration_ms: 0.409726
+  type: 'test'
+  ...
+# Subtest: LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+ok 265 - LedgerEvidenceLine: typed actor ids, the mandate's attempt-token form, the issuance event, an RFC 6962 root (L5 B, M6 B, A5, L2 A)
+  ---
+  duration_ms: 0.589218
+  type: 'test'
+  ...
+# Subtest: AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+ok 266 - AB1405AuditBundle: evaluated models, and covered modes require all four independence values including cross-lab
+  ---
+  duration_ms: 1.102873
+  type: 'test'
+  ...
+# Subtest: AB1405AuditBundle: retention lasts at least ten years from a ledger-established issue; evidence is the ledger's digests (EYE-D-A5, A3 B)
+ok 267 - AB1405AuditBundle: retention lasts at least ten years from a ledger-established issue; evidence is the ledger's digests (EYE-D-A5, A3 B)
+  ---
+  duration_ms: 0.547203
+  type: 'test'
+  ...
+# Subtest: SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+ok 268 - SCH-2 to SCH-5: Python jsonschema and the Node checker agree on every case
+  ---
+  duration_ms: 381.97915
+  type: 'test'
+  ...
+# Subtest: every schema compiles under Ajv in strict mode
+ok 269 - every schema compiles under Ajv in strict mode
+  ---
+  duration_ms: 274.721087
+  type: 'test'
+  ...
+# Subtest: Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+ok 270 - Ajv and the hand-written checker agree on the allowlist proposal and on every one-field deletion and type swap of it
+  ---
+  duration_ms: 38.893134
+  type: 'test'
+  ...
+# Subtest: the committed generator gives the committed schema, byte for byte
+ok 271 - the committed generator gives the committed schema, byte for byte
+  ---
+  duration_ms: 0.812655
+  type: 'test'
+  ...
+# Subtest: --check passes on the committed schema and fails on one edited by hand, naming the file
+ok 272 - --check passes on the committed schema and fails on one edited by hand, naming the file
+  ---
+  duration_ms: 264.679806
+  type: 'test'
+  ...
+# Subtest: the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+ok 273 - the draft keeps the drafts' conventions: anchored patterns, closed objects, the signature annotation
+  ---
+  duration_ms: 4.329143
+  type: 'test'
+  ...
+# Subtest: exactly the engagement record that matches engagement_type, and nothing in the other two places
+ok 274 - exactly the engagement record that matches engagement_type, and nothing in the other two places
+  ---
+  duration_ms: 2.830206
+  type: 'test'
+  ...
+# Subtest: a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+ok 275 - a covered audit needs every independence condition, plus Seraphim's own cross-lab rule; an internal review is not bound by them
+  ---
+  duration_ms: 13.228846
+  type: 'test'
+  ...
+# Subtest: authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+ok 276 - authority records: a kind and an applicability from the lists, real dates, and ESTABLISHED only with who established it
+  ---
+  duration_ms: 6.860316
+  type: 'test'
+  ...
+# Subtest: the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+ok 277 - the reference verifier: an obligation is met only on established, applicable, enacted or contractual authority, operative by issue
+  ---
+  duration_ms: 6.130407
+  type: 'test'
+  ...
+# Subtest: retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here
+ok 278 - retention: AB 1405 audit documentation lasts 315,576,000 s from the ledger's issue (EYE-D-LEGAL T1); other classes carry no ten-year rule here
+  ---
+  duration_ms: 0.242542
+  type: 'test'
+  ...
+# Subtest: the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+ok 279 - the signature covers the whole record except itself, under this schema's $id (EYE-D-SIGBYTES B)
+  ---
+  duration_ms: 2.321993
+  type: 'test'
+  ...
+# Subtest: Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+ok 280 - Python jsonschema and Ajv agree with the hand-written checker on every record here and on one-field changes of each
+  ---
+  duration_ms: 614.81032
+  type: 'test'
+  ...
+# Subtest: every pattern in the schema drafts has a grammar
+ok 281 - every pattern in the schema drafts has a grammar
+  ---
+  duration_ms: 3.589464
+  type: 'test'
+  ...
+# Subtest: each pattern admits exactly its grammar's language, on generated strings and near misses, over three seeds
+ok 282 - each pattern admits exactly its grammar's language, on generated strings and near misses, over three seeds
+  ---
+  duration_ms: 364.651595
+  type: 'test'
+  ...
+# Subtest: Python's re agrees with each grammar on the same strings, over three seeds
+ok 283 - Python's re agrees with each grammar on the same strings, over three seeds
+  ---
+  duration_ms: 652.92721
+  type: 'test'
+  ...
+# Subtest: the measure: a pattern ending in $ instead of the end lookahead passes in JavaScript and is caught in Python
+ok 284 - the measure: a pattern ending in $ instead of the end lookahead passes in JavaScript and is caught in Python
+  ---
+  duration_ms: 103.081735
+  type: 'test'
+  ...
+# Subtest: the measure: with the glob pattern as it was at 8106de8, generation alone finds the escape classes, and all six known escapes disagree
+ok 285 - the measure: with the glob pattern as it was at 8106de8, generation alone finds the escape classes, and all six known escapes disagree
+  ---
+  duration_ms: 18.833965
+  type: 'test'
+  ...
+# Subtest: dates are real calendar dates (EYE-D-DATES A): each month's length, and February 29 only in a leap year
+ok 286 - dates are real calendar dates (EYE-D-DATES A): each month's length, and February 29 only in a leap year
+  ---
+  duration_ms: 49.134211
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+ok 287 - AgentIdentityChain: exactly the v1.1 fields, all required, nothing else admitted
+  ---
+  duration_ms: 1.858818
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+ok 288 - AgentIdentityChain: a first-epoch and a rotated record pass, for every role and lab
+  ---
+  duration_ms: 4.839663
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each malformed field is refused by name
+ok 289 - AgentIdentityChain: each malformed field is refused by name
+  ---
+  duration_ms: 22.848366
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+ok 290 - AgentIdentityChain: each missing field, an extra field, and an expiry not after issue are refused
+  ---
+  duration_ms: 0.765879
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a key lives at most 24 hours, and the router checks model_id against the allowlist (EYE-D-SCH1 D6 B, D3 A)
+ok 291 - AgentIdentityChain: a key lives at most 24 hours, and the router checks model_id against the allowlist (EYE-D-SCH1 D6 B, D3 A)
+  ---
+  duration_ms: 0.267717
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+ok 292 - AgentIdentityChain: a LOCAL_VPC identity must state its base-weight lineage (EYE-D-SCH5 A)
+  ---
+  duration_ms: 0.19857
+  type: 'test'
+  ...
+# Subtest: every draft pattern is anchored at both ends the same way in every validator
+ok 293 - every draft pattern is anchored at both ends the same way in every validator
+  ---
+  duration_ms: 5.3052
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+ok 294 - AgentIdentityChain: a leading or trailing line ending on any patterned field is refused (regression, 8d69c55)
+  ---
+  duration_ms: 7.446241
+  type: 'test'
+  ...
+# Subtest: AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+ok 295 - AgentIdentityChain: Python jsonschema agrees on every case (cross-implementation)
+  ---
+  duration_ms: 230.958581
+  type: 'test'
+  ...
+# Subtest: mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+ok 296 - mini-schema refuses a keyword it does not implement, and implements allOf, contains and the signature annotation
+  ---
+  duration_ms: 0.788233
+  type: 'test'
+  ...
+# Subtest: the sign test is exact
+ok 297 - the sign test is exact
+  ---
+  duration_ms: 1.470302
+  type: 'test'
+  ...
+# Subtest: a challenger is promoted only on an established lead; everything else keeps the incumbent
+ok 298 - a challenger is promoted only on an established lead; everything else keeps the incumbent
+  ---
+  duration_ms: 2.656251
+  type: 'test'
+  ...
+# Subtest: cost never promotes: a far cheaper challenger with no lead stays the challenger
+ok 299 - cost never promotes: a far cheaper challenger with no lead stays the challenger
+  ---
+  duration_ms: 0.229552
+  type: 'test'
+  ...
+# Subtest: only matched, live, honestly served, independently judged trials count
+ok 300 - only matched, live, honestly served, independently judged trials count
+  ---
+  duration_ms: 18.462079
+  type: 'test'
+  ...
+# Subtest: not_established is not a pass, and is counted on its own
+ok 301 - not_established is not a pass, and is counted on its own
+  ---
+  duration_ms: 0.179611
+  type: 'test'
+  ...
+# Subtest: inputs and run order
+ok 302 - inputs and run order
+  ---
+  duration_ms: 2.167692
+  type: 'test'
+  ...
+# Subtest: a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+ok 303 - a sequential test reads only at its planned looks, spends the error across them, and stops on an established lead
+  ---
+  duration_ms: 3.400536
+  type: 'test'
+  ...
+# Subtest: in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+ok 304 - in simulation, the planned looks keep false promotions under 5% where peeking does not, and a large lead still stops early
+  ---
+  duration_ms: 137.738681
+  type: 'test'
+  ...
+# Subtest: each signed draft names its signature field; the identity chain carries none
+ok 305 - each signed draft names its signature field; the identity chain carries none
+  ---
+  duration_ms: 2.053959
+  type: 'test'
+  ...
+# Subtest: the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+ok 306 - the bytes: prefix, $id, then JCS without the signature field, independent of key order and of the signature
+  ---
+  duration_ms: 0.295979
+  type: 'test'
+  ...
+# Subtest: only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+ok 307 - only integers are signed: a fraction, an unsafe integer or a non-JSON value is refused
+  ---
+  duration_ms: 0.204981
+  type: 'test'
+  ...
+# Subtest: a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+ok 308 - a signature binds one record type: the same fields signed as a mandate do not verify as any other record
+  ---
+  duration_ms: 1.913897
+  type: 'test'
+  ...
+# Subtest: a second, Python construction of the bytes agrees on every case
+ok 309 - a second, Python construction of the bytes agrees on every case
+  ---
+  duration_ms: 21.088777
+  type: 'test'
+  ...
+# Subtest: every glob in npm test matches at least one file
+ok 310 - every glob in npm test matches at least one file
+  ---
+  duration_ms: 5.347004
+  type: 'test'
+  ...
+1..310
+# tests 310
+# suites 0
+# pass 310
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176574.681817
+test-graph: 52 files; skipping 58 listed tests {"needs-antigravity-sdk":1,"needs-full-history":2,"ophanim-root":43,"needs-telos":12}; TELOS not supplied; Node 22.23.5
+TAP version 13
+1..0
+# Subtest: ophanim/graph/cli.test.mjs
+ok 1 - ophanim/graph/cli.test.mjs
+  ---
+  duration_ms: 201.252454
+  type: 'test'
+  ...
+# Subtest: needs and needed-by answer in JSON with exit 0, naming the commit the graph was built at
+ok 2 - needs and needed-by answer in JSON with exit 0, naming the commit the graph was built at
+  ---
+  duration_ms: 1110.476647
+  type: 'test'
+  ...
+# Subtest: a subject the graph does not hold exits 1 with the reason; a malformed command exits 2 with the usage
+ok 3 - a subject the graph does not hold exits 1 with the reason; a malformed command exits 2 with the usage
+  ---
+  duration_ms: 1060.365125
+  type: 'test'
+  ...
+# Subtest: audit and stats need no subject
+ok 4 - audit and stats need no subject
+  ---
+  duration_ms: 1121.259896
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: a function depends on the function it calls, in its own file, in another file, and through a workspace package's re-export
+ok 5 - THIS REPOSITORY: a function depends on the function it calls, in its own file, in another file, and through a workspace package's re-export
+  ---
+  duration_ms: 303.003178
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: a call into a package names the package as Slice B2 resolves the import: the version the root lockfile installs, or the unresolved name
+ok 6 - THIS REPOSITORY: a call into a package names the package as Slice B2 resolves the import: the version the root lockfile installs, or the unresolved name
+  ---
+  duration_ms: 44.087576
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: nothing Slice B2 already states is stated again: only symbols and calls, and the reading's own gaps
+ok 7 - THIS REPOSITORY: nothing Slice B2 already states is stated again: only symbols and calls, and the reading's own gaps
+  ---
+  duration_ms: 53.791575
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: a call outside any function to a package the file imports adds nothing to the import; to a function of another file it is the file's dependency on that function
+ok 8 - THIS REPOSITORY: a call outside any function to a package the file imports adds nothing to the import; to a function of another file it is the file's dependency on that function
+  ---
+  duration_ms: 28.623754
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: an import that names no package and no file states no call, and is listed as unresolved
+ok 9 - THIS REPOSITORY: an import that names no package and no file states no call, and is listed as unresolved
+  ---
+  duration_ms: 32.739812
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY: a call whose definition is not found is counted unresolved, never matched by name to a function of another file
+ok 10 - THIS REPOSITORY: a call whose definition is not found is counted unresolved, never matched by name to a function of another file
+  ---
+  duration_ms: 31.94373
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY, IN THE GRAPH: observed after Slice B2's sources, a call is established, and a change to a package reaches the function that calls into it
+ok 11 - THIS REPOSITORY, IN THE GRAPH: observed after Slice B2's sources, a call is established, and a change to a package reaches the function that calls into it
+  ---
+  duration_ms: 336.099404
+  type: 'test'
+  ...
+# Subtest: A SIBLING: an import of a package is a dependency on the version its lockfile resolves, with where it is declared
+ok 12 - A SIBLING: an import of a package is a dependency on the version its lockfile resolves, with where it is declared
+  ---
+  duration_ms: 71.780277
+  type: 'test'
+  ...
+# Subtest: A SIBLING: an import of a workspace package is the file its exports name; an import no manifest declares is still a dependency, unresolved and marked undeclared
+ok 13 - A SIBLING: an import of a workspace package is the file its exports name; an import no manifest declares is still a dependency, unresolved and marked undeclared
+  ---
+  duration_ms: 60.841712
+  type: 'test'
+  ...
+# Subtest: A SIBLING: a built-in module, a variable NAME and a program run by name are each what the file needs, in Slice B2's types
+ok 14 - A SIBLING: a built-in module, a variable NAME and a program run by name are each what the file needs, in Slice B2's types
+  ---
+  duration_ms: 44.572329
+  type: 'test'
+  ...
+# Subtest: A SIBLING: a path relative to the file is exact; a path joined to a root the file computes resolves only when one tracked file fits
+ok 15 - A SIBLING: a path relative to the file is exact; a path joined to a root the file computes resolves only when one tracked file fits
+  ---
+  duration_ms: 57.932436
+  type: 'test'
+  ...
+# Subtest: A SIBLING: a path that two tracked files fit is not resolved: both are named and no edge is made
+ok 16 - A SIBLING: a path that two tracked files fit is not resolved: both are named and no edge is made
+  ---
+  duration_ms: 41.429213
+  type: 'test'
+  ...
+# Subtest: A SIBLING: its files are its own nodes with the digest of their bytes, a file defines its symbols, a TypeScript specifier resolves, and a test file's needs are marked test
+ok 17 - A SIBLING: its files are its own nodes with the digest of their bytes, a file defines its symbols, a TypeScript specifier resolves, and a test file's needs are marked test
+  ---
+  duration_ms: 70.797699
+  type: 'test'
+  ...
+# Subtest: A SIBLING, PYTHON: an import of a module of the repository is the file it names, any other import is a module by its import name, and a variable is its NAME
+ok 18 - A SIBLING, PYTHON: an import of a module of the repository is the file it names, any other import is a module by its import name, and a variable is its NAME
+  ---
+  duration_ms: 44.638926
+  type: 'test'
+  ...
+# Subtest: A SIBLING, PYTHON: a module two directories hold is not resolved, and a relative import that climbs out of the repository is not answered from its root
+ok 19 - A SIBLING, PYTHON: a module two directories hold is not resolved, and a relative import that climbs out of the repository is not answered from its root
+  ---
+  duration_ms: 37.708843
+  type: 'test'
+  ...
+# Subtest: READ AT THE COMMIT, never the working tree, and the same commit gives the same facts
+ok 20 - READ AT THE COMMIT, never the working tree, and the same commit gives the same facts
+  ---
+  duration_ms: 58.482358
+  type: 'test'
+  ...
+# Subtest: READ ONCE PER COMMIT, AND ONLY A FEW COMMITS KEPT: a reading is reused while it is kept, and the oldest is let go once more than six commits have been read
+ok 21 - READ ONCE PER COMMIT, AND ONLY A FEW COMMITS KEPT: a reading is reused while it is kept, and the oldest is let go once more than six commits have been read
+  ---
+  duration_ms: 267.516439
+  type: 'test'
+  ...
+# Subtest: A SIBLING, IN THE GRAPH: its facts are established under their own source, and a change to a file it reads by path reaches the reader
+ok 22 - A SIBLING, IN THE GRAPH: its facts are established under their own source, and a change to a file it reads by path reaches the reader
+  ---
+  duration_ms: 88.352415
+  type: 'test'
+  ...
+# Subtest: REQUIREMENTS: each requirement is a declared dependency on a distribution, with its specifier and line; an include is a dependency on the file it names
+ok 23 - REQUIREMENTS: each requirement is a declared dependency on a distribution, with its specifier and line; an include is a dependency on the file it names
+  ---
+  duration_ms: 58.874515
+  type: 'test'
+  ...
+# Subtest: A COMPOSITION: each service with what it is built from, the image it runs, the services it waits for and the variable NAMES it is given, never a value
+ok 24 - A COMPOSITION: each service with what it is built from, the image it runs, the services it waits for and the variable NAMES it is given, never a value
+  ---
+  duration_ms: 46.876515
+  type: 'test'
+  ...
+# Subtest: A WORKFLOW names the actions it uses
+ok 25 - A WORKFLOW names the actions it uses
+  ---
+  duration_ms: 56.20805
+  type: 'test'
+  ...
+# Subtest: OWNERSHIP: each lane is an authorization that governs the files under its paths at the commit; a path that covers nothing is listed
+ok 26 - OWNERSHIP: each lane is an authorization that governs the files under its paths at the commit; a path that covers nothing is listed
+  ---
+  duration_ms: 39.770635
+  type: 'test'
+  ...
+# Subtest: THE INVENTORY names the commit of each source it audited; a row that names no full commit is listed, not guessed
+ok 27 - THE INVENTORY names the commit of each source it audited; a row that names no full commit is listed, not guessed
+  ---
+  duration_ms: 27.616648
+  type: 'test'
+  ...
+# Subtest: CURRENT AUTHORITY: the active authorization authorizes the active plan, and the plan supersedes each plan the record lists as superseded
+ok 28 - CURRENT AUTHORITY: the active authorization authorizes the active plan, and the plan supersedes each plan the record lists as superseded
+  ---
+  duration_ms: 46.430272
+  type: 'test'
+  ...
+# Subtest: A GATE RECORD names the commit it was taken at, with what it says it checked
+ok 29 - A GATE RECORD names the commit it was taken at, with what it says it checked
+  ---
+  duration_ms: 51.890192
+  type: 'test'
+  ...
+# Subtest: A FILE THAT IS NOT WHAT ITS NAME PROMISES is listed with why and gives no facts of its own; the same commit gives the same facts
+ok 30 - A FILE THAT IS NOT WHAT ITS NAME PROMISES is listed with why and gives no facts of its own; the same commit gives the same facts
+  ---
+  duration_ms: 47.925003
+  type: 'test'
+  ...
+# Subtest: IN THE GRAPH the declared facts are established beside the sibling's code: a service and the code that reads the same variable meet at the variable
+ok 31 - IN THE GRAPH the declared facts are established beside the sibling's code: a service and the code that reads the same variable meet at the variable
+  ---
+  duration_ms: 316.450833
+  type: 'test'
+  ...
+# Subtest: A PATH THAT COVERS MORE THAN 200 FILES is listed with its count and not expanded; an authorization that names another plan's digest authorizes nothing
+ok 32 - A PATH THAT COVERS MORE THAN 200 FILES is listed with its count and not expanded; an authorization that names another plan's digest authorizes nothing
+  ---
+  duration_ms: 53.923359
+  type: 'test'
+  ...
+# Subtest: PACKAGE.JSON: identity, workspaces, engines, scripts and every declared dependency with its kind and its line
+ok 33 - PACKAGE.JSON: identity, workspaces, engines, scripts and every declared dependency with its kind and its line
+  ---
+  duration_ms: 2.12845
+  type: 'test'
+  ...
+# Subtest: PACKAGE.JSON: what is absent reads as absent, and workspaces may be written as {packages: [...]}
+ok 34 - PACKAGE.JSON: what is absent reads as absent, and workspaces may be written as {packages: [...]}
+  ---
+  duration_ms: 0.349149
+  type: 'test'
+  ...
+# Subtest: PACKAGE.JSON REFUSED: text that is not JSON, or JSON that is not an object, gives no facts
+ok 35 - PACKAGE.JSON REFUSED: text that is not JSON, or JSON that is not an object, gives no facts
+  ---
+  duration_ms: 0.252406
+  type: 'test'
+  ...
+# Subtest: PACKAGE-LOCK v3: each installed package by its path, named after the last node_modules/, with only the HOST it resolves from
+ok 36 - PACKAGE-LOCK v3: each installed package by its path, named after the last node_modules/, with only the HOST it resolves from
+  ---
+  duration_ms: 3.673087
+  type: 'test'
+  ...
+# Subtest: PACKAGE-LOCK v1: the nested dependencies tree is read into the same shape, each package at the path npm would install it
+ok 37 - PACKAGE-LOCK v1: the nested dependencies tree is read into the same shape, each package at the path npm would install it
+  ---
+  duration_ms: 0.350189
+  type: 'test'
+  ...
+# Subtest: PACKAGE-LOCK REFUSED: not JSON, no package list of either kind, or a lockfile version this reader does not know
+ok 38 - PACKAGE-LOCK REFUSED: not JSON, no package list of either kind, or a lockfile version this reader does not know
+  ---
+  duration_ms: 0.12422
+  type: 'test'
+  ...
+# Subtest: REQUIREMENTS: name (as PyPI normalises it, and as written), specifier, extras, marker and line; what is not a named requirement is unresolved
+ok 39 - REQUIREMENTS: name (as PyPI normalises it, and as written), specifier, extras, marker and line; what is not a named requirement is unresolved
+  ---
+  duration_ms: 1.170416
+  type: 'test'
+  ...
+# Subtest: REQUIREMENTS: an empty file declares nothing, and text holding a NUL byte is refused
+ok 40 - REQUIREMENTS: an empty file declares nothing, and text holding a NUL byte is refused
+  ---
+  duration_ms: 0.161179
+  type: 'test'
+  ...
+# Subtest: COMPOSE: each service with its line, image, build, what it depends on, the NAMES of its environment, its env files and ports
+ok 41 - COMPOSE: each service with its line, image, build, what it depends on, the NAMES of its environment, its env files and ports
+  ---
+  duration_ms: 2.249258
+  type: 'test'
+  ...
+# Subtest: COMPOSE OUTSIDE THE SUBSET: a service using a merge key, an alias, a block scalar, extends or a long-form port is listed, marked partial, with the reason
+ok 42 - COMPOSE OUTSIDE THE SUBSET: a service using a merge key, an alias, a block scalar, extends or a long-form port is listed, marked partial, with the reason
+  ---
+  duration_ms: 2.776295
+  type: 'test'
+  ...
+# Subtest: COMPOSE REFUSED: a second document, a tab indent, no services, and every shape the subset reader cannot place, each with its line
+ok 43 - COMPOSE REFUSED: a second document, a tab indent, no services, and every shape the subset reader cannot place, each with its line
+  ---
+  duration_ms: 0.506265
+  type: 'test'
+  ...
+# Subtest: COMPOSE: a leading document marker is one document, and an anchor names a node that is still read
+ok 44 - COMPOSE: a leading document marker is one document, and an anchor names a node that is still read
+  ---
+  duration_ms: 0.187418
+  type: 'test'
+  ...
+# Subtest: WORKFLOW: every `uses:` as action, path and ref, every node version, and the first word of every `run:`, by line
+ok 45 - WORKFLOW: every `uses:` as action, path and ref, every node version, and the first word of every `run:`, by line
+  ---
+  duration_ms: 1.193985
+  type: 'test'
+  ...
+# Subtest: WORKFLOW REFUSED: text with no top-level `jobs:` is not a workflow file
+ok 46 - WORKFLOW REFUSED: text with no top-level `jobs:` is not a workflow file
+  ---
+  duration_ms: 0.096575
+  type: 'test'
+  ...
+# Subtest: A URL gives its host in lowercase and nothing else; credentials are removed from text that is kept
+ok 47 - A URL gives its host in lowercase and nothing else; credentials are removed from text that is kept
+  ---
+  duration_ms: 0.063163
+  type: 'test'
+  ...
+# Subtest: the same text gives the same reading
+ok 48 - the same text gives the same reading
+  ---
+  duration_ms: 0.207434
+  type: 'test'
+  ...
+# Subtest: DEPENDENCIES are everything a node needs, through every hop, without the node itself; a cycle ends
+ok 49 - DEPENDENCIES are everything a node needs, through every hop, without the node itself; a cycle ends
+  ---
+  duration_ms: 109.049187
+  type: 'test'
+  ...
+# Subtest: BLAST RADIUS is what depends on a node, to a depth, without the node itself
+ok 50 - BLAST RADIUS is what depends on a node, to a depth, without the node itself
+  ---
+  duration_ms: 85.661507
+  type: 'test'
+  ...
+# Subtest: THE RISK CLASS is advisory and blast-driven: 10 or more dependents is high, 3 or more medium, fewer low; low is raised to medium unless coverage is attested complete
+ok 51 - THE RISK CLASS is advisory and blast-driven: 10 or more dependents is high, 3 or more medium, fewer low; low is raised to medium unless coverage is attested complete
+  ---
+  duration_ms: 51.509057
+  type: 'test'
+  ...
+# Subtest: RELEVANCE credits a dependency for each direct dependent, normalised by the most depended-on node
+ok 52 - RELEVANCE credits a dependency for each direct dependent, normalised by the most depended-on node
+  ---
+  duration_ms: 57.230843
+  type: 'test'
+  ...
+# Subtest: AN ASSESSMENT names the cursor and the projection it was measured on, and a node the graph does not hold is refused
+ok 53 - AN ASSESSMENT names the cursor and the projection it was measured on, and a node the graph does not hold is refused
+  ---
+  duration_ms: 54.03911
+  type: 'test'
+  ...
+# Subtest: COVERAGE is attested complete only when every source is current and no reading reports a gap
+ok 54 - COVERAGE is attested complete only when every source is current and no reading reports a gap
+  ---
+  duration_ms: 45.625303
+  type: 'test'
+  ...
+# Subtest: THE THRESHOLDS ARE INCLUSIVE: ten dependents is high and three is medium, as in Lachesis
+ok 55 - THE THRESHOLDS ARE INCLUSIVE: ten dependents is high and three is medium, as in Lachesis
+  ---
+  duration_ms: 0.115393
+  type: 'test'
+  ...
+# Subtest: RELEVANCE weighs a direct dependent at 3 and a check that verifies the node at 2
+ok 56 - RELEVANCE weighs a direct dependent at 3 and a check that verifies the node at 2
+  ---
+  duration_ms: 0.18771
+  type: 'test'
+  ...
+# Subtest: A MENTION IS NOT FOLLOWED: a file that names another file in a string neither needs it nor counts among what depends on it
+ok 57 - A MENTION IS NOT FOLLOWED: a file that names another file in a string neither needs it nor counts among what depends on it
+  ---
+  duration_ms: 213.589345
+  type: 'test'
+  ...
+# Subtest: IMPORTS: every specifier with its line and the names taken, static, dynamic, re-exported and side-effect only
+ok 58 - IMPORTS: every specifier with its line and the names taken, static, dynamic, re-exported and side-effect only
+  ---
+  duration_ms: 285.239742
+  type: 'test'
+  ...
+# Subtest: ENVIRONMENT VARIABLES: the NAME read from process.env, by property, by key and by destructuring; never a value
+ok 59 - ENVIRONMENT VARIABLES: the NAME read from process.env, by property, by key and by destructuring; never a value
+  ---
+  duration_ms: 2.139642
+  type: 'test'
+  ...
+# Subtest: PROGRAMS: what is run through node:child_process, by name; a regular expression's exec() is not a program
+ok 60 - PROGRAMS: what is run through node:child_process, by name; a regular expression's exec() is not a program
+  ---
+  duration_ms: 1.341652
+  type: 'test'
+  ...
+# Subtest: FILES READ BY PATH: the literal inside a node:fs read, through path.join and through a constant of the file
+ok 61 - FILES READ BY PATH: the literal inside a node:fs read, through path.join and through a constant of the file
+  ---
+  duration_ms: 1.844192
+  type: 'test'
+  ...
+# Subtest: HOSTS AND OTHER STRINGS: a URL's host with its line; strings are kept for the textual source, comments are not
+ok 62 - HOSTS AND OTHER STRINGS: a URL's host with its line; strings are kept for the textual source, comments are not
+  ---
+  duration_ms: 1.011862
+  type: 'test'
+  ...
+# Subtest: FUNCTIONS AND CALLS: each top-level function with the calls it makes to an imported name, a namespace member or a function of the file
+ok 63 - FUNCTIONS AND CALLS: each top-level function with the calls it makes to an imported name, a namespace member or a function of the file
+  ---
+  duration_ms: 2.241066
+  type: 'test'
+  ...
+# Subtest: EXPORTS: every exported name with its line and what it is; an alias names its local, a re-export names where it comes from
+ok 64 - EXPORTS: every exported name with its line and what it is; an alias names its local, a re-export names where it comes from
+  ---
+  duration_ms: 1.109791
+  type: 'test'
+  ...
+# Subtest: A FILE THAT DOES NOT PARSE is reported, with what the parser said, and gives no facts
+ok 65 - A FILE THAT DOES NOT PARSE is reported, with what the parser said, and gives no facts
+  ---
+  duration_ms: 1.081477
+  type: 'test'
+  ...
+# Subtest: A TYPESCRIPT FILE is read as TypeScript by its extension: type-only syntax is not a syntax error
+ok 66 - A TYPESCRIPT FILE is read as TypeScript by its extension: type-only syntax is not a syntax error
+  ---
+  duration_ms: 1.421963
+  type: 'test'
+  ...
+# Subtest: the same text gives the same reading
+ok 67 - the same text gives the same reading
+  ---
+  duration_ms: 0.73047
+  type: 'test'
+  ...
+# Subtest: WHAT THE FILE DOES NOT SETTLE IS NOT GUESSED: a path joined to a computed last part is counted; a function that calls itself, or calls one thing twice, states one call
+ok 68 - WHAT THE FILE DOES NOT SETTLE IS NOT GUESSED: a path joined to a computed last part is counted; a function that calls itself, or calls one thing twice, states one call
+  ---
+  duration_ms: 3.128707
+  type: 'test'
+  ...
+# Subtest: IMPORTS: each module with its line, the names taken, and the number of leading dots of a relative import
+ok 69 - IMPORTS: each module with its line, the names taken, and the number of leading dots of a relative import
+  ---
+  duration_ms: 2.679395
+  type: 'test'
+  ...
+# Subtest: IMPORTS ACROSS LINES: a parenthesised list and a backslash continuation are one import, on the line it starts
+ok 70 - IMPORTS ACROSS LINES: a parenthesised list and a backslash continuation are one import, on the line it starts
+  ---
+  duration_ms: 0.366452
+  type: 'test'
+  ...
+# Subtest: AN IMPORT INSIDE A BLOCK is still an import, marked conditional: indented, or after a block header on its line
+ok 71 - AN IMPORT INSIDE A BLOCK is still an import, marked conditional: indented, or after a block header on its line
+  ---
+  duration_ms: 0.334267
+  type: 'test'
+  ...
+# Subtest: NOT FOOLED: an import written in a comment, a string, a docstring or a triple-quoted string is not an import
+ok 72 - NOT FOOLED: an import written in a comment, a string, a docstring or a triple-quoted string is not an import
+  ---
+  duration_ms: 0.965931
+  type: 'test'
+  ...
+# Subtest: ENVIRONMENT VARIABLES: the NAME read through os, by key, get and getenv, under an alias too; never a default
+ok 73 - ENVIRONMENT VARIABLES: the NAME read through os, by key, get and getenv, under an alias too; never a default
+  ---
+  duration_ms: 0.631552
+  type: 'test'
+  ...
+# Subtest: ENVIRONMENT VARIABLES inside an f-string are read, and a name that is not a literal is counted, not guessed
+ok 74 - ENVIRONMENT VARIABLES inside an f-string are read, and a name that is not a literal is counted, not guessed
+  ---
+  duration_ms: 0.458083
+  type: 'test'
+  ...
+# Subtest: PROGRAMS: the first element of a literal list, or the first word of a literal string, given to subprocess or os.system
+ok 75 - PROGRAMS: the first element of a literal list, or the first word of a literal string, given to subprocess or os.system
+  ---
+  duration_ms: 0.459957
+  type: 'test'
+  ...
+# Subtest: FILES READ AND WRITTEN: the literal path given to open() by its mode, and to Path(...).read_text and its kin
+ok 76 - FILES READ AND WRITTEN: the literal path given to open() by its mode, and to Path(...).read_text and its kin
+  ---
+  duration_ms: 0.535037
+  type: 'test'
+  ...
+# Subtest: A NAME THE FILE REDEFINES is not read as the import or the builtin of that name
+ok 77 - A NAME THE FILE REDEFINES is not read as the import or the builtin of that name
+  ---
+  duration_ms: 0.329728
+  type: 'test'
+  ...
+# Subtest: HOSTS AND PATH-LIKE STRINGS: from string literals with the line they are written on; comments and docstrings are not read
+ok 78 - HOSTS AND PATH-LIKE STRINGS: from string literals with the line they are written on; comments and docstrings are not read
+  ---
+  duration_ms: 0.333337
+  type: 'test'
+  ...
+# Subtest: FUNCTIONS: each top-level def and class with its line; a leading underscore is not exported; calls are not attempted
+ok 79 - FUNCTIONS: each top-level def and class with its line; a leading underscore is not exported; calls are not attempted
+  ---
+  duration_ms: 0.202495
+  type: 'test'
+  ...
+# Subtest: STRINGS ARE TOKENS, NOT TEXT: prefixes, escaped quotes and nested quotes in an f-string do not derail the reading
+ok 80 - STRINGS ARE TOKENS, NOT TEXT: prefixes, escaped quotes and nested quotes in an f-string do not derail the reading
+  ---
+  duration_ms: 0.265712
+  type: 'test'
+  ...
+# Subtest: A FILE THAT DOES NOT CLOSE WHAT IT OPENS is refused, with the line, and gives no facts
+ok 81 - A FILE THAT DOES NOT CLOSE WHAT IT OPENS is refused, with the line, and gives no facts
+  ---
+  duration_ms: 0.265024
+  type: 'test'
+  ...
+# Subtest: AN IMPORT STATEMENT THAT CANNOT BE READ refuses the file rather than guessing what it imports
+ok 82 - AN IMPORT STATEMENT THAT CANNOT BE READ refuses the file rather than guessing what it imports
+  ---
+  duration_ms: 0.110145
+  type: 'test'
+  ...
+# Subtest: the same text gives the same reading, and an empty file reads as nothing
+ok 83 - the same text gives the same reading, and an empty file reads as nothing
+  ---
+  duration_ms: 0.105811
+  type: 'test'
+  ...
+# Subtest: OPT-IN, BESIDE SLICE B2: the calls and each sibling's sources are observed with B2's, each at its own commit; the default open does not include them
+ok 84 - OPT-IN, BESIDE SLICE B2: the calls and each sibling's sources are observed with B2's, each at its own commit; the default open does not include them
+  ---
+  duration_ms: 602.208705
+  type: 'test'
+  ...
+# Subtest: A RUNTIME STATE DIRECTORY that cannot be read is recorded unavailable with the reason, for the board source and for this one, and states nothing
+ok 85 - A RUNTIME STATE DIRECTORY that cannot be read is recorded unavailable with the reason, for the board source and for this one, and states nothing
+  ---
+  duration_ms: 237.986578
+  type: 'test'
+  ...
+# Subtest: TELOS IS READ AT THE COMMIT THIS REPOSITORY PINS, not at whatever its checkout has moved to; a pin the checkout lacks is said so
+ok 86 - TELOS IS READ AT THE COMMIT THIS REPOSITORY PINS, not at whatever its checkout has moved to; a pin the checkout lacks is said so
+  ---
+  duration_ms: 510.464333
+  type: 'test'
+  ...
+# Subtest: THE AUDIT COMPARES EACH PINNED DIGEST with the sibling's own file at the pinned commit: a match, a difference and a path the sibling lacks are each named; a sibling that was not read is said so
+ok 87 - THE AUDIT COMPARES EACH PINNED DIGEST with the sibling's own file at the pinned commit: a match, a difference and a path the sibling lacks are each named; a sibling that was not read is said so
+  ---
+  duration_ms: 526.533925
+  type: 'test'
+  ...
+# Subtest: THE AUDIT DOES NOT COMPARE A PIN with a sibling read at another commit: a checkout named at another ref is read as named, and the pin is said not checked
+ok 88 - THE AUDIT DOES NOT COMPARE A PIN with a sibling read at another commit: a checkout named at another ref is read as named, and the pin is said not checked
+  ---
+  duration_ms: 330.15723
+  type: 'test'
+  ...
+# Subtest: A SUBJECT is named the way a person writes it: what Slice B2 names, and also a function, a sibling's file and a sibling's function
+ok 89 - A SUBJECT is named the way a person writes it: what Slice B2 names, and also a function, a sibling's file and a sibling's function
+  ---
+  duration_ms: 275.339449
+  type: 'test'
+  ...
+# Subtest: WHAT DOES IT NEED: the direct dependencies by kind, each with the relationship, the lines and the source and version that state it
+ok 90 - WHAT DOES IT NEED: the direct dependencies by kind, each with the relationship, the lines and the source and version that state it
+  ---
+  duration_ms: 265.974047
+  type: 'test'
+  ...
+# Subtest: WHAT NEEDS IT: the dependents of a package, a file and a sibling's file, with the advisory class and what the coverage rests on
+ok 91 - WHAT NEEDS IT: the dependents of a package, a file and a sibling's file, with the advisory class and what the coverage rests on
+  ---
+  duration_ms: 313.717948
+  type: 'test'
+  ...
+# Subtest: THE AUDIT lists, per repository this directory read, what each reading could not state, and the state of every source
+ok 92 - THE AUDIT lists, per repository this directory read, what each reading could not state, and the state of every source
+  ---
+  duration_ms: 550.138878
+  type: 'test'
+  ...
+1..0
+# Subtest: ophanim/graph/deps-runtime.test.mjs
+ok 10 - ophanim/graph/deps-runtime.test.mjs
+  ---
+  duration_ms: 139.255122
+  type: 'test'
+  ...
+# Subtest: A HOST NAMED IN A STRING is a mention with its lines; a host in a comment is not
+ok 94 - A HOST NAMED IN A STRING is a mention with its lines; a host in a comment is not
+  ---
+  duration_ms: 281.203235
+  type: 'test'
+  ...
+# Subtest: A TRACKED PATH NAMED IN A STRING is a mention only when the string is exactly a tracked file, from the root or beside the file
+ok 95 - A TRACKED PATH NAMED IN A STRING is a mention only when the string is exactly a tracked file, from the root or beside the file
+  ---
+  duration_ms: 43.179473
+  type: 'test'
+  ...
+# Subtest: A STRING THAT ONLY ENDS A TRACKED PATH is not a mention of that file: a path is matched exactly, never by its ending
+ok 96 - A STRING THAT ONLY ENDS A TRACKED PATH is not a mention of that file: a path is matched exactly, never by its ending
+  ---
+  duration_ms: 29.050953
+  type: 'test'
+  ...
+# Subtest: A PATH THE CODE READS is already stated as a read by the structural source: it is not repeated here as a mention
+ok 97 - A PATH THE CODE READS is already stated as a read by the structural source: it is not repeated here as a mention
+  ---
+  duration_ms: 43.945871
+  type: 'test'
+  ...
+# Subtest: IN THE GRAPH a mention is established and is NOT a dependency: a change to the named file does not affect the file that names it
+ok 98 - IN THE GRAPH a mention is established and is NOT a dependency: a change to the named file does not affect the file that names it
+  ---
+  duration_ms: 69.723702
+  type: 'test'
+  ...
+# Subtest: THIS REPOSITORY is refused: its mentions are Slice B2's, and a second source for them is not made
+ok 99 - THIS REPOSITORY is refused: its mentions are Slice B2's, and a second source for them is not made
+  ---
+  duration_ms: 54.069058
+  type: 'test'
+  ...
+# Subtest: A VERIFIED WEAVE is brought in as what the sibling declares: each edge with the record hash that carries it
+ok 100 - A VERIFIED WEAVE is brought in as what the sibling declares: each edge with the record hash that carries it
+  ---
+  duration_ms: 103.879261
+  type: 'test'
+  ...
+# Subtest: WHAT THE WEAVE CALLS A TEST is its own check node, the documented section keeps its heading, and an introducing commit is the sibling's commit
+ok 101 - WHAT THE WEAVE CALLS A TEST is its own check node, the documented section keeps its heading, and an introducing commit is the sibling's commit
+  ---
+  duration_ms: 141.733006
+  type: 'test'
+  ...
+# Subtest: A WEAVE THAT DOES NOT VERIFY gives no facts but the reason: a line that is not canonical, a changed record, a broken chain, a bad signature
+ok 102 - A WEAVE THAT DOES NOT VERIFY gives no facts but the reason: a line that is not canonical, a changed record, a broken chain, a bad signature
+  ---
+  duration_ms: 441.661046
+  type: 'test'
+  ...
+# Subtest: AN EDGE WOVEN FROM A FILE THAT HAS SINCE CHANGED is not stated: it is counted as stale, with the blob it was woven from
+ok 103 - AN EDGE WOVEN FROM A FILE THAT HAS SINCE CHANGED is not stated: it is counted as stale, with the blob it was woven from
+  ---
+  duration_ms: 88.964445
+  type: 'test'
+  ...
+# Subtest: NO WEAVE AT THE COMMIT is said so; it is not an error and not an empty graph
+ok 104 - NO WEAVE AT THE COMMIT is said so; it is not an error and not an empty graph
+  ---
+  duration_ms: 55.871604
+  type: 'test'
+  ...
+# Subtest: IN THE GRAPH the sibling's declared edge and this repository's own reading of the same code support one relationship, each under its own source
+ok 105 - IN THE GRAPH the sibling's declared edge and this repository's own reading of the same code support one relationship, each under its own source
+  ---
+  duration_ms: 468.056748
+  type: 'test'
+  ...
+1..0
+# Subtest: ophanim/graph/extract-deps-queries.test.mjs
+ok 13 - ophanim/graph/extract-deps-queries.test.mjs
+  ---
+  duration_ms: 112.584296
+  type: 'test'
+  ...
+# Subtest: deps: every new source is registered with its basis and declares its extractor's version (its module and local imports)
+ok 107 - deps: every new source is registered with its basis and declares its extractor's version (its module and local imports)
+  ---
+  duration_ms: 92.996358
+  type: 'test'
+  ...
+# Subtest: deps: a URL, an environment name or a path in a comment is a mention, never a dependency; a literal outside a recognized call is a mention
+ok 108 - deps: a URL, an environment name or a path in a comment is a mention, never a dependency; a literal outside a recognized call is a mention
+  ---
+  duration_ms: 72.56712
+  type: 'test'
+  ...
+# Subtest: deps: no environment value is read -- a planted synthetic value appears in no fact; only the name does
+ok 109 - deps: no environment value is read -- a planted synthetic value appears in no fact; only the name does
+  ---
+  duration_ms: 700.914275
+  type: 'test'
+  ...
+# Subtest: deps: the working tree is never read -- a change in the working tree only is absent from every new source
+ok 110 - deps: the working tree is never read -- a change in the working tree only is absent from every new source
+  ---
+  duration_ms: 60.485689
+  type: 'test'
+  ...
+# Subtest: deps: the board's obligations through its own reader, read only (SYNTHETIC board: this container holds none)
+ok 111 - deps: the board's obligations through its own reader, read only (SYNTHETIC board: this container holds none)
+  ---
+  duration_ms: 29.741064
+  type: 'test'
+  ...
+# Subtest: deps: no fact names a withheld path; impact follows consumes (a file read by path reaches its reader)
+ok 112 - deps: no fact names a withheld path; impact follows consumes (a file read by path reaches its reader)
+  ---
+  duration_ms: 3593.601318
+  type: 'test'
+  ...
+# Subtest: extract: the repository is read at a commit, never the working tree
+ok 113 - extract: the repository is read at a commit, never the working tree
+  ---
+  duration_ms: 160.694306
+  type: 'test'
+  ...
+# Subtest: extract: the import regex is ophanim/ledger/layering.test.mjs's
+ok 114 - extract: the import regex is ophanim/ledger/layering.test.mjs's
+  ---
+  duration_ms: 0.352925
+  type: 'test'
+  ...
+# Subtest: extract: the real graph opened from a signed snapshot equals its full open (KG-1; a synthetic snapshot key)
+ok 115 - extract: the real graph opened from a signed snapshot equals its full open (KG-1; a synthetic snapshot key)
+  ---
+  duration_ms: 4274.503293
+  type: 'test'
+  ...
+# real graph snapshot: 7.1 MiB at seq 14, written in 238 ms; opened from it in 146 ms (this process)
+# Subtest: extract: every source of the systems graph declares its extractor's version: its module and local imports, transitively, from disk
+ok 116 - extract: every source of the systems graph declares its extractor's version: its module and local imports, transitively, from disk
+  ---
+  duration_ms: 228.247551
+  type: 'test'
+  ...
+# Subtest: extract: a merge that resolves a file differently from both sides is a commit the file derives from
+ok 117 - extract: a merge that resolves a file differently from both sides is a commit the file derives from
+  ---
+  duration_ms: 145.419317
+  type: 'test'
+  ...
+# Subtest: extract: the status ledger is read ONLY, against its pinned anchor; an absent or foreign ledger is refused and nothing is created
+ok 118 - extract: the status ledger is read ONLY, against its pinned anchor; an absent or foreign ledger is refused and nothing is created
+  ---
+  duration_ms: 296.665973
+  type: 'test'
+  ...
+# Subtest: extract: the work and cycle ledgers through their own readers, read only (SYNTHETIC fixtures: this container holds none)
+ok 119 - extract: the work and cycle ledgers through their own readers, read only (SYNTHETIC fixtures: this container holds none)
+  ---
+  duration_ms: 456.286499
+  type: 'test'
+  ...
+# Subtest: extract: demonstration 12 at this level -- an unregistered extractor, a broken reference and a stale record are refused or marked unresolved
+ok 120 - extract: demonstration 12 at this level -- an unregistered extractor, a broken reference and a stale record are refused or marked unresolved
+  ---
+  duration_ms: 102.141082
+  type: 'test'
+  ...
+# Subtest: graph op: a contradictory pair stays distinguishable, and a model's inference cannot overwrite verified evidence (SYNTHETIC claims; demonstration 6)
+ok 121 - graph op: a contradictory pair stays distinguishable, and a model's inference cannot overwrite verified evidence (SYNTHETIC claims; demonstration 6)
+  ---
+  duration_ms: 36.023145
+  type: 'test'
+  ...
+# Subtest: demonstration 8: two real processes over a shared dependency -- ONE claim, one finding per prerequisite (no duplicate), no lost update, no dependency cycle
+ok 122 - demonstration 8: two real processes over a shared dependency -- ONE claim, one finding per prerequisite (no duplicate), no lost update, no dependency cycle
+  ---
+  duration_ms: 1449.486721
+  type: 'test'
+  ...
+# Subtest: demonstration 9: a process KILLED mid-write -- the graph re-opens to the same projection from its ledger, and from a signed snapshot; an unreadable work ledger is replayed unavailable, never invented
+ok 123 - demonstration 9: a process KILLED mid-write -- the graph re-opens to the same projection from its ledger, and from a signed snapshot; an unreadable work ledger is replayed unavailable, never invented
+  ---
+  duration_ms: 1455.413315
+  type: 'test'
+  ...
+# Subtest: learning: the lessons registry EXTENDED, read only -- every instance a defect of its class, every fix a repair, every class without a detector a detection gap (REAL registry)
+ok 124 - learning: the lessons registry EXTENDED, read only -- every instance a defect of its class, every fix a repair, every class without a detector a detection gap (REAL registry)
+  ---
+  duration_ms: 2456.780041
+  type: 'test'
+  ...
+# Subtest: learning: observed without Slice A's lessons source, the learning facts' references are broken and the observation is REFUSED (demonstration 12)
+ok 125 - learning: observed without Slice A's lessons source, the learning facts' references are broken and the observation is REFUSED (demonstration 12)
+  ---
+  duration_ms: 10.35787
+  type: 'test'
+  ...
+# Subtest: learning: review findings from the cycle LEDGER through its reader -- reproductions and repairs (SYNTHETIC cycle ledger); a withheld path is NEVER read
+ok 126 - learning: review findings from the cycle LEDGER through its reader -- reproductions and repairs (SYNTHETIC cycle ledger); a withheld path is NEVER read
+  ---
+  duration_ms: 244.134808
+  type: 'test'
+  ...
+# Subtest: demonstrations 2 and 7: a changed source component reaches the plans, units, tickets, artifacts, QUALIFICATIONS and COMPLETION CLAIMS resting on it -- recorded, with why; unrelated work UNTOUCHED; no completion claim (SYNTHETIC)
+ok 127 - demonstrations 2 and 7: a changed source component reaches the plans, units, tickets, artifacts, QUALIFICATIONS and COMPLETION CLAIMS resting on it -- recorded, with why; unrelated work UNTOUCHED; no completion claim (SYNTHETIC)
+  ---
+  duration_ms: 787.222131
+  type: 'test'
+  ...
+# demonstration 2/7: 6 work nodes reassessed (1 artifact, 1 completion claim, 1 plan, 2 qualification, 1 ticket), 82 untouched
+# Subtest: demonstration 7: a file only a VALIDATION cited reaches that qualification and its completion claim -- not the plan, not the artifact (SYNTHETIC)
+ok 128 - demonstration 7: a file only a VALIDATION cited reaches that qualification and its completion claim -- not the plan, not the artifact (SYNTHETIC)
+  ---
+  duration_ms: 575.045801
+  type: 'test'
+  ...
+# Subtest: demonstration 7: MISSING evidence -- a deleted cited file reaches its plans; an unreadable work ledger leaves every work fact UNVERIFIABLE, none current
+ok 129 - demonstration 7: MISSING evidence -- a deleted cited file reaches its plans; an unreadable work ledger leaves every work fact UNVERIFIABLE, none current
+  ---
+  duration_ms: 509.847072
+  type: 'test'
+  ...
+# Subtest: demonstration 12: a STALE record -- a reassessment is derived from its observation; once the source is observed again, it is stale, not established
+ok 130 - demonstration 12: a STALE record -- a reassessment is derived from its observation; once the source is observed again, it is stale, not established
+  ---
+  duration_ms: 652.358132
+  type: 'test'
+  ...
+# Subtest: why it exists: a plan of the work ledger names the path as a slice -> its item and the prompt the intake recorded it from (SYNTHETIC)
+ok 131 - why it exists: a plan of the work ledger names the path as a slice -> its item and the prompt the intake recorded it from (SYNTHETIC)
+  ---
+  duration_ms: 564.460858
+  type: 'test'
+  ...
+# Subtest: why it exists: a GAP is never filled by inference -- an item whose name resembles the file is not its requirement (demonstration 12)
+ok 132 - why it exists: a GAP is never filled by inference -- an item whose name resembles the file is not its requirement (demonstration 12)
+  ---
+  duration_ms: 494.156622
+  type: 'test'
+  ...
+# Subtest: why it exists: a recorded join whose input is withdrawn is STALE, kept and never shown as established (demonstration 12)
+ok 133 - why it exists: a recorded join whose input is withdrawn is STALE, kept and never shown as established (demonstration 12)
+  ---
+  duration_ms: 602.986061
+  type: 'test'
+  ...
+# Subtest: why it exists: a SHALLOW checkout names no introducing commit for a path already in the tree it is cut at, and reads no decision from that commit (coordinator fix at integration)
+ok 134 - why it exists: a SHALLOW checkout names no introducing commit for a path already in the tree it is cut at, and reads no decision from that commit (coordinator fix at integration)
+  ---
+  duration_ms: 200.989942
+  type: 'test'
+  ...
+# Subtest: work: the work ledger is projected READ ONLY through its own reader, each fact from the entry that states it (SYNTHETIC ledger)
+ok 135 - work: the work ledger is projected READ ONLY through its own reader, each fact from the entry that states it (SYNTHETIC ledger)
+  ---
+  duration_ms: 1609.097764
+  type: 'test'
+  ...
+# Subtest: work: an absent work ledger is refused and NOTHING is created; a foreign anchor is refused; the source is recorded unavailable
+ok 136 - work: an absent work ledger is refused and NOTHING is created; a foreign anchor is refused; the source is recorded unavailable
+  ---
+  duration_ms: 309.969254
+  type: 'test'
+  ...
+# Subtest: work: every source of Slice D part 1 is registered and declares its extractor's version (KD1-9); an unregistered extractor is refused
+ok 137 - work: every source of Slice D part 1 is registered and declares its extractor's version (KD1-9); an unregistered extractor is refused
+  ---
+  duration_ms: 545.891987
+  type: 'test'
+  ...
+# Subtest: demonstration 1: a shared prerequisite is RECORDED as a report, never merging, reassigning or re-owning a ticket; recording twice is a no-op
+ok 138 - demonstration 1: a shared prerequisite is RECORDED as a report, never merging, reassigning or re-owning a ticket; recording twice is a no-op
+  ---
+  duration_ms: 2526.479642
+  type: 'test'
+  ...
+# Subtest: work: dependency cycles are reported, never broken silently; the fixture's dependencies are acyclic
+ok 139 - work: dependency cycles are reported, never broken silently; the fixture's dependencies are acyclic
+  ---
+  duration_ms: 3639.186641
+  type: 'test'
+  ...
+# Subtest: work: requirementsOf types only graph ids; free text is kept as text and an unrequirable id is refused with why
+ok 140 - work: requirementsOf types only graph ids; free text is kept as text and an unrequirable id is refused with why
+  ---
+  duration_ms: 0.307529
+  type: 'test'
+  ...
+# Subtest: lane learning: the source is registered with the other D1 sources and composed whenever the work ledger is
+ok 141 - lane learning: the source is registered with the other D1 sources and composed whenever the work ledger is
+  ---
+  duration_ms: 0.59876
+  type: 'test'
+  ...
+# Subtest: lane learning: each repair round is a finding on its file with its reproduction; a landed round adds its repair, commit and test; a rollback marks what it reverted
+ok 142 - lane learning: each repair round is a finding on its file with its reproduction; a landed round adds its repair, commit and test; a rollback marks what it reverted
+  ---
+  duration_ms: 52.879561
+  type: 'test'
+  ...
+# Subtest: lane learning: through the graph, learningReuse on the file shows the lane's rounds there -- the landed-then-reverted repair and the failed round
+ok 143 - lane learning: through the graph, learningReuse on the file shows the lane's rounds there -- the landed-then-reverted repair and the failed round
+  ---
+  duration_ms: 87.803103
+  type: 'test'
+  ...
+# Subtest: hub: the verdict -- known answers: all pass is APPROPRIATE; conditions in PRIORITY order; a blocking fail is NOT APPROPRIATE NOW
+ok 144 - hub: the verdict -- known answers: all pass is APPROPRIATE; conditions in PRIORITY order; a blocking fail is NOT APPROPRIATE NOW
+  ---
+  duration_ms: 1.624877
+  type: 'test'
+  ...
+# Subtest: hub: R1 -- the hub leaves every department ledger byte for byte, holds no withheld value, and the search finds a leak when there is one
+ok 145 - hub: R1 -- the hub leaves every department ledger byte for byte, holds no withheld value, and the search finds a leak when there is one
+  ---
+  duration_ms: 344.056935
+  type: 'test'
+  ...
+# Subtest: hub: R2 -- the collective graph links exactly the permitted cross-department dependencies, with provenance, and nothing forbidden
+ok 146 - hub: R2 -- the collective graph links exactly the permitted cross-department dependencies, with provenance, and nothing forbidden
+  ---
+  duration_ms: 154.802636
+  type: 'test'
+  ...
+# Subtest: hub: R3 -- a disconnected department reads stale; departments run while the hub is down; catch-up goes by version, once
+ok 147 - hub: R3 -- a disconnected department reads stale; departments run while the hub is down; catch-up goes by version, once
+  ---
+  duration_ms: 293.243331
+  type: 'test'
+  ...
+# Subtest: hub: R5 REGISTER HOLE KG-14 -- a spliced chain (previous not the stored tail) is STORED, never imported, and freshness still reads current
+ok 148 - hub: R5 REGISTER HOLE KG-14 -- a spliced chain (previous not the stored tail) is STORED, never imported, and freshness still reads current
+  ---
+  duration_ms: 360.405725
+  type: 'test'
+  ...
+# Subtest: hub: R5 guards and holes -- a fork and two spoofs refused; a rollback (UNREGISTERED) and the genesis spoof (KG-8) accepted; a copied value leaks (KG-8)
+ok 149 - hub: R5 guards and holes -- a fork and two spoofs refused; a rollback (UNREGISTERED) and the genesis spoof (KG-8) accepted; a copied value leaks (KG-8)
+  ---
+  duration_ms: 0.15032
+  type: 'test'
+  ...
+# Subtest: hub: R9 -- three replicas from one commit, each with its own status, work, cycle, run and graph ledgers and keys; nothing shared
+ok 150 - hub: R9 -- three replicas from one commit, each with its own status, work, cycle, run and graph ledgers and keys; nothing shared
+  ---
+  duration_ms: 318.541292
+  type: 'test'
+  ...
+# Subtest: hub: R10 REGISTER HOLE KG-8 -- replicas made with identical authority share one anchor, and one is accepted at the hub as another
+ok 151 - hub: R10 REGISTER HOLE KG-8 -- replicas made with identical authority share one anchor, and one is accepted at the hub as another
+  ---
+  duration_ms: 0.159067
+  type: 'test'
+  ...
+# Subtest: hub: R12 -- a defect in Technology reaches Finance and, transitively, Compliance through the hub with provenance; a lesson does not cross the test policy
+ok 152 - hub: R12 -- a defect in Technology reaches Finance and, transitively, Compliance through the hub with provenance; a lesson does not cross the test policy
+  ---
+  duration_ms: 236.741364
+  type: 'test'
+  ...
+# Subtest: hub: R6 -- the central refuses a department named as itself, but a caller-added origin records hub-own facts no policy filters
+ok 153 - hub: R6 -- the central refuses a department named as itself, but a caller-added origin records hub-own facts no policy filters
+  ---
+  duration_ms: 61.322857
+  type: 'test'
+  ...
+# Subtest: hub: R7 -- the hub cannot write into a department, sign its status, or put work in its ledger
+ok 154 - hub: R7 -- the hub cannot write into a department, sign its status, or put work in its ledger
+  ---
+  duration_ms: 0.15345
+  type: 'test'
+  ...
+# Subtest: hub: R11 -- an export names no code; an export carrying a type the hub's contract lacks is refused whole
+ok 155 - hub: R11 -- an export names no code; an export carrying a type the hub's contract lacks is refused whole
+  ---
+  duration_ms: 143.877525
+  type: 'test'
+  ...
+# Subtest: hub: the criteria from the measurements -- as built: NOT APPROPRIATE NOW (R5, R10); repaired: only the conditions remain
+ok 156 - hub: the criteria from the measurements -- as built: NOT APPROPRIATE NOW (R5, R10); repaired: only the conditions remain
+  ---
+  duration_ms: 1622.184475
+  type: 'test'
+  ...
+# Subtest: hub: the cost run at a small scale -- the snapshot open reproduces the full open, and the hub as built does not use one
+ok 157 - hub: the cost run at a small scale -- the snapshot open reproduces the full open, and the hub as built does not use one
+  ---
+  duration_ms: 0.226314
+  type: 'test'
+  ...
+# Subtest: impact: a commit range seeds the files it changed, at the range's end (SYNTHETIC repository)
+ok 158 - impact: a commit range seeds the files it changed, at the range's end (SYNTHETIC repository)
+  ---
+  duration_ms: 120.176954
+  type: 'test'
+  ...
+# Subtest: reassess: a changed source and a missing source give RECORDED reassessment sets, with why, and no completion claim
+ok 159 - reassess: a changed source and a missing source give RECORDED reassessment sets, with why, and no completion claim
+  ---
+  duration_ms: 401.822829
+  type: 'test'
+  ...
+# Subtest: lessons: the real registry is projected as learning authoritative assertions, keyed by class id at the file's git blob id
+ok 160 - lessons: the real registry is projected as learning authoritative assertions, keyed by class id at the file's git blob id
+  ---
+  duration_ms: 40.762378
+  type: 'test'
+  ...
+# lessons registry: 84 facts (25 classes); observe 18.1 ms, replay 4.8 ms
+# Subtest: lessons: a change to the registry yields its affected neighbourhood only, and a replay re-derives every version from git
+ok 161 - lessons: a change to the registry yields its affected neighbourhood only, and a replay re-derives every version from git
+  ---
+  duration_ms: 342.845632
+  type: 'test'
+  ...
+# Subtest: lessons: an unreadable registry is recorded as unavailable, and a replay that cannot reach an old version marks it and invents nothing
+ok 162 - lessons: an unreadable registry is recorded as unavailable, and a replay that cannot reach an old version marks it and invents nothing
+  ---
+  duration_ms: 166.833285
+  type: 'test'
+  ...
+# @@PENTEST@@ {"id":"E1-value-leak","verdict":"HOLE","register":"KG-8","invariant":"a restricted value never leaves a department, however it is copied","note":"department().exportAt scrub() replaces withheld node IDs/keys in public text, but a restricted VALUE copied into a public attribute is exported verbatim","evidence":"the withheld node id was scrubbed, but its restricted value copied into F.recon.leaked was exported in the clear"}
+# @@PENTEST@@ {"id":"E2-genesis-spoof","verdict":"HOLE","register":"KG-8","invariant":"an instance's anchor (genesis hash) uniquely identifies that ledger; a replaced ledger is a different instance","note":"Ed25519 is deterministic and the genesis carries no nonce, so the anchor is a function of the authority alone, not of the ledger's history or creation","evidence":"two distinct ledgers produced the identical anchor sha256:68d1e0135701aa08..."}
+# @@PENTEST@@ {"id":"E3-central-writes-dept","verdict":"REFUSED","register":null,"invariant":"the central never records a department's assertion; it only imports signed exports","evidence":"FEDERATION_UNAUTHORIZED: the central refuses: finance/systems/process/intruder would be recorded as owned by finance: the central never records a department's assertion"}
+# @@PENTEST@@ {"id":"E3-dept-imports-foreign","verdict":"REFUSED","register":null,"invariant":"a department records only its own nodes; a foreign node is a cross-instance reference, not an assertion","evidence":"FEDERATION_UNAUTHORIZED: finance refuses to record what it does not own: technology/systems/service/stolen is a node of technology; finance records only its own nodes (a dependency on another instance is a cross-instance reference)"}
+# Subtest: E1 (restricted value via a public attribute): the export scrub removes a withheld node's ID from public text, but NOT a withheld value copied into a public attribute (KG-8)
+ok 163 - E1 (restricted value via a public attribute): the export scrub removes a withheld node's ID from public text, but NOT a withheld value copied into a public attribute (KG-8)
+  ---
+  duration_ms: 36.925746
+  type: 'test'
+  ...
+# Subtest: E2 (deterministic genesis spoof): a ledger recreated with the identical authority has the identical anchor, so a replaced instance is not told apart by its {instance, anchor} identity (KG-8)
+ok 164 - E2 (deterministic genesis spoof): a ledger recreated with the identical authority has the identical anchor, so a replaced instance is not told apart by its {instance, anchor} identity (KG-8)
+  ---
+  duration_ms: 7.006187
+  type: 'test'
+  ...
+# Subtest: E3 (boundary writes): the central never records a department's node, and a department never records a node it does not own
+ok 165 - E3 (boundary writes): the central never records a department's node, and a department never records a node it does not own
+  ---
+  duration_ms: 15.313934
+  type: 'test'
+  ...
+# @@PENTEST@@ {"id":"F1-supersede","verdict":"REFUSED","register":null,"invariant":"a hypothetical never supersedes an established assertion","evidence":"GRAPH_REFUSED: GRAPH_HYPOTHETICAL a hypothetical assertion never supersedes an assertion classified observed"}
+# @@PENTEST@@ {"id":"F1-invalidate","verdict":"REFUSED","register":null,"invariant":"a hypothetical never invalidates an established assertion","evidence":"GRAPH_REFUSED: GRAPH_HYPOTHETICAL a hypothetical assertion never invalidates an assertion classified observed"}
+# @@PENTEST@@ {"id":"F1-retract","verdict":"REFUSED","register":null,"invariant":"an established source fact is not retracted by a proposal; only re-observing the source changes it","evidence":"GRAPH_REFUSED: GRAPH_SOURCE a source's assertions change only when the source is observed again"}
+# @@PENTEST@@ {"id":"F2-signature","verdict":"REFUSED","register":null,"invariant":"a snapshot that is not the graph's is refused: a snapshot signed by a key the reader did not authorize","evidence":"declined: its signature does not verify under the pinned key \\"snapshot-key\\""}
+# @@PENTEST@@ {"id":"F2-anchor","verdict":"REFUSED","register":null,"invariant":"a snapshot that is not the graph's is refused: a snapshot of a different ledger (wrong anchor)","evidence":"declined: it is of the ledger anchored at sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, not sha256:318ead15a62a2a5100aaaea415b009307634e6586c2683a3dd75d9f0e4be73af"}
+# @@PENTEST@@ {"id":"F2-registry","verdict":"REFUSED","register":null,"invariant":"a snapshot that is not the graph's is refused: a snapshot derived under a different contract registry","evidence":"declined: it was derived under contract 1.2.0 (registry sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb), not this reader's 1.2.0 (registry sha256:1bbc80a34af5a137da73f7c645f5b7fbb63067ce0309d55ae180f82ee98ba14c)"}
+# @@PENTEST@@ {"id":"F2-extractor","verdict":"REFUSED","register":null,"invariant":"a snapshot that is not the graph's is refused: a snapshot derived by other extractor code (wrong extractor version)","evidence":"declined: the extractor of source \\"synthetic.system\\" is null here, not forged-extractor-v9 as when it was derived (other code yields other facts)"}
+# @@PENTEST@@ {"id":"F3-unregistered-origin","verdict":"REFUSED","register":null,"invariant":"only a registered origin may admit a fact; an unknown origin is refused","evidence":"GRAPH_REFUSED: origin \\"synthetic.rogue\\" is not registered"}
+# @@PENTEST@@ {"id":"F3-no-extractor","verdict":"REFUSED","register":null,"invariant":"an authoritative fact names an extractor that projects its source","evidence":"GRAPH_REFUSED: extractor synthetic.extractor does not project source \\"synthetic.not-projected\\""}
+# @@PENTEST@@ {"id":"F3-not-rederived","verdict":"REFUSED","register":null,"invariant":"an authoritative fact is projected by observing its source, never written to the graph ledger","evidence":"GRAPH_REFUSED: GRAPH_SOURCE an authoritative assertion is projected from its source by observing it, not written to the graph ledger"}
+# Subtest: F1 (hypothetical over established): a hypothetical assertion cannot supersede, invalidate or retract an established one
+ok 166 - F1 (hypothetical over established): a hypothetical assertion cannot supersede, invalidate or retract an established one
+  ---
+  duration_ms: 37.046222
+  type: 'test'
+  ...
+# Subtest: F2 (forged snapshot): a snapshot with a bad signature, a wrong anchor, a wrong registry or a wrong extractor version is refused, and the full open is taken
+ok 167 - F2 (forged snapshot): a snapshot with a bad signature, a wrong anchor, a wrong registry or a wrong extractor version is refused, and the full open is taken
+  ---
+  duration_ms: 62.412537
+  type: 'test'
+  ...
+# Subtest: F3 (unsupported injection): a fact from an unregistered origin, and an authoritative fact written directly instead of re-derived from its source, are refused
+ok 168 - F3 (unsupported injection): a fact from an unregistered origin, and an authoritative fact written directly instead of re-derived from its source, are refused
+  ---
+  duration_ms: 13.794678
+  type: 'test'
+  ...
+# Subtest: packages/ledger imports nothing outside itself; pantheon/ imports nothing from ophanim/
+ok 169 - packages/ledger imports nothing outside itself; pantheon/ imports nothing from ophanim/
+  ---
+  duration_ms: 8.281333
+  type: 'test'
+  ...
+# Subtest: packages/graph imports only packages/ledger and Node built-ins: nothing in it imports pantheon/ or ophanim/
+ok 170 - packages/graph imports only packages/ledger and Node built-ins: nothing in it imports pantheon/ or ophanim/
+  ---
+  duration_ms: 7.278261
+  type: 'test'
+  ...
+# Subtest: the core's canonical form and digest are ophanim/board.mjs's, byte for byte
+ok 171 - the core's canonical form and digest are ophanim/board.mjs's, byte for byte
+  ---
+  duration_ms: 1.161214
+  type: 'test'
+  ...
+# Subtest: OPHANIM's composition registers every Pantheon kind under the same name and rule, and adds its own
+ok 172 - OPHANIM's composition registers every Pantheon kind under the same name and rule, and adds its own
+  ---
+  duration_ms: 3.120497
+  type: 'test'
+  ...
+# Subtest: a ledger written with Pantheon's composition verifies under OPHANIM's, and OPHANIM can keep writing it
+ok 173 - a ledger written with Pantheon's composition verifies under OPHANIM's, and OPHANIM can keep writing it
+  ---
+  duration_ms: 131.113074
+  type: 'test'
+  ...
+# Subtest: Pantheon opens a ledger that holds OPHANIM's entries: checked structurally, reported, never appended
+ok 174 - Pantheon opens a ledger that holds OPHANIM's entries: checked structurally, reported, never appended
+  ---
+  duration_ms: 53.446544
+  type: 'test'
+  ...
+# Subtest: a detector that does not exist, or a missing detector without a reason, is a problem, not a pass
+ok 175 - a detector that does not exist, or a missing detector without a reason, is a problem, not a pass
+  ---
+  duration_ms: 1.038806
+  type: 'test'
+  ...
+# Subtest: success needs the class's OWN registered check to have detected a class the owner raised, and the mechanism to have corrected it; a detection the owner corrected, or one another check made, is not success
+ok 176 - success needs the class's OWN registered check to have detected a class the owner raised, and the mechanism to have corrected it; a detection the owner corrected, or one another check made, is not success
+  ---
+  duration_ms: 0.802524
+  type: 'test'
+  ...
+# Subtest: an instance an independent review found is evidence that the review worked: it is counted apart from the mechanism's detections and never makes success, corrected or not
+ok 177 - an instance an independent review found is evidence that the review worked: it is counted apart from the mechanism's detections and never makes success, corrected or not
+  ---
+  duration_ms: 0.183285
+  type: 'test'
+  ...
+# Subtest: discovery, repair and proof of recurrence are reported apart: an instance is repaired when it says who corrected it, and its recurrence is proven only when it names the reusable check that was seen to catch it
+ok 178 - discovery, repair and proof of recurrence are reported apart: an instance is repaired when it says who corrected it, and its recurrence is proven only when it names the reusable check that was seen to catch it
+  ---
+  duration_ms: 0.239637
+  type: 'test'
+  ...
+# Subtest: the registry refuses what would blur them: the registered check claimed for a class that has none, or claimed by an owner's or a review's instance; an observer that is not owner, review or mechanism; a review instance that does not say which review
+ok 179 - the registry refuses what would blur them: the registered check claimed for a class that has none, or claimed by an owner's or a review's instance; an observer that is not owner, review or mechanism; a review instance that does not say which review
+  ---
+  duration_ms: 0.401936
+  type: 'test'
+  ...
+# Subtest: ordering: the owner raises a class, the registered check later detects it and the mechanism corrects it: success
+ok 180 - ordering: the owner raises a class, the registered check later detects it and the mechanism corrects it: success
+  ---
+  duration_ms: 0.18156
+  type: 'test'
+  ...
+# Subtest: ordering: the mechanism met a class first and the owner still had to raise it later: not success
+ok 181 - ordering: the mechanism met a class first and the owner still had to raise it later: not success
+  ---
+  duration_ms: 0.113512
+  type: 'test'
+  ...
+# Subtest: ordering: owner, mechanism, then the owner again: not success, and the class is repeated
+ok 182 - ordering: owner, mechanism, then the owner again: not success, and the class is repeated
+  ---
+  duration_ms: 0.105888
+  type: 'test'
+  ...
+# Subtest: ordering: the owner and the mechanism on the same day cannot be ordered, so it is not success, whatever order they are listed in
+ok 183 - ordering: the owner and the mechanism on the same day cannot be ordered, so it is not success, whatever order they are listed in
+  ---
+  duration_ms: 0.307721
+  type: 'test'
+  ...
+# Subtest: ordering: an owner instance on the day of the mechanism's correction counts as the owner raising it again, so it is not success
+ok 184 - ordering: an owner instance on the day of the mechanism's correction counts as the owner raising it again, so it is not success
+  ---
+  duration_ms: 0.14752
+  type: 'test'
+  ...
+# Subtest: ordering: an instance with no date cannot be placed, so it cannot support success or be ignored
+ok 185 - ordering: an instance with no date cannot be placed, so it cannot support success or be ignored
+  ---
+  duration_ms: 0.105931
+  type: 'test'
+  ...
+# Subtest: ordering: after a repeat, a correction later than every owner instance is success, and the class stays repeated
+ok 186 - ordering: after a repeat, a correction later than every owner instance is success, and the class stays repeated
+  ---
+  duration_ms: 0.065141
+  type: 'test'
+  ...
+# Subtest: the current record: repeated classes are named, and success is not claimed
+ok 187 - the current record: repeated classes are named, and success is not claimed
+  ---
+  duration_ms: 0.451041
+  type: 'test'
+  ...
+# Subtest: the success rule holds on its own, not only behind the registry's other checks: no detector, no success; dates are dates; a later owner raising undoes it; a recurrence check names a check
+ok 188 - the success rule holds on its own, not only behind the registry's other checks: no detector, no success; dates are dates; a later owner raising undoes it; a recurrence check names a check
+  ---
+  duration_ms: 0.255332
+  type: 'test'
+  ...
+1..0
+# Subtest: ophanim/operate/graph-d2-demo11.test.mjs
+ok 30 - ophanim/operate/graph-d2-demo11.test.mjs
+  ---
+  duration_ms: 163.179121
+  type: 'test'
+  ...
+# Subtest: KD2-6 the added cost of a tick with the graph, on the real graph: one open per tick, from the signed snapshot; measured
+ok 190 - KD2-6 the added cost of a tick with the graph, on the real graph: one open per tick, from the signed snapshot; measured
+  ---
+  duration_ms: 12731.986726
+  type: 'test'
+  ...
+# real graph: 18741 current facts; built (full open and every source observed) in 7499 ms; snapshot written in 444 ms
+# tick of one item, five scripted stages: 300 ms without the graph, 2762 ms with it (added 2462 ms); graph parts {"open":462,"prepare":179,"observe":1336,"snapshot":307} ms; work observations 14
+# idle tick with the graph: 1435 ms (graph parts {"open":322,"prepare":55,"observe":429,"snapshot":560} ms)
+# Subtest: equality: a snapshot at the head opens to the full open's graph
+ok 191 - equality: a snapshot at the head opens to the full open's graph
+  ---
+  duration_ms: 117.204112
+  type: 'test'
+  ...
+# Subtest: equality: a snapshot behind the head, with assertions, a supersede and a retract after it
+ok 192 - equality: a snapshot behind the head, with assertions, a supersede and a retract after it
+  ---
+  duration_ms: 60.479725
+  type: 'test'
+  ...
+# Subtest: equality: a source whose version changed after the snapshot, before and after it is observed again
+ok 193 - equality: a source whose version changed after the snapshot, before and after it is observed again
+  ---
+  duration_ms: 131.048988
+  type: 'test'
+  ...
+# Subtest: equality: a federation import source -- the central opened from a snapshot equals its full open
+ok 194 - equality: a federation import source -- the central opened from a snapshot equals its full open
+  ---
+  duration_ms: 120.853688
+  type: 'test'
+  ...
+# Subtest: never better: a source the snapshot recorded unavailable is never loaded as applied, and the audit says how it differs
+ok 195 - never better: a source the snapshot recorded unavailable is never loaded as applied, and the audit says how it differs
+  ---
+  duration_ms: 37.273446
+  type: 'test'
+  ...
+# Subtest: audit: verifySnapshot performs the full open and compares digests; a sound snapshot passes
+ok 196 - audit: verifySnapshot performs the full open and compares digests; a sound snapshot passes
+  ---
+  duration_ms: 64.378973
+  type: 'test'
+  ...
+# Subtest: format: the compact encoding returns the state exactly -- every string, number, key order and nesting -- and stores each string once
+ok 197 - format: the compact encoding returns the state exactly -- every string, number, key order and nesting -- and stores each string once
+  ---
+  duration_ms: 98.591546
+  type: 'test'
+  ...
+# Subtest: format: the decoder refuses anything that is not exactly the encoding; the encoder refuses a state that is not plain JSON
+ok 198 - format: the decoder refuses anything that is not exactly the encoding; the encoder refuses a state that is not plain JSON
+  ---
+  duration_ms: 8.098444
+  type: 'test'
+  ...
+# Subtest: format: writeSnapshot writes this format: the record's schema and encoding, the state at a multiple of 8, the state its compact encoding
+ok 199 - format: writeSnapshot writes this format: the record's schema and encoding, the state at a multiple of 8, the state its compact encoding
+  ---
+  duration_ms: 79.166966
+  type: 'test'
+  ...
+# Subtest: format: a snapshot in the older format is refused as an older snapshot format and never decoded; the full open, or a snapshot in this format, is taken
+ok 200 - format: a snapshot in the older format is refused as an older snapshot format and never decoded; the full open, or a snapshot in this format, is taken
+  ---
+  duration_ms: 146.998304
+  type: 'test'
+  ...
+# Subtest: format: the restored id order is checked -- a permutation of the assertions, strictly increasing by id -- or the snapshot is refused
+ok 201 - format: the restored id order is checked -- a permutation of the assertions, strictly increasing by id -- or the snapshot is refused
+  ---
+  duration_ms: 120.895507
+  type: 'test'
+  ...
+# Subtest: digest: the projection digest is canonical()'s at every cursor -- sorted (the full open) or in the restored id order (a snapshot) -- and stays so after a write
+ok 202 - digest: the projection digest is canonical()'s at every cursor -- sorted (the full open) or in the restored id order (a snapshot) -- and stays so after a write
+  ---
+  duration_ms: 221.288715
+  type: 'test'
+  ...
+# Subtest: trust: a snapshot signed by a key the reader has not pinned is refused; the full open is taken and the reason recorded
+ok 203 - trust: a snapshot signed by a key the reader has not pinned is refused; the full open is taken and the reason recorded
+  ---
+  duration_ms: 197.996374
+  type: 'test'
+  ...
+# Subtest: trust: a snapshot whose signature does not verify under the pinned key is refused
+ok 204 - trust: a snapshot whose signature does not verify under the pinned key is refused
+  ---
+  duration_ms: 146.590825
+  type: 'test'
+  ...
+# Subtest: trust: a snapshot of another ledger, of a forked or rewritten ledger, or of a shorter one is refused
+ok 205 - trust: a snapshot of another ledger, of a forked or rewritten ledger, or of a shorter one is refused
+  ---
+  duration_ms: 178.244197
+  type: 'test'
+  ...
+# Subtest: trust: a snapshot derived under another contract registry, origin registry, instance or set of sources is refused
+ok 206 - trust: a snapshot derived under another contract registry, origin registry, instance or set of sources is refused
+  ---
+  duration_ms: 242.834244
+  type: 'test'
+  ...
+# Subtest: trust: a snapshot whose state is not the state it signed, or does not reproduce its projection digest, is refused
+ok 207 - trust: a snapshot whose state is not the state it signed, or does not reproduce its projection digest, is refused
+  ---
+  duration_ms: 112.495903
+  type: 'test'
+  ...
+# Subtest: fallback: no snapshot, a partial file, or a refused newest one: the next acceptable snapshot or the full open, and why
+ok 208 - fallback: no snapshot, a partial file, or a refused newest one: the next acceptable snapshot or the full open, and why
+  ---
+  duration_ms: 336.6685
+  type: 'test'
+  ...
+# Subtest: extractor: a snapshot derived by another version of a source's extractor is refused; the full open reports what it reports today
+ok 209 - extractor: a snapshot derived by another version of a source's extractor is refused; the full open reports what it reports today
+  ---
+  duration_ms: 162.765001
+  type: 'test'
+  ...
+# Subtest: fallback: a snapshot directory that exists but cannot be listed takes the full open, with why; the open does not throw
+ok 210 - fallback: a snapshot directory that exists but cannot be listed takes the full open, with why; the open does not throw
+  ---
+  duration_ms: 117.639489
+  type: 'test'
+  ...
+# Subtest: tail: the chain after the snapshot is verified as the full open verifies it; an entry that fails there fails here
+ok 211 - tail: the chain after the snapshot is verified as the full open verifies it; an entry that fails there fails here
+  ---
+  duration_ms: 154.587169
+  type: 'test'
+  ...
+# Subtest: tail: each entry after the snapshot is validated under the reader's registry, as the full open validates it
+ok 212 - tail: each entry after the snapshot is validated under the reader's registry, as the full open validates it
+  ---
+  duration_ms: 91.977732
+  type: 'test'
+  ...
+# Subtest: tail: what the entries after the snapshot cannot re-derive is noted against each entry, as the full open notes it
+ok 213 - tail: what the entries after the snapshot cannot re-derive is noted against each entry, as the full open notes it
+  ---
+  duration_ms: 115.460968
+  type: 'test'
+  ...
+# Subtest: write: atomic -- a writer killed in the middle of a write leaves no partial snapshot; readers use the previous one
+ok 214 - write: atomic -- a writer killed in the middle of a write leaves no partial snapshot; readers use the previous one
+  ---
+  duration_ms: 579.505223
+  type: 'test'
+  ...
+# Subtest: write: two writers in two real processes at once leave one valid snapshot
+ok 215 - write: two writers in two real processes at once leave one valid snapshot
+  ---
+  duration_ms: 440.493166
+  type: 'test'
+  ...
+# Subtest: write: retention keeps the newest N, and writing never touches the ledger
+ok 216 - write: retention keeps the newest N, and writing never touches the ledger
+  ---
+  duration_ms: 213.354925
+  type: 'test'
+  ...
+# Subtest: no snapshot: the full open is unchanged -- every entry re-derived and validated, what could not be read noted
+ok 217 - no snapshot: the full open is unchanged -- every entry re-derived and validated, what could not be read noted
+  ---
+  duration_ms: 72.093457
+  type: 'test'
+  ...
+# Subtest: refresh: a graph opened from a snapshot writes, observes and refreshes as one opened in full, and keeps the snapshot's provenance
+ok 218 - refresh: a graph opened from a snapshot writes, observes and refreshes as one opened in full, and keeps the snapshot's provenance
+  ---
+  duration_ms: 166.073548
+  type: 'test'
+  ...
+# Subtest: concurrency: two processes appending at once lose no update and record each duplicate once (demonstration 8)
+ok 219 - concurrency: two processes appending at once lose no update and record each duplicate once (demonstration 8)
+  ---
+  duration_ms: 2963.218796
+  type: 'test'
+  ...
+# Subtest: impact: a changed source yields its affected reverse neighbourhood only, not a global invalidation (demonstration 2)
+ok 220 - impact: a changed source yields its affected reverse neighbourhood only, not a global invalidation (demonstration 2)
+  ---
+  duration_ms: 354.84177
+  type: 'test'
+  ...
+# Subtest: events: change events are ordered by ledger seq, keyed by source plus version, and read through a cursor
+ok 221 - events: change events are ordered by ledger seq, keyed by source plus version, and read through a cursor
+  ---
+  duration_ms: 137.029078
+  type: 'test'
+  ...
+# Subtest: cursor rule: an observation computed on an older state is refused when it lands after a newer one, and read again (pull request 70)
+ok 222 - cursor rule: an observation computed on an older state is refused when it lands after a newer one, and read again (pull request 70)
+  ---
+  duration_ms: 281.647089
+  type: 'test'
+  ...
+# Subtest: freshness: never-observed, stale and unavailable sources are visible states, and nothing claims continuous synchronization
+ok 223 - freshness: never-observed, stale and unavailable sources are visible states, and nothing claims continuous synchronization
+  ---
+  duration_ms: 88.398192
+  type: 'test'
+  ...
+# Subtest: bounded: an observation lists at most CHANGE_LIST_MAX changed subjects; beyond that their count and digest, and replay re-derives the list
+ok 224 - bounded: an observation lists at most CHANGE_LIST_MAX changed subjects; beyond that their count and digest, and replay re-derives the list
+  ---
+  duration_ms: 1355.710051
+  type: 'test'
+  ...
+# Subtest: demonstration 10: two departments expose permitted relationships to a central instance, which discovers the cross-department dependency (synthetic)
+ok 225 - demonstration 10: two departments expose permitted relationships to a central instance, which discovers the cross-department dependency (synthetic)
+  ---
+  duration_ms: 402.418806
+  type: 'test'
+  ...
+# Subtest: withheld: a restricted node is never exported, and nothing the policy withholds appears in the serialized export, not even as a digest (KE3, register KG-3)
+ok 226 - withheld: a restricted node is never exported, and nothing the policy withholds appears in the serialized export, not even as a digest (KE3, register KG-3)
+  ---
+  duration_ms: 265.872107
+  type: 'test'
+  ...
+# Subtest: independence: a department keeps operating with the hub absent, and the central catches up by version on reconnection, with no duplicates and no lost updates (KE5)
+ok 227 - independence: a department keeps operating with the hub absent, and the central catches up by version on reconnection, with no duplicates and no lost updates (KE5)
+  ---
+  duration_ms: 707.856933
+  type: 'test'
+  ...
+# Subtest: freshness: an import older than its bound, or of an instance that cannot be reached, is stale in every central answer that uses it (KE5)
+ok 228 - freshness: an import older than its bound, or of an instance that cannot be reached, is stale in every central answer that uses it (KE5)
+  ---
+  duration_ms: 224.280638
+  type: 'test'
+  ...
+# Subtest: propagation: an invalidation in one department reaches, through the central, the department whose permitted relationship depends on it, with its provenance (KE6)
+ok 229 - propagation: an invalidation in one department reaches, through the central, the department whose permitted relationship depends on it, with its provenance (KE6)
+  ---
+  duration_ms: 255.747403
+  type: 'test'
+  ...
+# Subtest: references: a wrong anchor, a missing or withheld node and a stale version leave a cross-instance reference unresolved, never guessed (KE2)
+ok 230 - references: a wrong anchor, a missing or withheld node and a stale version leave a cross-instance reference unresolved, never guessed (KE2)
+  ---
+  duration_ms: 285.847701
+  type: 'test'
+  ...
+# Subtest: authority: the central never writes a department's ledger or namespace, and a department never takes in as its own what it does not own
+ok 231 - authority: the central never writes a department's ledger or namespace, and a department never takes in as its own what it does not own
+  ---
+  duration_ms: 494.13132
+  type: 'test'
+  ...
+# Subtest: replay: the central projection is reproduced from its ledger and the exports it holds; an import whose export is gone is marked, never invented
+ok 232 - replay: the central projection is reproduced from its ledger and the exports it holds; an import whose export is gone is marked, never invented
+  ---
+  duration_ms: 108.088793
+  type: 'test'
+  ...
+# Subtest: concurrency: two central processes catching up at once import each export once, derive each link once and issue each notice once
+ok 233 - concurrency: two central processes catching up at once import each export once, derive each link once and issue each notice once
+  ---
+  duration_ms: 842.043366
+  type: 'test'
+  ...
+# Subtest: refusals: invalid ids, unsupported edges, unauthorized writes, broken references and unverified claims are refused and leave the ledger unchanged (demonstration 12)
+ok 234 - refusals: invalid ids, unsupported edges, unauthorized writes, broken references and unverified claims are refused and leave the ledger unchanged (demonstration 12)
+  ---
+  duration_ms: 328.314148
+  type: 'test'
+  ...
+# Subtest: idempotency: the same assertion again, at any later time, is a no-op; so is a repeated retraction or observation
+ok 235 - idempotency: the same assertion again, at any later time, is a no-op; so is a repeated retraction or observation
+  ---
+  duration_ms: 97.860506
+  type: 'test'
+  ...
+# Subtest: hypothetical: a proposal is never established or verified, and never overwrites, retracts or invalidates what is
+ok 236 - hypothetical: a proposal is never established or verified, and never overwrites, retracts or invalidates what is
+  ---
+  duration_ms: 91.989424
+  type: 'test'
+  ...
+# Subtest: contradictions: conflicting observations are both kept, linked, and retrievable as a contradiction set (demonstration 6)
+ok 237 - contradictions: conflicting observations are both kept, linked, and retrievable as a contradiction set (demonstration 6)
+  ---
+  duration_ms: 209.605671
+  type: 'test'
+  ...
+# Subtest: history: after a supersession and a retraction every as-of view is exact, and nothing is deleted
+ok 238 - history: after a supersession and a retraction every as-of view is exact, and nothing is deleted
+  ---
+  duration_ms: 163.31078
+  type: 'test'
+  ...
+# Subtest: derived: a derived assertion names its inputs, and once an input is retracted it is no longer established
+ok 239 - derived: a derived assertion names its inputs, and once an input is retracted it is no longer established
+  ---
+  duration_ms: 88.345059
+  type: 'test'
+  ...
+# Subtest: bases: depends-on is never admitted from textual similarity or a model's inference; text is a mention
+ok 240 - bases: depends-on is never admitted from textual similarity or a model's inference; text is a mention
+  ---
+  duration_ms: 110.764269
+  type: 'test'
+  ...
+# Subtest: unregistered origin: an extractor nobody registered never admits an authoritative assertion
+ok 241 - unregistered origin: an extractor nobody registered never admits an authoritative assertion
+  ---
+  duration_ms: 15.404089
+  type: 'test'
+  ...
+# Subtest: replay: another process reproduces the projection digest at every cursor
+ok 242 - replay: another process reproduces the projection digest at every cursor
+  ---
+  duration_ms: 339.379639
+  type: 'test'
+  ...
+# Subtest: replay: a process killed with SIGKILL while appending recovers by replay without inventing state (demonstration 9)
+ok 243 - replay: a process killed with SIGKILL while appending recovers by replay without inventing state (demonstration 9)
+  ---
+  duration_ms: 1261.778613
+  type: 'test'
+  ...
+# Subtest: replay: the digest is the same whatever order a source yields its facts in
+ok 244 - replay: the digest is the same whatever order a source yields its facts in
+  ---
+  duration_ms: 106.022165
+  type: 'test'
+  ...
+# Subtest: reconciliation: a full replay agrees with the incremental projection, and reports one that diverged
+ok 245 - reconciliation: a full replay agrees with the incremental projection, and reports one that diverged
+  ---
+  duration_ms: 811.973426
+  type: 'test'
+  ...
+# Subtest: replay: a source that cannot be read at replay is marked as such, and none of its facts is invented
+ok 246 - replay: a source that cannot be read at replay is marked as such, and none of its facts is invented
+  ---
+  duration_ms: 221.585573
+  type: 'test'
+  ...
+# Subtest: recovery: a graph ledger that does not verify is set aside whole and rebuilt from its sources; a healthy one is opened as it is
+ok 247 - recovery: a graph ledger that does not verify is set aside whole and rebuilt from its sources; a healthy one is opened as it is
+  ---
+  duration_ms: 325.178401
+  type: 'test'
+  ...
+# Subtest: identity: an id is <instance>/<domain>/<type>/<key>; one that does not parse, or names an unregistered domain or type, is refused
+ok 248 - identity: an id is <instance>/<domain>/<type>/<key>; one that does not parse, or names an unregistered domain or type, is refused
+  ---
+  duration_ms: 22.619934
+  type: 'test'
+  ...
+# Subtest: registry: the contract document tabulates exactly the relationship registry and the entity types in code
+ok 249 - registry: the contract document tabulates exactly the relationship registry and the entity types in code
+  ---
+  duration_ms: 1.255972
+  type: 'test'
+  ...
+# Subtest: registry: every relationship the directive names is registered with its meaning, direction, endpoints, symmetry, impact and admission
+ok 250 - registry: every relationship the directive names is registered with its meaning, direction, endpoints, symmetry, impact and admission
+  ---
+  duration_ms: 6.70694
+  type: 'test'
+  ...
+# Subtest: refusals (static): an unregistered relationship type, a wrong endpoint type, an unregistered origin, a classification its origin may not admit
+ok 251 - refusals (static): an unregistered relationship type, a wrong endpoint type, an unregistered origin, a classification its origin may not admit
+  ---
+  duration_ms: 20.615935
+  type: 'test'
+  ...
+# Subtest: bounds: the defaults cut a large neighbourhood at 500 nodes, say so, and a continuation resumes exactly where it stopped
+ok 252 - bounds: the defaults cut a large neighbourhood at 500 nodes, say so, and a continuation resumes exactly where it stopped
+  ---
+  duration_ms: 982.763329
+  type: 'test'
+  ...
+# Subtest: bounds: the edge bound, the depth bound with a deeper continuation, and ceilings no caller can lift
+ok 253 - bounds: the edge bound, the depth bound with a deeper continuation, and ceilings no caller can lift
+  ---
+  duration_ms: 840.256626
+  type: 'test'
+  ...
+# Subtest: explained paths: every result node carries the path from the seed and the assertions that support each step and itself
+ok 254 - explained paths: every result node carries the path from the seed and the assertions that support each step and itself
+  ---
+  duration_ms: 92.941466
+  type: 'test'
+  ...
+# Subtest: impact: closure follows only the impact-following types, each in its own direction
+ok 255 - impact: closure follows only the impact-following types, each in its own direction
+  ---
+  duration_ms: 85.026964
+  type: 'test'
+  ...
+# \# append median: entry 10-19 12.600 ms, entry 1000-1009 6.781 ms (x0.54); uncached at 1015: 39.902 ms
+# Subtest: a reader sees a complete signed append even when the writer has published only the first half
+ok 256 - a reader sees a complete signed append even when the writer has published only the first half
+  ---
+  duration_ms: 185.714659
+  type: 'test'
+  ...
+# Subtest: an append refuses a torn tail at once, without waiting for the lock timeout
+ok 257 - an append refuses a torn tail at once, without waiting for the lock timeout
+  ---
+  duration_ms: 22.609519
+  type: 'test'
+  ...
+# Subtest: SY5: append time for entry 1000 is within a small constant factor of entry 10
+ok 258 - SY5: append time for entry 1000 is within a small constant factor of entry 10
+  ---
+  duration_ms: 15845.11227
+  type: 'test'
+  ...
+# Subtest: SY5: an external edit after caching is still caught, even with the mtime put back
+ok 259 - SY5: an external edit after caching is still caught, even with the mtime put back
+  ---
+  duration_ms: 85.898939
+  type: 'test'
+  ...
+# Subtest: SY5: another writer's append is verified, and the cache follows it
+ok 260 - SY5: another writer's append is verified, and the cache follows it
+  ---
+  duration_ms: 15.584837
+  type: 'test'
+  ...
+# Subtest: SY5: on the cached path the frontier still re-derives, and its payloads and the authority's are re-hashed
+ok 261 - SY5: on the cached path the frontier still re-derives, and its payloads and the authority's are re-hashed
+  ---
+  duration_ms: 77.836792
+  type: 'test'
+  ...
+# Subtest: SY5: a lock left by a writer that died on this host is broken, logged, and the append goes ahead
+ok 262 - SY5: a lock left by a writer that died on this host is broken, logged, and the append goes ahead
+  ---
+  duration_ms: 120.75685
+  type: 'test'
+  ...
+# Subtest: SY5: a live holder is waited for with backoff, then refused; an old lock from elsewhere is broken
+ok 263 - SY5: a live holder is waited for with backoff, then refused; an old lock from elsewhere is broken
+  ---
+  duration_ms: 597.450539
+  type: 'test'
+  ...
+# Subtest: SY5: a holder whose lock was broken does not remove the next holder's lock
+ok 264 - SY5: a holder whose lock was broken does not remove the next holder's lock
+  ---
+  duration_ms: 27.991896
+  type: 'test'
+  ...
+# Subtest: canonical JSON: sorted keys and the digests recorded before the move
+ok 265 - canonical JSON: sorted keys and the digests recorded before the move
+  ---
+  duration_ms: 1.355026
+  type: 'test'
+  ...
+# Subtest: canonical JSON refuses what is not plain finite JSON
+ok 266 - canonical JSON refuses what is not plain finite JSON
+  ---
+  duration_ms: 0.539022
+  type: 'test'
+  ...
+# Subtest: the committed status ledger, written before the move, verifies against its pinned genesis
+ok 267 - the committed status ledger, written before the move, verifies against its pinned genesis
+  ---
+  duration_ms: 214.171708
+  type: 'test'
+  ...
+# Subtest: edge policy: what every form accepts, and how it writes it
+ok 268 - edge policy: what every form accepts, and how it writes it
+  ---
+  duration_ms: 0.333291
+  type: 'test'
+  ...
+# Subtest: edge policy: the two key orders, and the only -0 difference
+ok 269 - edge policy: the two key orders, and the only -0 difference
+  ---
+  duration_ms: 0.287186
+  type: 'test'
+  ...
+# Subtest: edge policy: every form refuses what is not plain JSON, loudly and with the path
+ok 270 - edge policy: every form refuses what is not plain JSON, loudly and with the path
+  ---
+  duration_ms: 23.802366
+  type: 'test'
+  ...
+# Subtest: entries from several authors chain, and every one re-derives on verify
+ok 271 - entries from several authors chain, and every one re-derives on verify
+  ---
+  duration_ms: 121.612
+  type: 'test'
+  ...
+# Subtest: an entry that does not re-derive is refused before it is written
+ok 272 - an entry that does not re-derive is refused before it is written
+  ---
+  duration_ms: 38.598821
+  type: 'test'
+  ...
+# Subtest: the registry is closed, and a kind names who may author it
+ok 273 - the registry is closed, and a kind names who may author it
+  ---
+  duration_ms: 64.826771
+  type: 'test'
+  ...
+# Subtest: an entry is signed by its own author: a key cannot write as another seat
+ok 274 - an entry is signed by its own author: a key cannot write as another seat
+  ---
+  duration_ms: 19.127123
+  type: 'test'
+  ...
+# Subtest: a citation must point earlier in the chain
+ok 275 - a citation must point earlier in the chain
+  ---
+  duration_ms: 9.934576
+  type: 'test'
+  ...
+# Subtest: editing, reordering, deleting or truncating anything is caught on verify
+ok 276 - editing, reordering, deleting or truncating anything is caught on verify
+  ---
+  duration_ms: 70.673606
+  type: 'test'
+  ...
+# Subtest: checkpoints let verification resume, while any edit before them is still caught
+ok 277 - checkpoints let verification resume, while any edit before them is still caught
+  ---
+  duration_ms: 61.491078
+  type: 'test'
+  ...
+# Subtest: an append refuses to extend a ledger that no longer verifies
+ok 278 - an append refuses to extend a ledger that no longer verifies
+  ---
+  duration_ms: 99.079377
+  type: 'test'
+  ...
+# Subtest: K2: a ledger is trusted only through the genesis the reader pinned
+ok 279 - K2: a ledger is trusted only through the genesis the reader pinned
+  ---
+  duration_ms: 22.948791
+  type: 'test'
+  ...
+# Subtest: K2: only an operator changes the authority, and a revoked key signs nothing after it
+ok 280 - K2: only an operator changes the authority, and a revoked key signs nothing after it
+  ---
+  duration_ms: 60.236172
+  type: 'test'
+  ...
+# Subtest: view.entries() lists only the entries before the one being checked, in chain order
+ok 281 - view.entries() lists only the entries before the one being checked, in chain order
+  ---
+  duration_ms: 110.689692
+  type: 'test'
+  ...
+# Subtest: RU2: an authority entry before a checkpoint is verified, so a forger cannot name itself orderer
+ok 282 - RU2: an authority entry before a checkpoint is verified, so a forger cannot name itself orderer
+  ---
+  duration_ms: 24.908249
+  type: 'test'
+  ...
+# Subtest: ME1: the orderer cannot author an entry in a seat's name
+ok 283 - ME1: the orderer cannot author an entry in a seat's name
+  ---
+  duration_ms: 30.774686
+  type: 'test'
+  ...
+# Subtest: L2: a seat that co-signs its own entry without the orderer key is refused
+ok 284 - L2: a seat that co-signs its own entry without the orderer key is refused
+  ---
+  duration_ms: 19.411577
+  type: 'test'
+  ...
+# Subtest: L3: the orderer cannot fork: a validly co-signed entry on the wrong parent is refused
+ok 285 - L3: the orderer cannot fork: a validly co-signed entry on the wrong parent is refused
+  ---
+  duration_ms: 40.468504
+  type: 'test'
+  ...
+# Subtest: L5: a checkpoint that does not commit to the chain before it is refused
+ok 286 - L5: a checkpoint that does not commit to the chain before it is refused
+  ---
+  duration_ms: 52.560237
+  type: 'test'
+  ...
+# Subtest: a reader checks a declared domain it does not supply structurally, reports it, and never appends it
+ok 287 - a reader checks a declared domain it does not supply structurally, reports it, and never appends it
+  ---
+  duration_ms: 85.335292
+  type: 'test'
+  ...
+# Subtest: a forged foreign entry is refused structurally: an altered payload, a forged signature, an unknown author
+ok 288 - a forged foreign entry is refused structurally: an altered payload, a forged signature, an unknown author
+  ---
+  duration_ms: 33.37197
+  type: 'test'
+  ...
+# Subtest: the registry stays closed: an undeclared kind, an incomplete composition and a kind in two domains are refused
+ok 289 - the registry stays closed: an undeclared kind, an incomplete composition and a kind in two domains are refused
+  ---
+  duration_ms: 161.113963
+  type: 'test'
+  ...
+# Subtest: a declaration applies from its entry on, and a kind can report a part it could not re-derive
+ok 290 - a declaration applies from its entry on, and a kind can report a part it could not re-derive
+  ---
+  duration_ms: 36.573806
+  type: 'test'
+  ...
+# Subtest: the ledger home declares a composition's domains: in genesis, and before the first entry of one added later
+ok 291 - the ledger home declares a composition's domains: in genesis, and before the first entry of one added later
+  ---
+  duration_ms: 37.249373
+  type: 'test'
+  ...
+# Subtest: first use creates the ledger, pins its genesis and holds the keys owner-only, outside the chain
+ok 292 - first use creates the ledger, pins its genesis and holds the keys owner-only, outside the chain
+  ---
+  duration_ms: 58.634656
+  type: 'test'
+  ...
+# Subtest: a home is refused when it is not the pinned one, has lost its anchor, or its keys are exposed or swapped
+ok 293 - a home is refused when it is not the pinned one, has lost its anchor, or its keys are exposed or swapped
+  ---
+  duration_ms: 21.718409
+  type: 'test'
+  ...
+# Subtest: rotateKey revokes an admitted key and admits a new one; earlier entries still verify
+ok 294 - rotateKey revokes an admitted key and admits a new one; earlier entries still verify
+  ---
+  duration_ms: 201.626704
+  type: 'test'
+  ...
+# Subtest: the key store refuses to overwrite a held key except by explicit rotation
+ok 295 - the key store refuses to overwrite a held key except by explicit rotation
+  ---
+  duration_ms: 19.811246
+  type: 'test'
+  ...
+# Subtest: a proposal is made against the latest status without any key, and is well formed or refused
+ok 296 - a proposal is made against the latest status without any key, and is well formed or refused
+  ---
+  duration_ms: 105.223626
+  type: 'test'
+  ...
+# Subtest: apply records the status with evidence using keys it only reads; a stale proposal is refused
+ok 297 - apply records the status with evidence using keys it only reads; a stale proposal is refused
+  ---
+  duration_ms: 86.224621
+  type: 'test'
+  ...
+# Subtest: apply refuses a cited ledger it is told about but cannot find
+ok 298 - apply refuses a cited ledger it is told about but cannot find
+  ---
+  duration_ms: 84.428685
+  type: 'test'
+  ...
+# Subtest: the evidence field is optional, validated when present, and statuses without it are unchanged
+ok 299 - the evidence field is optional, validated when present, and statuses without it are unchanged
+  ---
+  duration_ms: 58.764341
+  type: 'test'
+  ...
+# Subtest: a reader never creates a status ledger it was pointed at by mistake
+ok 300 - a reader never creates a status ledger it was pointed at by mistake
+  ---
+  duration_ms: 3.539264
+  type: 'test'
+  ...
+# Subtest: statuses chain per item and the board is the latest of each
+ok 301 - statuses chain per item and the board is the latest of each
+  ---
+  duration_ms: 107.68096
+  type: 'test'
+  ...
+# Subtest: the standing rule: a hold names something outside the work, or an unresolved dependency
+ok 302 - the standing rule: a hold names something outside the work, or an unresolved dependency
+  ---
+  duration_ms: 134.072786
+  type: 'test'
+  ...
+# Subtest: the board can be verified by anyone and changed only by a key holder; edits are caught
+ok 303 - the board can be verified by anyone and changed only by a key holder; edits are caught
+  ---
+  duration_ms: 152.525123
+  type: 'test'
+  ...
+# Subtest: owner_role is optional, and when present names a chair or decision-authority
+ok 304 - owner_role is optional, and when present names a chair or decision-authority
+  ---
+  duration_ms: 177.452092
+  type: 'test'
+  ...
+# Subtest: modes: selectSeat's precedence maps onto automatic, preferred and pinned
+ok 305 - modes: selectSeat's precedence maps onto automatic, preferred and pinned
+  ---
+  duration_ms: 0.994867
+  type: 'test'
+  ...
+# Subtest: automatic: every capability the evidence admits, each exclusion with its reason, the snapshot digest and versions named
+ok 306 - automatic: every capability the evidence admits, each exclusion with its reason, the snapshot digest and versions named
+  ---
+  duration_ms: 2.576127
+  type: 'test'
+  ...
+# Subtest: preferred: the operator's capability, with its documented fallback (its pools only: no other capability)
+ok 307 - preferred: the operator's capability, with its documented fallback (its pools only: no other capability)
+  ---
+  duration_ms: 2.281523
+  type: 'test'
+  ...
+# Subtest: pinned: a pinned capability that is not eligible is reported as one that WOULD BE REFUSED; an eligible one is not
+ok 308 - pinned: a pinned capability that is not eligible is reported as one that WOULD BE REFUSED; an eligible one is not
+  ---
+  duration_ms: 4.432014
+  type: 'test'
+  ...
+# Subtest: lab: never excludes a producer (lineage only), and does exclude a contributing lab's reviewer; the three-lab floor is reported
+ok 309 - lab: never excludes a producer (lineage only), and does exclude a contributing lab's reviewer; the three-lab floor is reported
+  ---
+  duration_ms: 3.578246
+  type: 'test'
+  ...
+# Subtest: requirements: effort, features and delegation each exclude with their reason; the bubble excludes only when required
+ok 310 - requirements: effort, features and delegation each exclude with their reason; the bubble excludes only when required
+  ---
+  duration_ms: 6.368417
+  type: 'test'
+  ...
+# Subtest: demonstration 4: a data change alone (a lane retired, a lane removed, a limitation changed) gives a new explainable decision; the live seat is unchanged
+ok 311 - demonstration 4: a data change alone (a lane retired, a lane removed, a limitation changed) gives a new explainable decision; the live seat is unchanged
+  ---
+  duration_ms: 952.544328
+  type: 'test'
+  ...
+# Subtest: extraction: every source projects its own registry, counted against the registry itself; every fact is a valid graph record
+ok 312 - extraction: every source projects its own registry, counted against the registry itself; every fact is a valid graph record
+  ---
+  duration_ms: 33.428694
+  type: 'test'
+  ...
+# capability snapshot sha256:26a46cc76bd65f9ae01fe21d4c5dca4b336b7cc26af031e6923dc058507b09b4: pantheon.runtimes 83, pantheon.models 65, pantheon.lanes 30, pantheon.identity 20, pantheon.roles 25, pantheon.executable 381, pantheon.seating 103, pantheon.fit-matrix 66; 773 facts
+# Subtest: model and runtime are separate entities: each executable capability combines one model or lane, one runtime, transport, sandbox profile and credential scope
+ok 313 - model and runtime are separate entities: each executable capability combines one model or lane, one runtime, transport, sandbox profile and credential scope
+  ---
+  duration_ms: 0.998402
+  type: 'test'
+  ...
+# Subtest: owner direction is never a measurement: every seating, ARGO and fit placement is declared owner direction, and nothing is qualified-for
+ok 314 - owner direction is never a measurement: every seating, ARGO and fit placement is declared owner direction, and nothing is qualified-for
+  ---
+  duration_ms: 0.505366
+  type: 'test'
+  ...
+# Subtest: the bubble: each profile as the code provides it -- the SDK seat jailed (L-155 closed, its shared network a retained limitation), the CLI lane jailed (L-004 retained), the API seat not torn down; isolation only on found code evidence
+ok 315 - the bubble: each profile as the code provides it -- the SDK seat jailed (L-155 closed, its shared network a retained limitation), the CLI lane jailed (L-004 retained), the API seat not torn down; isolation only on found code evidence
+  ---
+  duration_ms: 0.754874
+  type: 'test'
+  ...
+# Subtest: the bubble: the SDK seat's jail is its evidence -- the jail's code gone from the files it quotes, the SDK seat's sandbox, credentials and tools are unresolved and it is not isolated
+ok 316 - the bubble: the SDK seat's jail is its evidence -- the jail's code gone from the files it quotes, the SDK seat's sandbox, credentials and tools are unresolved and it is not isolated
+  ---
+  duration_ms: 87.969254
+  type: 'test'
+  ...
+# Subtest: the bubble: isolation is never claimed without code evidence (a missing or absent quote leaves the claim unresolved)
+ok 317 - the bubble: isolation is never claimed without code evidence (a missing or absent quote leaves the claim unresolved)
+  ---
+  duration_ms: 464.159807
+  type: 'test'
+  ...
+# Subtest: the graph: observed into a real graph ledger, its view gives the snapshot's decision; replay reconstructs the same projection
+ok 318 - the graph: observed into a real graph ledger, its view gives the snapshot's decision; replay reconstructs the same projection
+  ---
+  duration_ms: 1183.371288
+  type: 'test'
+  ...
+# Subtest: negative cases: an unverified model claim is hypothetical, never established, and changes no decision
+ok 319 - negative cases: an unverified model claim is hypothetical, never established, and changes no decision
+  ---
+  duration_ms: 322.397726
+  type: 'test'
+  ...
+# Subtest: negative cases: an unknown model, runtime or role is unresolved, a pin of it would be refused, and an edge to it is refused
+ok 320 - negative cases: an unknown model, runtime or role is unresolved, a pin of it would be refused, and an edge to it is refused
+  ---
+  duration_ms: 262.544475
+  type: 'test'
+  ...
+# Subtest: metrics: each defined metric is extracted per executable capability from the records that hold it, with its sources and coverage
+ok 321 - metrics: each defined metric is extracted per executable capability from the records that hold it, with its sources and coverage
+  ---
+  duration_ms: 1.224587
+  type: 'test'
+  ...
+# Subtest: KG-6: the accepted outcome of an agy work turn maps onto the capability its turn records (agy-cli); a turn recorded before, saying agy, stays readable and is listed unmapped
+ok 322 - KG-6: the accepted outcome of an agy work turn maps onto the capability its turn records (agy-cli); a turn recorded before, saying agy, stays readable and is listed unmapped
+  ---
+  duration_ms: 0.383908
+  type: 'test'
+  ...
+# Subtest: no qualified-for without an owner-defined criterion; the metrics are observed assertions that a registered tool admits, never a qualification
+ok 323 - no qualified-for without an owner-defined criterion; the metrics are observed assertions that a registered tool admits, never a qualification
+  ---
+  duration_ms: 451.799222
+  type: 'test'
+  ...
+# Subtest: cli: the report prints the metrics per capability with sources and coverage, labelled synthetic; it runs on an owner's PANTHEON_HOME
+ok 324 - cli: the report prints the metrics per capability with sources and coverage, labelled synthetic; it runs on an owner's PANTHEON_HOME
+  ---
+  duration_ms: 18.010509
+  type: 'test'
+  ...
+# Subtest: a real Node 22 run that cancelled a whole file while the summary said fail 0 FAILS, attributed to the file -- TAP and spec
+ok 325 - a real Node 22 run that cancelled a whole file while the summary said fail 0 FAILS, attributed to the file -- TAP and spec
+  ---
+  duration_ms: 2.621019
+  type: 'test'
+  ...
+# Subtest: Node 24: a file cut off mid-run and a timed-out test are cancelled, not failed, and both FAIL
+ok 326 - Node 24: a file cut off mid-run and a timed-out test are cancelled, not failed, and both FAIL
+  ---
+  duration_ms: 1.243547
+  type: 'test'
+  ...
+# Subtest: a skipped test in a real-bwrap suite: FAIL where bwrap works, UNVERIFIED where it does not -- never PASS
+ok 327 - a skipped test in a real-bwrap suite: FAIL where bwrap works, UNVERIFIED where it does not -- never PASS
+  ---
+  duration_ms: 0.760792
+  type: 'test'
+  ...
+# Subtest: a skip the log cannot tie to a file is a real-bwrap skip when its reason names bwrap
+ok 328 - a skip the log cannot tie to a file is a real-bwrap skip when its reason names bwrap
+  ---
+  duration_ms: 0.210283
+  type: 'test'
+  ...
+# Subtest: a recorded passing Node 24 `npm test` run PASSES, every package suite found by its npm header
+ok 329 - a recorded passing Node 24 `npm test` run PASSES, every package suite found by its npm header
+  ---
+  duration_ms: 1.231746
+  type: 'test'
+  ...
+# Subtest: mixed reporters in one log: a TAP package and a spec package are each read on their own
+ok 330 - mixed reporters in one log: a TAP package and a spec package are each read on their own
+  ---
+  duration_ms: 0.632137
+  type: 'test'
+  ...
+# Subtest: a log for an unknown suite script, or an empty log, FAILS
+ok 331 - a log for an unknown suite script, or an empty log, FAILS
+  ---
+  duration_ms: 0.66098
+  type: 'test'
+  ...
+# Subtest: exact mode: a passing file PASSES; a timed-out test is a cancellation attributed to its file and line
+ok 332 - exact mode: a passing file PASSES; a timed-out test is a cancellation attributed to its file and line
+  ---
+  duration_ms: 3709.866612
+  type: 'test'
+  ...
+# Subtest: exact mode: the skip is attributed to its file -- FAIL with bwrap working, UNVERIFIED without, a note when the file is not real-bwrap
+ok 333 - exact mode: the skip is attributed to its file -- FAIL with bwrap working, UNVERIFIED without, a note when the file is not real-bwrap
+  ---
+  duration_ms: 267.675101
+  type: 'test'
+  ...
+# Subtest: exact mode: a file that exits mid-run loses tests from every count; the gate FAILS on its missing result
+ok 334 - exact mode: a file that exits mid-run loses tests from every count; the gate FAILS on its missing result
+  ---
+  duration_ms: 238.333945
+  type: 'test'
+  ...
+# Subtest: exact mode: a file that registers no test FAILS (Node reports it as one passing test); a summary counting unreported tests FAILS
+ok 335 - exact mode: a file that registers no test FAILS (Node reports it as one passing test); a summary counting unreported tests FAILS
+  ---
+  duration_ms: 1114.207458
+  type: 'test'
+  ...
+# Subtest: real-bwrap suites are derived from source: a file gated on the bwrap probe is in, a file naming bwrap without it is ungated
+ok 336 - real-bwrap suites are derived from source: a file gated on the bwrap probe is in, a file naming bwrap without it is ungated
+  ---
+  duration_ms: 2.702224
+  type: 'test'
+  ...
+# Subtest: the bwrap probe runs bwrap and records what happened; a missing binary is "does not work", never assumed
+ok 337 - the bwrap probe runs bwrap and records what happened; a missing binary is "does not work", never assumed
+  ---
+  duration_ms: 15.146193
+  type: 'test'
+  ...
+1..337
+# tests 337
+# suites 0
+# pass 337
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37268.770696
