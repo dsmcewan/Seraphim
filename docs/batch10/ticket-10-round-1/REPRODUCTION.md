@@ -27,7 +27,7 @@ At the stop there were 12 distinct `board-replay-depth1-*` directories and 13 pr
 - It explains why the seat's run of the full file, started at 630 s with a 400-second wait, never came back: each nested copy runs its own replay, and the chain does not end. The harness process was killed with code -9 at 773.8 s, 143 s into that command. **That the recursion is what sent the SIGKILL is not established** (no memory or disk log was kept by the host; the seat's quick run of the `base:` tests at 585 s returned in under a second, on its first version of the file).
 - It is a defect in the seat's own work, separate from the cut: the first request was also lost to the proxy's 300-second cut (`docs/batch10/research-timeouts.md`).
 - The recipe told the seat to run the whole file once at the end (step 5) and to name the quick tests `base:`; it did not tell the seat to guard a test that runs the test file inside a clone (B10-40).
-- The dispatch's `run-checks.sh` runs the same file three ways (the ticket-tests job and the first stage of both `npm test` jobs), so it would have recursed on the host too: the host did not launch it at first, and the board writer's later request to run it was a mistake, withdrawn within minutes (B10-42).
+- The dispatch's `run-checks.sh` runs the same file three ways (the ticket-tests job and the first stage of both `npm test` jobs), so it would have recursed on the host too: the host did not launch it at first; the board writer's later request to run it was a mistake, and it confirmed the recursion on the host (`.done` 124 from the 600-second timeouts, about 1,025 processes and about 1,060 clones alive before they were killed and deleted, by the host's report) (B10-42).
 
 ## The decision
 
